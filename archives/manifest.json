@@ -54,6 +54,15 @@
         "modified": "2026-11-28T06:01:27.069000+00:00",
         "collecteLe": "2026-11-28T10:29:43.960Z",
         "lignes": 63233
+      },
+      {
+        "sha256": "514b8e333959216b91ac4233814c6e18e37769aed1749693aadf016cb9483070",
+        "tag": "archives-annuaire-2026",
+        "fichier": "514b8e333959216b.parquet",
+        "url": "https://github.com/observatoire-education/observatoire-education/releases/download/archives-annuaire-2026/514b8e333959216b.parquet",
+        "modified": "2026-11-29T06:01:24.487000+00:00",
+        "collecteLe": "2026-11-29T10:27:21.243Z",
+        "lignes": 63233
       }
     ],
     "ips_colleges": [
@@ -282,6 +291,16 @@
         "url": "https://github.com/observatoire-education/observatoire-education/releases/download/archives-fermes-2026/db22da2a74b5b54b.parquet",
         "modified": "2026-11-25T05:00:30.562000+00:00",
         "collecteLe": "2026-11-25T08:24:04.207Z",
+        "lignes": 9504,
+        "requete": "https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-etablissements-fermes/exports/parquet?where=date_fermeture%20%3E%3D%20date'2012-01-01'%20and%20(nature_uai_libe%20like%20%22COLLEGE%25%22%20or%20nature_uai_libe%20like%20%22LYCEE%25%22%20or%20nature_uai_libe%20like%20%22ETAB%20REGIONAL%25%22%20or%20nature_uai_libe%20like%20%22ECOLE%25%22)"
+      },
+      {
+        "sha256": "31a945510c09e786b32dd589144a309cf9530c824c9ed50db3ca29dac2a86525",
+        "tag": "archives-fermes-2026",
+        "fichier": "31a945510c09e786.parquet",
+        "url": "https://github.com/observatoire-education/observatoire-education/releases/download/archives-fermes-2026/31a945510c09e786.parquet",
+        "modified": "2026-11-28T05:00:32.249000+00:00",
+        "collecteLe": "2026-11-29T10:27:21.243Z",
         "lignes": 9504,
         "requete": "https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-etablissements-fermes/exports/parquet?where=date_fermeture%20%3E%3D%20date'2012-01-01'%20and%20(nature_uai_libe%20like%20%22COLLEGE%25%22%20or%20nature_uai_libe%20like%20%22LYCEE%25%22%20or%20nature_uai_libe%20like%20%22ETAB%20REGIONAL%25%22%20or%20nature_uai_libe%20like%20%22ECOLE%25%22)"
       }
@@ -613,7 +632,7 @@
     ]
   },
   "vus": {
-    "annuaire": "2026-11-28T06:01:27.069000+00:00",
+    "annuaire": "2026-11-29T06:01:24.487000+00:00",
     "ips_colleges": "2026-11-27T09:52:44.314000+00:00",
     "ips_lycees": "2026-11-27T09:36:19.220000+00:00",
     "effectifs_colleges": "2026-07-27T10:24:40.709000+00:00",
@@ -626,7 +645,7 @@
     "budget_2023": "2024-12-06T13:57:17+00:00",
     "budget_2024": "2025-12-09T16:38:00+00:00",
     "budget_2025": "2026-07-13T16:06:26+00:00",
-    "fermes": "2026-11-27T05:00:32.998000+00:00",
+    "fermes": "2026-11-28T05:00:32.249000+00:00",
     "ips_colleges_2016": "2026-07-24T15:01:11.134000+00:00",
     "ips_colleges_2022": "2024-05-24T12:13:00+00:00",
     "ips_lycees_2016": "2024-05-24T11:30:32+00:00",
@@ -658,7 +677,7 @@
     "bzh_batiments": "2025-05-26"
   },
   "actuelles": {
-    "annuaire": "6bcb5ec89de85fe15a647cf549a6f83c18d48982fcf4f87b089b8a63947afe6d",
+    "annuaire": "514b8e333959216b91ac4233814c6e18e37769aed1749693aadf016cb9483070",
     "ips_colleges": "7a4a1316bd2277c8a73ab77500a6e9f98dc2a1821ea27939badab7dfd8ef6e7c",
     "ips_lycees": "06dc158e506fefbb94f0655a5bb14ecf99a52f099b17f4e87cddbd2800490db8",
     "effectifs_colleges": "9071e44969f0046df5274895e4d13d8f2121fe6208fe3cfeaebb411e7c55f412",
@@ -671,7 +690,7 @@
     "budget_2023": "f091d79dc788fef3ebe54c5e4f8b256844b127558e83154809f4887d72e76dab",
     "budget_2024": "d7a877f61931d57d1bf290beb4e4c7f1b840652b08f525817584d7b05f5f0090",
     "budget_2025": "349d68801f70d54a3eeb41d3d52b0ddd3af2f186e30b387e04b0e40742867e34",
-    "fermes": "db22da2a74b5b54be842dabf3def1b21cbcbca9e3f853d1f00bbd53691e56205",
+    "fermes": "31a945510c09e786b32dd589144a309cf9530c824c9ed50db3ca29dac2a86525",
     "ips_colleges_2016": "d419dc00a84a518873c98aff94072b8218464a3d84262f3aafd4265a3fc0168f",
     "ips_colleges_2022": "3ca63fec334f8ffa729b98e89eb70dcf98d51340f25c0db0305828953fca5421",
     "ips_lycees_2016": "93d47045360d3b1d23f6fb3586a4cd2b0e4d29d667bebee57ba62453284e710c",
