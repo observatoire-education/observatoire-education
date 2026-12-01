@@ -35,7 +35,8 @@ const COLONNES: [Niveau, Secteur, string][] = [
                   {COLONNES.map(([niveau, secteur]) => {
                     const c = v.comparaisons.find((x) => x.niveau === niveau);
                     const ref = c ? (secteur === "public" ? c.public : c.prive) : null;
-                    return <td class={`n ${secteur === "public" ? "pub" : "pri"}`}><Cellule texte={celluleMoyens(v, ref)} absent={ref === null} /></td>;
+                    const n = c ? (secteur === "public" ? c.n.public : c.n.prive) : 0;
+                    return <td class={`n ${secteur === "public" ? "pub" : "pri"}`} title={n > 0 ? LM.surN(n) : undefined}><Cellule texte={celluleMoyens(v, ref)} absent={ref === null} /></td>;
                   })}
                 </tr>
               ))}

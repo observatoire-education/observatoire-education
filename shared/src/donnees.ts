@@ -260,9 +260,13 @@ export interface LigneMoyensTerritoire {
   prive: number | null;
   n: { public: number; prive: number };
   /** Référence France ; absente sur la page France. */
-  france?: { public: number | null; prive: number | null };
+  france?: { public: number | null; prive: number | null; n: { public: number; prive: number } };
 }
-export interface MoyensTerritoire { rentree: number; lignes: LigneMoyensTerritoire[] }
+/**
+ * Moyennes à la dernière rentrée de chaque secteur : `rentree` (public, ou privé à défaut) ; `rentreePrive` seulement
+ * quand la dernière rentrée publiée pour le privé est différente.
+ */
+export interface MoyensTerritoire { rentree: number; rentreePrive?: number; lignes: LigneMoyensTerritoire[] }
 
 export interface DonneesTerritoire {
   /** Départements, académies, régions et France : heures d'enseignement financées (H/E, E/S) ; absent ailleurs. */

@@ -136,8 +136,12 @@ const additionner = (a: Sommes, b: Sommes): Sommes => ({
  */
 export async function moyensTerritoire(db: Db): Promise<(niveau: NiveauPage, code: string) => MoyensTerritoire | null> {
   const toutes = await sommesMoyens(db);
-  const rentree = Math.max(...toutes.map((s) => s.rentree));
-  const sommes = toutes.filter((s) => s.rentree === rentree);
+  // Dernière rentrée de chaque secteur : un jeu publié plus tard que l'autre ne vide pas ses colonnes.
+  const derniere = new Map<string, number>();
+  for (const s of toutes) derniere.set(s.secteur, Math.max(derniere.get(s.secteur) ?? s.rentree, s.rentree));
+  const rentree = derniere.get("public") ?? derniere.get("prive_sous_contrat");
+  const rentreePrive = derniere.get("prive_sous_contrat");
+  const sommes = toutes.filter((s) => s.rentree === derniere.get(s.secteur));
   const index = new Map(sommes.map((s) => [[s.niveau_formation, s.secteur, s.niveau, s.territoire].join("|"), s]));
   const de = (nf: NiveauFormation, secteur: string, niveau: NiveauPage, code: string): Sommes | undefined => {
     if (niveau !== "region") return index.get([nf, secteur, niveau, code].join("|"));
@@ -156,11 +160,14 @@ export async function moyensTerritoire(db: Db): Promise<(niveau: NiveauPage, cod
           niveau: nf, code: c, public: moyenneDe(pub, c), prive: moyenneDe(pri, c), n: { public: nombreDe(pub, c), prive: nombreDe(pri, c) },
         };
         if (niveau !== "france") {
-          ligne.france = { public: moyenneDe(de(nf, "public", "france", "FR"), c), prive: moyenneDe(de(nf, "prive_sous_contrat", "france", "FR"), c) };
+          const fPub = de(nf, "public", "france", "FR");
+          const fPri = de(nf, "prive_sous_contrat", "france", "FR");
+          ligne.france = { public: moyenneDe(fPub, c), prive: moyenneDe(fPri, c), n: { public: nombreDe(fPub, c), prive: nombreDe(fPri, c) } };
         }
         lignes.push(ligne);
       }
     }
-    return lignes.length ? { rentree, lignes } : null;
+    if (!lignes.length || rentree === undefined) return null;
+    return { rentree, ...(rentreePrive !== undefined && rentreePrive !== rentree ? { rentreePrive } : {}), lignes };
   };
 }

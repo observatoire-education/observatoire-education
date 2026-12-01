@@ -99,3 +99,24 @@ test("méthode : H/E et E/S expliqués", () => {
   expect(t).toContain("par niveau de formation");
   expect(t).toContain("non significatif");
 });
+
+describe("moyennes absentes et nombre d'établissements", () => {
+  test("territoire : une moyenne sans établissement est « non disponible », jamais « non publié »", () => {
+    const t = norm(doc("departement/44").querySelector("#heures-lycees")!.textContent!.replace(/\s+/g, " "));
+    expect(t).toContain("EREA");
+    expect(t).toContain("non disponible");
+    expect(t).not.toContain("non publié");
+  });
+
+  test("fiche : la moyenne dit sur combien d'établissements elle porte", () => {
+    const titres = [...doc("etablissement/0440001A/index.html").querySelectorAll("#heures td[title]")].map((c) => c.getAttribute("title"));
+    expect(titres).toContain("moyenne sur 3 établissements");
+    expect(titres).toContain("moyenne sur 1 établissement"); // SEGPA : la seule du département
+  });
+
+  test("territoire : idem, colonnes France comprises", () => {
+    const titres = [...doc("departement/44").querySelectorAll("#heures-colleges td[title]")].map((c) => c.getAttribute("title"));
+    expect(titres).toContain("moyenne sur 3 établissements");
+    expect(titres).toContain("moyenne sur 4 établissements");
+  });
+});

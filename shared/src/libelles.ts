@@ -487,6 +487,10 @@ export const LIBELLES_MOYENS = {
   note: "Un petit établissement et les formations professionnelles ont mécaniquement plus d'heures par élève. Les cours en demi-groupe font baisser le nombre d'élèves par groupe sans changer le nombre d'élèves par classe.",
   difference: "« Élèves par ETP enseignant » (onglet Enseignants) compte des personnes ; ce tableau compte des heures de cours financées.",
   complementSource: "moyennes Σ / Σ sur les établissements du même niveau",
+  /** Infobulle d'une cellule de moyenne. */
+  surN: (n: number): string => `moyenne sur ${n} établissement${n > 1 ? "s" : ""}`,
+  /** En-tête d'un tableau de territoire quand le privé est publié pour une autre rentrée. */
+  rentreePrive: (rentree: string): string => `privé : ${rentree}`,
 } as const;
 
 export const LIBELLES_BUDGET = {

@@ -9,21 +9,23 @@ import { cheminsFixtures, dbTest, FIGEES_TEST } from "./aide.ts";
 
 const un = async (q: string) => (await (await dbTest()).sql(q))[0] as Record<string, unknown>;
 
-/** Base des fixtures dont moyens_prive porte en plus une ligne de niveau `libelle`. */
-async function ouvrirAvecNiveau(libelle: string): Promise<Db> {
+/** Base des fixtures dont le jeu moyens_prive est réécrit par `requete` (qui lit la table `origine`). */
+async function ouvrirAvecPrive(requete: string): Promise<Db> {
   const dossier = await mkdtemp(join(tmpdir(), "obs-moyens-"));
   const chemins = await cheminsFixtures(dossier);
   const origine = join(dossier, "moyens_prive_origine.parquet");
   await copyFile(chemins.moyens_prive, origine);
   const duck = await connexion();
-  await executer(duck, `copy (
-    select * from read_parquet(${litteral(origine)})
-    union all by name
-    select '2025-01-01' as annee, '0440002B' as uai, ${litteral(libelle)} as niveau, '1' as h_e, '1' as e_s
-  ) to ${litteral(chemins.moyens_prive)} (format parquet)`);
+  await executer(duck, `create view origine as select * from read_parquet(${litteral(origine)});
+    copy (${requete}) to ${litteral(chemins.moyens_prive)} (format parquet)`);
   duck.closeSync();
   return ouvrir(chemins, { figees: FIGEES_TEST });
 }
+
+/** Base des fixtures dont moyens_prive porte en plus une ligne de niveau `libelle`. */
+const ouvrirAvecNiveau = (libelle: string): Promise<Db> =>
+  ouvrirAvecPrive(`select * from origine union all by name
+    select '2025-01-01' as annee, '0440002B' as uai, ${litteral(libelle)} as niveau, '1' as h_e, '1' as e_s`);
 
 describe("normalisation des moyens", () => {
   test("ligne d'établissement lue et codée", async () => {
@@ -174,5 +176,28 @@ describe("moyennes de territoire", () => {
 
   test("territoire sans ligne : null", async () => {
     expect((await moyensTerritoire(await dbTest()))("departement", "75")).toBeNull();
+  });
+});
+
+describe("rentrée par secteur sur les territoires", () => {
+  test("privé publié une rentrée plus tôt que le public : moyennes privées de sa dernière rentrée, rentrée dite", async () => {
+    const db = await ouvrirAvecPrive("select * replace ('2024-01-01' as annee) from origine");
+    const m = (await moyensTerritoire(db))("departement", "44")!;
+    expect(m.rentree).toBe(2025);
+    expect(m.rentreePrive).toBe(2024);
+    const l = m.lignes.find((x) => x.niveau === "college" && x.code === "h_e")!;
+    expect(l.public).toBeCloseTo(990 / 760, 10);
+    expect(l.prive).toBeCloseTo(600 / 500, 10);
+    expect(l.france!.prive).toBeCloseTo(600 / 500, 10);
+    db.fermer();
+  }, 60_000);
+
+  test("même rentrée : pas de rentrée privée distincte", async () => {
+    expect((await moyensTerritoire(await dbTest()))("departement", "44")!.rentreePrive).toBeUndefined();
+  });
+
+  test("nombre d'établissements de la référence France", async () => {
+    const l = (await moyensTerritoire(await dbTest()))("departement", "44")!.lignes.find((x) => x.niveau === "college" && x.code === "h_e")!;
+    expect(l.france!.n).toEqual({ public: 4, prive: 2 });
   });
 });
