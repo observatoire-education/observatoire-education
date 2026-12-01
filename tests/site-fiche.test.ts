@@ -96,9 +96,10 @@ describe("fiche établissement", () => {
   // 60 000 octets jusqu'à la phase Écoles ; relevé à 63 000 par les blocs « Écoles de son secteur » et « PIAL » ;
   // relevé à 71 000 par la barre d'onglets et la Synthèse (deux courbes reprises, mesuré : 70 433 octets) ;
   // relevé à 71 900 par le logo GitHub du pied de page et le lien de signalement (71 790) ;
-  // relevé à 71 950 par le rel="nofollow" du lien de signalement (71 910). Garde-fou de production : 150 000.
+  // relevé à 71 950 par le rel="nofollow" du lien de signalement (71 910) ;
+  // relevé à 75 100 par les heures d'enseignement financées, collège et SEGPA (75 017). Garde-fou de production : 150 000.
   test("poids d'une fiche complète", () => {
-    expect(octets("etablissement/0440001A")).toBeLessThanOrEqual(71_950);
+    expect(octets("etablissement/0440001A")).toBeLessThanOrEqual(75_100);
   });
 
   test("part de filles partielle : couverture dite", () => {

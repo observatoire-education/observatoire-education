@@ -26,7 +26,9 @@ describe("fiche : bloc Moyens de la collectivité", () => {
     const liens = [...d.querySelectorAll("nav.onglets a")].map((a) => a.textContent);
     expect(liens).toEqual(["Synthèse", "Élèves", "Composition sociale", "Enseignants", "Résultats", "Moyens", "Alentours", "Sources"]);
     const ids = [...d.querySelectorAll("main section[id]")].map((s) => s.id);
-    expect(ids.indexOf("moyens")).toBe(ids.indexOf("resultats") + 1);
+    // les heures d'enseignement financées (#heures) ouvrent l'onglet « Moyens », avant le budget de la collectivité
+    expect(ids.indexOf("heures")).toBe(ids.indexOf("resultats") + 1);
+    expect(ids.indexOf("moyens")).toBe(ids.indexOf("heures") + 1);
   });
 
   test("collège public : les trois postes, la contribution au privé, la source", () => {

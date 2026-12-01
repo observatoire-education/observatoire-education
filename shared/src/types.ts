@@ -478,6 +478,8 @@ export interface Fiche extends Identite {
   voisins: Voisin[] | null;
   /** Résultats aux examens, dans l'ordre brevet général, brevet pro, bac GT, bac pro ; [] si aucun. */
   resultats: ResultatsVoie[];
+  /** Second degré : heures d'enseignement financées et élèves par groupe (H/E, E/S) ; null si non publié. Absent sur une école. */
+  moyensEnseignement?: MoyensEnseignement | null;
   sources: SourceRef[];
   /**
    * Moyens de la collectivité ; seul le niveau de la famille est présent, null = collectivité non identifiée.

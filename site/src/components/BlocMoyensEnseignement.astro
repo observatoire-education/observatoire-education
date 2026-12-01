@@ -1,0 +1,52 @@
+---
+// Heures d'enseignement financées par l'État (H/E) et élèves par classe ou groupe (E/S), par niveau de formation de
+// l'établissement, comparés aux moyennes Σ / Σ du même niveau (département et France, public et privé sous contrat).
+import { LIBELLES_MOYENS as LM } from "@obs/shared/libelles";
+import type { MoyensEnseignement, Niveau, Secteur, SourceRef } from "@obs/shared/types";
+import Absence from "./Absence.astro";
+import Cellule from "./Cellule.astro";
+import LigneSource from "./LigneSource.astro";
+import { anneeScolaire } from "../lib/affichage";
+import { celluleMoyens, valeurMoyens } from "../lib/moyens";
+
+interface Props { m: MoyensEnseignement | null; source: SourceRef | undefined }
+const { m, source } = Astro.props;
+
+const COLONNES: [Niveau, Secteur, string][] = [
+  ["departement", "public", "Dép. public"], ["departement", "prive_sous_contrat", "Dép. privé"],
+  ["france", "public", "France public"], ["france", "prive_sous_contrat", "France privé"],
+];
+---
+<section id="heures">
+  <h2>{LM.titre}</h2>
+  {m ? (
+    <div class="card wide">
+      <div class="lab"><span>Écart à la moyenne du même niveau (moyenne entre parenthèses)</span><span class="yr">{anneeScolaire(m.rentree)}</span></div>
+      <div class="table-wrap"><table class="mini-t cmp">
+        <thead><tr><th></th><th class="n">Établ.</th>{COLONNES.map(([, , l]) => <th class="n">{l}</th>)}</tr></thead>
+        <tbody>
+          {m.niveaux.map((n) => (
+            <>
+              <tr><th colspan={2 + COLONNES.length} scope="rowgroup">{LM.niveaux[n.niveau]}</th></tr>
+              {n.valeurs.map((v) => (
+                <tr>
+                  <td>{LM.codes[v.code]} <span class="mute">{LM.sigles[v.code]}</span></td>
+                  <td class="n"><Cellule texte={valeurMoyens(v)} absent={v.statut !== "ok" || v.valeur === null} gras /></td>
+                  {COLONNES.map(([niveau, secteur]) => {
+                    const c = v.comparaisons.find((x) => x.niveau === niveau);
+                    const ref = c ? (secteur === "public" ? c.public : c.prive) : null;
+                    return <td class={`n ${secteur === "public" ? "pub" : "pri"}`}><Cellule texte={celluleMoyens(v, ref)} absent={ref === null} /></td>;
+                  })}
+                </tr>
+              ))}
+            </>
+          ))}
+        </tbody>
+      </table></div>
+      <p class="mute" style="font-size:12px;margin:6px 0 0">{LM.note} {LM.difference}</p>
+    </div>
+  ) : (
+    <div class="card"><Absence texte={LM.nonPublie} /></div>
+  )}
+  <LigneSource s={source} complement={m ? LM.complementSource : undefined} />
+</section>

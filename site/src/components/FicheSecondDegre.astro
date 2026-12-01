@@ -10,6 +10,7 @@ import Absence from "./Absence.astro";
 import BlocBatiment from "./BlocBatiment.astro";
 import BlocBudget from "./BlocBudget.astro";
 import BlocEcolesSecteur from "./BlocEcolesSecteur.astro";
+import BlocMoyensEnseignement from "./BlocMoyensEnseignement.astro";
 import BlocPial from "./BlocPial.astro";
 import BlocResultats from "./BlocResultats.astro";
 import Cellule from "./Cellule.astro";
@@ -291,6 +292,10 @@ const avec = plusieursOnglets(barre);
 <Panneau id="o-resultats" libelle={LO.resultats} avecOnglets={avec}><BlocResultats f={f} /></Panneau>
 
 <Panneau id="o-moyens" libelle={LO.moyens} avecOnglets={avec}>
+{f.moyensEnseignement !== undefined && (
+  <BlocMoyensEnseignement m={f.moyensEnseignement}
+    source={source(f, f.moyensEnseignement?.source ?? (prive ? "moyens_prive" : "moyens_public"))} />
+)}
 <section id="moyens">
   <h2>{LIBELLES_BUDGET.titre}</h2>
   <BlocBudget budget={budget} france={franceBudget} secteurEnPremier={prive ? "prive" : "public"} evolution={false}

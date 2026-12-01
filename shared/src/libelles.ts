@@ -1,6 +1,6 @@
 // Libellés exacts affichés sur le site. Toute formulation passe par ce fichier :
 // ton neutre, vocabulaire des producteurs de données, aucun mot de palmarès.
-import type { Famille, FamilleEcole, FamilleSecondDegre, Secteur, Statut } from "./types.ts";
+import type { CodeMoyens, Famille, FamilleEcole, FamilleSecondDegre, NiveauFormation, Secteur, Statut } from "./types.ts";
 
 const jjmmaaaa = (isoDate: string): string => {
   const [a, m, j] = isoDate.slice(0, 10).split("-");
@@ -465,6 +465,28 @@ export const LIBELLES_BATIMENT = {
     `${n} lycée${n > 1 ? "s" : ""} public${n > 1 ? "s" : ""} dont la région publie ${detailles ? "les bâtiments" : "l'année de construction ou des travaux"}. Cliquer un lycée pour le détail ${detailles ? "de ses bâtiments" : "des opérations"}.`,
   sources: { "11": "Source : Région Île-de-France, data.iledefrance.fr", "53": "Source : Région Bretagne, couche « bâtiments des lycées »" } as Record<string, string>,
   sourceGenerique: "Source : région (données ouvertes)",
+} as const;
+
+/** Indicateurs d'encadrement H/E et E/S de la DEPP (fiche, onglet « Moyens » ; pages de territoire). */
+export const LIBELLES_MOYENS = {
+  titre: "Heures d'enseignement financées par l'État",
+  codes: { h_e: "Heures de cours par élève et par semaine", e_s: "Élèves par classe ou groupe, en moyenne" } as Record<CodeMoyens, string>,
+  sigles: { h_e: "H/E", e_s: "E/S" } as Record<CodeMoyens, string>,
+  niveaux: {
+    college: "Collège",
+    segpa: "SEGPA",
+    lgt: "Lycée général et technologique",
+    lp: "Lycée professionnel",
+    prepa_seconde: "Prépa seconde",
+    sts: "BTS (STS)",
+    cpge: "Classes prépa (CPGE)",
+    erea: "EREA",
+  } as Record<NiveauFormation, string>,
+  nonSignificatif: "non significatif",
+  nonPublie: "non publié",
+  note: "Un petit établissement et les formations professionnelles ont mécaniquement plus d'heures par élève. Les cours en demi-groupe font baisser le nombre d'élèves par groupe sans changer le nombre d'élèves par classe.",
+  difference: "« Élèves par ETP enseignant » (onglet Enseignants) compte des personnes ; ce tableau compte des heures de cours financées.",
+  complementSource: "moyennes Σ / Σ sur les établissements du même niveau",
 } as const;
 
 export const LIBELLES_BUDGET = {

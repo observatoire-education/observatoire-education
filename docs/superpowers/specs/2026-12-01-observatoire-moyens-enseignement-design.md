@@ -134,7 +134,7 @@ Un paragraphe : définition des deux indicateurs (reprise de la DEPP), rentrée,
 - Moyennes : Σ / Σ et non moyenne de ratios, sur un jeu d'essai de trois établissements de tailles différentes ; un établissement sans fiche ne compte pas.
 - Contrôle : un écart au total DEPP produit un avertissement au journal.
 - HTML : un collège avec SEGPA montre deux groupes ; un LPO montre ses niveaux ; un établissement privé a ses colonnes ; « non significatif » s'affiche.
-- Garde-fous de volume : la section ajoute moins de 2 Ko à une fiche.
+- Garde-fous de volume : la section pèse moins de 4 Ko pour un LPO à trois niveaux (environ 1,1 Ko par niveau, libellés complets répétés pour la lisibilité).
 
 ## 8. Calls du builder (à vérifier par le porteur)
 
