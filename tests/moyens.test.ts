@@ -3,7 +3,7 @@ import { copyFile, mkdtemp } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { type Db, ouvrir } from "../pipeline/src/db.ts";
-import { calculerMoyens } from "../pipeline/src/moyens.ts";
+import { calculerMoyens, controlerTotaux, ecartsTotaux } from "../pipeline/src/moyens.ts";
 import { connexion, executer, litteral } from "../pipeline/src/duck.ts";
 import { cheminsFixtures, dbTest, FIGEES_TEST } from "./aide.ts";
 
@@ -120,5 +120,27 @@ describe("bloc de la fiche", () => {
 
   test("école : pas d'entrée", async () => {
     expect((await moyens()).has("0440104D")).toBe(false);
+  });
+});
+
+describe("contrôle des totaux", () => {
+  const t = (h_e: number, e_s: number) => ({ secteur: "public" as const, rentree: 2025, dep_libelle: "LOIRE-ATLANTIQUE", h_e, e_s });
+
+  test("fixtures : aucun écart", async () => {
+    expect(await controlerTotaux(await dbTest())).toEqual([]);
+  });
+
+  test("écart au-delà du seuil H/E signalé", () => {
+    expect(ecartsTotaux([t(1.5, 21.85)], [t(1.44, 21.85)])).toEqual([
+      { secteur: "public", rentree: 2025, departement: "LOIRE-ATLANTIQUE", code: "h_e", publie: 1.5, calcule: 1.44 },
+    ]);
+  });
+
+  test("écart sous le seuil : rien", () => {
+    expect(ecartsTotaux([t(1.47, 22.3)], [t(1.44, 21.85)])).toEqual([]);
+  });
+
+  test("total publié sans calcul correspondant : ignoré", () => {
+    expect(ecartsTotaux([t(1.5, 20)], [{ ...t(1.0, 20), dep_libelle: "AIN" }])).toEqual([]);
   });
 });

@@ -79,3 +79,13 @@ select niveau as niveau_formation, secteur, niveau_territoire as niveau, territo
   count(*) filter (where pour_e_s)::integer as n_e_s
 from t
 group by all;
+
+-- Contrôle : Σ / Σ recalculés sur toutes les lignes d'établissement (UAI sans fiche comprises, périmètre de la DEPP),
+-- tous niveaux, par secteur, rentrée et département, à comparer aux totaux publiés.
+create or replace table moyens_totaux_calcules as
+select secteur, rentree, dep_libelle,
+  sum(heures) filter (where statut_h_e = 'ok' and eleves > 0) / nullif(sum(eleves) filter (where statut_h_e = 'ok' and eleves > 0), 0) as h_e,
+  sum(eleves_ponderes) filter (where statut_e_s = 'ok' and heures_structures > 0)
+    / nullif(sum(heures_structures) filter (where statut_e_s = 'ok' and heures_structures > 0), 0) as e_s
+from moyens_lignes
+group by all;

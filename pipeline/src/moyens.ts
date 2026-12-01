@@ -3,7 +3,7 @@
 // à la moyenne Σ / Σ du même niveau, par secteur. Une valeur absente n'est jamais un zéro.
 import { estSecondDegre } from "@obs/shared/libelles";
 import type {
-  CodeMoyens, Famille, MoyensEnseignement, Niveau, NiveauFormation, ReferenceMoyens, SourceId, StatutMoyens, ValeurMoyens,
+  CodeMoyens, Famille, MoyensEnseignement, Niveau, NiveauFormation, ReferenceMoyens, Secteur, SourceId, StatutMoyens, ValeurMoyens,
 } from "@obs/shared/types";
 import type { Db } from "./db.ts";
 
@@ -79,4 +79,37 @@ export async function calculerMoyens(db: Db): Promise<Map<string, MoyensEnseigne
     resultat.set(f.uai, { source, rentree, niveaux });
   }
   return resultat;
+}
+
+// --- Contrôle par les totaux départementaux de la DEPP ---
+
+/** Écart toléré entre le total publié et le Σ / Σ recalculé, au-delà duquel `bun run data` avertit. */
+export const SEUILS_CONTROLE: Record<CodeMoyens, number> = { h_e: 0.05, e_s: 0.5 };
+
+export interface TotalMoyens { secteur: Secteur; rentree: number; dep_libelle: string; h_e: number | null; e_s: number | null }
+export interface EcartTotal { secteur: Secteur; rentree: number; departement: string; code: CodeMoyens; publie: number; calcule: number }
+
+/** Écarts au-delà des seuils ; un total sans calcul correspondant (ou l'inverse) est ignoré. */
+export function ecartsTotaux(publies: TotalMoyens[], calcules: TotalMoyens[], seuils = SEUILS_CONTROLE): EcartTotal[] {
+  const cle = (t: TotalMoyens) => [t.secteur, t.rentree, t.dep_libelle].join("|");
+  const index = new Map(calcules.map((c) => [cle(c), c]));
+  const ecarts: EcartTotal[] = [];
+  for (const p of publies) {
+    const c = index.get(cle(p));
+    if (!c) continue;
+    for (const code of CODES) {
+      const publie = p[code];
+      const calcule = c[code];
+      if (publie === null || calcule === null) continue;
+      if (Math.abs(publie - calcule) > seuils[code]) {
+        ecarts.push({ secteur: p.secteur, rentree: p.rentree, departement: p.dep_libelle, code, publie, calcule });
+      }
+    }
+  }
+  return ecarts;
+}
+
+export async function controlerTotaux(db: Db): Promise<EcartTotal[]> {
+  const q = (table: string) => db.sql<TotalMoyens>(`select secteur, rentree, dep_libelle, h_e, e_s from ${table} order by all`);
+  return ecartsTotaux(await q("moyens_totaux_depp"), await q("moyens_totaux_calcules"));
 }
