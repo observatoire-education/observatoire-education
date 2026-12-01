@@ -44,6 +44,8 @@ export type SourceId =
   | "idf_operations"
   | "bzh_batiments"
   | "marseille_dta"
+  | "moyens_public"
+  | "moyens_prive"
   /** Données figées (donnees-figees/) : pas de collecte, la provenance tient lieu de version archivée. */
   | "figee_marseille_carte_ecoles"
   | "figee_marseille_audit_2019"
@@ -54,6 +56,9 @@ export type SourceId =
 export type SourceFigee = "figee_marseille_carte_ecoles" | "figee_marseille_audit_2019";
 /** Sources collectées (registre `SOURCES`, manifeste, collecte nocturne). */
 export type SourceCollectee = Exclude<SourceId, SourceFigee>;
+
+/** Niveau de formation des indicateurs d'encadrement H/E et E/S de la DEPP (une ligne par UAI et par niveau). */
+export type NiveauFormation = "college" | "segpa" | "lgt" | "lp" | "prepa_seconde" | "sts" | "cpge" | "erea";
 
 /** Une valeur, son statut et son origine (source et rentrée de septembre). */
 export interface Mesure {

@@ -1,0 +1,4 @@
+annee,periode_observation,uai,nom_etablissement,academie,code_departement,libelle_departement,niveau,numerateur_h_e_nb_heures_enseignement_hebdo_devant_eleves,denominateur_h_e_somme_eleves_en_division,h_e,numerateur_e_s_nb_eleves_structure_pondere_nb_heures_enseignement_structure,denominateur_e_s_nb_heures_enseignement_hebdo_devant_eleves,e_s
+2025-01-01,Rentrée scolaire,0440002B,COLLEGE SAINT EXEMPLE,NANTES,044,LOIRE-ATLANTIQUE,Collège,400,350,1.14,9600,400,24
+2025-01-01,Rentrée scolaire,0440007G,COLLEGE PRIVE G,NANTES,044,LOIRE-ATLANTIQUE,Collège,200,150,1.33,5000,200,25
+2025-01-01,Rentrée scolaire,Total Département LOIRE-ATLANTIQUE,Total Département LOIRE-ATLANTIQUE,Total Département LOIRE-ATLANTIQUE,Total Département LOIRE-ATLANTIQUE,Total Département LOIRE-ATLANTIQUE,Total Département LOIRE-ATLANTIQUE,600,500,1.2,14600,600,24.33

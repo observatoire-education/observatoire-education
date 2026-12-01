@@ -111,6 +111,13 @@ const IVAL = noms(
   "annee,uai,secteur,presents_total,taux_reu_total,va_reu_total,taux_acces_2nde,va_acces_2nde,taux_men_total,va_men_total",
 );
 
+const COLONNES_MOYENS = noms(
+  "annee,uai,niveau,h_e,e_s",
+  "numerateur_h_e_nb_heures_enseignement_hebdo_devant_eleves,denominateur_h_e_somme_eleves_en_division",
+  "numerateur_e_s_nb_eleves_structure_pondere_nb_heures_enseignement_structure,denominateur_e_s_nb_heures_enseignement_hebdo_devant_eleves",
+);
+const MILLESIME_MOYENS: Source["millesime"] = { colonne: "annee", cles: ["uai", "niveau"] };
+
 export const SOURCES: Record<SourceCollectee, Source> = {
   annuaire: source(
     "annuaire",
@@ -218,6 +225,23 @@ export const SOURCES: Record<SourceCollectee, Source> = {
     ),
     false,
     parUai("annee_de_la_rentree_scolaire"),
+  ),
+  // --- Indicateurs d'encadrement H/E et E/S (champs vérifiés le 2026-12-01) : une ligne par UAI et par niveau ---
+  moyens_public: source(
+    "moyens_public",
+    "fr-en-moyens_enseignants_2d_public",
+    "Indicateurs d'encadrement H/E et E/S à la rentrée dans le secteur public",
+    COLONNES_MOYENS,
+    false,
+    MILLESIME_MOYENS,
+  ),
+  moyens_prive: source(
+    "moyens_prive",
+    "fr-en-moyens_enseignants_2d_prive",
+    "Indicateurs d'encadrement H/E et E/S à la rentrée dans le secteur privé sous contrat",
+    COLONNES_MOYENS,
+    false,
+    MILLESIME_MOYENS,
   ),
   // --- Phase 4 : résultats, IPS des anciennes séries, ségrégation, établissements fermés (champs vérifiés le 2026-11-24) ---
   fermes: {
