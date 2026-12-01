@@ -5,6 +5,8 @@ import type { SourceId } from "@obs/shared/types";
 import { connexion, litteral } from "./duck.ts";
 import { etapeBudget } from "./budget.ts";
 import { etapeTransport } from "./transport.ts";
+import { etapeFigees } from "./figees/etape.ts";
+import { DOSSIER_FIGEES } from "./figees/provenance.ts";
 import { sqlEleves } from "./eleves.ts";
 import { sqlIndicateurs } from "./indicateurs.ts";
 import { macrosSql } from "./normalise.ts";
@@ -38,6 +40,8 @@ export interface OptionsOuverture {
   /** Registre des pages : ses UAI absentes du périmètre deviennent des pages « disparues ». */
   registre?: Registre;
   etapes?: Etape[];
+  /** Dossier des données figées (défaut : donnees-figees/ du dépôt) ; ignoré si `etapes` est fourni. */
+  figees?: string;
 }
 
 /** Table `registre` (uai, famille, secteur, dep, aca, code_commune, disparu_le), créée avant les étapes. */
@@ -60,7 +64,7 @@ async function chargerRegistre(c: DuckDBConnection, registre: Registre): Promise
 }
 
 export async function ouvrir(chemins: Record<SourceId, string>, opts: OptionsOuverture = {}): Promise<Db> {
-  const etapes = opts.etapes ?? ETAPES;
+  const etapes = opts.etapes ?? [...ETAPES, etapeFigees(opts.figees ?? DOSSIER_FIGEES)];
   const c = await connexion(null);
   const vues = Object.entries(chemins)
     .map(([id, chemin]) => `create or replace view src_${id} as select * from read_parquet(${litteral(chemin)});`)

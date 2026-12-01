@@ -12,6 +12,8 @@ import type { Registre } from "../pipeline/src/registre.ts";
 import { EXERCICES_BUDGET, SOURCES, type Source, sourceBudget, sourceTransport } from "../pipeline/src/sources.ts";
 
 export const FIXTURES = join(import.meta.dir, "fixtures");
+/** Données figées de test, rattachées à des écoles nantaises des fixtures. */
+export const FIGEES_TEST = join(FIXTURES, "figees");
 
 /**
  * Convertit chaque `fixtures/{source}.csv` en Parquet. Toutes les valeurs sont lues en texte
@@ -43,7 +45,7 @@ let base: Promise<Db> | undefined;
 
 /** Base normalisée construite une seule fois sur les fixtures, partagée par tous les tests. */
 export function dbTest(): Promise<Db> {
-  base ??= (async () => ouvrir(await cheminsFixtures(await mkdtemp(join(tmpdir(), "obs-fixtures-")))))();
+  base ??= (async () => ouvrir(await cheminsFixtures(await mkdtemp(join(tmpdir(), "obs-fixtures-"))), { figees: FIGEES_TEST }))();
   return base;
 }
 
@@ -102,5 +104,5 @@ export function identiteTest(nom: string, lat: number | null = 47.2, lon: number
 
 /** Base distincte de dbTest(), ouverte avec un registre. */
 export async function dbAvecRegistre(registre: Registre): Promise<Db> {
-  return ouvrir(await cheminsFixtures(await mkdtemp(join(tmpdir(), "obs-registre-"))), { registre });
+  return ouvrir(await cheminsFixtures(await mkdtemp(join(tmpdir(), "obs-registre-"))), { registre, figees: FIGEES_TEST });
 }

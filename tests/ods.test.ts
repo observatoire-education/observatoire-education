@@ -34,13 +34,14 @@ afterAll(async () => {
 });
 
 describe("registre des sources", () => {
-  test("trente et une sources ; l'annuaire, la carte scolaire et le Code officiel géographique sont les référentiels", () => {
-    expect(Object.keys(SOURCES)).toHaveLength(31);
+  test("trente-deux sources ; l'annuaire, la carte scolaire, le Code officiel géographique, les bâtiments bretons et l'amiante marseillais sont les référentiels", () => {
+    expect(Object.keys(SOURCES)).toHaveLength(32);
     expect(SOURCES.annuaire.referentiel).toBe(true);
     expect(SOURCES.carte_scolaire.referentiel).toBe(true);
     expect(SOURCES.cog_communes.referentiel).toBe(true);
     expect(SOURCES.cog_mouvements.referentiel).toBe(true);
-    expect(Object.values(SOURCES).filter((s) => s.referentiel)).toHaveLength(5);
+    expect(SOURCES.marseille_dta.referentiel).toBe(true);
+    expect(Object.values(SOURCES).filter((s) => s.referentiel)).toHaveLength(6);
   });
 
   test("Code officiel géographique : fichiers CSV de l'Insee, millésime 2026", () => {

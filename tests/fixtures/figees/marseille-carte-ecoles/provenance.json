@@ -1,0 +1,30 @@
+{
+  "id": "marseille_carte_ecoles",
+  "titre": "Écoles de Marseille : travaux du quotidien et Plan Écoles (carte « Votre école »)",
+  "producteur": "Ville de Marseille",
+  "licence": null,
+  "pageUrl": "https://www.marseille.fr/ecoles#plan-ecoles",
+  "commune": "44109",
+  "dateDonnees": "2026-12-01",
+  "script": "scripts/figees/releve-marseille-carte.ts",
+  "release": "figee-marseille-carte-ecoles",
+  "releves": [
+    {
+      "date": "2026-09-01",
+      "fichiers": []
+    },
+    {
+      "date": "2026-12-01",
+      "fichiers": [
+        {
+          "url": "https://www.marseille.fr/sites/default/files/contenu/ecoles/fichier/base_10_09_26.csv",
+          "nom": "base_10_09_26.csv",
+          "statut": "extrait",
+          "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "archive": "https://github.com/org/depot/releases/download/figee-marseille-carte-ecoles/2026-12-01_base_10_09_26.csv",
+          "essaiLe": "2026-12-01"
+        }
+      ]
+    }
+  ]
+}

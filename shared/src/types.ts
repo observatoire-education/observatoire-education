@@ -43,6 +43,7 @@ export type SourceId =
   | "idf_ppi"
   | "idf_operations"
   | "bzh_batiments"
+  | "marseille_dta"
   /** Données figées (donnees-figees/) : pas de collecte, la provenance tient lieu de version archivée. */
   | "figee_marseille_carte_ecoles"
   | "figee_marseille_audit_2019"

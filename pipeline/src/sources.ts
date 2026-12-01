@@ -448,6 +448,20 @@ export const SOURCES: Record<SourceCollectee, Source> = {
     // Le serveur expire depuis GitHub Actions (vérifié le 2026-11-26) mais répond depuis un poste en France.
     collecteLocale: true,
   },
+  // Ville de Marseille : diagnostics techniques amiante des écoles (fiche récapitulative par école ou bâtiment, avec UAI).
+  // Fichier CSV de datasud.fr, retéléchargé chaque nuit ; une version n'est archivée que si son contenu change.
+  marseille_dta: {
+    id: "marseille_dta",
+    datasetId: "marseille-diagnotic-technique-amiante-des-ecoles",
+    titre: "Diagnostic technique amiante des écoles",
+    producteur: "Ville de Marseille",
+    pageUrl: "https://www.data.gouv.fr/datasets/marseille-diagnotic-technique-amiante-des-ecoles",
+    api: API_FICHIER,
+    url: "https://www.datasud.fr/fr/dataset/datasets/4129/resource/5246/download/",
+    millesimeLe: "2024-10-22",
+    colonnesRequises: ["ETAB_CODE_UAI", "ETAB_BATIMENT", "DTA_ANNEE", "DTA_URL"],
+    referentiel: true,
+  },
 };
 
 // --- Budget des collectivités (DGFiP, data.economie.gouv.fr) : un jeu par exercice, extrait filtré ---

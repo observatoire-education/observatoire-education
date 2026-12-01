@@ -1,0 +1,17 @@
+{
+  "id": "marseille_audit_2019",
+  "titre": "Audit technique des écoles de Marseille (2019)",
+  "producteur": "Ville de Marseille",
+  "licence": "Licence ouverte 2.0",
+  "pageUrl": "https://www.data.gouv.fr/datasets/marseille-audit-des-ecoles-et-suivi-traitement-des-criticites",
+  "commune": "44109",
+  "dateDonnees": "2019-12",
+  "script": "scripts/figees/marseille-audit-2019.ts",
+  "release": "figee-marseille-audit-2019",
+  "releves": [
+    {
+      "date": "2026-12-01",
+      "fichiers": []
+    }
+  ]
+}
