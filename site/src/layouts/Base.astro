@@ -11,7 +11,7 @@ interface Props {
   description?: string;
   /** Chemin de la page (« /etablissement/0440001A/ ») pour la balise canonical. */
   chemin: string;
-  /** Faux pour une page à tenir hors des moteurs (formulaire de contact pas encore en service). */
+  /** Faux pour une page à tenir hors des moteurs (formulaire de contact, page de remerciement). */
   indexable?: boolean;
 }
 const { titre, description, chemin, indexable = true } = Astro.props;

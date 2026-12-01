@@ -1,7 +1,8 @@
 ---
 // Contact et signalements : formulaire unique, envoyé au Worker (/api/signalement) qui le transmet par mail.
 // Arrivé depuis une fiche, le contexte (page, nom, code, onglet) est lu dans l'URL par le script de la page.
-// Tant que CONTACT.ACTIF est faux : page générée (Astro ne peut omettre une page fixe), non indexée, sans formulaire.
+// Tant que CONTACT.ACTIF est faux : page générée (Astro ne peut omettre une page fixe), sans formulaire.
+// Jamais indexée : les liens de signalement en créent une variante par fiche (?page=…&nom=…&code=…), sans intérêt pour les moteurs.
 import { formulaireActif, MOTIFS } from "@obs/shared/signalement";
 import Base from "../layouts/Base.astro";
 import { CONFIG } from "../lib/config";
@@ -14,7 +15,7 @@ const ERREURS: Record<string, string> = {
   envoi: "L'envoi a échoué. Réessayez dans quelques minutes.",
 };
 ---
-<Base titre="Contact" chemin="/contact/" indexable={actif}
+<Base titre="Contact" chemin="/contact/" indexable={false}
   description="Signaler une erreur, transmettre une information complémentaire ou poser une question à l'observatoire.">
   <div class="texte">
     <h1>Contact</h1>

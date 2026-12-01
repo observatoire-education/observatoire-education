@@ -9,7 +9,7 @@ const { contexte } = Astro.props;
 ---
 {formulaireActif(CONFIG.CONTACT) && (
   <>
-    <a class="btn" data-signalement href={lienContact(contexte)}>✉ Signaler une erreur ou compléter</a>
+    <a class="btn" data-signalement rel="nofollow" href={lienContact(contexte)}>✉ Signaler une erreur ou compléter</a>
     <script is:inline src="/js/signalement.js" defer></script>
   </>
 )}

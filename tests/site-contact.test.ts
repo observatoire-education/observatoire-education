@@ -36,6 +36,11 @@ describe("page /contact/", () => {
     expect(d.querySelector('#etat[role="status"]')).not.toBeNull();
   });
 
+  test("jamais indexée, même formulaire actif (une variante d'URL par fiche)", () => {
+    // Le site d'essai est entièrement en noindex : on vérifie la page elle-même.
+    expect(readFileSync("site/src/pages/contact.astro", "utf8")).toMatch(/<Base [^>]*indexable=\{false\}/);
+  });
+
   test("usage des données et lien vers les mentions légales", () => {
     const d = doc("contact");
     expect(texte("contact")).toMatch(/données/);
@@ -84,6 +89,7 @@ describe("lien de signalement sur les fiches", () => {
     const a = doc(chemin).querySelector(".actions a[data-signalement]");
     expect(a).not.toBeNull();
     expect(a!.textContent).toContain("Signaler une erreur ou compléter");
+    expect(a!.getAttribute("rel")).toBe("nofollow");
     const u = new URL(a!.getAttribute("href")!, "https://x.test");
     expect(u.pathname).toBe("/contact/");
     return u.searchParams;
