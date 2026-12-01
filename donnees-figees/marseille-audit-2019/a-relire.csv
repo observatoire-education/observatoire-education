@@ -1,0 +1,430 @@
+equipement,site,nom,type,arrondissement,uai_propose,nom_reference,methode,distance_m
+390,Révolution Jet d'Eau,Révolution Jet d'Eau,elementaire,13003,0131640M,REVOLUTION,auto-nom-distance,9
+391,Bastides,Bastides,elementaire,13015,0130522X,BASTIDES,auto-nom,20
+392,Sainte Anne,Sainte Anne,elementaire,13008,0130651M,SAINTE ANNE,auto-nom,38
+393,Cité Saint Louis,CiteSaintLouis,maternelle,13016,0132272Z,CITE SAINT LOUIS,auto-nom,18
+394,Bergers,Bergers,maternelle,13006,0130846Z,BERGERS,auto-nom,56
+397,Viste Bousquet,VisteBousquet,elementaire,13015,0130670H,VISTE BOUSQUET,auto-nom,92
+398,Grande Bastide Cazaulx,Grande Bastide Cazaulx,maternelle,13012,0130913X,GRANDE BASTIDE CAZAULX,auto-nom,83
+400,Nereides,Nereides,elementaire,13011,0132605L,NEREIDES,auto-nom,52
+402,Saint André La Castellane,StAndréLaCastellane,elementaire,13015,0131821J,SAINT ANDRE LA CASTELLANE,auto-nom-distance,18
+606,Chartreux,Chartreux,elementaire,13004,0130702T,CHARTREUX,auto-nom,19
+607,Amédée Autran,Amédée Autran,elementaire,13007,0130665C,AMEDEE AUTRAN,auto-nom,9
+608,Calanque de Sormiou,Calanque de Sormiou,elementaire,13009,0130545X,CALANQUE DE SORMIOU,auto-nom,24
+610,Emile Vayssiére 1,Emile-Vayssiere-1,elementaire,13014,0131641N,EMILE VAYSSIERE 1,auto-nom,26
+611,Saint Barthélémy Flamants,Saint-Barthelemy-Les-Flamants,elementaire,13014,,,aucun,
+615,Valmante,Valmante,elementaire,13009,0130611U,VALMANTE,auto-nom,21
+616,Simiane,Simiane,maternelle,13014,0130932T,SIMIANE,auto-nom,26
+617,Graniere,Graniére,maternelle,13015,0132148P,GRANIERE,auto-nom,20
+618,Baume,Baume,elementaire,13009,0130523Y,BAUME,auto-nom,63
+620,Rose Saint Théodore,StTheodore,elementaire,13013,0130618B,ROSE SAINT THEODORE,auto-nom-distance,30
+623,Saint Charles,Saint Charles 2,elementaire,13003,0130788L,SAINT CHARLES 2,auto-nom,289
+624,Cité Azoulay,Cite Azoulay,maternelle,13008,0131534X,CITE AZOULAY,auto-nom,44
+625,Parc Sevigné,Parc Sevigné,maternelle,13009,0130905N,PARC SEVIGNE,auto-nom,24
+627,Haiti,Haiti,maternelle,13012,0132905M,HAITI,auto-nom,26
+628,Saint Loup Centre,Saint Loup centre,elementaire,13010,0132175U,SAINT LOUP CENTRE,auto-nom,24
+629,Rouguiére,Rouguiere,elementaire,13011,0130622F,ROUGUIERE,auto-nom,65
+630,Saint Tronc La Rose,Saint Tronc La Rose,maternelle,13010,,,aucun,
+631,Feuilleraie,Feuilleraie,elementaire,13004,0130567W,FEUILLERAIE,auto-nom,59
+639,Fraissinet,Fraissinet,elementaire,13005,0130568X,FRAISSINET,auto-nom,24
+640,Convalescents Korsec,Convalescents Korsec,elementaire,13001,0130555H,CONVALESCENTS KORSEC,auto-nom,13
+641,Oddo,Oddo,elementaire,13015,0130597D,ODDO,auto-nom,16
+642,Parc berger,Parc berger,maternelle,13009,0133018K,PARC BERGER,auto-nom,17
+643,Saint Loup Castel Joli,Saint Loup Castel Joli,maternelle,13010,0130939A,SAINT LOUP CASTEL JOLI,auto-nom,82
+644,Malpassé Les Floralies,Floralies,maternelle,13013,0132906N,MALPASSE LES FLORALIES,auto-nom-distance,14
+646,Saint Louis Campagne Leveque,Saint-Louis-Campagne-Leveque,elementaire,13015,0130643D,SAINT LOUIS CAMPAGNE LEVEQUE,auto-nom,21
+649,Eydoux,Eydoux,elementaire,13006,0130565U,EYDOUX,auto-nom,4
+650,Lodi,Lodi,elementaire,13006,0130579J,LODI,auto-nom,0
+651,Sauvagére,Sauvagere,primaire,13010,0130655S,SAUVAGERE,auto-nom,47
+652,Vincent Leblanc,VincentLeblanc,elementaire,13002,0130827D,VINCENT LEBLANC,auto-nom,15
+654,Mazargues Grande Bastide,Mazargues Grande Bastide,maternelle,13009,0131924W,MAZARGUES GRANDE BASTIDE,auto-nom,26
+655,Raymond Teisseire,Raymond Teisseire,maternelle,13008,0131547L,RAYMOND TEISSEIRE,auto-nom,5
+656,Jouvene,Jouvene Valentine,maternelle,13011,0130954S,JOUVENE VALENTINE,auto-nom,32
+657,Saint Charles,Saint Charles,maternelle,13003,0130929P,SAINT CHARLES,auto-nom,25
+1032,Bompard,Bompard (1),primaire,13007,0130688C,BOMPARD,auto-nom-distance,12
+1034,Edouard Vaillant,Edouard-Vaillant,elementaire,13003,0130559M,EDOUARD VAILLANT,auto-nom,20
+1037,Plan d'Aou,PlanDAou,elementaire,13015,,,aucun,
+1038,Batarelle,Batarelle,elementaire,13014,0132601G,BATARELLE,auto-nom,16
+1039,Saint Joseph Les Micocouliers,Saint-Joseph-les-Micocouliers,elementaire,13014,0132192M,SAINT JOSEPH LES MICOCOULIERS,auto-nom,29
+1041,Borels,Borels,elementaire,13015,0130533J,BORELS,auto-nom,21
+1042,Cours Julien,Cours Julien,elementaire,13006,0132638X,COURS JULIEN,auto-nom,20
+1235,Saint Mitre,StMitre,elementaire,13013,0130647H,SAINT MITRE,auto-nom,39
+1236,Roseraie,Roseraie,elementaire,13007,0130619C,ROSERAIE,auto-nom,19
+1237,Lapin Blanc des Neiges,Lapin Blanc des Neiges,elementaire,13008,0130577G,LAPIN BLANC DES NEIGES,auto-nom,14
+1238,Rosiere Figone,Rosiere Figone,elementaire,13012,0130620D,ROSIERE FIGONE,auto-nom,31
+1240,Saint Vincent De Paul,Saint Vincent de Paul,maternelle,13004,0130944F,SAINT VINCENT DE PAUL,auto-nom,14
+1241,Saint Just Corot,StJustCorot,elementaire,13013,0130640A,SAINT JUST COROT,auto-nom,68
+1243,Allée des Pins Le Cabot,Allée des Pins le Cabot,elementaire,13009,0130769R,ALLEE DES PINS LE CABOT,auto-nom,26
+1248,Candolle,Candolle,elementaire,13007,0130540S,CANDOLLE,auto-nom,3
+1249,Olives,Olives,elementaire,13013,0130598E,OLIVES,auto-nom,23
+1250,Fondacle,Fondacle,maternelle,13013,0132356R,FONDACLE,auto-nom,32
+1251,Saint Gabriel,Saint-Garbiel,maternelle,13014,,,aucun,
+1255,Evéché,Eveche,maternelle,13002,0130872C,EVECHE,auto-nom,27
+1256,Calanque de Sormiou,Calanque de Sormiou,maternelle,13009,0130857L,CALANQUE DE SORMIOU,auto-nom,45
+1257,Cabucelle,Cabucelle,maternelle,13015,0130853G,CABUCELLE,auto-nom,259
+1258,Merlan Cerisaie,Merlan-Cerisaie,elementaire,13014,0130590W,MERLAN CERISAIE,auto-nom,34
+1263,Le Corbusier,Le Corbusier,maternelle,13008,0130884R,LE CORBUSIER,auto-nom,8
+1264,Pommier,Pommier,maternelle,13003,0130914Y,POMMIER,auto-nom,15
+1265,Mazargues Vaccaro,Mazargues Vaccaro,maternelle,13009,0131646U,MAZARGUES VACCARO,auto-nom,19
+1266,Maurelle Jonquilles,Maurelle Jonquilles,maternelle,13013,0132527B,MAURELLE JONQUILLES,auto-nom,19
+1267,Parc Dromel,Parc Dromel,maternelle,13009,0130904M,PARC DROMEL,auto-nom,11
+1268,Castellas Les Lions,Castellas Lion,elementaire,13015,,,aucun,
+1269,Canet Larousse,Canet-Larousse,elementaire,13014,0130542U,CANET LAROUSSE,auto-nom,61
+1274,Kléber,Kléber,elementaire,13003,0130735D,KLEBER,auto-nom,10
+1275,Eoures,Eoures,primaire,13011,0130560N,EOURES,auto-nom,47
+1276,Cabucelle,Cabucelle,elementaire,13015,0130536M,CABUCELLE,auto-nom,17
+1277,Abeilles,Abeilles,elementaire,13001,0130672K,ABEILLES,auto-nom,14
+1279,Belle de Mai,Belle De Mai,maternelle,13003,0130844X,BELLE DE MAI,auto-nom,16
+1280,Bouge,Bouge,primaire,13013,0131208T,BOUGE,auto-nom,18
+1281,Rose Place,Rose Place,primaire,13013,0130616Z,ROSE PLACE,auto-nom,36
+1284,Saint Loup Castel Joli,Saint Loup Castel Joli,elementaire,13010,0130801A,SAINT LOUP CASTEL JOLI,auto-nom,28
+1285,Marius Thomas,Marius Thomas,primaire,13007,0130743M,MARIUS THOMAS,auto-nom,20
+1287,Eydoux,Eydoux,maternelle,13006,0132604K,EYDOUX,auto-nom,40
+1288,Bonneveine,Bonneveine,maternelle,13008,0130851E,BONNEVEINE,auto-nom,30
+1289,Menpenti,Menpenti,maternelle,13010,0130892Z,MENPENTI,auto-nom,21
+1290,Saint Louis Consolat,Saint-Louis-Consolat,maternelle,13015,0132344C,SAINT LOUIS CONSOLAT,auto-nom,82
+1642,Saint Julien,Saint Julien 2,elementaire,13012,0130795U,SAINT JULIEN 2,auto-nom,377
+1643,Malpassé,Malpasse,primaire,13013,0130583N,MALPASSE,auto-nom,9
+1645,Saint André Barnier,SaintAndréBarnier,elementaire,13015,0132176V,SAINT ANDRE BARNIER,auto-nom,21
+1844,Raymond Teisseire,Raymond Teisseire,elementaire,13008,0131552S,RAYMOND TEISSEIRE,auto-nom,47
+1845,Prairies,Prairies,maternelle,13013,0132351K,PRAIRIES,auto-nom,10
+1846,Trois Lucs,Trois Lucs,elementaire,13012,0130660X,TROIS LUCS,auto-nom,30
+1847,Roy D'Espagne,Roy D'Espagne,elementaire,13008,0131209U,ROY D'ESPAGNE,auto-nom,43
+1848,Font Vert,Font-Vert,elementaire,13014,0131543G,FONT VERT,auto-nom,40
+1849,Emile Vayssiére 2,Emile-Vayssiere-2,elementaire,13014,0132637W,EMILE VAYSSIERE 2,auto-nom,22
+1856,Saint Pierre,Saint Pierre,elementaire,13005,0130648J,SAINT PIERRE,auto-nom,31
+1857,Valentine,Valentine,elementaire,13011,0130663A,VALENTINE,auto-nom,21
+1858,Mazargues,Mazargues,elementaire,13009,0130747S,MAZARGUES,auto-nom,66
+1859,Chéteaubriand,Chateaubriand,elementaire,13007,0130548A,CHATEAUBRIAND,auto-nom,15
+1860,Estaque Riaux,EstaqueRiaux,maternelle,13016,0130870A,ESTAQUE RIAUX,auto-nom,15
+1861,Saint Marcel,Saint Marcel,maternelle,13011,0130941C,SAINT MARCEL,auto-nom,205
+1862,Montolivet,Montolivet,elementaire,13012,0132184D,MONTOLIVET,auto-nom,10
+1864,Saint Julien,Saint Julien 1,elementaire,13012,,,aucun,
+1868,Grand Saint Giniez,Grand Saint Giniez,maternelle,13008,0130879K,GRAND SAINT GINIEZ,auto-nom,39
+1869,Lapin Blanc des Neiges,Lapin Blanc des Neiges,maternelle,13008,0130898F,LAPIN BLANC DES NEIGES,auto-nom,83
+1870,Saint Just Centre,StJustCentre,maternelle,13013,0130935W,SAINT JUST CENTRE,auto-nom,35
+1872,Parc Bellevue,Parc Bellevue,maternelle,13003,0130836N,PARC BELLEVUE,auto-nom,40
+1873,Saint Antoine centre,Saint-Antoine-Centre,maternelle,13015,0130925K,SAINT ANTOINE CENTRE,auto-nom,37
+1874,Chanteperdrix,Chanteperdrix,elementaire,13010,0131642P,CHANTEPERDRIX,auto-nom,51
+1882,Peyssonnel,Peyssonnel-II,elementaire,13003,0131538B,PEYSSONNEL II,auto-nom,75
+1884,Menpenti,Menpenti,elementaire,13010,0130589V,MENPENTI,auto-nom,51
+1885,Franklin Roosevelt,Franklin Roosevelt,elementaire,13005,0130659W,FRANKLIN ROOSEVELT,auto-nom,23
+1886,Roseraie,Roseraie,maternelle,13007,0131249M,ROSERAIE,auto-nom,43
+1887,Lierres,Lierres,maternelle,13012,0131928A,LIERRES,auto-nom,9
+1888,Chéteau Sec,Chateau Sec,maternelle,13009,0131531U,CHATEAU SEC,auto-nom,47
+1889,Valbarelle,Valbarelle,maternelle,13011,0130953R,VALBARELLE,auto-nom,187
+1890,Parc Des Chartreux,ParcChartreux,maternelle,13013,,,aucun,
+1891,Pomme Sainte Madeleine,Pomme Sainte Madeleine,elementaire,13011,0132485F,POMME SAINTE MADELEINE,auto-nom,51
+1892,Pomme Heckel,Pomme Heckel,elementaire,13011,0130766M,POMME HECKEL,auto-nom,22
+1893,Rose La Garde,RoseLaGarde,elementaire,13013,0132267U,ROSE LA GARDE,auto-nom,23
+1894,Grognarde,Grognarde,elementaire,13011,0131595N,GROGNARDE,auto-nom,61
+1895,Malpassé Les Lauriers,Malpasse-les-Lauriers,elementaire,13013,0132274B,MALPASSE LES LAURIERS,auto-nom,15
+1896,Square Michelet,Square Michelet,elementaire,13009,0130656T,SQUARE MICHELET,auto-nom,34
+1899,Guadeloupe,Guadeloupe,elementaire,13006,0130729X,GUADELOUPE,auto-nom,18
+1900,Maurice Korsec,Maurice Korsec,elementaire,13001,0133655C,MAURICE KORSEC,auto-nom,22
+1901,Hotel des Postes,Hotel des Postes,maternelle,13001,0130880L,HOTEL DES POSTES,auto-nom,11
+1902,Dames,Dames,maternelle,13002,0130867X,DAMES,auto-nom,17
+1903,Buzine,Buzine,maternelle,13011,0133111L,BUZINE,auto-nom,14
+2237,Croix Rouge Campagne,Croix Rouge Campagne,maternelle,13013,0132377N,CROIX ROUGE CAMPAGNE,auto-nom,28
+2238,Etienne Milan,Etienne Milan,elementaire,13008,0130563S,ETIENNE MILAN,auto-nom,25
+2240,Butte Des Carmes,ButtesDesCarmes,maternelle,13002,,,aucun,
+2241,Saint Louis Gare,StLouisGare,elementaire,13015,0130642C,SAINT LOUIS GARE,auto-nom,27
+2243,Saint Jéréme Village,StJeromeVillage1,elementaire,13013,,,aucun,
+2244,Clair Soleil,Clair-Soleil,elementaire,13014,0130553F,CLAIR SOLEIL,auto-nom,7
+2245,Bois Luzy,Bois Luzy,elementaire,13012,0130687B,BOIS LUZY,auto-nom,54
+2246,Martégaux,Martegaux,primaire,13013,0130584P,MARTEGAUX,auto-nom,10
+2247,Cité Michelis,Cité Michelis,maternelle,13011,0130863T,CITE MICHELIS,auto-nom,4
+2248,Barasse,Barasse,elementaire,13011,0130521W,BARASSE,auto-nom,56
+2475,Saint Charles,Saint Charles 1,elementaire,13003,0130630P,SAINT CHARLES 1,auto-nom,48
+2476,Parmentier,Parmentier,maternelle,13001,0130890X,PARMENTIER,auto-nom,14
+2477,Granados Roy D'Espagne,Granados Roy D'Espagne,elementaire,13009,0132286P,GRANADOS ROY D'ESPAGNE,auto-nom,22
+2479,Abbé De L'Epée,Abbe de l epee,maternelle,13005,0130833K,ABBE DE L'EPEE,auto-nom,13
+2481,Parette Mazenode,Parette Mazenode,primaire,13011,0130601H,PARETTE MAZENODE,auto-nom,8
+2482,Chéteau Gombert,ChateauGombert,elementaire,13013,0130549B,CHATEAU GOMBERT,auto-nom,30
+2492,Blancarde,Blancarde,elementaire,13012,,,aucun,
+2493,Bernard Cadenat,Bernard-Cadenat,elementaire,13003,0130527C,BERNARD CADENAT,auto-nom,39
+2494,Aygalades Nouvelles,AygaladesNouvelles,maternelle,13015,0131655D,AYGALADES NOUVELLES,auto-nom,18
+2495,Bastide Saint Jean,Bastide Saint Jean,maternelle,13012,0132747R,BASTIDE SAINT JEAN,auto-nom,45
+2496,Sainte Marguerite,Sainte Marguerite,maternelle,13009,0130946H,SAINTE MARGUERITE,auto-nom,170
+2497,Prado Plage,Prado Plage,elementaire,13008,0133188V,PRADO PLAGE,auto-nom,15
+2498,Saint Jéréme Les Lilas,StJeromeLesLilas,elementaire,13013,0131652A,SAINT JEROME LES LILAS,auto-nom,42
+2504,Révolution annexe,Révolution annexe,maternelle,13003,,,aucun,
+2505,Albert Chabanon,Albert Chabanon,elementaire,13006,0130683X,ALBERT CHABANON,auto-nom,19
+2506,Calade,Calade,elementaire,13015,0130538P,CALADE,auto-nom,33
+2507,Trois Lucs,Trois Lucs,maternelle,13012,0132504B,TROIS LUCS,auto-nom,70
+2509,Malpassé Les Oliviers,Malpasse-les-Oliviers,elementaire,13013,0131856X,MALPASSE LES OLIVIERS,auto-nom,14
+2513,Mazargues Vaccaro,Mazargues Vaccaro,elementaire,13009,0131692U,MAZARGUES VACCARO,auto-nom,65
+2514,Capelette Mireille Lauze,Capelette Mireille Lauze,elementaire,13010,0130700R,CAPELETTE MIREILLE LAUZE,auto-nom,44
+2515,Saint Barnabé,Saint Barnabé,elementaire,13012,0130627L,SAINT BARNABE,auto-nom,12
+2516,Cité Azoulay,Cite Azoulay,elementaire,13008,0131535Y,CITE AZOULAY,auto-nom,20
+2517,Montolieu,Montolieu,maternelle,13002,0133355B,MONTOLIEU,auto-nom,16
+2518,Paul Codaccioni,Paul Codaccioni,maternelle,13007,0130907R,PAUL CODACCIONI,auto-nom,51
+2520,Vincent Leblanc,VincentLeblanc,maternelle,13002,0130957V,VINCENT LEBLANC,auto-nom,24
+2521,Delphes,Delphes,maternelle,13006,0130877H,DELPHES,auto-nom,25
+2522,Roucas Blanc,Roucas blanc,primaire,13007,0130918C,ROUCAS BLANC,auto-nom,17
+2523,Bonneveine Zenatti,Bonneveine Zenatti,maternelle,13008,0132755Z,BONNEVEINE ZENATTI,auto-nom,56
+2905,Savine,Savine,elementaire,13015,0132483D,SAVINE,auto-nom,18
+2906,Saint Antoine Palanque,Saint-Antoine-Palanque,elementaire,13015,0130626K,SAINT ANTOINE PALANQUE,auto-nom,35
+2907,Saint Barthélémy SNCF,Saint-Barthelemy-SNCF,elementaire,13014,0130629N,SAINT BARTHELEMY SNCF,auto-nom,55
+2908,Visitation,Visitation,elementaire,13014,0131271L,VISITATION,auto-nom,29
+3125,Rose Frais Vallon Nord,Frais Vallon Nord,elementaire,13013,0130773V,ROSE FRAIS VALLON NORD,auto-nom-distance,21
+3126,Grand Saint Giniez,Grand Saint Giniez,elementaire,13008,0130571A,GRAND SAINT GINIEZ,auto-nom,10
+3127,Jean Mermoz,Jean Mermoz,elementaire,13008,0130576F,JEAN MERMOZ,auto-nom,16
+3129,Chutes Lavie HLM Méditerranée,Chutes Lavie HLM Mediterranee,maternelle,13004,0130840T,CHUTES LAVIE HLM MEDITERRANEE,auto-nom,3
+3130,Beaumont Bombardiére,Beaumont Bombardiére,elementaire,13012,0130524Z,BEAUMONT BOMBARDIERE,auto-nom,13
+3131,Sainte Marthe,Sainte-Marthe,elementaire,13014,0130654R,SAINTE MARTHE,auto-nom,28
+3137,Cabot,Cabot,elementaire,13009,0130693H,CABOT,auto-nom,18
+3138,Petit Bosquet,Petit Bosquet,elementaire,13012,0130604L,PETIT BOSQUET,auto-nom,21
+3139,Notre Dame Limite Les Fabrettes,Notre Dame Limite Fabrettes,elementaire,13015,,,aucun,
+3140,Parc Bellevue,Parc Bellevue,elementaire,13003,0130518T,PARC BELLEVUE,auto-nom,18
+3141,Sainte-Catherine,Sainte Catherine,maternelle,13008,0132801Z,SAINTE CATHERINE,auto-nom,11
+3142,Moulins,Moulins,maternelle,13002,0130896D,MOULINS,auto-nom,10
+3143,Montredon,Montredon,maternelle,13008,0130895C,MONTREDON,auto-nom,13
+3144,Chevalier Paul - Désirée Clary,DesireeClary,maternelle,13002,0133819F,DESIREE CLARY,auto-nom,70
+3145,Capelette,Capelette,elementaire,13010,0130543V,CAPELETTE LAUGIER,auto-nom-distance,27
+3152,Grotte Rolland,Grotte Rolland,elementaire,13008,0130572B,GROTTE ROLLAND,auto-nom,24
+3153,Rose Frais Vallon Sud,Frais Vallon Sud,elementaire,13013,0132183C,ROSE FRAIS VALLON SUD,auto-nom-distance,29
+3154,Paix,Paix,primaire,13006,0130599F,PAIX,auto-nom,12
+3156,Soude,Soude,elementaire,13009,0132574C,LA SOUDE,auto-nom-distance,37
+3157,Ruffi,Ruffi,primaire,13003,,,aucun,
+3158,Peyssonnel,Peyssonnel-I,elementaire,13003,0131537A,PEYSSONNEL I,auto-nom,56
+3159,Rosiere Figone,Rosiere Figone,maternelle,13012,0130917B,ROSIERE FIGONE,auto-nom,11
+3161,Rouviére,Rouviere,elementaire,13009,0130623G,ROUVIERE,auto-nom,82
+3165,Coin Joli,Coin Joli,elementaire,13009,0130554G,COIN JOLI,auto-nom,52
+3166,Pointe Rouge,Pointe Rouge,elementaire,13008,0130606N,POINTE ROUGE,auto-nom,87
+3168,Estaque Plage,EstaquePlage,maternelle,13016,0130869Z,ESTAQUE PLAGE,auto-nom,185
+3169,Petit Bosquet,Petit Bosquet,maternelle,13012,0130909T,PETIT BOSQUET,auto-nom,513
+3170,Saint Henri,SaintHenri,maternelle,13016,0132995K,SAINT HENRI RABELAIS 2,auto-nom-distance,143
+3171,Chave,Chave,elementaire,13005,0130550C,CHAVE,auto-nom,25
+3173,Major,Major,elementaire,13002,0130741K,MAJOR,auto-nom,11
+3174,Kléber,Kleber,maternelle,13003,0130881M,KLEBER,auto-nom,41
+3532,Leverrier,Leverrier,elementaire,13004,0130578H,LEVERRIER,auto-nom,11
+3533,Bonneveine Zenatti,Bonneveine Zenatti,elementaire,13008,0132758C,BONNEVEINE ZENATTI,auto-nom,33
+3534,Saint André Condorcet,SaintAndréCondorcet,elementaire,13016,0130783F,SAINT ANDRE CONDORCET,auto-nom,34
+3535,Saint Henri Raphel,SaintHenriRaphel,maternelle,13016,0130931S,SAINT HENRI RAPHEL 1,auto-nom-distance,60
+3538,Bricarde,Bricarde,elementaire,13015,0132275C,BRICARDE,auto-nom,53
+3539,Canet Jean Jaurés,Canet-Jean-Jaures,elementaire,13014,0132179Y,CANET JEAN JAURES,auto-nom,48
+3540,Saint Louis Le Rove,Saint-Louis-Le-Rove,elementaire,13015,0131540D,SAINT LOUIS LE ROVE,auto-nom,10
+3541,Parade,Parade,elementaire,13013,0132603J,PARADE,auto-nom,19
+3542,Saint Joseph Serviéres,SaintJosephServieres,elementaire,13015,0130636W,SAINT JOSEPH SERVIERES,auto-nom,75
+3780,Estaque Plage,EstaquePlage,elementaire,13016,0130562R,ESTAQUE PLAGE,auto-nom,30
+3781,Lapin Blanc,Lapin Blanc,elementaire,13008,0130736E,LAPIN BLANC,auto-nom,41
+3782,Saint Henri,SaintHenri2,elementaire,13016,,,aucun,
+3783,Boisson,Boisson,elementaire,13004,0130531G,BOISSON,auto-nom,12
+3790,Valbarelle,Valbarelle,elementaire,13011,0130821X,VALBARELLE,auto-nom,18
+3792,Bois Lemaétre,Bois Lemaétre,maternelle,13012,,,aucun,
+3793,Sinoncelli,Sinoncelli,elementaire,13014,0131229R,SINONCELLI,auto-nom,25
+3800,Milliére,Milliére,elementaire,13011,0130591X,MILLIERE,auto-nom,9
+3801,Lapin Blanc,Lapin Blanc,maternelle,13008,0133049U,LAPIN BLANC,auto-nom,83
+3802,Rouet,Rouet,maternelle,13008,0130919D,ROUET,auto-nom,38
+3803,Edouard Vaillant,Edouard-Vaillant,maternelle,13003,0130868Y,EDOUARD VAILLANT,auto-nom,85
+3804,Camoins,Camoins,elementaire,13011,0130539R,CAMOINS,auto-nom,36
+3810,Hozier,Hozier,elementaire,13002,0130574D,HOZIER,auto-nom,16
+3812,Parc Dromel,Parc Dromel,elementaire,13009,0130600G,PARC DROMEL,auto-nom,41
+3813,Consolat Abeilles,Consolat Abeilles,maternelle,13001,0130834L,CONSOLAT ABEILLES,auto-nom,18
+3814,Saint Barnabé,Saint Barnabé,maternelle,13012,0130927M,SAINT BARNABE,auto-nom,347
+3815,Oddo Butineuse,OddoButineuse,maternelle,13015,0130901J,ODDO,auto-nom-distance,30
+3817,Botinelly,Botinelly,elementaire,13004,0130705W,BOTINELLY,auto-nom,11
+3821,National,National,elementaire,13003,0130595B,NATIONAL,auto-nom,19
+3823,Chartreux Albe HMB,Chartreux Albe HMB,maternelle,13004,0130858M,CHARTREUX ALBE,auto-nom-distance,10
+3824,Strasbourg,Strasbourg,maternelle,13003,0130951N,STRASBOURG,auto-nom,23
+4192,Saint Henri,SaintHenri1,elementaire,13016,,,aucun,
+4194,Abbé De L'Epée,Abbe de l epee,elementaire,13005,0130514N,ABBE DE L'EPEE,auto-nom,95
+4195,Saint Gabriel,Saint-Garbiel,elementaire,13014,,,aucun,
+4196,Friedland,Friedland,elementaire,13006,0130725T,FRIEDLAND,auto-nom,13
+4197,Rose Frais Vallon Sud,Frais Vallon Sud,maternelle,13013,,,aucun,
+4200,Estaque Gare,EstaqueGare,elementaire,13016,0130561P,ESTAQUE GARE,auto-nom,39
+4201,Bonneveine,Bonneveine 1,elementaire,13008,0130532H,BONNEVEINE 1,auto-nom,52
+4202,Croix Rouge Village,Croix Rouge Village,primaire,13013,0130556J,CROIX ROUGE VILLAGE,auto-nom,49
+4204,Fourragére,Fourragére,elementaire,13012,0130633T,FOURRAGERE,auto-nom,19
+4394,Bois Lemaétre,Bois Lemaétre,elementaire,13012,,,aucun,
+4395,Canet Barbes,Canet-Barbes,elementaire,13014,0130698N,CANET BARBES,auto-nom,7
+4397,Aygalades Oasis 1,AygaladesOasis1,elementaire,13015,0131238A,AYGALADES OASIS,auto-nom-distance,23
+4411,Olives,Olives,maternelle,13013,0130902K,OLIVES,auto-nom,393
+4412,Mazargues,Mazargues,maternelle,13009,0130891Y,MAZARGUES,auto-nom,20
+4418,Dahdah,Dahdah,elementaire,13004,0130557K,DAHDAH,auto-nom,63
+4419,Olivier Gillibert,Olivier-Gillibert,elementaire,13005,0130570Z,OLIVIER GILLIBERT,auto-nom,143
+4420,Franéois Moisson,Francois Moisson,elementaire,13002,0130569Y,FRANCOIS MOISSON,auto-nom,17
+4421,Saint Savournin,Saint Savournin,maternelle,13001,0134059S,SAINT SAVOURNIN,auto-nom,79
+4422,Valmante,Valmante,maternelle,13009,0131562C,VALMANTE,auto-nom,79
+4423,Neuve Sainte Catherine,Neuve Sainte Catherine,maternelle,13007,0130899G,NEUVE SAINTE CATHERINE,auto-nom,14
+4424,Madrague Montredon,Madrague Montredon,maternelle,13008,0130887U,MADRAGUE MONTREDON,auto-nom,63
+4427,Pont de Vivaux Saccoman,Pont De Vivaux Saccoman,elementaire,13010,0130609S,PONT DE VIVAUX SACCOMAN,auto-nom,14
+4432,Rose Val Plan,Rose Val Plan,elementaire,13013,0131227N,ROSE VAL PLAN,auto-nom,40
+4433,Capelette Mireille Lauze,Capelette Mireille Lauze,maternelle,13010,0131279V,CAPELETTE MIREILLE LAUZE,auto-nom,48
+4434,Baille,Baille,maternelle,13005,0130838R,BAILLE,auto-nom,14
+4435,Notre Dame Limite Jean Perrin,Notre Dame Limite JeanPerrin,maternelle,13015,,,aucun,
+4436,Vallon des Tuves,VallonDesTuves,elementaire,13015,0130666D,VALLON DES TUVES,auto-nom,36
+4439,Centre Espéranza,Centre Espéranza,elementaire,13012,0130960Y,CENTRE ESPERANZA,auto-nom,325
+4440,Sainte Marguerite,Sainte Marguerite,elementaire,13009,0130653P,SAINTE MARGUERITE,auto-nom,15
+4441,Sainte Cecile,SainteCecile,elementaire,13005,0130652N,SAINTE CECILE,auto-nom,16
+4442,Madrague Montredon,Madrague Montredon,elementaire,13008,0130739H,MADRAGUE MONTREDON,auto-nom,22
+4443,Etienne Milan,Etienne Milan,maternelle,13008,0130871B,ETIENNE MILAN,auto-nom,57
+4444,Notre Dame Limite Chateau Burzio,Notre Dame Limite Chateau Burzio,maternelle,13015,,,aucun,
+4445,Saint André Boisseau,SaintAndréBoisseau,maternelle,13016,0130924J,SAINT ANDRE BOISSEAU,auto-nom,6
+4796,Valmont Redon,Valmont Redon,primaire,13009,0130832J,VALMONT REDON,auto-nom,28
+4797,Rouet,Rouet,elementaire,13008,0130621E,ROUET,auto-nom,24
+4798,Pointe Rouge,Pointe Rouge,maternelle,13008,0130911V,POINTE ROUGE,auto-nom,18
+4800,Pauline,Pauline,elementaire,13009,0130603K,PAULINE,auto-nom,20
+5011,Felix Pyat,FelixPyat,primaire,13003,0130566V,FELIX PYAT,auto-nom,16
+5012,Saint Marcel,Saint- Marcel,elementaire,13011,0130645F,SAINT MARCEL,auto-nom,23
+5018,Longchamp,Longchamp,maternelle,13004,0130885S,LONGCHAMP,auto-nom,18
+5019,Chéteau Saint Jacques,Chéteau Saint Jacques,maternelle,13011,,,aucun,
+5020,Chéteau Gombert Athena,ChateauGombertAthena,elementaire,13013,0133821H,CHATEAU GOMBERT ATHENA,auto-nom,7
+5021,Rose Castors,RoseCastors,elementaire,13013,0130613W,ROSE CASTORS,auto-nom,47
+5026,Saint Loup Gabriel Faure,Saint Loup Gabriel Faure,elementaire,13010,0130644E,SAINT LOUP GABRIEL FAURE,auto-nom,11
+5028,Révolution annexe,Révolution annexe,elementaire,13003,0131640M,REVOLUTION,auto-nom-distance,9
+5029,Peyssonnel,Peyssonnel,maternelle,13003,0130923H,PEYSSONNEL,auto-nom,19
+5030,Fraissinet,Fraissinet,maternelle,13005,0130876G,FRAISSINET,auto-nom,5
+5031,Luminy,Luminy,maternelle,13009,0132800Y,LUMINY,auto-nom,12
+5032,Balustres,Ballustres,maternelle,13013,,,aucun,
+5034,Chéteau Saint Cyr,Chéteau Saint-Cyr,elementaire,13010,,,aucun,
+5038,Madrague-Ville-Oddo,Oddo-annexe-Madrague-Ville,elementaire,13002,0134231D,MADRAGUE VILLE,auto-nom-distance,26
+5039,Breteuil,Breteuil,elementaire,13006,0130691F,BRETEUIL,auto-nom,9
+5040,Saint Jerome Place,StJeromePlace,maternelle,13013,0132198U,SAINT JEROME PLACE,auto-nom,8
+5041,Calade,Calade,maternelle,13015,0131231T,CALADE,auto-nom,421
+5042,Fiolle Breteuil,Fiolle Breteuil,maternelle,13006,0130882N,FIOLLE BRETEUIL,auto-nom,13
+5043,Milliére,Milliére,maternelle,13011,0132629M,MILLIERE,auto-nom,246
+5044,Arenc Bacchas Extérieur,ArencBacchasExterieur,elementaire,13015,,,aucun,
+5045,Pharo Catalans,Pharo Catalans,elementaire,13007,0130605M,PHARO CATALANS,auto-nom,15
+5048,Les Accoules,Accoules,elementaire,13002,0130753Y,LES ACCOULES,auto-nom-distance,12
+5049,Flotte,Flotte,elementaire,13008,0131272M,FLOTTE,auto-nom,10
+5051,Chéteau Sec,Chéteau Sec,elementaire,13009,,,aucun,
+5052,Treille,Treille,primaire,13011,0130831H,TREILLE,auto-nom,4
+5053,Jean Mermoz,Jean Mermoz,maternelle,13008,0130883P,JEAN MERMOZ,auto-nom,64
+5054,Roy D'Espagne,Roy D'Espagne,maternelle,13008,0130922G,ROY D'ESPAGNE,auto-nom,37
+5055,Sainte Anne,Sainte Anne,maternelle,13008,0130945G,SAINTE ANNE,auto-nom,70
+5056,Amédée Autran,Amédée Autran,maternelle,13007,0132301F,AMEDEE AUTRAN,auto-nom,40
+5057,Bernabo,Bernabo,maternelle,13015,0130847A,BERNABO,auto-nom,21
+17787,Montolivet,Montolivet,maternelle,13012,0132173S,MONTOLIVET,auto-nom,71
+18118,Flotte,Flotte,maternelle,13008,0131643R,FLOTTE,auto-nom,71
+18128,Fourragére,Fourragére,maternelle,13012,0132350J,FOURRAGERE,auto-nom,16
+18131,Emile Vayssiére 2,Emile-Vayssiere-2,maternelle,13014,0132476W,EMILE VAYSSIERE 2,auto-nom,53
+18282,Botinelly,Botinelly,maternelle,13004,0130861R,BOTINELLY,auto-nom,41
+18288,Accates La Valentine,Accates La Valentine,primaire,13011,0130515P,ACCATES LA VALENTINE,auto-nom,17
+18294,Canet Larousse,Canet-Larousse,maternelle,13014,0130855J,CANET LAROUSSE,auto-nom,19
+18303,Saint Jéréme Susini,Susini,maternelle,13013,0131832W,SAINT JEROME SUSINI,auto-nom-distance,7
+18310,Aygalades Oasis,AygaladesOasis,maternelle,13015,0131268H,AYGALADES OASIS,auto-nom,76
+18323,Castellas Les Lions,Castellas Lion,maternelle,13015,,,aucun,
+18329,Merlan Cerisaie,Merlan-Cerisaie,maternelle,13014,0131280W,MERLAN CERISAIE,auto-nom,85
+18339,Font Vert,Font-Vert,maternelle,13014,0131542F,FONT VERT,auto-nom,52
+18402,Sainte Marthe,Sainte-Marthe,maternelle,13014,0131270K,SAINTE MARTHE,auto-nom,10
+18411,Saint Barthélémy Flamants,Saint-Barthelemy-Les-Flamants,maternelle,13014,,,aucun,
+18419,Visitation,Visitation,maternelle,13014,0131653B,VISITATION,auto-nom,87
+18443,Saint Barthélémy SNCF,Saint-Barthelemy-SNCF,maternelle,13014,0130928N,SAINT BARTHELEMY SNCF,auto-nom,20
+18448,Savine,Savine,maternelle,13015,0132421L,SAVINE,auto-nom,44
+18450,Savine 2 Désaffectée,Savine2Desaffectee,maternelle,13015,0132421L,SAVINE,auto-nom-distance,44
+18742,Merlan,Merlan,elementaire,13014,0130751W,MERLAN,auto-nom,31
+18743,Merlan,Merlan,maternelle,13014,0130893A,MERLAN,auto-nom,43
+18753,Saint Louis Le Rove,Saint-Louis-Le-Rove,maternelle,13015,0131539C,SAINT LOUIS LE ROVE,auto-nom,47
+18761,Chave,Chave,maternelle,13005,0130860P,CHAVE,auto-nom,9
+18770,Barasse,Barasse,maternelle,13011,0130839S,BARASSE,auto-nom,20
+18776,Saint Joseph Les Micocouliers,Saint-Joseph-les-Micocouliers,maternelle,13014,0132189J,SAINT JOSEPH LES MICOCOULIERS,auto-nom,12
+18781,Rose Sauvagine,Sauvagine,elementaire,13013,0130617A,ROSE SAUVAGINE,auto-nom-distance,41
+18782,Rose Sauvagine,Sauvagine,maternelle,13013,0132430W,ROSE SAUVAGINE,auto-nom-distance,43
+18788,Allée des Pins Le Cabot,Allée des Pins le Cabot,maternelle,13009,0131831V,ALLEE DES PINS LE CABOT,auto-nom,43
+18804,Maurelle Petit Séminaire,Maurelle Petit Seminaire,maternelle,13013,0130745P,MAURELLE,auto-nom-distance,8
+18809,Rouviére,Rouviére,maternelle,13009,0130623G,ROUVIERE,auto-nom,16
+18815,Beaumont Bombardiére,Beaumont Bombardiére,maternelle,13012,0130842V,BEAUMONT BOMBARDIERE,auto-nom,13
+18822,Mazargues Beauchéne,Mazargues Beauchene,primaire,13009,0130587T,MAZARGUES BEAUCHENE,auto-nom,15
+18830,Baume,Baume,maternelle,13009,0130841U,BAUME,auto-nom,105
+18840,Rouguiére,Rouguiére,maternelle,13011,0130920E,ROUGUIERE,auto-nom,62
+18852,Bois Luzy,Bois Luzy,maternelle,13012,0130850D,BOIS LUZY,auto-nom,5
+18859,Chéteau Gombert Athena,ChateauGombertAthena,maternelle,13013,0133820G,CHATEAU GOMBERT ATHENA,auto-nom,8
+18862,Canet Ambrosini,Canet-Ambrosini,elementaire,13014,0130541T,CANET AMBROSINI,auto-nom,23
+18864,Canet Ambrosini,Canet-Ambrosini,maternelle,13014,0130854H,CANET AMBROSINI,auto-nom,35
+19005,Sinoncelli,Sinoncelli,maternelle,13014,0130949L,SINONCELLI,auto-nom,40
+19010,Canet Jean Jaurés,Canet-Jean-Jaures,maternelle,13014,0132290U,CANET JEAN JAURES,auto-nom,24
+19016,Clair Soleil,Clair-Soleil,maternelle,13014,0130864U,CLAIR SOLEIL,auto-nom,93
+23520,Saint Loup Centre,Saint Loup centre,maternelle,13010,0132271Y,SAINT LOUP CENTRE,auto-nom,48
+23521,Chéteau Saint Cyr,Chéteau Saint-Cyr,maternelle,13010,,,aucun,
+23528,Square Michelet,Square Michelet,maternelle,13009,0130950M,SQUARE MICHELET,auto-nom,43
+23532,Pauline,Pauline,maternelle,13009,0130908S,PAULINE,auto-nom,29
+23538,Trois Ponts,Trois Ponts,elementaire,13010,0130661Y,TROIS PONTS,auto-nom,6
+23543,Pomme Sainte Madeleine,Pomme Sainte- Madeleine,maternelle,13011,0132389B,POMME SAINTE MADELEINE,auto-nom,97
+23549,Saint Thys,Saint Thys,maternelle,13010,0131252R,SAINT THYS,auto-nom,2
+23554,Cité Michelis,Cité Michelis 1,elementaire,13011,,,aucun,
+23555,Cité Michelis,Cité Michelis 2,elementaire,13011,,,aucun,
+23565,Camoins,Camoins,maternelle,13011,0132289T,CAMOINS,auto-nom,61
+23572,Grande Bastide Cazaulx,Grande Bastide Cazaulx,elementaire,13012,0130608R,GRANDE BASTIDE CAZAULX,auto-nom,27
+23575,Saint Tronc Castel Roc,Saint Tronc Castel Roc,primaire,13010,0132352L,SAINT TRONC CASTEL ROC,auto-nom,20
+23579,Caillols,Caillols,maternelle,13012,0131654C,CAILLOLS,auto-nom,60
+23583,Saint Tronc La Rose,Saint Tronc La Rose,elementaire,13010,,,aucun,
+23584,Caillols,Caillols,elementaire,13012,0130537N,CAILLOLS,auto-nom,56
+23591,Nereides,Néréides,maternelle,13011,0132606M,NEREIDES,auto-nom,31
+23595,Saint Louis Campagne Leveque,Saint-Louis-Campagne-Leveque,maternelle,13015,,,aucun,
+23598,Saint Louis Gare,StLouisGare,maternelle,13015,0130937Y,SAINT LOUIS GARE,auto-nom,38
+23603,Timone,Timone,maternelle,13010,0132431X,TIMONE,auto-nom,28
+23604,Timone,Timone,elementaire,13010,0130658V,TIMONE,auto-nom,23
+23608,Pont de Vivaux Saccoman,Pont De Vivaux Saccoman,maternelle,13010,0130915Z,PONT DE VIVAUX SACCOMAN,auto-nom,83
+23644,Notre Dame Limite Jean Perrin,Notre dame Limite JeanPerrin,elementaire,13015,,,aucun,
+23650,Pharo Catalans,Pharo Catalans,maternelle,13007,0130605M,PHARO CATALANS,auto-nom,37
+23654,Bonneveine,Bonneveine 2,elementaire,13008,0133124A,BONNEVEINE 2,auto-nom,11
+23662,Viste Bousquet,VisteBousquet,maternelle,13015,0130958W,VISTE BOUSQUET,auto-nom,44
+23667,Plan d'Aou,PlanDAou,maternelle,13015,,,aucun,
+23670,Parc Kallisté,ParcKalliste,elementaire,13015,0131637J,PARC KALLISTE,auto-nom,24
+23671,Parc Kallisté,ParcKalliste,maternelle,13015,0131650Y,PARC KALLISTE,auto-nom,87
+23676,Vallon des Tuves,VallonDesTuves,maternelle,13015,0132432Y,VALLON DES TUVES,auto-nom,28
+25156,Bugeaud,Bugeaud,primaire,13003,,,aucun,
+25158,Busserade Massena,BusseradeMassena,primaire,13003,,,aucun,
+25160,Capelette Cap-Est,Capelette Cap-Est,primaire,13010,0133896P,CAPELETTE CAP EST,auto-nom,9
+25161,Chevalier Paul - Désirée Clary,ChevalierPaul,elementaire,13002,0133998A,CHEVALIER PAUL,auto-nom,19
+25162,Corderie,Corderie,elementaire,13007,0130710B,CORDERIE,auto-nom,33
+25163,Capelette Curtel,Capelette Curtel,primaire,13010,,,aucun,
+25166,Franéois Moisson,Francois Moisson,maternelle,13002,0133898S,FRANCOIS MOISSON REPUBLIQUE,auto-nom-distance,28
+25170,Fiolle Falque,Fiolle Falque,maternelle,13006,0133656D,FIOLLE FALQUE,auto-nom,292
+25171,Jean Fiolle,Jean Fiolle,elementaire,13006,0130558L,JEAN FIOLLE,auto-nom,9
+25172,Michelet Foch,Michelet Foch,primaire,13004,0134096G,MICHELET FOCH,auto-nom,3
+25175,Rose Frais Vallon Centre,FraisVallonCentre,maternelle,13013,0132200W,ROSE FRAIS VALLON CENTRE,auto-nom-distance,21
+25178,Air Bel,Air Bel,elementaire,13011,0132428U,AIR BEL,auto-nom,36
+25185,Feuilleraie,Feuilleraie,maternelle,13004,0130875F,FEUILLERAIE,auto-nom,89
+25211,Saint Just Corot,StJustCorot,maternelle,13013,0131563D,SAINT JUST COROT,auto-nom,89
+25217,Bouge,Bouge,maternelle,13013,0131644S,BOUGE,auto-nom,36
+25222,Malpassé Les Oliviers,Malpasse-les-Oliviers,maternelle,13013,0132287R,MALPASSE LES OLIVIERS,auto-nom,76
+25225,Rose Saint Théodore,StTheodore,maternelle,13013,,,aucun,
+25230,Chéteau Gombert,Chateau Gombert,maternelle,13013,0130859N,CHATEAU GOMBERT,auto-nom,35
+25233,Batarelle,Batarelle,maternelle,13014,0132602H,BATARELLE,auto-nom,57
+25237,Saint Jéréme Village,StJeromeVillage,maternelle,13013,0131250N,SAINT JEROME VILLAGE,auto-nom,12
+25241,Saint Jéréme Les Lilas,StJeromeLesLilas,maternelle,13013,0131647V,SAINT JEROME LES LILAS,auto-nom,10
+25246,Parade,Parade,maternelle,13013,0132625H,PARADE,auto-nom,43
+25270,Rose Castors,RoseCastors,maternelle,13013,0131246J,ROSE CASTORS,auto-nom,85
+25276,Saint Savournin,Saint Savournin,elementaire,13001,0130806F,SAINT SAVOURNIN,auto-nom,16
+25284,Borels,Borels,maternelle,13015,0132375L,BORELS,auto-nom,52
+25287,Saint André Barnier,SaintAndréBarnier,maternelle,13015,0132191L,SAINT ANDRE BARNIER,auto-nom,56
+25292,Saint Antoine Palanque,Saint-Antoine-Palanque,maternelle,13015,0130926L,SAINT ANTOINE PALANQUE,auto-nom,32
+25295,Saint André La Castellane,StAndréLaCastellane,maternelle,13015,0131830U,SAINT ANDRE LA CASTELLANE,auto-nom-distance,66
+25299,Maurelette,Maurelette,maternelle,13015,0131281X,MAURELETTE,auto-nom,6
+25301,Estaque Gare,EstaqueGare,maternelle,13016,0132529D,ESTAQUE GARE,auto-nom,3
+25311,Saint Joseph Serviéres,SaintJosephServieres,maternelle,13015,0130933U,SAINT JOSEPH SERVIERES,auto-nom,25
+25326,Bricarde,Bricarde,maternelle,13015,0132328K,BRICARDE,auto-nom,84
+25360,Prado Plage,Prado Plage,maternelle,13008,0133246H,PRADO PLAGE,auto-nom,9
+25363,Arenc Bacchas Extérieur,ArencBacchasExterieur,maternelle,13015,,,aucun,
+25531,Vauban,Vauban,maternelle,13006,0130955T,VAUBAN,auto-nom,16
+25639,Pomme Heckel,Pomme Heckel,maternelle,13011,0130912W,POMME HECKEL,auto-nom,50
+25706,Capelette,Capelette,maternelle,13010,0130856K,CAPELETTE,auto-nom,21
+25745,Saint Louis Consolat,Saint-Louis-Consolat,elementaire,13015,0130641B,SAINT LOUIS CONSOLAT,auto-nom,43
+25957,Grognarde,Grognarde,maternelle,13011,0131620R,GROGNARDE,auto-nom,9
+25987,Blancarde,Blancarde,maternelle,13012,,,aucun,
+26021,Saint Julien,Saint Julien,maternelle,13012,0130934V,SAINT JULIEN,auto-nom,66
+26046,Granados Roy D'Espagne,Granados Roy D'Espagne,maternelle,13009,0132484E,GRANADOS ROY D'ESPAGNE,auto-nom,47
+26290,Chanteperdrix,Chanteperdrix,maternelle,13010,0132270X,CHANTEPERDRIX,auto-nom,56
+26300,Soude,La Soude,maternelle,13009,0132575D,LA SOUDE,auto-nom,22
+26770,Emile Vayssiére 3,Emile-Vayssiere-3,maternelle,13014,0132627K,EMILE VAYSSIERE 3,auto-nom,164
+26928,Rose Frais Vallon Nord,Frais Vallon Nord,maternelle,13013,0131247K,ROSE FRAIS VALLON NORD,auto-nom-distance,12
+26986,Malpassé Les Lauriers,Malpasse-les-Lauriers,maternelle,13013,0132757B,MALPASSE LES LAURIERS,auto-nom,51
+27040,Sainte Marthe Audisio,Sainte-Marthe-Audisio,primaire,13014,0134168K,SAINTE MARTHE AUDISIO,auto-nom,6
+27045,Rouet Charles Allé,Rouet Charles Allé,primaire,13008,0134167J,ROUET CHARLES ALLE,auto-nom,3
+27164,Saint Jéréme Village,StJeromeVillage2,elementaire,13013,,,aucun,
+27167,Beaumont Bombardiére,Maurelle Bombardiére,elementaire,13012,0130585R,MAURELLE BOMBARDIERE,auto-nom,46
+27171,Rose Val Plan,Rose Val Plan,maternelle,13013,0131648W,ROSE VAL PLAN,auto-nom,16
+28064,Rose La Garde,RoseLaGarde,maternelle,13013,0131267G,ROSE LA GARDE,auto-nom,53
+28810,Trois Ponts,Trois Ponts,maternelle,13010,0131857Y,TROIS PONTS,auto-nom,24
+28912,Air Bel,Air Bel,maternelle,13011,0132199V,AIR BEL,auto-nom,35
+29434,Saint Jéréme Susini,Susini,elementaire,13013,,,aucun,
+29929,Croix Rouge Campagne,Croix Rouge Campagne,elementaire,13013,0132530E,CROIX ROUGE CAMPAGNE,auto-nom,49
+30723,Martégaux,Martegaux,maternelle,13013,0133323S,MARTEGAUX,auto-nom,65
+30745,Allar,Allar,primaire,13015,0134225X,ANDRE ALLAR,auto-nom-distance,9
+30872,Bernard Cadenat,Bernard-Cadenat,maternelle,13003,0133920R,BERNARD CADENAT,auto-nom,108
+31068,Chartreux Eugéne Cas,Chartreux Eugene Cas 2,elementaire,13004,0131530T,CHARTREUX EUGENE CAS 2,auto-nom,23
+31354,Busserine,Busserine,elementaire,13014,0130534K,BUSSERINE,auto-nom,137
+31355,Busserine,Busserine,maternelle,13014,0130852F,BUSSERINE,auto-nom,125
