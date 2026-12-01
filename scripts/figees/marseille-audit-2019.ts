@@ -124,9 +124,11 @@ export async function extraireAudit(o: OptionsAudit): Promise<{ archives: number
       const archive = dejaArchives.get(`${url}|${empreinte}`) ?? (await o.depot.publier(RELEASE_AUDIT, cache, NOTES_RELEASE));
       let statut: FichierFigee["statut"] = "archive";
       let motif: string | undefined;
+      let q: ReturnType<typeof lireSyntheseQualiconsult> | null = null;
       if (d.role === "synthese" && d.equipement) {
         try {
           const texte = await o.pdftotext(cache);
+          if (d.prestataire === "qualiconsult") q = lireSyntheseQualiconsult(texte);
           if (d.prestataire === "second" && !postes.some((p) => p.equipement === d.equipement)) {
             const s = lireSyntheseSecondFormat(texte);
             postes.push(...s.postes.map((p) => ({ ...p, equipement: d.equipement! })));
@@ -137,8 +139,7 @@ export async function extraireAudit(o: OptionsAudit): Promise<{ archives: number
         }
       }
       fichiers.push({ url, nom, statut, sha256: empreinte, archive, essaiLe: o.date, ...(motif ? { motif } : {}) });
-      if (statut === "extrait" && d.prestataire === "qualiconsult") {
-        const q = lireSyntheseQualiconsult(await o.pdftotext(cache));
+      if (statut === "extrait" && q) {
         sites.push(site(l, d, "extrait", url, archive, q));
         continue;
       }

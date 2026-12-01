@@ -239,11 +239,11 @@ export interface SyntheseEcolesVille {
   travaux: {
     annee: number;
     ecoles: number;
-    /** Somme des montants publiés. */
-    montant: number;
+    /** Somme des montants publiés ; null si aucun ne l'est. */
+    montant: number | null;
     /** Écoles avec des travaux cette année-là mais sans montant publié. */
     sansMontant: number;
-    parArrondissement: { cp: string; ecoles: number; montant: number }[];
+    parArrondissement: { cp: string; ecoles: number; montant: number | null }[];
     /** Catégories de travaux, de la plus fréquente à la moins fréquente. */
     categories: { categorie: string; ecoles: number }[];
   }[];

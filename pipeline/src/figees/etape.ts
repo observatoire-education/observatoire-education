@@ -40,7 +40,7 @@ export function etapeFigees(dossier: string): (db: Db) => Promise<string> {
          select upper(trim(ETAB_CODE_UAI::varchar)) as uai, nullif(trim(ETAB_BATIMENT::varchar), '') as batiment,
            try_cast(trim(DTA_ANNEE::varchar) as integer) as annee, trim(DTA_URL::varchar) as fiche_url
          from src_marseille_dta
-         where nullif(trim(ETAB_CODE_UAI::varchar), '') is not null and nullif(trim(DTA_URL::varchar), '') is not null;`
+         where nullif(trim(ETAB_CODE_UAI::varchar), '') is not null and regexp_matches(trim(DTA_URL::varchar), '^https?://');`
       : "create or replace table amiante (uai varchar, batiment varchar, annee integer, fiche_url varchar);";
     const provenances = [["figee_marseille_carte_ecoles", carte], ["figee_marseille_audit_2019", audit]]
       .filter(([, d]) => existsSync(join(d!, "provenance.json")))

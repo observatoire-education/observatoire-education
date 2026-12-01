@@ -22,7 +22,7 @@ const CATEGORIES_MONTREES = 6;
               <td><b>{t.annee}</b> · {L.ecoles(t.ecoles)}{t.sansMontant > 0 && <small class="mute"> · {L.sansMontant(t.sansMontant)}</small>}
                 <div class="mute" style="font-size:12px">{L.categoriesFrequentes} : {t.categories.slice(0, CATEGORIES_MONTREES).map((c) => `${c.categorie} (${c.ecoles})`).join(" ; ")}</div>
               </td>
-              <td class="n">{euros(t.montant)}</td>
+              <td class="n">{t.montant === null ? L.nonCommunique : euros(t.montant)}</td>
             </tr>
           ))}
         </tbody>
@@ -33,7 +33,7 @@ const CATEGORIES_MONTREES = 6;
           <thead><tr><th>Année</th><th>Code postal</th><th class="n">Écoles</th><th class="n">Montant</th></tr></thead>
           <tbody>
             {s.travaux.flatMap((t) => t.parArrondissement.map((a) => (
-              <tr><td>{t.annee}</td><td>{a.cp}</td><td class="n">{a.ecoles}</td><td class="n">{euros(a.montant)}</td></tr>
+              <tr><td>{t.annee}</td><td>{a.cp}</td><td class="n">{a.ecoles}</td><td class="n">{a.montant === null ? L.nonCommunique : euros(a.montant)}</td></tr>
             )))}
           </tbody>
         </table></div>

@@ -106,6 +106,19 @@ describe("extraireAudit", () => {
     expect(lireProvenance(join(racine, "sortie")).releves[0]!.fichiers.find((f) => f.nom === "y.pdf")!.motif).toContain("identifiant");
   });
 
+  test("synthèse Qualiconsult illisible : le script continue, le bâtiment est dit indisponible", async () => {
+    const sortie = mkdtempSync(join(tmpdir(), "audit-"));
+    const refs = await lireReferencesVille(join(F, "ecoles_elementaires_2024.csv"), join(F, "ecoles_maternelles_2024.csv"));
+    const r = await extraireAudit({
+      index: join(F, "audit_index.csv"), cache: mkdtempSync(join(tmpdir(), "cache-")), sortie, date: "2026-12-01",
+      depot: new DepotLocal(mkdtempSync(join(tmpdir(), "archives-"))), referencesVille: refs, telecharger,
+      pdftotext: async (chemin: string) => (chemin.includes("Belle_De_Mai") ? lire(F, "synthese_belle_de_mai.txt") : "page illisible"),
+    });
+    expect(r.extraits).toBe(1);
+    expect(lire(sortie, "sites.csv")).toMatch(/1277,.*,qualiconsult,.*,indisponible,/);
+    expect(lireProvenance(sortie).releves[0]!.fichiers.find((f) => f.nom.startsWith("rapport_synthese_1277"))!.motif).toContain("illisible");
+  });
+
   test("relancé : rien ne change", async () => {
     const sortie = mkdtempSync(join(tmpdir(), "audit-"));
     const archives = mkdtempSync(join(tmpdir(), "archives-"));

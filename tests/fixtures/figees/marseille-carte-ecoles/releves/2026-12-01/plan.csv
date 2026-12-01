@@ -2,4 +2,5 @@ id_ville,type,nom,cp,lat,lon,vague,spem,type_gros_travaux,livraison,montant_spem
 ELEM_HORS,elementaire,HORS,13002,43.31,5.36,1,true,Construction neuve,2024,16000000,
 ELEM_JULES_FERRY,elementaire,JULES-FERRY,13015,43.3,5.37,2,true,Rénovation / extension,,9000000,https://www.marseille.fr/ecoles/ecole?elementaire_JULES-FERRY
 ELEM_NON_RELUE,elementaire,BOURG,13015,43.31,5.38,,false,,,,
-MAT_JULES_FERRY,maternelle,JULES-FERRY,13015,43.3,5.37,2,true,Rénovation / extension,,9000000,https://www.marseille.fr/ecoles/ecole?maternelle_JULES-FERRY
+MAT_JULES_FERRY,maternelle,JULES-FERRY,13015,43.3,5.37,2,true,Rénovation / extension,,9000000,javascript:alert(1)
+MAT_LILAS_II,maternelle,LILAS II,13015,43.3,5.37,2,true,Rénovation / extension,,9000000,

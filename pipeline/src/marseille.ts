@@ -10,6 +10,8 @@ import { normaliserNom } from "./figees/rattachement.ts";
 const FAMILLES = ["upep", "locaux", "equipement"] as const;
 const arrondi1 = (x: number) => Math.round(x * 10) / 10;
 const n = (v: unknown): number | null => (v === null || v === undefined ? null : Number(v));
+/** Somme des montants publiés ; null si aucun ne l'est (jamais 0 pour une absence). */
+const somme = (v: (number | null)[]): number | null => (v.some((x) => x !== null) ? v.reduce<number>((s, x) => s + (x ?? 0), 0) : null);
 
 /** Références des sources figées présentes, pour les sources citées par les fiches et la page Sources. */
 export async function refsFigees(db: Db): Promise<Partial<Record<SourceFigee, SourceRef>>> {
@@ -41,7 +43,8 @@ export async function calculerEcolesVille(db: Db): Promise<Map<string, EcoleVill
   for (const p of plans) {
     const e = entree(p.uai);
     e.releveLe = releve;
-    e.lienVille ??= p.lien_ville;
+    // Lien tiré des données de la Ville : http(s) seulement (jamais javascript: ni autre schéma)
+    if (p.lien_ville && /^https?:\/\//i.test(p.lien_ville)) e.lienVille ??= p.lien_ville;
     const vague = n(p.vague);
     if (e.plan === null && (vague === 1 || vague === 2 || vague === 3)) {
       e.plan = { vague, spem: p.spem, typeGrosTravaux: p.type_gros_travaux, livraison: n(p.livraison), montant: n(p.montant_spem) };
@@ -116,13 +119,13 @@ export async function syntheseEcolesVille(db: Db): Promise<{ commune: string; sy
      from fg_carte_travaux t left join fg_carte_plan p using (id_ville)`);
   const travaux = [...Map.groupBy(lignes, (l) => Number(l.annee))].sort(([a], [b]) => a - b).map(([annee, l]) => {
     const parCp = [...Map.groupBy(l, (x) => x.cp ?? "")].sort(([a], [b]) => a.localeCompare(b))
-      .map(([cp, x]) => ({ cp, ecoles: new Set(x.map((y) => y.id_ville)).size, montant: x.reduce((s, y) => s + (n(y.montant) ?? 0), 0) }));
+      .map(([cp, x]) => ({ cp, ecoles: new Set(x.map((y) => y.id_ville)).size, montant: somme(x.map((y) => n(y.montant))) }));
     const cats = new Map<string, Set<string>>();
     for (const x of l) for (const c of x.categories.split(" | ").filter(Boolean)) cats.set(c, (cats.get(c) ?? new Set()).add(x.id_ville));
     return {
       annee,
       ecoles: new Set(l.map((x) => x.id_ville)).size,
-      montant: l.reduce((s, x) => s + (n(x.montant) ?? 0), 0),
+      montant: somme(l.map((x) => n(x.montant))),
       sansMontant: new Set(l.filter((x) => x.montant === null).map((x) => x.id_ville)).size,
       parArrondissement: parCp,
       categories: [...cats].map(([categorie, e]) => ({ categorie, ecoles: e.size }))
@@ -130,11 +133,15 @@ export async function syntheseEcolesVille(db: Db): Promise<{ commune: string; sy
     };
   });
 
-  const plans = await db.sql<{ id_ville: string; nom: string; cp: string; vague: number; montant_spem: number | null }>(
-    "select id_ville, nom, cp, vague, montant_spem from fg_carte_plan where vague in (1, 2, 3)");
+  const plans = await db.sql<{ id_ville: string; nom: string; cp: string; vague: number; montant_spem: number | null; type_gros_travaux: string | null }>(
+    "select id_ville, nom, cp, vague, montant_spem, type_gros_travaux from fg_carte_plan where vague in (1, 2, 3)");
   const plan = [...Map.groupBy(plans, (p) => Number(p.vague) as 1 | 2 | 3)].sort(([a], [b]) => a - b).map(([vague, l]) => {
     // Un projet : un nom de groupe scolaire dans la vague ; un montant répété sur ses écoles n'est compté qu'une fois.
-    const projets = Map.groupBy(l, (p) => normaliserNom(p.nom));
+    // Clé d'un projet : le montant indiqué, s'il existe, avec la vague, le code postal et le type de travaux (Solidarité I
+    // et II : deux maternelles, un projet de 9 M€) ; sinon le nom du groupe scolaire.
+    const projets = Map.groupBy(l, (p) => (n(p.montant_spem) !== null
+      ? `${p.cp}|${n(p.montant_spem)}|${p.type_gros_travaux ?? ""}`
+      : normaliserNom(p.nom)));
     const montants = [...projets.values()].map((p) => [...new Set(p.map((x) => n(x.montant_spem)).filter((m) => m !== null))]);
     return {
       vague, ecoles: l.length, projets: projets.size,

@@ -53,16 +53,18 @@ describe("synthèse de la commune", () => {
   test("travaux de toute la ville, rattachés ou non ; intervention sans montant comptée à part", async () => {
     const t = (await syntheseEcolesVille(await dbTest()))!.synthese.travaux;
     expect(t.find((x) => x.annee === 2024)).toMatchObject({ ecoles: 2, montant: 15000, sansMontant: 0 });
-    expect(t.find((x) => x.annee === 2025)).toMatchObject({ ecoles: 1, montant: 0, sansMontant: 1 });
+    // aucune école n'a de montant publié en 2025 : total non communiqué, jamais 0
+    expect(t.find((x) => x.annee === 2025)).toMatchObject({ ecoles: 1, montant: null, sansMontant: 1 });
+    expect(t.find((x) => x.annee === 2025)!.parArrondissement).toEqual([{ cp: "13015", ecoles: 1, montant: null }]);
     expect(t.find((x) => x.annee === 2024)!.parArrondissement).toEqual([{ cp: "13002", ecoles: 1, montant: 10000 }, { cp: "13015", ecoles: 1, montant: 5000 }]);
     expect(t.find((x) => x.annee === 2026)!.categories).toEqual([
       { categorie: "Travaux de SSI", ecoles: 2 }, { categorie: "Travaux de clôture", ecoles: 1 }, { categorie: "Travaux de réaménagement de la cour", ecoles: 1 },
     ]);
   });
 
-  test("Plan Écoles : un groupe scolaire au même montant sur deux lignes compte pour un projet", async () => {
+  test("Plan Écoles : un groupe scolaire au même montant sur deux lignes compte pour un projet, même sous deux noms (Solidarité I et II)", async () => {
     const p = (await syntheseEcolesVille(await dbTest()))!.synthese.plan;
-    expect(p.find((x) => x.vague === 2)).toMatchObject({ ecoles: 2, projets: 1, projetsChiffres: 1, montant: 9000000 });
+    expect(p.find((x) => x.vague === 2)).toMatchObject({ ecoles: 3, projets: 1, projetsChiffres: 1, montant: 9000000 });
     expect(p.find((x) => x.vague === 1)).toMatchObject({ ecoles: 1, projets: 1, projetsChiffres: 1, montant: 16000000 });
   });
 
@@ -92,5 +94,13 @@ describe("école primaire décrite par deux lignes de la Ville", () => {
     expect(e.travaux).toEqual([
       { annee: 2026, categories: ["Travaux de SSI", "Travaux de réaménagement de la cour", "Travaux de clôture"], montant: 42700 },
     ]);
+  });
+});
+
+describe("liens tirés des données de la Ville", () => {
+  test("seuls les liens http(s) sont gardés", async () => {
+    const m = await calculerEcolesVille(await dbTest());
+    expect(m.get("0440201A")!.lienVille).toBeNull();
+    expect(m.get("0440108H")!.amiante.every((a) => /^https?:\/\//.test(a.ficheUrl))).toBe(true);
   });
 });
