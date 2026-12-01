@@ -37,7 +37,8 @@ export interface Candidat {
 export const DISTANCE_MAX_M = 150;
 
 export function normaliserNom(s: string): string {
-  return ` ${s.normalize("NFD").replace(/\p{M}/gu, "").toUpperCase().replace(/[^A-Z0-9]+/g, " ")} `
+  // Mots collés dans les noms de fichiers de l'audit (« VincentLeblanc ») : une minuscule suivie d'une majuscule les sépare.
+  return ` ${s.replace(/(\p{Ll})(\p{Lu})/gu, "$1 $2").normalize("NFD").replace(/\p{M}/gu, "").toUpperCase().replace(/[^A-Z0-9]+/g, " ")} `
     .replace(/ STE /g, " SAINTE ")
     .replace(/ ST /g, " SAINT ")
     .replace(/\s+/g, " ")
@@ -53,15 +54,18 @@ function distanceM(a: { lat: number | null; lon: number | null }, b: { lat: numb
   return 2 * 6_371_000 * Math.asin(Math.sqrt(h));
 }
 
+/** Une école primaire figure, chez la Ville, parmi les élémentaires et les maternelles (même UAI). */
+const typeCompatible = (source: TypeEcole, ref: TypeEcole) => source === ref || source === "primaire";
+
 export function rapprocher(sources: Candidat[], refs: Reference[], distanceMax = DISTANCE_MAX_M): Rattachement[] {
   const normes = refs.map((r) => ({ r, n: normaliserNom(r.nom) }));
   return sources.map((s): Rattachement => {
     const n = normaliserNom(s.nom);
     const base = { cle: s.cle, verifie: false, nomSource: s.nom };
-    const exact = normes.find((x) => x.r.type === s.type && x.n === n && x.r.cp === s.cp);
+    const exact = normes.find((x) => typeCompatible(s.type, x.r.type) && x.n === n && x.r.cp === s.cp);
     if (exact) return { ...base, uai: exact.r.uai, methode: "auto-nom", distanceM: distanceM(s, exact.r), nomReference: exact.r.nom };
     const proches = normes
-      .filter((x) => x.r.type === s.type && (x.n.includes(n) || n.includes(x.n)))
+      .filter((x) => typeCompatible(s.type, x.r.type) && (x.n.includes(n) || n.includes(x.n)))
       .map((x) => ({ ...x, d: distanceM(s, x.r) }))
       .filter((x): x is typeof x & { d: number } => x.d !== null && x.d <= distanceMax)
       .sort((a, b) => a.d - b.d);

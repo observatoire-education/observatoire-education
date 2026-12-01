@@ -12,6 +12,8 @@ describe("normaliserNom", () => {
     expect(normaliserNom("ST ANTOINE CENTRE")).toBe("SAINT ANTOINE CENTRE");
     expect(normaliserNom("Ste-Marthe")).toBe("SAINTE MARTHE");
     expect(normaliserNom("ABBÉ DE L'ÉPÉE")).toBe("ABBE DE L EPEE");
+    expect(normaliserNom("VincentLeblanc")).toBe("VINCENT LEBLANC");
+    expect(normaliserNom("ButtesDesCarmes")).toBe("BUTTES DES CARMES");
   });
 });
 
@@ -36,6 +38,11 @@ describe("rapprocher", () => {
     ], await refs());
     expect(a).toMatchObject({ cle: "MAT_SOLIDARITE_I", uai: "0132611T", methode: "auto-nom", verifie: false });
     expect(b).toMatchObject({ uai: "0130925K", methode: "auto-nom", nomReference: "SAINT ANTOINE CENTRE" });
+  });
+
+  test("école primaire : cherchée parmi les élémentaires et les maternelles de la Ville", async () => {
+    const [a] = rapprocher([{ cle: "P", type: "primaire", nom: "Chanterelle", cp: "13001", lat: null, lon: null }], await refs());
+    expect(a).toMatchObject({ uai: "0134273Z", methode: "auto-nom" });
   });
 
   test("le type départage deux écoles du même nom (Air Bel)", async () => {
