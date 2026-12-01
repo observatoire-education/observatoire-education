@@ -92,3 +92,10 @@ describe("territoires : heures d'enseignement", () => {
     expect(doc("commune/44109").querySelector("#heures-colleges")).toBeNull();
   });
 });
+
+test("méthode : H/E et E/S expliqués", () => {
+  const t = norm(doc("methode").body.textContent!.replace(/\s+/g, " "));
+  expect(t).toContain("Heures de cours par élève et par semaine");
+  expect(t).toContain("par niveau de formation");
+  expect(t).toContain("non significatif");
+});
