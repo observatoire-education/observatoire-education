@@ -82,6 +82,30 @@ describe("extraireAudit", () => {
     expect(lire(sortie, "postes.csv").split("\n").filter((l) => l.startsWith("1279,05B,"))).toHaveLength(1);
   });
 
+  test("index piégé : nom de fichier qui remonte l'arborescence ramené au cache, URL sans identifiant écartée", async () => {
+    const racine = mkdtempSync(join(tmpdir(), "piege-"));
+    const cache = join(racine, "cache");
+    const index = join(racine, "index.csv");
+    const ecrits: string[] = [];
+    writeFileSync(index, [
+      "SITE,ARRONDISSEMENT,COMMUNE,ADRESSE1,ADRESSE2,LONGITUDE,LATITUDE,Nom_Fichier,Taille_fichier,URL_Fichier",
+      "X,13001,Marseille,,,5.38,43.30,../../evade.pdf,1 Mo,https://documents.e-mrs.fr/12345678-1234-1234-1234-123456789abc",
+      "Y,13001,Marseille,,,5.38,43.30,y.pdf,1 Mo,https://ailleurs.example/sans-identifiant",
+    ].join("\n"));
+    const refs = await lireReferencesVille(join(F, "ecoles_elementaires_2024.csv"), join(F, "ecoles_maternelles_2024.csv"));
+    const r = await extraireAudit({
+      index, cache, sortie: join(racine, "sortie"), date: "2026-12-01",
+      depot: new DepotLocal(join(racine, "archives")), referencesVille: refs,
+      telecharger: async (url, dest) => { ecrits.push(dest); writeFileSync(dest, url); return { statut: "ok" }; },
+      pdftotext,
+    });
+    expect(ecrits).toHaveLength(1);
+    expect(ecrits[0]!.startsWith(`${cache}/`)).toBe(true);
+    expect(ecrits[0]).not.toContain("..");
+    expect(r).toEqual({ archives: 1, indisponibles: 1, extraits: 0 });
+    expect(lireProvenance(join(racine, "sortie")).releves[0]!.fichiers.find((f) => f.nom === "y.pdf")!.motif).toContain("identifiant");
+  });
+
   test("relancé : rien ne change", async () => {
     const sortie = mkdtempSync(join(tmpdir(), "audit-"));
     const archives = mkdtempSync(join(tmpdir(), "archives-"));

@@ -8,7 +8,7 @@
 // indisponibles.csv. Nécessite `pdftotext` (poppler) sur le poste ; jamais appelé par le pipeline ni la CI.
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { basename, join, resolve } from "node:path";
 import { choisirDepot, lireConfig } from "../../pipeline/src/cli.ts";
 import type { Depot } from "../../pipeline/src/depot.ts";
 import { lireSyntheseQualiconsult, lireSyntheseSecondFormat, type Poste } from "../../pipeline/src/figees/audit-marseille.ts";
@@ -76,7 +76,9 @@ export interface OptionsAudit {
 }
 
 const sha256 = (chemin: string) => createHash("sha256").update(readFileSync(chemin)).digest("hex");
-const uuidDe = (url: string) => /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/.exec(url)?.[0] ?? url;
+const uuidDe = (url: string): string | null => /^https:\/\/documents\.e-mrs\.fr\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/.exec(url)?.[1] ?? null;
+/** Nom de fichier sûr : le nom donné par l'index (donnée externe) ne peut ni remonter l'arborescence ni sortir du cache. */
+export const nomSur = (nom: string): string => basename(nom.replace(/\\/g, "/")).replace(/[^\p{L}\p{N} ._-]/gu, "_").replace(/^\.+/, "_");
 export const urlDocument = (uuid: string) => `https://documents.e-mrs.fr/alfresco/s/api/node/content/workspace/SpacesStore/${uuid}?a=true&guest=true`;
 
 interface Site {
@@ -106,7 +108,13 @@ export async function extraireAudit(o: OptionsAudit): Promise<{ archives: number
     vues.add(url);
     const uuid = uuidDe(url);
     const d = decrireFichier(nom);
-    const cache = join(o.cache, `${uuid.slice(0, 8)}_${nom}`);
+    if (uuid === null) {
+      fichiers.push({ url, nom, statut: "indisponible", sha256: null, archive: null, essaiLe: o.date, motif: "URL sans identifiant de document documents.e-mrs.fr" });
+      indisponibles.push([l.ARRONDISSEMENT ?? null, l.SITE ?? null, nom, url]);
+      continue;
+    }
+    const cache = join(o.cache, `${uuid.slice(0, 8)}_${nomSur(nom)}`);
+    if (!resolve(cache).startsWith(`${resolve(o.cache)}/`)) throw new Error(`chemin de cache hors du dossier : ${cache}`);
     const t: Telechargement = existsSync(cache) ? { statut: "ok" } : await o.telecharger(urlDocument(uuid), cache);
     if (t.statut === "indisponible") {
       fichiers.push({ url, nom, statut: "indisponible", sha256: null, archive: null, essaiLe: o.date, motif: t.motif });
