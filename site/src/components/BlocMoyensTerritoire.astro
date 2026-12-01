@@ -1,0 +1,50 @@
+---
+// Pages de territoire : heures d'enseignement financées (H/E) et élèves par classe ou groupe (E/S), moyennes Σ / Σ par
+// niveau de formation et par secteur, avec la référence France (sauf sur la page France). Rien si aucun niveau listé.
+import { nombre } from "@obs/shared/format";
+import type { MoyensTerritoire } from "@obs/shared/donnees";
+import { LIBELLES_MOYENS as LM } from "@obs/shared/libelles";
+import type { NiveauFormation } from "@obs/shared/types";
+import Cellule from "./Cellule.astro";
+import { anneeScolaire } from "../lib/affichage";
+import { DECIMALES_MOYENS } from "../lib/moyens";
+
+interface Props { m: MoyensTerritoire; niveaux: NiveauFormation[]; id: string; sources: { titre: string; pageUrl: string }[] }
+const { m, niveaux, id, sources } = Astro.props;
+
+const lignes = m.lignes.filter((l) => niveaux.includes(l.niveau));
+const groupes = [...Map.groupBy(lignes, (l) => l.niveau)];
+const avecFrance = lignes.some((l) => l.france !== undefined);
+const cellule = (v: number | null, code: keyof typeof DECIMALES_MOYENS) =>
+  ({ t: v === null ? LM.nonPublie : nombre(v, DECIMALES_MOYENS[code]), abs: v === null });
+---
+{groupes.length > 0 && (
+  <section id={id}>
+    <h2>{LM.titre}</h2>
+    <div class="card wide">
+      <div class="lab"><span>Moyennes Σ / Σ par niveau de formation</span><span class="yr">{anneeScolaire(m.rentree)}</span></div>
+      <div class="table-wrap"><table class="mini-t cmp">
+        <thead><tr><th></th><th class="n">Public</th><th class="n">Privé s. c.</th>{avecFrance && <><th class="n">France public</th><th class="n">France privé</th></>}</tr></thead>
+        <tbody>
+          {groupes.map(([niveau, l]) => (
+            <>
+              <tr><th colspan={avecFrance ? 5 : 3} scope="rowgroup">{LM.niveaux[niveau]}</th></tr>
+              {l.map((x) => {
+                const cs = [cellule(x.public, x.code), cellule(x.prive, x.code),
+                  ...(avecFrance ? [cellule(x.france?.public ?? null, x.code), cellule(x.france?.prive ?? null, x.code)] : [])];
+                return (
+                  <tr>
+                    <td>{LM.codes[x.code]} <span class="mute">{LM.sigles[x.code]}</span></td>
+                    {cs.map((c, i) => <td class={`n ${i % 2 === 0 ? "pub" : "pri"}`}><Cellule texte={c.t} absent={c.abs} /></td>)}
+                  </tr>
+                );
+              })}
+            </>
+          ))}
+        </tbody>
+      </table></div>
+      <p class="mute" style="font-size:12px;margin:6px 0 0">{LM.note}</p>
+    </div>
+    <div class="src">Source : MEN-DEPP, {sources.map((s, i) => <>{i > 0 && " ; "}<a href={s.pageUrl}>{s.titre}</a></>)} · {LM.complementSource}</div>
+  </section>
+)}

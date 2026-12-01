@@ -20,6 +20,7 @@ import { lignesEcoles, rentreesEcoles } from "./fiches.ts";
 import { collectivitesCorrigees, correctionEnVigueur, type EntreeCorrection, resoudreCorrection } from "./corrections.ts";
 import type { Db } from "./db.ts";
 import { depCanonique } from "./normalise.ts";
+import { moyensTerritoire } from "./moyens.ts";
 import { dernieresSessions, type DernieresSessions, type IpsRentree, nuages, resume, VOIES_NUAGE } from "./resultats.ts";
 import { calculerSegregation } from "./segregation.ts";
 import {
@@ -535,6 +536,11 @@ export async function exporterTerritoires(
   const rentreeIps = await derniereRentreeIps(db);
   const sessions = await dernieresSessions(db);
   const segregation = await calculerSegregation(db);
+  const moyensDe = await moyensTerritoire(db);
+  const heures = (niveau: "departement" | "academie" | "region" | "france", code: string): Pick<DonneesTerritoire, "moyensEnseignement"> => {
+    const m = moyensDe(niveau, code);
+    return m ? { moyensEnseignement: m } : {};
+  };
   // Nuages IPS × réussite (départements et académies) : IPS de la rentrée de chaque dernière session moins un.
   const rentreesNuages = [...new Set(Object.values(sessions).map((x) => x! - 1))].sort();
   const ipsNuages = new Map<number, Map<string, IpsRentree>>();
@@ -737,6 +743,7 @@ export async function exporterTerritoires(
       enfants: [], communes: (communesParDep.get(dep) ?? []).sort(parLibelle), carte: points(groupe),
       ...nuagesDe(groupe),
       ...(segregation.has(dep) ? { segregation: segregation.get(dep)! } : {}),
+      ...heures("departement", dep),
       listeEcoles: (ecolesParDep.get(dep) ?? []).map((f) => ({ ...lignesDep.get(f.uai)!, ep: f.ep })).sort((a, b) => parNom(a, b) || a.uai.localeCompare(b.uai)),
       premierDegre: premierDegre({ niveau: "departement", code: dep, contient: (l) => l.dep === dep }),
       communesEcoles: communesEcoles(dep),
@@ -761,6 +768,7 @@ export async function exporterTerritoires(
       communes: [], carte: valeursCarte(groupe),
       ...nuagesDe(groupe),
       premierDegre: premierDegre({ niveau: "academie", code: aca, contient: (l) => l.aca === aca }),
+      ...heures("academie", aca),
     };
     await ecrireJson(join(sortie, "academies", `${aca}.json`), donnees);
   }
@@ -785,6 +793,7 @@ export async function exporterTerritoires(
       academies: [...Map.groupBy(groupe, (f) => f.aca)].map(([, g]) => refAcademie(g[0]!)).sort(parLibelle),
       premierDegre: premierDegre({ niveau: "region", code: region.code, contient: (l) => region.deps.includes(l.dep) }),
       transport: transportRegion(transport, region.code),
+      ...heures("region", region.code),
       ...travaux(groupe),
     };
     await ecrireJson(join(sortie, "regions", `${region.code}.json`), donnees);
@@ -829,6 +838,7 @@ export async function exporterTerritoires(
     departementsSansCarte: departementsSansCarte(toutes),
     transportRegions: transportRegions(transport),
     seriesDepuis: premiereRentreeDesSeries(toutes), // toutes : `actives` ne garde plus que le second degré ici
+    ...heures("france", "FR"),
   };
   await ecrireJson(join(sortie, "france.json"), france);
   return { pagesCommune, table };

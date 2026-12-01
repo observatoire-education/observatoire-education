@@ -3,7 +3,7 @@ import { copyFile, mkdtemp } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { type Db, ouvrir } from "../pipeline/src/db.ts";
-import { calculerMoyens, controlerTotaux, ecartsTotaux } from "../pipeline/src/moyens.ts";
+import { calculerMoyens, controlerTotaux, ecartsTotaux, moyensTerritoire } from "../pipeline/src/moyens.ts";
 import { connexion, executer, litteral } from "../pipeline/src/duck.ts";
 import { cheminsFixtures, dbTest, FIGEES_TEST } from "./aide.ts";
 
@@ -142,5 +142,37 @@ describe("contrôle des totaux", () => {
 
   test("total publié sans calcul correspondant : ignoré", () => {
     expect(ecartsTotaux([t(1.5, 20)], [{ ...t(1.0, 20), dep_libelle: "AIN" }])).toEqual([]);
+  });
+});
+
+describe("moyennes de territoire", () => {
+  const ligne = async (niveau: "departement" | "academie" | "region" | "france", code: string) =>
+    (await moyensTerritoire(await dbTest()))(niveau, code)!.lignes.find((x) => x.niveau === "college" && x.code === "h_e")!;
+
+  test("département 44, collège public et privé, référence France", async () => {
+    const l = await ligne("departement", "44");
+    expect(l.public).toBeCloseTo(990 / 760, 10);
+    expect(l.prive).toBeCloseTo(600 / 500, 10);
+    expect(l.n).toEqual({ public: 3, prive: 2 });
+    expect(l.france!.public).toBeCloseTo(1390 / 1160, 10);
+  });
+
+  test("région Bretagne : sommes de ses départements, pas moyenne de moyennes", async () => {
+    expect((await ligne("region", "53")).public).toBeCloseTo(400 / 400, 10);
+  });
+
+  test("région Pays de la Loire : Σ / Σ du seul département 44", async () => {
+    expect((await ligne("region", "52")).public).toBeCloseTo(990 / 760, 10);
+  });
+
+  test("France : pas de référence France ; ordre des niveaux puis h_e avant e_s", async () => {
+    const m = (await moyensTerritoire(await dbTest()))("france", "FR")!;
+    expect(m.rentree).toBe(2025);
+    expect(m.lignes.every((l) => l.france === undefined)).toBe(true);
+    expect(m.lignes.slice(0, 4).map((l) => `${l.niveau}.${l.code}`)).toEqual(["college.h_e", "college.e_s", "segpa.h_e", "segpa.e_s"]);
+  });
+
+  test("territoire sans ligne : null", async () => {
+    expect((await moyensTerritoire(await dbTest()))("departement", "75")).toBeNull();
   });
 });

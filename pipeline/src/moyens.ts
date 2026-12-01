@@ -1,6 +1,8 @@
 // Indicateurs d'encadrement H/E et E/S de la DEPP (sources moyens_public et moyens_prive), à partir des tables
 // `moyens` et `sommes_moyens` (pipeline/sql/10_moyens.sql). Chaque niveau de formation d'un établissement se compare
 // à la moyenne Σ / Σ du même niveau, par secteur. Une valeur absente n'est jamais un zéro.
+import { REGIONS } from "@obs/shared/collectivites";
+import type { LigneMoyensTerritoire, MoyensTerritoire } from "@obs/shared/donnees";
 import { estSecondDegre } from "@obs/shared/libelles";
 import type {
   CodeMoyens, Famille, MoyensEnseignement, Niveau, NiveauFormation, ReferenceMoyens, Secteur, SourceId, StatutMoyens, ValeurMoyens,
@@ -29,7 +31,7 @@ export function moyenneDe(s: Pick<Somme, "heures" | "eleves" | "eleves_ponderes"
   if (code === "h_e") return s.n_h_e > 0 && s.eleves ? s.heures! / s.eleves : null;
   return s.n_e_s > 0 && s.heures_structures ? s.eleves_ponderes! / s.heures_structures : null;
 }
-const nombreDe = (s: Somme | undefined, code: CodeMoyens): number => (s ? (code === "h_e" ? s.n_h_e : s.n_e_s) : 0);
+const nombreDe = (s: Pick<Somme, "n_h_e" | "n_e_s"> | undefined, code: CodeMoyens): number => (s ? (code === "h_e" ? s.n_h_e : s.n_e_s) : 0);
 
 export async function sommesMoyens(db: Db): Promise<Somme[]> {
   return db.sql<Somme>("select * from sommes_moyens");
@@ -112,4 +114,53 @@ export function ecartsTotaux(publies: TotalMoyens[], calcules: TotalMoyens[], se
 export async function controlerTotaux(db: Db): Promise<EcartTotal[]> {
   const q = (table: string) => db.sql<TotalMoyens>(`select secteur, rentree, dep_libelle, h_e, e_s from ${table} order by all`);
   return ecartsTotaux(await q("moyens_totaux_depp"), await q("moyens_totaux_calcules"));
+}
+
+// --- Pages de territoire ---
+
+type NiveauPage = "departement" | "academie" | "region" | "france";
+type Sommes = Pick<Somme, "heures" | "eleves" | "eleves_ponderes" | "heures_structures" | "n_h_e" | "n_e_s">;
+
+const additionner = (a: Sommes, b: Sommes): Sommes => ({
+  heures: (a.heures ?? 0) + (b.heures ?? 0),
+  eleves: (a.eleves ?? 0) + (b.eleves ?? 0),
+  eleves_ponderes: (a.eleves_ponderes ?? 0) + (b.eleves_ponderes ?? 0),
+  heures_structures: (a.heures_structures ?? 0) + (b.heures_structures ?? 0),
+  n_h_e: a.n_h_e + b.n_h_e,
+  n_e_s: a.n_e_s + b.n_e_s,
+});
+
+/**
+ * Tableaux des pages département, académie, région et France, à la dernière rentrée de `sommes_moyens`. La région
+ * additionne les sommes de ses départements puis divise (jamais une moyenne de moyennes). null : aucune ligne.
+ */
+export async function moyensTerritoire(db: Db): Promise<(niveau: NiveauPage, code: string) => MoyensTerritoire | null> {
+  const toutes = await sommesMoyens(db);
+  const rentree = Math.max(...toutes.map((s) => s.rentree));
+  const sommes = toutes.filter((s) => s.rentree === rentree);
+  const index = new Map(sommes.map((s) => [[s.niveau_formation, s.secteur, s.niveau, s.territoire].join("|"), s]));
+  const de = (nf: NiveauFormation, secteur: string, niveau: NiveauPage, code: string): Sommes | undefined => {
+    if (niveau !== "region") return index.get([nf, secteur, niveau, code].join("|"));
+    const deps = REGIONS.find((r) => r.code === code)?.deps ?? [];
+    const parts = deps.map((d) => index.get([nf, secteur, "departement", d].join("|"))).filter((x): x is Somme => x !== undefined);
+    return parts.length ? parts.reduce<Sommes>(additionner, { heures: 0, eleves: 0, eleves_ponderes: 0, heures_structures: 0, n_h_e: 0, n_e_s: 0 }) : undefined;
+  };
+  return (niveau, code) => {
+    const lignes: LigneMoyensTerritoire[] = [];
+    for (const nf of NIVEAUX_FORMATION) {
+      const pub = de(nf, "public", niveau, code);
+      const pri = de(nf, "prive_sous_contrat", niveau, code);
+      if (!pub && !pri) continue;
+      for (const c of CODES) {
+        const ligne: LigneMoyensTerritoire = {
+          niveau: nf, code: c, public: moyenneDe(pub, c), prive: moyenneDe(pri, c), n: { public: nombreDe(pub, c), prive: nombreDe(pri, c) },
+        };
+        if (niveau !== "france") {
+          ligne.france = { public: moyenneDe(de(nf, "public", "france", "FR"), c), prive: moyenneDe(de(nf, "prive_sous_contrat", "france", "FR"), c) };
+        }
+        lignes.push(ligne);
+      }
+    }
+    return lignes.length ? { rentree, lignes } : null;
+  };
 }

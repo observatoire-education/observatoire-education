@@ -63,3 +63,32 @@ describe("fiche : heures d'enseignement", () => {
     for (const uai of ["0440001A", "0440103C"]) expect(heures(uai)).not.toMatch(/sous-doté|sur-doté|favoris/i);
   });
 });
+
+describe("territoires : heures d'enseignement", () => {
+  test("département 44 : section dans l'onglet Collèges, H/E public des collèges, SEGPA", () => {
+    const d = doc("departement/44");
+    const s = d.querySelector("#o-colleges #heures-colleges");
+    expect(s).not.toBeNull();
+    const t = norm(s!.textContent!.replace(/\s+/g, " "));
+    expect(t).toContain("Heures d'enseignement financées par l'État");
+    expect(t).toContain("1,30");
+    expect(t).toContain("SEGPA");
+    expect(t).toContain("France public");
+  });
+
+  test("département 44 : section dans l'onglet Lycées, une seule fois", () => {
+    const d = doc("departement/44");
+    expect(d.querySelectorAll("#heures-lycees")).toHaveLength(1);
+    expect(d.querySelector("#o-lycees #heures-lycees")!.textContent).toContain("Lycée professionnel");
+  });
+
+  test("France : pas de colonne de référence France", () => {
+    const s = doc("france").querySelector("#heures-colleges");
+    expect(s).not.toBeNull();
+    expect(s!.textContent).not.toContain("France public");
+  });
+
+  test("commune : rien", () => {
+    expect(doc("commune/44109").querySelector("#heures-colleges")).toBeNull();
+  });
+});

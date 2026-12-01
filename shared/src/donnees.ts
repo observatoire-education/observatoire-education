@@ -2,7 +2,7 @@
 import type { IdCollectivite, NiveauBudget } from "./collectivites.ts";
 import type { CodeIndicateur } from "./libelles.ts";
 import type {
-  Comparaison, Correction, EcolesProches, Famille, LienEtab, LigneEcole, PointIps, ResumeResultat, Secteur, SourceId, Statut,
+  CodeMoyens, Comparaison, Correction, EcolesProches, Famille, LienEtab, LigneEcole, NiveauFormation, PointIps, ResumeResultat, Secteur, SourceId, Statut,
 } from "./types.ts";
 
 /** Bâtiment et travaux d'un lycée, résumés pour la liste d'une page région ou département. */
@@ -252,7 +252,21 @@ export interface SyntheseEcolesVille {
   audit: { sites: number; extraits: number; indisponibles: number; parArrondissement: { arrondissement: string; extraits: number; indisponibles: number }[] };
 }
 
+/** Moyenne Σ / Σ d'un indicateur d'encadrement (H/E ou E/S) pour un niveau de formation, par secteur. */
+export interface LigneMoyensTerritoire {
+  niveau: NiveauFormation;
+  code: CodeMoyens;
+  public: number | null;
+  prive: number | null;
+  n: { public: number; prive: number };
+  /** Référence France ; absente sur la page France. */
+  france?: { public: number | null; prive: number | null };
+}
+export interface MoyensTerritoire { rentree: number; lignes: LigneMoyensTerritoire[] }
+
 export interface DonneesTerritoire {
+  /** Départements, académies, régions et France : heures d'enseignement financées (H/E, E/S) ; absent ailleurs. */
+  moyensEnseignement?: MoyensTerritoire;
   /** Page commune de Marseille : écoles de la Ville (données figées) ; absent ailleurs. */
   ecolesVille?: SyntheseEcolesVille;
   /** Pages commune : écoles de la commune ; absent si elle n'a ni n'a eu d'école depuis 2012. */
