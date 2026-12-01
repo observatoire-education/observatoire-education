@@ -27,6 +27,7 @@ import BlocPremierDegre from "./BlocPremierDegre.astro";
 import BlocSegregation from "./BlocSegregation.astro";
 import BlocTransport from "./BlocTransport.astro";
 import BlocTravauxTerritoire from "./BlocTravauxTerritoire.astro";
+import BlocEcolesVilleTerritoire from "./BlocEcolesVilleTerritoire.astro";
 import CaseIps from "./CaseIps.astro";
 import Cellule from "./Cellule.astro";
 import CourbeIpsTerritoire from "./CourbeIpsTerritoire.astro";
@@ -127,6 +128,7 @@ const avecEcoles = avecPremierDegre || !!d.ecoles;
 const transportRegions = niveau === "france" && (france.transportRegions ?? []).length > 0;
 const avecTransport = !!d.transport || transportRegions;
 const avecTravaux = (d.travauxLycees ?? []).length > 0;
+const avecEcolesVille = !!d.ecolesVille;
 // Onglet « Travaux » quand la région publie des travaux, sinon « Bâtiments » (Bretagne)
 const libelleTravaux = (d.travauxLycees ?? []).some((l) => l.operations > 0 || l.ppi > 0) ? LO.travaux : LO.batimentsLycees;
 const codeRegion = niveau === "region" ? d.ref.code : d.parents.find((p) => p.niveau === "region")?.code;
@@ -138,6 +140,7 @@ const barre = onglets([
   avecEcoles && { id: "o-ecoles", libelle: LO.ecoles },
   avecTransport && { id: "o-transport", libelle: LO.transport },
   avecTravaux && { id: "o-travaux", libelle: libelleTravaux },
+  avecEcolesVille && { id: "o-ecoles-ville", libelle: LO.travauxEcoles },
   avecResultats && { id: "o-resultats", libelle: LO.resultats },
   avecTerritoires && { id: "o-territoires", libelle: LO.territoires },
   avecBudgetCommune && { id: "o-moyens-commune", libelle: LO.moyensCommune },
@@ -305,6 +308,12 @@ const badges = [
   {avecTravaux && (
     <Panneau id="o-travaux" libelle={libelleTravaux} actif={premier === "o-travaux"} avecOnglets={avec}>
       <BlocTravauxTerritoire lignes={d.travauxLycees!} surfaces={d.surfacesLycees} region={codeRegion} />
+    </Panneau>
+  )}
+
+  {avecEcolesVille && (
+    <Panneau id="o-ecoles-ville" libelle={LO.travauxEcoles} actif={premier === "o-ecoles-ville"} avecOnglets={avec}>
+      <BlocEcolesVilleTerritoire s={d.ecolesVille!} />
     </Panneau>
   )}
 

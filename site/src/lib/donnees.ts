@@ -1,7 +1,7 @@
 // Lecture des fichiers produits par le pipeline (site/data/, ou OBS_DATA pour les tests).
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import type { DonneesFrance, DonneesSource, DonneesTerritoire, EntreeIndex, RefTerritoire } from "@obs/shared/donnees";
+import type { DonneesFrance, DonneesSource, DonneesSourceFigee, DonneesTerritoire, EntreeIndex, RefTerritoire } from "@obs/shared/donnees";
 import type { Fiche } from "@obs/shared/types";
 
 const DOSSIER = process.env.OBS_DATA ?? resolve(process.cwd(), "data");
@@ -18,6 +18,8 @@ export const lireFiche = (uai: string): Fiche => lire<Fiche>(`fiches/${uai}.json
 export const lireIndex = (): EntreeIndex[] => lire<EntreeIndex[]>("index.json", true);
 export const lireFrance = (): DonneesFrance => lire<DonneesFrance>("france.json", true);
 export const lireSources = (): Record<string, DonneesSource> => lire<Record<string, DonneesSource>>("sources.json", true);
+/** Sources figées ; [] si le fichier manque (données produites avant leur introduction). */
+export const lireSourcesFigees = (): DonneesSourceFigee[] => (existsSync(join(DOSSIER, "sources-figees.json")) ? lire<DonneesSourceFigee[]>("sources-figees.json", true) : []);
 
 const DOSSIERS = { departement: "departements", region: "regions", academie: "academies", commune: "communes" } as const;
 const codes = (dossier: string): string[] =>

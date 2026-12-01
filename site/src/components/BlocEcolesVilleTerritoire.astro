@@ -1,0 +1,64 @@
+---
+// Page commune de Marseille : travaux du quotidien de toutes les écoles de la carte de la Ville, par année et par
+// arrondissement ; Plan Écoles par vague (un projet par groupe scolaire) ; couverture de l'audit de 2019. Pas
+// d'agrégat des notes de l'audit tant que la plupart des documents sont indisponibles.
+import type { SyntheseEcolesVille } from "@obs/shared/donnees";
+import { date, euros } from "@obs/shared/format";
+import { LIBELLES_ECOLE_VILLE as L } from "@obs/shared/libelles";
+
+interface Props { s: SyntheseEcolesVille }
+const { s } = Astro.props;
+const CATEGORIES_MONTREES = 6;
+---
+<section id="ecoles-ville">
+  <h2>{L.titreCommune}</h2>
+  {s.travaux.length > 0 && (
+    <div class="card">
+      <div class="lab"><span>{L.travaux}</span>{s.releveLe && <span class="yr">{L.releve(date(s.releveLe))}</span>}</div>
+      <div class="table-wrap"><table class="mini-t travaux">
+        <tbody>
+          {s.travaux.map((t) => (
+            <tr>
+              <td><b>{t.annee}</b> · {L.ecoles(t.ecoles)}{t.sansMontant > 0 && <small class="mute"> · {L.sansMontant(t.sansMontant)}</small>}
+                <div class="mute" style="font-size:12px">{L.categoriesFrequentes} : {t.categories.slice(0, CATEGORIES_MONTREES).map((c) => `${c.categorie} (${c.ecoles})`).join(" ; ")}</div>
+              </td>
+              <td class="n">{euros(t.montant)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table></div>
+      <details style="margin-top:8px">
+        <summary>{L.parArrondissement}</summary>
+        <div class="table-wrap"><table class="mini-t">
+          <thead><tr><th>Année</th><th>Code postal</th><th class="n">Écoles</th><th class="n">Montant</th></tr></thead>
+          <tbody>
+            {s.travaux.flatMap((t) => t.parArrondissement.map((a) => (
+              <tr><td>{t.annee}</td><td>{a.cp}</td><td class="n">{a.ecoles}</td><td class="n">{euros(a.montant)}</td></tr>
+            )))}
+          </tbody>
+        </table></div>
+      </details>
+      <p class="mute mention-budget">{L.montantsPublies}</p>
+    </div>
+  )}
+  {s.plan.length > 0 && (
+    <div class="card" style="margin-top:12px">
+      <div class="lab"><span>{L.plan}</span></div>
+      <ul style="margin:4px 0;padding-left:18px">
+        {s.plan.map((p) => (
+          <li>Vague {p.vague} : {L.ecoles(p.ecoles)}, {L.projets(p.projets, p.projetsChiffres)}{p.montant > 0 && <> · {L.montantIndique} : <b class="num">{euros(p.montant)}</b></>}</li>
+        ))}
+      </ul>
+      <p class="mute mention-budget">{L.projetUnique}</p>
+      <p class="mute mention-budget">{L.officiels}</p>
+    </div>
+  )}
+  {s.audit.sites > 0 && (
+    <div class="card" style="margin-top:12px">
+      <div class="lab"><span>{L.couverture}</span></div>
+      <ul style="margin:4px 0;padding-left:18px">
+        {s.audit.parArrondissement.map((a) => <li>{a.arrondissement} : {L.couvertureLigne(a.extraits, a.indisponibles)}</li>)}
+      </ul>
+    </div>
+  )}
+</section>

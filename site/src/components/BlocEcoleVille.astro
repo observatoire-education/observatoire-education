@@ -1,0 +1,83 @@
+---
+// École publique de Marseille : Plan Écoles et travaux du quotidien (carte « Votre école » de la Ville, relevée à la
+// main), état constaté par l'audit de 2019, diagnostics amiante. Montants tels que publiés par la Ville.
+import { date, euros, nombre } from "@obs/shared/format";
+import { LIBELLES_ECOLE_VILLE as L } from "@obs/shared/libelles";
+import type { Fiche } from "@obs/shared/types";
+import Absence from "./Absence.astro";
+import LigneSource from "./LigneSource.astro";
+import { source } from "../lib/affichage";
+
+interface Props { f: Fiche }
+const { f } = Astro.props;
+const e = f.ecoleVille!;
+const maitrise = e.plan ? L.maitrise(e.plan.spem) : null;
+---
+<section id="ecole-ville">
+  <h2>{L.titre}</h2>
+  <div class="cols2">
+    {e.plan && (
+      <div class="card wide" style="grid-column:1/-1">
+        <div class="lab"><span>{L.plan}</span></div>
+        <div class="val">{L.vague(e.plan.vague)}</div>
+        <p style="margin:6px 0">
+          {[e.plan.typeGrosTravaux, maitrise, e.plan.livraison !== null ? L.livraison(e.plan.livraison) : null].filter(Boolean).join(" · ")}
+          {e.plan.montant !== null && <> · {L.montantIndique} : <b class="num">{euros(e.plan.montant)}</b></>}
+        </p>
+        {e.lienVille && <p class="mute mention-budget"><a href={e.lienVille}>{L.ficheVille}</a></p>}
+      </div>
+    )}
+    {e.releveLe !== null && (
+      <div class="card wide" style="grid-column:1/-1">
+        <div class="lab"><span>{L.travaux}</span><span class="yr">{L.releve(date(e.releveLe))}</span></div>
+        {e.travaux.length === 0 ? <Absence texte={L.aucunTravaux} /> : (
+          <div class="table-wrap"><table class="mini-t travaux">
+            <tbody>
+              {e.travaux.map((t) => (
+                <tr>
+                  <td><b>{L.travauxAnnee(t.annee)}</b><ul style="margin:4px 0 0;padding-left:18px">{t.categories.map((c) => <li>{c}</li>)}</ul></td>
+                  <td class="n">{t.montant === null ? L.nonCommunique : euros(t.montant)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table></div>
+        )}
+        <p class="mute mention-budget">{L.montantsPublies}</p>
+        <LigneSource s={source(f, "figee_marseille_carte_ecoles")} />
+      </div>
+    )}
+    {e.audit && (
+      <div class="card wide" style="grid-column:1/-1">
+        <div class="lab"><span>{L.audit}</span></div>
+        <p style="margin:6px 0">{L.auditDate(e.audit.dateVisite ? date(e.audit.dateVisite) : null)}</p>
+        {e.audit.indisponible ? <Absence texte={L.indisponible} /> : e.audit.familles.length === 0 ? <p class="mute">{L.notesNonLisibles}</p> : (
+          <>
+            <p class="mute mention-budget">{L.echelle}</p>
+            <ul style="margin:4px 0;padding-left:18px">
+              {e.audit.familles.map((x) => <li>{L.familles[x.famille]} : <b class="num">{x.moyenne === null ? "—" : nombre(x.moyenne, 1)}</b></li>)}
+            </ul>
+            <div class="lab" style="margin-top:8px"><span>{L.critiques}</span></div>
+            {e.audit.critiques.length === 0 ? <p class="mute">{L.aucunCritique}</p> : (
+              <ul style="margin:4px 0;padding-left:18px">
+                {e.audit.critiques.map((c) => <li>{c.libelle} : <b class="num">{nombre(c.note, Number.isInteger(c.note) ? 0 : 1)}</b></li>)}
+              </ul>
+            )}
+          </>
+        )}
+        <p class="mute mention-budget">
+          {e.audit.archive && <><a href={e.audit.archive}>{L.synthese}</a> · </>}<a href={e.audit.origine}>{L.origine}</a>
+        </p>
+        <LigneSource s={source(f, "figee_marseille_audit_2019")} />
+      </div>
+    )}
+    {e.amiante.length > 0 && (
+      <div class="card wide" style="grid-column:1/-1">
+        <div class="lab"><span>{L.amiante}</span></div>
+        <ul style="margin:4px 0;padding-left:18px">
+          {e.amiante.map((a) => <li>{L.amianteAnnee(a.annee, a.batiment)} · <a href={a.ficheUrl}>{L.ficheAmiante}</a></li>)}
+        </ul>
+        <LigneSource s={source(f, "marseille_dta")} />
+      </div>
+    )}
+  </div>
+</section>

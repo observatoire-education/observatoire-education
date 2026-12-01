@@ -1,7 +1,7 @@
 // Voisinage, assemblage des fiches et export des fichiers de données du site (site/data/).
 import { mkdir, rm } from "node:fs/promises";
 import { join } from "node:path";
-import type { DonneesSource, EntreeIndex } from "@obs/shared/donnees";
+import type { DonneesSource, DonneesSourceFigee, EntreeIndex } from "@obs/shared/donnees";
 import type {
   Batiment, Classes, CodeIndicateur, EcoleVille, Famille, FamilleEcole, FamilleSecondDegre, Fiche, Identite, Indicateur, LigneEcole, Mesure, Rattachements,
   Repartition, ResultatsVoie, Rpi, Secteur, Site, SourceFigee, SourceId, SourceRef, Voisin,
@@ -577,4 +577,11 @@ export async function exporter(
     }]),
   );
   await ecrireJson(join(sortie, "sources.json"), sources);
+  // Sources figées (donnees-figees/) : citées d'après leur provenance, listées à part sur la page Sources.
+  const refs = await refsFigees(db);
+  const licences = new Map((await db.sql<{ id: string; licence: string | null }>("select id, licence from fg_provenance")).map((l) => [l.id, l.licence]));
+  const figees: DonneesSourceFigee[] = Object.values(refs).map((r) => ({
+    id: r.id, titre: r.titre, producteur: r.producteur, licence: licences.get(r.id) ?? null, pageUrl: r.pageUrl, releve: r.collecteLe, brutUrl: r.brutUrl,
+  }));
+  await ecrireJson(join(sortie, "sources-figees.json"), figees);
 }

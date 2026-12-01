@@ -368,6 +368,48 @@ export const LIBELLES_POSTES_AUDIT: Record<string, string> = {
   "13B": "Courants faibles", "14A": "Accessibilité", "14B": "Circulations verticales",
 };
 
+/** Écoles de Marseille : données de la Ville (carte « Votre école », audit 2019, amiante). */
+export const LIBELLES_ECOLE_VILLE = {
+  titre: "Bâtiment et travaux (Ville de Marseille)",
+  titreCommune: "Travaux des écoles (Ville de Marseille)",
+  plan: "Plan Écoles",
+  vague: (v: number) => `Vague ${v} du Plan Écoles`,
+  maitrise: (spem: boolean | null) => (spem === true ? "maîtrise d'ouvrage : SPEM (société publique des écoles marseillaises)" : spem === false ? "maîtrise d'ouvrage : Ville de Marseille" : null),
+  livraison: (a: number) => `livraison ${a}`,
+  montantIndique: "montant indiqué par la Ville",
+  travaux: "Travaux du quotidien",
+  travauxAnnee: (a: number) => `Travaux réalisés en ${a}`,
+  nonCommunique: "Non communiqué",
+  aucunTravaux: "Aucuns travaux du quotidien publiés pour cette école de 2023 à 2026.",
+  releve: (d: string) => `relevé le ${d} sur marseille.fr`,
+  montantsPublies: "Montants tels que publiés par la Ville, sans précision hors taxes ou toutes taxes comprises.",
+  ficheVille: "fiche de l'école sur marseille.fr",
+  audit: "État constaté en 2019",
+  auditDate: (d: string | null) => (d ? `État constaté lors de l'audit de la Ville, visite du ${d} ; des travaux ont pu être faits depuis.` : "État constaté lors de l'audit de la Ville en 2019 ; des travaux ont pu être faits depuis."),
+  echelle: "Notes de 1 à 5 : 1 = dégradation critique, 5 = parfait.",
+  familles: { upep: "Structure et clos-couvert", locaux: "Locaux", equipement: "Équipements" } as Record<string, string>,
+  critiques: "Postes notés 1 ou 2",
+  aucunCritique: "Aucun poste noté 1 ou 2.",
+  notesNonLisibles: "La synthèse de ce prestataire ne donne ses notes qu'en graphiques : elles ne sont pas reprises.",
+  indisponible: "rapport indisponible sur le serveur de la Ville (voir la page Méthode)",
+  synthese: "synthèse archivée",
+  origine: "document d'origine",
+  amiante: "Diagnostic amiante",
+  amianteAnnee: (a: number | null, batiment: string | null) => `${a ?? "année non publiée"}${batiment ? ` (${batiment})` : ""}`,
+  ficheAmiante: "fiche récapitulative",
+  // Page commune
+  ecoles: (n: number) => `${n} école${n > 1 ? "s" : ""}`,
+  sansMontant: (n: number) => `${n} école${n > 1 ? "s" : ""} sans montant publié`,
+  categoriesFrequentes: "Travaux les plus fréquents",
+  parArrondissement: "Par arrondissement",
+  projets: (p: number, chiffres: number) => `${p} projet${p > 1 ? "s" : ""} (projets chiffrés : ${chiffres})`,
+  projetUnique: "Une école élémentaire et une maternelle du même groupe scolaire comptent pour un projet.",
+  couverture: "Audit de 2019 : documents accessibles",
+  couvertureLigne: (extraits: number, indisponibles: number) => `${extraits} extrait${extraits > 1 ? "s" : ""}, ${indisponibles} indisponible${indisponibles > 1 ? "s" : ""}`,
+  officiels: "Chiffres annoncés par la Ville : plus de 1,5 Md€ pour le Plan Écoles, 188 écoles neuves ou entièrement rénovées par la SPEM (site de la Ville, consulté le 01/12/2026). Audit de 2019 : 843 signalements de criticité 1, dont 67 % traités au 16/02/2021 (description du jeu de données de la Ville).",
+  licenceCarte: "Carte « Votre école » de marseille.fr : aucune licence affichée par la Ville ; données reprises comme informations publiques, avec leur source et la date du relevé.",
+};
+
 /** Bâtiment et travaux des lycées (jeux de la Région Île-de-France). */
 export const LIBELLES_BATIMENT = {
   titre: "Bâtiment et travaux",
@@ -580,6 +622,7 @@ export const LIBELLES_ONGLETS = {
   transport: "Transport",
   batiment: "Bâtiment et travaux",
   travaux: "Travaux des lycées",
+  travauxEcoles: "Travaux des écoles",
   batimentsLycees: "Bâtiments des lycées",
   territoires: "Territoires",
   sources: "Sources",

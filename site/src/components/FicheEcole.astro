@@ -8,6 +8,7 @@ import { type CodeIndicateur, LIBELLES, LIBELLES_BUDGET, LIBELLES_ECOLES as LE, 
 import type { Fiche, Niveau, Secteur, SourceId } from "@obs/shared/types";
 import Absence from "./Absence.astro";
 import BlocBudget from "./BlocBudget.astro";
+import BlocEcoleVille from "./BlocEcoleVille.astro";
 import BlocEcolesProches from "./BlocEcolesProches.astro";
 import BlocRattachements from "./BlocRattachements.astro";
 import Cellule from "./Cellule.astro";
@@ -76,6 +77,7 @@ const barre = onglets([
   { id: "o-social", libelle: LO.social },
   { id: "o-enseignants", libelle: LO.enseignants },
   ...(f.budget.ecoles !== undefined ? [{ id: "o-moyens", libelle: LO.moyensCommune }] : []),
+  ...(f.ecoleVille ? [{ id: "o-batiment", libelle: LO.batiment }] : []),
   ...(alentours ? [{ id: "o-alentours", libelle: LO.alentours }] : []),
   { id: "o-sources", libelle: LO.sources },
 ]);
@@ -206,6 +208,8 @@ const avec = plusieursOnglets(barre);
     </section>
 </Panneau>
 )}
+
+{f.ecoleVille && <Panneau id="o-batiment" libelle={LO.batiment} avecOnglets={avec}><BlocEcoleVille f={f} /></Panneau>}
 
 {alentours && (
 <Panneau id="o-alentours" libelle={LO.alentours} avecOnglets={avec}>

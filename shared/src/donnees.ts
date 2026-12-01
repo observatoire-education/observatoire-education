@@ -320,6 +320,19 @@ export interface VersionSource {
   requete?: string;
 }
 
+/** Source figée (donnees-figees/) : extraite une fois ou relevée à la main, sans collecte nocturne. */
+export interface DonneesSourceFigee {
+  id: SourceId;
+  titre: string;
+  producteur: string;
+  licence: string | null;
+  pageUrl: string;
+  /** Date (AAAA-MM-JJ) du dernier relevé ou de l'extraction. */
+  releve: string;
+  /** Page de la release qui archive les fichiers d'origine (ou page du jeu). */
+  brutUrl: string;
+}
+
 export interface DonneesSource {
   id: SourceId;
   titre: string;

@@ -7,12 +7,13 @@ import BandeauFabrique from "../components/BandeauFabrique.astro";
 import FicheVitrine from "../components/FicheVitrine.astro";
 import Base from "../layouts/Base.astro";
 import { CONFIG } from "../lib/config";
-import { lireFrance, lireSources } from "../lib/donnees";
+import { lireFrance, lireSources, lireSourcesFigees } from "../lib/donnees";
 import { compterFabrique } from "../lib/fabrique";
 import { executionsRecentes } from "../lib/journal";
 import { chargerVitrine } from "../lib/vitrine";
 
 const sources = Object.values(lireSources());
+const figees = lireSourcesFigees();
 const executions = executionsRecentes();
 const france = lireFrance();
 const sansCarte = france.departementsSansCarte ?? [];
@@ -52,6 +53,16 @@ const ACTIONS: Record<string, string> = { inchange: "inchangé", telecharge: "no
           </tbody>
         </table></div></div>
       )}
+    </section>
+  ))}
+  {figees.map((s) => (
+    <section id={s.id}>
+      <h2>{s.titre}</h2>
+      <p style="margin:0 0 10px;font-size:14px">{s.producteur} · <a href={s.pageUrl}>page d'origine sur {new URL(s.pageUrl).hostname}</a></p>
+      <p class="mute" style="margin:0 0 10px;font-size:13px">
+        Donnée figée : {s.id === "figee_marseille_carte_ecoles" ? "relevé à la main sur le site de la Ville (son serveur refuse les collectes automatiques)" : "documents extraits une fois"}, dernier relevé le {date(s.releve)}.
+        {" "}Licence : {s.licence ?? "aucune licence affichée par le producteur"}. <a href={s.brutUrl}>Fichiers d'origine archivés</a> · <a href="/methode/#marseille">méthode</a>.
+      </p>
     </section>
   ))}
   <section id="absences">
