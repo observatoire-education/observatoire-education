@@ -1,0 +1,485 @@
+id_ville,type,nom,cp,lat,lon,vague,spem,type_gros_travaux,livraison,montant_spem,lien_ville
+ELEM_ABBE_DE_LEPEE,elementaire,ABBÉ DE L'ÉPÉE,13005,43.297207,5.399342,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_abbe_de_l%27epee
+ELEM_ABEILLE_NOUVELLE,elementaire,BAYA,13001,43.301933,5.385161,2,false,Construction neuve,,,https://www.marseille.fr/ecoles/ecole?elementaire_baya
+ELEM_ACCATES_LA_VALENTINE,elementaire,ACCATES LA VALENTINE,13011,43.302914,5.49283,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_accates_la_valentine
+ELEM_AHMED_LITIM,elementaire,AHMED LITIM,13003,43.307175,5.3853,3,true,Construction neuve,,,https://www.marseille.fr/ecoles/ecole?elementaire_ahmed_litim
+ELEM_AIR_BEL,elementaire,AIR BEL,13011,43.29083,5.42944,2,true,Rénovation / extension,,11000000,https://www.marseille.fr/ecoles/ecole?elementaire_air_bel
+ELEM_ALBERT_CHABANON,elementaire,ALBERT CHABANON,13006,43.29063,5.382776,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_albert_chabanon
+ELEM_ALLEE_DES_PINS_LE_CABOT,elementaire,ALLÉE DES PINS LE CABOT,13009,43.253277,5.4154377,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_allee_des_pins_le_cabot
+ELEM_ANDRE_ALLAR,elementaire,ANDRÉ ALLAR,13015,43.32435492300762,5.363913449292194,,false,Construction neuve,,,https://www.marseille.fr/ecoles/ecole?elementaire_andre_allar
+ELEM_ANTOINE_DE_RUFFI,elementaire,ANTOINE DE RUFFI,13002,43.315987,5.369204,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_antoine_de_ruffi
+ELEM_ARENC_BACHAS_EXTERIEUR,elementaire,ARENC BACHAS EXTÉRIEUR,13015,43.320377,5.370532,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_arenc_bachas_exterieur
+ELEM_AYGALADES_OASIS,elementaire,AYGALADES-OASIS,13015,43.3545,5.368613,1,true,Rénovation / extension,2024,16000000,https://www.marseille.fr/ecoles/ecole?elementaire_aygalades-oasis
+ELEM_BARASSE,elementaire,LA BARASSE,13011,43.28367,5.4820023,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_la_barasse
+ELEM_BASTIDES,elementaire,BASTIDES,13015,43.375736,5.3564053,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_bastides
+ELEM_BATARELLE,elementaire,LA BATARELLE,13014,43.35664,5.410268,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_la_batarelle
+ELEM_BAUME,elementaire,LA BAUME,13009,43.234413,5.410759,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_LA%20BAUME
+ELEM_BEAUMONT_BOMBARDIERE,elementaire,BEAUMONT BOMBARDIÈRE,13012,43.318447,5.4382825,,false,,,,https://www.marseille.fr/ecoles/ecole?ELEMENTAIRE_BEAUMONT_BOMBARDIERE
+ELEM_BERNARD_CADENAT,elementaire,BERNARD CADENAT,13003,43.31205,5.388238,3,true,Rénovation / extension,,,https://www.marseille.fr/ecoles/ecole?elementaire_bernard_cadenat
+ELEM_BLANCARDE,elementaire,OLYMPE DE GOUGES,13012,43.30121,5.4112754,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_olympe_de_gouges
+ELEM_BOIS_LEMAITRE,elementaire,BOIS LEMAÎTRE,13012,43.321514,5.433867,,false,,,,https://www.marseille.fr/ecoles/ecole?ELEMENTAIRE_BOIS_LEMAITRE
+ELEM_BOIS_LUZY,elementaire,BOIS LUZY,13012,43.3127,5.4262805,,false,,,,https://www.marseille.fr/ecoles/ecole?ELEMENTAIRE_BOIS_LUZY
+ELEM_BOISSON,elementaire,BOISSON,13004,43.29821,5.4040866,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_boisson
+ELEM_BOMPARD,elementaire,BOMPARD,13007,43.279663,5.360789,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_bompard
+ELEM_BONNEVEINE_1,elementaire,BONNEVEINE 1,13008,43.251587,5.381163,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_bonneveine_1
+ELEM_BONNEVEINE_2,elementaire,BONNEVEINE 2,13008,43.25119,5.3810277,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_bonneveine_2
+ELEM_BONNEVEINE_ZENATTI,elementaire,BONNEVEINE ZENATTI,13008,43.246418,5.390829,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_bonneveine_zenatti
+ELEM_BORELS,elementaire,LES BORELS,13015,43.362965,5.366763,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_les_borels
+ELEM_BOTINELLY,elementaire,BOTINELLY,13004,43.301678,5.404785,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_botinelly
+ELEM_BOUGE,elementaire,BOUGE,13013,43.32638,5.4123125,1,false,Rénovation / extension,2025,12000000,https://www.marseille.fr/ecoles/ecole?elementaire_bouge
+ELEM_BRETEUIL,elementaire,BRETEUIL,13006,43.2873,5.377298,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_breteuil
+ELEM_BRICARDE,elementaire,BRICARDE,13015,43.370255,5.3476014,3,false,Rénovation,,,https://www.marseille.fr/ecoles/ecole?elementaire_bricarde
+ELEM_BUSSERADE_MASSENA,elementaire,BUSSERADE MASSENA,13003,43.30865,5.3835692,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_busserade_massena
+ELEM_BUSSERINE,elementaire,LA BUSSERINE,13014,43.331398,5.39499,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_la_busserine
+ELEM_CABOT,elementaire,CABOT,13009,43.25789,5.4189944,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_cabot
+ELEM_CABUCELLE,elementaire,LA CABUCELLE,13015,43.335186,5.3601627,3,true,Rénovation / extension,,8800000,https://www.marseille.fr/ecoles/ecole?elementaire_la_cabucelle
+ELEM_CAILLOLS,elementaire,CAILLOLS,13012,43.300552,5.4477005,,false,,,,https://www.marseille.fr/ecoles/ecole?ELEMENTAIRE_CAILLOLS
+ELEM_CALADE,elementaire,CALADE,13015,43.338726,5.354277,3,true,Rénovation / extension,,8200000,https://www.marseille.fr/ecoles/ecole?elementaire_calade
+ELEM_CALANQUE_DE_SORMIOU,elementaire,CALANQUES DE SORMIOU,13009,43.229755,5.4018993,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_canlanques_de_sormiou
+ELEM_CAMOINS,elementaire,LES CAMOINS,13011,43.30095,5.511921,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_les_camoins
+ELEM_CANDOLLE,elementaire,CANDOLLE,13007,43.28786,5.365846,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_candolle
+ELEM_CANET_AMBROSINI,elementaire,CANET AMBROSINI,13014,43.329967,5.3755064,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_canet_ambrosini
+ELEM_CANET_BARBES,elementaire,CANET-BARBÈS,13014,43.32426,5.374375,3,true,Construction neuve,,,https://www.marseille.fr/ecoles/ecole?elementaire_canet-barbes
+ELEM_CANET_JEAN_JAURES,elementaire,CANET JEAN-JAURÈS,13014,43.3318,5.3812866,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_canet_jean-jaures
+ELEM_CANET_LAROUSSE,elementaire,CANET-LAROUSSE,13014,43.32935,5.381005,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_canet-larousse
+ELEM_CAPELETTE_CAP_EST,elementaire,CAPELETTE CAP EST,13010,43.28171,5.3978233,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_capelette_cap_est
+ELEM_CAPELETTE_CURTEL,elementaire,MÉLINÉE ET MISSAK MANOUCHIAN,13010,43.279980246888115,5.4043332781683935,1,false,Construction neuve,,,https://www.marseille.fr/ecoles/ecole?elementaire_M%C3%89LIN%C3%89E_ET_MISSAK_MANOUCHIAN
+ELEM_CAPELETTE_LAUGIER,elementaire,CAPELETTE LAUGIER,13010,43.281902,5.4068046,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_capelette_laugier
+ELEM_CAPELETTE_MIREILLE_LAUZE,elementaire,CAPELETTE MIREILLE LAUZE,13010,43.28369,5.412064,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_capelette_mireille_lauze
+ELEM_CASTELLAS_LES_LIONS,elementaire,CASTELLAS LES LIONS,13015,43.34983,5.376832,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_castellas_les_lions
+ELEM_CHANTEPERDRIX,elementaire,CHANTEPERDRIX,13010,43.27578,5.4312706,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_chanteperdrix
+ELEM_CHANTERELLE,elementaire,CHANTERELLE,13001,43.30366489393824,5.389831478948936,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_chanterelle
+ELEM_CHARTREUX,elementaire,CHARTREUX,13004,43.30723,5.399295,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_chartreux
+ELEM_CHARTREUX_EUGENE_CAS_1,elementaire,CHARTREUX EUGÈNE CAS 1,13004,43.31213229736887,5.401007633235054,3,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_chartreux_eugene_cas_1
+ELEM_CHARTREUX_EUGENE_CAS_2,elementaire,CHARTREUX EUGÈNE CAS 2,13004,43.312023,5.400608,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_CHARTREUX%20EUG%C3%88NE%20CAS%202
+ELEM_CHATEAU_GOMBERT,elementaire,CHÂTEAU GOMBERT,13013,43.35029,5.4379897,2,true,,,11000000,https://www.marseille.fr/ecoles/ecole?ELEMENTAIRE_CHATEAU_GOMBERT
+ELEM_CHATEAU_GOMBERT_ATHENA,elementaire,CHÂTEAU GOMBERT ATHÉNA,13013,43.33766,5.444857,,false,,,,https://www.marseille.fr/ecoles/ecole?ELEMENTAIRE_CHATEAU_GOMBERT_ATHENA
+ELEM_CHATEAU_SAINT_CYR,elementaire,CHÂTEAU SAINT CYR,13010,43.281616,5.440896,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_chateau_saint_cyr
+ELEM_CHATEAU_SEC,elementaire,CHÂTEAU SEC,13009,43.25447,5.4085793,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_chateau_sec
+ELEM_CHATEAUBRIAND,elementaire,CHATEAUBRIAND,13007,43.286026,5.35889,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_chateaubriand
+ELEM_CHAVE,elementaire,CHAVE,13005,43.29625,5.3983626,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_chave
+ELEM_CHEVALIER_PAUL,elementaire,CHEVALIER PAUL,13002,43.30928,5.369711,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_chevalier_paul
+ELEM_CITE_AZOULAY,elementaire,CITÉ AZOULAY,13008,43.268314,5.3923373,3,true,Rénovation / extension,,,https://www.marseille.fr/ecoles/ecole?elementaire_cite_azoulay
+ELEM_CITE_MICHELIS_I_OU_II,elementaire,CITÉ MICHELIS I,13011,43.284336,5.44839,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_cite_michelis_i
+ELEM_CITE_MICHELIS_II_OU_I,elementaire,CITÉ MICHELIS II,13011,43.284256,5.4489117,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_cite_michelis_ii
+ELEM_CITE_SCOLAIRE_INTERNATIONALE,elementaire,CITÉ SCOLAIRE INTERNATIONALE JACQUES CHIRAC,13002,43.31563722713875,5.367499209445968,1,true,Construction neuve,,,https://www.marseille.fr/ecoles/ecole?elementaire_CIT%C3%89_SCOLAIRE_INTERNATIONALE_JACQUES_CHIRAC
+ELEM_CLAIR_SOLEIL,elementaire,CLAIR SOLEIL,13014,43.32391,5.384888,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_clair_soleil
+ELEM_COIN_JOLI,elementaire,COIN JOLI,13009,43.26493,5.4030433,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_coin_joli
+ELEM_CONVALESCENTS_KORSEC,elementaire,CONVALESCENTS,13001,43.300304,5.3795056,2,true,Rénovation,,3200000,https://www.marseille.fr/ecoles/ecole?elementaire_convalescents
+ELEM_CORDERIE,elementaire,CORDERIE,13007,43.290062,5.369121,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_corderie
+ELEM_COURS_JULIEN,elementaire,COURS JULIEN,13006,43.293182,5.3828073,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_cours_julien
+ELEM_CROIX_ROUGE_CAMPAGNE,elementaire,CROIX ROUGE CAMPAGNE,13013,43.33181,5.4562893,,false,,,,https://www.marseille.fr/ecoles/ecole?ELEMENTAIRE_CROIX_ROUGE_CAMPAGNE
+ELEM_CROIX_ROUGE_VILLAGE,elementaire,CROIX ROUGE VILLAGE,13013,43.33372,5.454856,,false,,,,https://www.marseille.fr/ecoles/ecole?ELEMENTAIRE_CROIX_ROUGE_VILLAGE
+ELEM_DAHDAH,elementaire,DAHDAH,13004,43.310802,5.3945885,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_dahdah
+ELEM_EDOUARD_VAILLANT,elementaire,ÉDOUARD VAILLANT,13003,43.316376,5.377875,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_edouard_vaillant
+ELEM_EMILE_VAYSSIERE_1,elementaire,ÉMILE VAYSSIÈRE 1,13014,43.334896,5.397549,1,true,Rénovation / extension,2025,16700000,https://www.marseille.fr/ecoles/ecole?elementaire_emile_vayssiere_1
+ELEM_EMILE_VAYSSIERE_2,elementaire,ÉMILE VAYSSIÈRE 2,13014,43.335644,5.397523,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_emile_vayssiere_2
+ELEM_EOURES,elementaire,ÉOURES,13011,43.300327,5.5196786,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_eoures
+ELEM_ESTAQUE_GARE,elementaire,ESTAQUE GARE,13016,43.36081,5.3204794,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_estaque_gare
+ELEM_ESTAQUE_PLAGE,elementaire,ESTAQUE PLAGE,13016,43.361973,5.3146634,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_estaque_plage
+ELEM_ETIENNE_MILAN,elementaire,ÉTIENNE MILAN,13008,43.264744,5.3865585,3,true,Rénovation / extension,,,https://www.marseille.fr/ecoles/ecole?elementaire_etienne_milan
+ELEM_EYDOUX,elementaire,EYDOUX,13006,43.290424,5.38708,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_eydoux
+ELEM_FABRIQUES,elementaire,LES FABRIQUES,13015,43.32497179528206,5.366202900609297,1,true,Construction neuve,,,https://www.marseille.fr/ecoles/ecole?elementaire_LES%20FABRIQUES
+ELEM_FELIX_PYAT,elementaire,FÉLIX PYAT,13003,43.315132,5.3753543,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_felix_pyat
+ELEM_FEUILLERAIE,elementaire,LA FEUILLERAIE,13004,43.307434,5.408306,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_la_feuilleraie
+ELEM_FLOTTE,elementaire,FLOTTE,13008,43.275276,5.3804736,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_FLOTTE
+ELEM_FONT_VERT,elementaire,FONT VERT,13014,43.32828,5.390289,2,true,Rénovation,,7000000,https://www.marseille.fr/ecoles/ecole?elementaire_font_vert
+ELEM_FOURRAGERE,elementaire,LA FOURRAGÈRE,13012,43.300545,5.4280143,,false,,,,https://www.marseille.fr/ecoles/ecole?ELEMENTAIRE_LA_FOURRAGERE
+ELEM_FRAISSINET,elementaire,FRAISSINET,13005,43.292336,5.3988414,,true,,,,https://www.marseille.fr/ecoles/ecole?elementaire_fraissinet
+ELEM_FRANCOIS_MOISSON,elementaire,FRANÇOIS MOISSON,13002,43.301018,5.369016,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_francois_moisson
+ELEM_FRANKLIN_ROOSEVELT,elementaire,FRANKLIN ROOSEVELT,13005,43.298454,5.3893156,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_franklin_roosevelt
+ELEM_FRIEDLAND,elementaire,FRIEDLAND,13006,43.286476,5.388714,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_friedland
+ELEM_GRANADOS_ROY_DESPAGNE,elementaire,GRANADOS ROY D'ESPAGNE,13009,43.237083,5.39196,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_granados_roy_d%27espagne
+ELEM_GRAND_SAINT_GINIEZ,elementaire,GRAND SAINT-GINIEZ,13008,43.26391,5.393617,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_grand_saint-giniez
+ELEM_GRANDE_BASTIDE_CAZAULX,elementaire,GRANDE BASTIDE CAZAULX,13012,43.298088,5.442149,,false,,,,https://www.marseille.fr/ecoles/ecole?ELEMENTAIRE_GRANDE_BASTIDE_CAZAULX
+ELEM_GROGNARDE,elementaire,LA GROGNARDE,13011,43.29325,5.436244,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_la_grognarde
+ELEM_GROTTE_ROLLAND,elementaire,GROTTE ROLLAND,13008,43.2351,5.36603,,true,,,,https://www.marseille.fr/ecoles/ecole?elementaire_grotte_rolland
+ELEM_GUADELOUPE,elementaire,GUADELOUPE,13006,43.28205,5.374455,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_guadeloupe
+ELEM_HOZIER,elementaire,HOZIER,13002,43.3045,5.370246,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_hozier
+ELEM_JEAN_FIOLLE,elementaire,JEAN FIOLLE,13006,43.283638,5.3802204,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_jean_fiolle
+ELEM_JEAN_MERMOZ,elementaire,JEAN MERMOZ,13008,43.272343,5.386611,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_jean_mermoz
+ELEM_JOLI_MANON,elementaire,JOLIE MANON,13003,43.31231024420403,5.380365308657782,1,true,Construction neuve,2025,13600000,https://www.marseille.fr/ecoles/ecole?elementaire_jolie_manon
+ELEM_KLEBER,elementaire,KLÉBER,13003,43.30762,5.380115164761593,,true,,,,https://www.marseille.fr/ecoles/ecole?elementaire_kleber
+ELEM_LA_SOUDE,elementaire,LA SOUDE,13009,43.244995,5.4002285,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_la_soude
+ELEM_LAPIN_BLANC,elementaire,LAPIN BLANC,13008,43.245903,5.386741,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_lapin_blanc
+ELEM_LAPIN_BLANC_DES_NEIGES,elementaire,LAPIN BLANC DES NEIGES,13008,43.24823,5.3818946,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_lapin_blanc_des_neiges
+ELEM_LES_ACCOULES,elementaire,LES ACCOULES,13002,43.297554,5.3669505,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_les_accoules
+ELEM_LEVERRIER,elementaire,LEVERRIER,13004,43.3064,5.3935513,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_leverrier
+ELEM_LODI,elementaire,LODI,13006,43.286983,5.389908,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_lodi
+ELEM_LOUBIERE,elementaire,LOUBIÈRE,13005,43.289814,5.391548,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_loubiere
+ELEM_MADRAGUE_MONTREDON,elementaire,MADRAGUE MONTREDON,13008,43.231983,5.361473,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_madrague_montredon
+ELEM_MADRAGUE_VILLE,elementaire,MADRAGUE VILLE,13002,43.326977,5.3601327,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_madrague_ville
+ELEM_MAJOR,elementaire,MAJOR,13002,43.300785,5.366403,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_major
+ELEM_MALPASSE,elementaire,MALPASSÉ,13013,43.32076,5.415023,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_malpasse
+ELEM_MALPASSE_LES_LAURIERS,elementaire,MALPASSÉ LES LAURIERS,13013,43.32715,5.4131813,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_malpasse_les_oliviers
+ELEM_MALPASSE_LES_OLIVIERS,elementaire,MALPASSÉ LES OLIVIERS,13013,43.3288,5.40632,1,true,Rénovation / extension,,19300000,https://www.marseille.fr/ecoles/ecole?elementaire_malpasse_les_oliviers
+ELEM_MARCEAU,elementaire,SIMONE DE BEAUVOIR,13003,43.30910933859712,5.38492260127179,1,true,Construction neuve,2024,15000000,https://www.marseille.fr/ecoles/ecole?elementaire_SIMONE%20DE%20BEAUVOIR
+ELEM_MARIUS_THOMAS,elementaire,MARIUS THOMAS,13007,43.28489,5.3616686,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_marius_thomas
+ELEM_MARTEGAUX,elementaire,LES MARTEGAUX,13013,43.32613,5.440885,,false,,,,https://www.marseille.fr/ecoles/ecole?ELEMENTAIRE_LES_MARTEGAUX
+ELEM_MAURELETTE,elementaire,MAURELETTE,13015,43.344933,5.375883,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_maurelette
+ELEM_MAURELLE_BOMBARDIERE,elementaire,MAURELLE BOMBARDIÈRE,13012,43.318626,5.4389434,,false,,,,https://www.marseille.fr/ecoles/ecole?ELEMENTAIRE_MAURELLE_BOMBARDIERE
+ELEM_MAURICE_KORSEC,elementaire,MAURICE KORSEC,13001,43.300766,5.3796062,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_maurice_korsec
+ELEM_MAZARGUES,elementaire,MAZARGUES,13009,43.24933,5.4014177,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_mazargues
+ELEM_MAZARGUES_BEAUCHENE,elementaire,MAZARGUES BEAUCHÊNE,13009,43.250168,5.405393,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_mazargues_beauchene
+ELEM_MAZARGUES_VACCARO,elementaire,MAZARGUES VACCARO,13009,43.241917,5.4102945,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_mazargues_vaccaro
+ELEM_MENPENTI,elementaire,MENPENTI,13010,43.28407,5.396402,3,true,Rénovation,,7700000,https://www.marseille.fr/ecoles/ecole?melementaire_menpenti
+ELEM_MERLAN,elementaire,MERLAN,13014,43.33852,5.4083095,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_merlan
+ELEM_MERLAN_CERISAIE,elementaire,MERLAN CERISAIE,13014,43.339798,5.405461,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_merlan_cerisaie
+ELEM_MICHELET_FOCH,elementaire,MICHELET FOCH,13004,43.301041142454515,5.399236501585854,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_michelet_foch
+ELEM_MILLIERE,elementaire,LA MILLIÈRE,13011,43.281685,5.50087,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_la_milliere
+ELEM_MONTOLIVET,elementaire,MONTOLIVET,13012,43.317406,5.427762,,false,,,,https://www.marseille.fr/ecoles/ecole?ELEMENTAIRE_MONTOLIVET
+ELEM_N.D_LIMITE_JEAN_PERRIN,elementaire,N.D LIMITE JEAN PERRIN,13015,43.384182,5.36175,2,true,Démolition / Reconstruction,,13200000,https://www.marseille.fr/ecoles/ecole?elementaire_N.D_LIMITE_JEAN_PERRIN
+ELEM_N.D_LIMITE_LES_FABRETTES,elementaire,N.D LIMITE LES FABRETTES,13015,43.382977,5.3590407,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_N.D_LIMITE_les_fabrettes
+ELEM_NATIONAL,elementaire,NATIONAL,13003,43.3087,5.3801675,2,true,Construction neuve,,10500000,https://www.marseille.fr/ecoles/ecole?elementaire_national
+ELEM_NEREIDES,elementaire,LES NÉRÉIDES,13011,43.284298,5.460845,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_les_nereides
+ELEM_ODDO,elementaire,ODDO,13015,43.328514,5.3618417,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_oddo
+ELEM_OLIVES,elementaire,LES OLIVES,13013,43.322376,5.457785,3,true,Démolition / Reconstruction,,13500000,https://www.marseille.fr/ecoles/ecole?ELEMENTAIRE_LES_OLIVES
+ELEM_OLIVIER_GILLIBERT,elementaire,OLIVIER GILLIBERT,13005,43.294346,5.3933325,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_olivier_gillibert
+ELEM_PAIX,elementaire,PAIX,13006,43.291054,5.373067,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_paix
+ELEM_PARADE,elementaire,PARADE,13013,43.35732,5.439526,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_parade
+ELEM_PARC_BELLEVUE,elementaire,PARC BELLEVUE,13003,43.317623,5.3735223,2,true,Rénovation / extension,,7000000,https://www.marseille.fr/ecoles/ecole?elementaire_parc_bellevue
+ELEM_PARC_BERGER,elementaire,PARC BERGER,13009,43.26034663710225,5.422937349655477,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_parc_berger
+ELEM_PARC_DROMEL,elementaire,PARC DROMEL,13009,43.27066,5.4059625,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_parc_dromel
+ELEM_PARC_KALLISTE~elementaire~13015~PARC KALLISTE,elementaire,PARC KALLISTÉ,13015,43.38626,5.365117,2,true,,,,https://www.marseille.fr/ecoles/ecole?elementaire_parc_kalliste
+ELEM_PARC_KALLISTE~elementaire~13015~PARC KALLISTE NOUVELLE,elementaire,PARC KALLISTE NOUVELLE,13015,43.385302429394144,5.364573183631145,2,true,Construction neuve,,9600000,https://www.marseille.fr/ecoles/ecole?elementaire_PARC_KALLISTE_NOUVELLE
+ELEM_PARETTE_MAZENODE,elementaire,PARETTE-MAZENODE,13011,43.287304,5.430392,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_parette-mazenode
+ELEM_PAULINE,elementaire,LA PAULINE,13009,43.27144,5.4100738,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_la_pauline
+ELEM_PETIT_BOSQUET,elementaire,PETIT BOSQUET,13012,43.312443,5.4112144,,false,,,,https://www.marseille.fr/ecoles/ecole?ELEMENTAIRE_PETIT_BOSQUET
+ELEM_PEYSSONNEL_I,elementaire,PEYSSONNEL I,13003,43.30773,5.373117,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_peyssonnel_i
+ELEM_PEYSSONNEL_II,elementaire,PEYSSONNEL II,13003,43.307896,5.37281,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_peyssonnel_ii
+ELEM_PHARO_CATALANS,elementaire,PHARO CATALANS,13007,43.292507,5.355185,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_pharo_catalans
+ELEM_PLAN_DAOU,elementaire,PLAN D'AOU,13015,43.369335,5.3548317,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_plan_d%27aou
+ELEM_POINTE_ROUGE,elementaire,POINTE ROUGE,13008,43.24308,5.371619,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_pointe_rouge
+ELEM_POMME_HECKEL,elementaire,POMME HECKEL,13011,43.288937,5.440947,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_pomme_heckel
+ELEM_POMME_SAINTE_MADELEINE,elementaire,POMME SAINTE-MADELEINE,13011,43.29469,5.448165,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_pomme_sainte-madeleine
+ELEM_PONT_DE_VIVAUX_SACCOMAN,elementaire,PONT DE VIVAUX SACCOMAN,13010,43.275867,5.4162316,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_pont_de_vivaux_saccoman
+ELEM_PRADO_PLAGE,elementaire,PRADO PLAGE,13008,43.26944,5.378836,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_prado_plage
+ELEM_RAYMOND_TEISSEIRE,elementaire,RAYMOND TEISSEIRE,13008,43.275394,5.3974376,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_raymond_teisseire
+ELEM_REVOLUTION,elementaire,RÉVOLUTION,13003,43.314754,5.382577,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_revolution
+ELEM_REVOLUTION_VAILLANT,elementaire,RÉVOLUTION VAILLANT,13003,43.315872,5.3798237,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_revolution_vaillant
+ELEM_ROSE_CASTORS,elementaire,ROSE CASTORS,13013,43.337677,5.4333477,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_rose_castors
+ELEM_ROSE_FRAIS_VALLON_NORD,elementaire,ROSE FRAIS VALLON NORD,13013,43.325195,5.4267015,2,true,,,,https://www.marseille.fr/ecoles/ecole?elementaire_rose_frais_vallon_nord
+ELEM_ROSE_FRAIS_VALLON_SUD,elementaire,ROSE FRAIS VALLON SUD,13013,43.325623,5.42828,2,true,Rénovation / extension,,4400000,https://www.marseille.fr/ecoles/ecole?elementaire_rose_frais_vallon_sud
+ELEM_ROSE_LA_GARDE,elementaire,ROSE LA GARDE,13013,43.332527,5.4279704,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_rose_la_garde
+ELEM_ROSE_PLACE,elementaire,ROSE PLACE,13013,43.328663,5.4282284,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_rose_place
+ELEM_ROSE_SAINT_THEODORE,elementaire,ROSE SAINT-THEODORE,13013,43.330624,5.4339237,3,true,Rénovation,,,https://www.marseille.fr/ecoles/ecole?elementaire_rose_saint-theodore
+ELEM_ROSE_SAUVAGINE,elementaire,ROSE SAUVAGINE,13013,43.335033,5.426629,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_rose_sauvagine
+ELEM_ROSE_VAL_PLAN,elementaire,ROSE VAL PLAN,13013,43.33282,5.4339666,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_rose_val_plan
+ELEM_ROSERAIE,elementaire,LA ROSERAIE,13007,43.28275,5.352214,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_la_roseraie
+ELEM_ROSIERE_FIGONE,elementaire,ROSIÈRE FIGONE,13012,43.306015,5.438592,3,true,Rénovation,,,https://www.marseille.fr/ecoles/ecole?ELEMENTAIRE_ROSIERE_FIGONE
+ELEM_ROUCAS_BLANC,elementaire,ROUCAS BLANC,13007,43.28677,5.3661647,,false,Rénovation,,,https://www.marseille.fr/ecoles/ecole?elementaire_roucas_blanc
+ELEM_ROUET,elementaire,ROUET,13008,43.277973,5.393416,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_rouet
+ELEM_ROUET_CHARLES_ALLE,elementaire,ROUET CHARLES ALLÉ,13008,43.325384728598,5.428087637615567,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_rouet_charles_alle
+ELEM_ROUGUIERE,elementaire,LA ROUGUIÈRE,13011,43.29525,5.459954,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_la_rouguiere
+ELEM_ROUVIERE,elementaire,LA ROUVIÈRE,13009,43.251366,5.423726,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_la_rouviere
+ELEM_ROY_DESPAGNE,elementaire,ROY D'ESPAGNE,13008,43.2397,5.386075,3,true,Rénovation / extension,,,https://www.marseille.fr/ecoles/ecole?elementaire_roy_d%27espagne
+ELEM_SAINT_ANDRE_BARNIER,elementaire,SAINT-ANDRÉ BARNIER,13015,43.36481,5.3417244,3,false,Rénovation,,,https://www.marseille.fr/ecoles/ecole?elementaire_SAINT-ANDRE_BARNIER
+ELEM_SAINT_ANDRE_CONDORCET,elementaire,SAINT-ANDRÉ CONDORCET,13016,43.357735,5.341644,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_saint-andre_condorcet
+ELEM_SAINT_ANDRE_LA_CASTELLANE,elementaire,SAINT-ANDRÉ LA CASTELLANE,13016,43.369106,5.3407817,1,true,Rénovation / extension,,15700000,https://www.marseille.fr/ecoles/ecole?elementaire_saint-andre_la_castellane
+ELEM_SAINT_ANTOINE_PALANQUE,elementaire,SAINT-ANTOINE PALANQUE,13015,43.37341,5.3641114,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_SAINT-antoine_palanque
+ELEM_SAINT_BARNABE,elementaire,SAINT-BARNABÉ,13012,43.302364,5.4176745,,false,,,,https://www.marseille.fr/ecoles/ecole?ELEMENTAIRE_SAINT-BARNABE
+ELEM_SAINT_BARTHELEMY_FLAMANTS,elementaire,SAINT-BARTHÉLÉMY FLAMANTS,13014,43.33067,5.40347,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_saint-barthelemy_flamants
+ELEM_SAINT_BARTHELEMY_SNCF,elementaire,SAINT-BARTHÉLÉMY SNCF,13014,43.323578,5.391183,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_saint-barthelemy_sncf
+ELEM_SAINT_CHARLES_1,elementaire,SAINT-CHARLES 1,13003,43.30676,5.3769646,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_saint-charles_1
+ELEM_SAINT_CHARLES_2,elementaire,SAINT-CHARLES 2,13003,43.306828,5.379946,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_saint-charles_2
+ELEM_SAINT_GABRIEL,elementaire,SAINT-GABRIEL,13014,43.321255,5.383353,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_saint-gabriel
+ELEM_SAINT_HENRI_RABELAIS_2,elementaire,SAINT-HENRI RABELAIS 2,13016,43.35847,5.333995,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_saint-henri_rabelais_2
+ELEM_SAINT_HENRI_RAPHEL_1,elementaire,SAINT-HENRI RAPHEL 1,13016,43.361443,5.331232,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_saint-henri_raphel_1
+ELEM_SAINT_JEROME_LES_LILAS,elementaire,SAINT-JÉRÔME LES LILAS,13013,43.33123,5.411414,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_saint-jerome_les_lilas
+ELEM_SAINT_JEROME_VILLAGE_1,elementaire,SAINT-JÉRÔME VILLAGE 1,13013,43.32987,5.4176726,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_saint-jerome_village_1
+ELEM_SAINT_JEROME_VILLAGE_2,elementaire,SAINT-JEROME VILLAGE 2,13013,43.32992,5.417412,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_saint-jerome_village_2
+ELEM_SAINT_JOSEPH_LES_MICOCOULIERS,elementaire,SAINT-JOSEPH LES MICOCOULIERS,13014,43.347054,5.379955,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_saint-joseph_les_micocouliers
+ELEM_SAINT_JOSEPH_SERVIERES,elementaire,SAINT-JOSEPH SERVIÈRES,13015,43.343903,5.374423,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_SAINT-JOSEPH_SERVIERES
+ELEM_SAINT_JULIEN_2,elementaire,SAINT-JULIEN 2,13012,43.312565,5.4466805,,false,,,,https://www.marseille.fr/ecoles/ecole?ELEMENTAIRE_SAINT-JULIEN_2
+ELEM_SAINT_JULIEN_I,elementaire,SAINT-JULIEN I,13012,43.315365,5.449448,,false,,,,https://www.marseille.fr/ecoles/ecole?ELEMENTAIRE_SAINT-JULIEN_I
+ELEM_SAINT_JUST_CENTRE_1,elementaire,SAINT-JUST CENTRE 1,13013,43.31951,5.4063983,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_saint-just_centre_1
+ELEM_SAINT_JUST_CENTRE_2,elementaire,SAINT-JUST CENTRE 2,13013,43.319424,5.405728,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_saint-just_centre_2
+ELEM_SAINT_JUST_COROT,elementaire,SAINT-JUST COROT,13013,43.324303,5.4056063,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_saint-just_corot
+ELEM_SAINT_LOUIS_CAMPAGNE_LEVEQUE,elementaire,SAINT-LOUIS CAMPAGNE LÉVÉQUE,13015,43.3424,5.3579316,3,false,Rénovation / extension,,,https://www.marseille.fr/ecoles/ecole?elementaire_SAINT-LOUIS_CAMPAGNE_LEVEQUE
+ELEM_SAINT_LOUIS_CONSOLAT,elementaire,SAINT-LOUIS CONSOLAT,13015,43.34772,5.3534136,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_saint-louis_consolat
+ELEM_SAINT_LOUIS_GARE,elementaire,SAINT-LOUIS GARE,13015,43.34764,5.359908,1,false,Démolition / Reconstruction,,,https://www.marseille.fr/ecoles/ecole?elementaire_SAINT-LOUIS%20GARE
+ELEM_SAINT_LOUIS_LE_ROVE,elementaire,SAINT-LOUIS LE ROVE,13015,43.349804,5.355271,3,true,Rénovation / extension,,,https://www.marseille.fr/ecoles/ecole?elementaire_saint-louis_le_rove
+ELEM_SAINT_LOUP_CASTEL_JOLI,elementaire,SAINT-LOUP CASTEL JOLI,13010,43.28002,5.4301505,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_saint-loup_castel_joli
+ELEM_SAINT_LOUP_CENTRE,elementaire,SAINT-LOUP CENTRE,13010,43.284096,5.433461,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_saint-loup_centre
+ELEM_SAINT_LOUP_GABRIEL_FAURE,elementaire,SAINT-LOUP GABRIEL FAURE,13010,43.28157,5.433404,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_saint-loup_gabriel_faure
+ELEM_SAINT_MARCEL,elementaire,SAINT-MARCEL,13011,43.286884,5.464809,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_saint-marcel
+ELEM_SAINT_MITRE,elementaire,SAINT-MITRE,13013,43.3413,5.4192567,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_saint-mitre
+ELEM_SAINT_PIERRE,elementaire,SAINT-PIERRE,13005,43.29382,5.405943,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_saint-pierre
+ELEM_SAINT_SAVOURNIN,elementaire,SAINT-SAVOURNIN,13001,43.2978,5.3862486,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_saint-savournin
+ELEM_SAINT_TRONC_CASTEL_ROC,elementaire,SAINT-TRONC CASTEL ROC,13010,43.271255,5.430762,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_saint-tronc_castel_roc
+ELEM_SAINTE_ANNE,elementaire,SAINTE-ANNE,13008,43.255646,5.3930993,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_sainte-anne
+ELEM_SAINTE_CECILE,elementaire,SAINTE-CECILE,13005,43.28876,5.399071,3,true,Rénovation / extension,,5400000,https://www.marseille.fr/ecoles/ecole?elementaire_sainte-cecile
+ELEM_SAINTE_MARGUERITE,elementaire,SAINTE-MARGUERITE,13009,43.2678,5.4082437,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_sainte-marguerite
+ELEM_SAINTE_MARTHE,elementaire,SAINTE-MARTHE,13014,43.33823,5.388943,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_sainte-marthe
+ELEM_SAINTE_MARTHE_AUDISIO,elementaire,SAINTE-MARTHE AUDISIO,13014,43.342533,5.3996763,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_sainte-marthe_audisio
+ELEM_SAINTE_SOPHIE,elementaire,SAINTE-SOPHIE,13004,43.30624,5.4030604,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_sainte-sophie
+ELEM_SAUVAGERE,elementaire,LA SAUVAGÈRE,13010,43.271652,5.415641,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_la_sauvagere
+ELEM_SAVINE,elementaire,SAVINE,13015,43.367844,5.3684278,2,true,Rénovation,,3300000,https://www.marseille.fr/ecoles/ecole?elementaire_savine
+ELEM_SINONCELLI,elementaire,SINONCELLI,13014,43.318855,5.388797,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_sinoncelli
+ELEM_SOLIDARITE,elementaire,SOLIDARITÉ,13015,43.38827,5.371859,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_SOLIDARIT%C3%89
+ELEM_SQUARE_MICHELET,elementaire,SQUARE MICHELET,13009,43.2672,5.398683,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_SQUARE%20MICHELET
+ELEM_TIMONE,elementaire,LA TIMONE,13010,43.28579,5.405112,,false,Rénovation,,,https://www.marseille.fr/ecoles/ecole?elementaire_la_timone
+ELEM_TREILLE,elementaire,LA TREILLE,13011,43.313248,5.512128,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_la_treille
+ELEM_TROIS_LUCS,elementaire,LES TROIS LUCS,13012,43.314728,5.4630675,,false,,,,https://www.marseille.fr/ecoles/ecole?ELEMENTAIRE_LES_TROIS_LUCS
+ELEM_TROIS_PONTS,elementaire,LES TROIS PONTS,13010,43.272774,5.436036,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_les_trois_ponts
+ELEM_VALBARELLE,elementaire,LA VALBARELLE,13011,43.286922,5.456879,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_la_valbarelle
+ELEM_VALENTINE,elementaire,VALENTINE,13011,43.29366,5.4859633,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_valentine
+ELEM_VALLON_DES_TUVES,elementaire,VALLON DES TUVES,13015,43.37209,5.368696,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_vallon_des_tuves
+ELEM_VALLON_REGNY,elementaire,DENISE TOROS-MARTER,13009,43.26365299530634,5.4199173031498855,1,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_denise_toros-marter
+ELEM_VALMANTE,elementaire,VALMANTE,13009,43.248306,5.421578,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_valmante
+ELEM_VALMONT_REDON,elementaire,VALMONT REDON,13009,43.244125,5.4267516,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_valmont_redon
+ELEM_VERDURON_HAUT,elementaire,VERDURON HAUT,13015,43.375088,5.3432493,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_verduron_haut
+ELEM_VINCENT_LEBLANC,elementaire,VINCENT LEBLANC,13002,43.305515,5.368311,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_vincent_leblanc
+ELEM_VISITATION,elementaire,VISITATION,13014,43.33721,5.368012,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_visitation
+ELEM_VISTE_BOUSQUET,elementaire,VISTE BOUSQUET,13015,43.356945,5.3594694,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_viste_bousquet
+GS_AMEDEE_AUTRAN,elementaire,AMÉDÉE AUTRAN,13007,43.282227,5.3661532,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_amedee_autran
+MAT_ABBE_DE_LEPEE,maternelle,ABBÉ DE L'ÉPÉE,13005,43.297752,5.3984823,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_abbe_de_l%27epee
+MAT_ABEILLES,elementaire,ABEILLES,13001,43.302458565070175,5.384857727889176,1,false,Construction neuve,,,https://www.marseille.fr/ecoles/ecole?elementaire_abeilles
+MAT_ACCATES_LA_VALENTINE,maternelle,ACCATES LA VALENTINE,13011,43.303234,5.492473,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_ACCATES%20LA%20VALENTINE
+MAT_AHMED_LITIM,maternelle,AHMED LITIM,13003,43.307373,5.3856034,3,true,Construction neuve,,,https://www.marseille.fr/ecoles/ecole?maternelle_ahmed_litim
+MAT_AIR_BEL,maternelle,AIR BEL,13011,43.290886,5.430027,2,true,Rénovation / extension,,11000000,https://www.marseille.fr/ecoles/ecole?maternelle_air_bel
+MAT_ALEXANDRE_COPELLO,maternelle,ALEXANDRE COPELLO,13005,43.293976,5.3909345,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_alexandre_copello
+MAT_ALLEE_DES_PINS_LE_CABOT,maternelle,ALLÉE DES PINS LE CABOT,13009,43.253395,5.415127,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_allee_des_pins_le_cabot
+MAT_AMEDEE_AUTRAN,maternelle,AMÉDÉE AUTRAN,13007,43.282223,5.3665338,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_amedee_autran
+MAT_ANDRE_ALLAR,maternelle,ANDRÉ ALLAR,13015,43.324501810118136,5.36462904084395,,false,Construction neuve,,,https://www.marseille.fr/ecoles/ecole?maternelle_ANDR%C3%89%20ALLAR
+MAT_ANTOINE_DE_RUFFI,maternelle,ANTOINE DE RUFFI,13002,43.315956,5.3691173,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_antoine_de_ruffi
+MAT_ARENC_BACHAS_EXTERIEUR,maternelle,ARENC BACHAS EXTÉRIEUR,13015,43.320152,5.3705177,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_arenc_bachas_exterieur
+MAT_AYGALADES_NOUVELLES,maternelle,AYGALADES NOUVELLES,13015,43.354584,5.366931,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_aygalades_nouvelles
+MAT_AYGALADES_OASIS,maternelle,AYGALADES-OASIS,13015,43.354053,5.3683815,1,true,Rénovation / extension,2024,16000000,https://www.marseille.fr/ecoles/ecole?maternelle_aygalades-oasis
+MAT_BAILLE,maternelle,BAILLE,13005,43.28952,5.3982735,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_baille
+MAT_BALUSTRES,maternelle,BALUSTRES,13013,43.33947,5.421427,,false,,,,https://www.marseille.fr/ecoles/ecole?MATERNELLE_BALUSTRES
+MAT_BARASSE,maternelle,LA BARASSE,13011,43.283466,5.4820495,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_la_barasse
+MAT_BASTIDE_SAINT_JEAN,maternelle,BASTIDE SAINT-JEAN,13012,43.298294,5.422284,,false,,,,https://www.marseille.fr/ecoles/ecole?MATERNELLE_BASTIDE_SAINT-JEAN
+MAT_BATARELLE,maternelle,LA BATARELLE,13014,43.35622,5.4106684,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_la_batarelle
+MAT_BAUME,maternelle,LA BAUME,13009,43.234287,5.4098926,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_LA%20BAUME
+MAT_BEAUMONT_BOMBARDIERE,maternelle,BEAUMONT BOMBARDIÈRE,13012,43.318314,5.43844,,false,,,,https://www.marseille.fr/ecoles/ecole?MATERNELLE_BEAUMONT_BOMBARDIERE
+MAT_BELLE_DE_MAI,maternelle,BELLE DE MAI,13003,43.31344,5.3866897,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_belle_de_mai
+MAT_BERGERS,maternelle,DES BERGERS,13006,43.291183,5.3842483,,true,,,,https://www.marseille.fr/ecoles/ecole?maternelle_des_bergers
+MAT_BERNABO,maternelle,BERNABO,13015,43.337242,5.3567696,3,true,Rénovation,,,https://www.marseille.fr/ecoles/ecole?maternelle_bernabo
+MAT_BERNARD_CADENAT,maternelle,BERNARD CADENAT,13003,43.311474,5.3886023,3,true,Rénovation / extension,,,https://www.marseille.fr/ecoles/ecole?maternelle_bernard_cadenat
+MAT_BLANCARDE,maternelle,OLYMPE DE GOUGES,13012,43.30096,5.41121,,false,,,,https://www.marseille.fr/ecoles/ecole?maternele_olympe_de_gouges
+MAT_BOIS_LEMAITRE,maternelle,BOIS LEMAÎTRE,13012,43.321873,5.4334917,,false,,,,https://www.marseille.fr/ecoles/ecole?MATERNELLE_BOIS_LEMAITRE
+MAT_BOIS_LUZY,maternelle,BOIS LUZY,13012,43.31238,5.426797,,false,,,,https://www.marseille.fr/ecoles/ecole?MATERNELLE_BOIS_LUZY
+MAT_BOMPARD,maternelle,BOMPARD,13007,43.27953,5.361006,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_bompard
+MAT_BONNEVEINE,maternelle,BONNEVEINE,13008,43.250927,5.3810863,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_bonneveine
+MAT_BONNEVEINE_ZENATTI,maternelle,BONNEVEINE ZENATTI,13008,43.246147,5.3913765,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_bonneveine_zenatti
+MAT_BORELS,maternelle,LES BORELS,13015,43.362686,5.366884,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_les_borels
+MAT_BOTINELLY,maternelle,BOTINELLY,13004,43.30203,5.4047484,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_botinelly
+MAT_BOUGE,maternelle,BOUGE,13013,43.326187,5.4122972,1,false,Rénovation / extension,2025,12000000,https://www.marseille.fr/ecoles/ecole?maternelle_BOUGE
+MAT_BRICARDE,maternelle,BRICARDE,13015,43.36996,5.3477364,3,false,Rénovation,,,https://www.marseille.fr/ecoles/ecole?maternelle_bricarde
+MAT_BUSSERADE_MASSENA,maternelle,BUSSERADE MASSENA,13003,43.308342,5.3832784,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_busserade_massena
+MAT_BUSSERINE,maternelle,LA BUSSERINE,13014,43.33139,5.395252,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_la_busserine
+MAT_BUTTE_DES_CARMES,maternelle,BUTTE DES CARMES,13002,43.301014,5.3729134,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_butte_des_carmes
+MAT_BUZINE,maternelle,BUZINE,13011,43.294086,5.503158,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_buzine
+MAT_CABUCELLE,maternelle,LA CABUCELLE,13015,43.332993,5.359032,3,true,Rénovation / extension,,8800000,https://www.marseille.fr/ecoles/ecole?maternelle_la_cabucelle
+MAT_CAILLOLS,maternelle,CAILLOLS,13012,43.30053,5.447765,,false,,,,https://www.marseille.fr/ecoles/ecole?MATERNELLE_CAILLOLS
+MAT_CALADE,maternelle,CALADE,13015,43.340916,5.350333,3,true,Rénovation / extension,,8200000,https://www.marseille.fr/ecoles/ecole?maternelle_calade
+MAT_CALANQUE_DE_SORMIOU,maternelle,CALANQUES DE SORMIOU,13009,43.229576,5.40202,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_calanques_de_sormiou
+MAT_CAMOINS,maternelle,LES CAMOINS,13011,43.30119,5.511555,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_les_camoins
+MAT_CANET_AMBROSINI,maternelle,CANET AMBROSINI,13014,43.329964,5.3756657,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_canet_ambrosini
+MAT_CANET_JEAN_JAURES,maternelle,CANET JEAN-JAURÈS,13014,43.331676,5.3810306,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_canet_jean-jaures
+MAT_CANET_LAROUSSE,maternelle,CANET-LAROUSSE,13014,43.32954,5.381504,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_canet-larousse
+MAT_CAPELETTE,maternelle,CAPELETTE,13010,43.28164,5.406647,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_capelette
+MAT_CAPELETTE_CAP_EST,maternelle,CAPELETTE CAP EST,13010,43.281723,5.397962,,false,Rénovation,,,https://www.marseille.fr/ecoles/ecole?maternelle_capelette_cap_est
+MAT_CAPELETTE_CURTEL,maternelle,MÉLINÉE ET MISSAK MANOUCHIAN,13009,43.271236,5.406123,1,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_M%C3%89LIN%C3%89E_ET_MISSAK_MANOUCHIAN
+MAT_CAPELETTE_MIREILLE_LAUZE,maternelle,CAPELETTE MIREILLE LAUZE,13010,43.28348,5.412283,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_capelette_mireille_lauze
+MAT_CASTELLAS_LES_LIONS,maternelle,CASTELLAS LES LIONS,13015,43.35026,5.377419,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_castellas_les_lions
+MAT_CHANTEPERDRIX,maternelle,CHANTEPERDRIX,13010,43.276,5.4311414,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_chanteperdrix
+MAT_CHANTERELLE,maternelle,CHANTERELLE,13001,43.30384,5.3900414,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_chanterelle
+MAT_CHARTREUX_ALBE,maternelle,CHARTREUX ALBE,13004,43.313248,5.4078255,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_chartreux_albe
+MAT_CHARTREUX_EUGENE_CAS,maternelle,CHARTREUX EUGÈNE CAS,13004,43.312153,5.400132,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_CHARTREUX%20EUG%C3%88NE%20CAS
+MAT_CHATEAU_GOMBERT,maternelle,CHÂTEAU GOMBERT,13013,43.350117,5.4386315,2,true,,,11000000,https://www.marseille.fr/ecoles/ecole?MATERNELLE_CHATEAU_GOMBERT
+MAT_CHATEAU_GOMBERT_ATHENA,maternelle,CHÂTEAU GOMBERT ATHÉNA,13013,43.337605,5.4447002,,false,,,,https://www.marseille.fr/ecoles/ecole?MATERNELLE_CHATEAU_GOMBERT_ATHENA
+MAT_CHATEAU_SAINT_JACQUES,maternelle,CHÂTEAU SAINT-JACQUES,13011,43.284855,5.4476137,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_chateau_saint-jacques
+MAT_CHATEAU_SEC~maternelle~13009~CHATEAU SEC,maternelle,CHÂTEAU SEC,13009,43.254124,5.4082975,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_chateau_sec
+MAT_CHATEAU_SEC~maternelle~13010~CHATEAU SAINT CYR,maternelle,CHÂTEAU SAINT-CYR,13010,,,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_CH%C3%82TEAU%20SAINT-CYR
+MAT_CHAVE,maternelle,CHAVE,13005,43.29632,5.3987756,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_chave
+MAT_CHUTES_LAVIE,maternelle,CHUTES LAVIE,13004,43.315834,5.395108,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_chutes_lavie
+MAT_CHUTES_LAVIE_HLM_MEDITERRANEE,maternelle,CHUTES LAVIE HLM MÉDITERRANÉE,13004,43.31201,5.3951387,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_chutes_lavie_hlm_mediterranee
+MAT_CITE_AZOULAY,maternelle,CITÉ AZOULAY,13008,43.268505,5.392668,3,true,Rénovation / extension,,,https://www.marseille.fr/ecoles/ecole?maternelle_cite_azoulay
+MAT_CITE_MICHELIS,maternelle,CITÉ MICHELIS,13011,43.283794,5.4485364,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_cite_michelis
+MAT_CITE_SAINT_LOUIS,maternelle,CITÉ SAINT-LOUIS,13016,43.3516,5.3532896,2,true,Rénovation / extension,,5500000,https://www.marseille.fr/ecoles/ecole?maternelle_CIT%C3%89%20SAINT-LOUIS
+MAT_CLAIR_SOLEIL,maternelle,CLAIR SOLEIL,13014,43.323765,5.386099,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_clair_soleil
+MAT_CLAIR_SOLEIL_2,elementaire,CLAIR SOLEIL 2,,,,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_CLAIR%20SOLEIL%202
+MAT_CONSOLAT_ABEILLES,maternelle,CONSOLAT ABEILLES,13001,43.302704,5.3934197,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_consolat_abeilles
+MAT_CROIX_ROUGE_CAMPAGNE,maternelle,CROIX ROUGE CAMPAGNE,13013,43.33174,5.4566703,,false,,,,https://www.marseille.fr/ecoles/ecole?MATERNELLE_CROIX_ROUGE_CAMPAGNE
+MAT_CROIX_ROUGE_VILLAGE,maternelle,CROIX ROUGE VILLAGE,13013,43.333595,5.4547167,,false,,,,https://www.marseille.fr/ecoles/ecole?MATERNELLE_CROIX_ROUGE_VILLAGE
+MAT_DAMES,maternelle,DAMES,13002,43.301704,5.371874,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_dames
+MAT_DELPHES,maternelle,DELPHES,13006,43.285122,5.3869653,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_delphes
+MAT_DESIREE_CLARY,maternelle,DÉSIRÉE CLARY,13002,43.308815,5.369969,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_desiree_clary
+MAT_EDOUARD_VAILLANT,maternelle,ÉDOUARD VAILLANT,13003,43.315697,5.378306,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_edouard_vaillant
+MAT_EMILE_VAYSSIERE_2,maternelle,ÉMILE VAYSSIÈRE 2,13014,43.335484,5.397861,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_%C3%89MILE%20VAYSSI%C3%88RE%202
+MAT_EMILE_VAYSSIERE_3,maternelle,ÉMILE VAYSSIÈRE 3,13014,43.334385,5.39827,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_%C3%89MILE%20VAYSSI%C3%88RE%203
+MAT_EOURES,maternelle,ÉOURES,13011,43.299915,5.5196996,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_eoures
+MAT_ESTAQUE_GARE,maternelle,ESTAQUE GARE,13016,43.361176,5.3205924,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_estaque_gare
+MAT_ESTAQUE_PLAGE,maternelle,ESTAQUE PLAGE,13016,43.361603,5.316526,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_estaque_plage
+MAT_ESTAQUE_RIAUX,maternelle,ESTAQUE RIAUX,13016,43.363018,5.308173,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_estaque_riaux
+MAT_ETIENNE_MILAN,maternelle,ÉTIENNE MILAN,13008,43.264767,5.38696,3,true,Rénovation / extension,,,https://www.marseille.fr/ecoles/ecole?maternelle_etienne_milan
+MAT_EVECHE,maternelle,ÉVÉCHÉ,13002,43.3002,5.3661985,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_eveche
+MAT_EYDOUX,maternelle,EYDOUX,13006,43.290756,5.3868814,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_eydoux
+MAT_FABRIQUES,maternelle,LES FABRIQUES,13015,43.32508008718981,5.366606627896666,1,true,Construction neuve,,,https://www.marseille.fr/ecoles/ecole?maternelle_LES%20FABRIQUES
+MAT_FELIX_PYAT,maternelle,FÉLIX PYAT,13003,43.31506,5.3754,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_F%C3%89LIX%20PYAT
+MAT_FEUILLERAIE,maternelle,LA FEUILLERAIE,13004,43.307594,5.408606,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_LA%20FEUILLERAIE
+MAT_FIOLLE_BRETEUIL,maternelle,FIOLLE BRETEUIL,13006,43.284176,5.3787384,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_FIOLLE%20BRETEUIL
+MAT_FIOLLE_FALQUE,maternelle,FIOLLE FALQUE,13006,43.283672,5.379255,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_fiolle_falque
+MAT_FLOTTE,maternelle,FLOTTE,13008,43.27476,5.380118,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_flotte
+MAT_FONDACLE,maternelle,FONDACLE,13013,43.320446,5.4502473,,false,,,,https://www.marseille.fr/ecoles/ecole?MATERNELLE_FONDACLE
+MAT_FONSCOLOMBE,maternelle,FONSCOLOMBES,13003,43.311813,5.372742,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_fonscolombes
+MAT_FONT_VERT,maternelle,FONT VERT,13014,43.328648,5.39022,2,true,Rénovation,,7000000,https://www.marseille.fr/ecoles/ecole?maternelle_FONT%20VERT
+MAT_FOURRAGERE,maternelle,LA FOURRAGÈRE,13012,43.30034,5.428162,,false,,,,https://www.marseille.fr/ecoles/ecole?MATERNELLE_LA_FOURRAGERE
+MAT_FRAISSINET,maternelle,FRAISSINET,13005,43.292107,5.3988504,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_fraissinet
+MAT_FRANCOIS_MOISSON_REPUBLIQUE,maternelle,FRANÇOIS MOISSON RÉPUBLIQUE,13002,43.30128,5.368702,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_francois_moisson_republique
+MAT_GRANADOS_ROY_DESPAGNE,maternelle,GRANADOS ROY D'ESPAGNE,13009,43.237236,5.391707,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_granados_roy_d%27espagne
+MAT_GRAND_SAINT_GINIEZ,maternelle,GRAND SAINT-GINIEZ,13008,43.263523,5.39339,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_grand_saint-giniez
+MAT_GRANDE_BASTIDE_CAZAULX,maternelle,GRANDE BASTIDE CAZAULX,13012,43.29805,5.4428463,,false,,,,https://www.marseille.fr/ecoles/ecole?MATERNELLE_GRANDE_BASTIDE_CAZAULX
+MAT_GRANIERE,maternelle,GRANIÈRE,13015,43.381226,5.3674927,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_graniere
+MAT_GROGNARDE,maternelle,LA GROGNARDE,13011,43.2928,5.435963,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_la_grognarde
+MAT_HAITI,maternelle,HAÏTI,13012,43.298397,5.4149094,,false,,,,https://www.marseille.fr/ecoles/ecole?MATERNELLE_HAITI
+MAT_HOTEL_DES_POSTES,maternelle,HÔTEL DES POSTES,13001,43.298943,5.3744626,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_hotel_des_postes
+MAT_JEAN_MERMOZ,maternelle,JEAN MERMOZ,13008,43.272827,5.3866553,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_JEAN%20MERMOZ
+MAT_JOLI_MANON,maternelle,JOLIE MANON,13003,43.31219346015606,5.380115164761593,1,false,Construction neuve,,,https://www.marseille.fr/ecoles/ecole?maternelle_jolie_manon
+MAT_JOUVENE_VALENTINE,maternelle,JOUVÈNE VALENTINE,13011,43.298805,5.4870963,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_jouvene_valentine
+MAT_KLEBER,maternelle,KLÉBER,13003,43.308002,5.374678,,true,,,,https://www.marseille.fr/ecoles/ecole?maternelle_kleber
+MAT_LA_SOUDE,maternelle,LA SOUDE,13009,43.244743,5.4001565,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_la_soude
+MAT_LAPIN_BLANC,maternelle,LAPIN BLANC,13008,43.245842,5.3860726,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_lapin_blanc
+MAT_LAPIN_BLANC_DES_NEIGES,maternelle,LAPIN BLANC DES NEIGES,13008,43.248177,5.38071,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_lapin_blanc_des_neiges
+MAT_LE_CORBUSIER,maternelle,LE CORBUSIER,13008,43.260868,5.396272,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_le_corbusier
+MAT_LIERRES,maternelle,LES LIERRES,13012,43.30748,5.4301867,,false,,,,https://www.marseille.fr/ecoles/ecole?MATERNELLE_LES_LIERRES
+MAT_LONGCHAMP,maternelle,LONGCHAMP,13004,43.30376,5.395545,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_longchamp
+MAT_LOUBIERE,maternelle,LOUBIÈRE,13005,43.28976,5.3919487,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_loubiere
+MAT_LUMINY~elementaire~13009~LUMINY,elementaire,LUMINY,13009,43.244736,5.4380717,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_LUMINY
+MAT_LUMINY~maternelle~13009~LUMINY,maternelle,LUMINY,13009,43.244577549979134,5.438026448199089,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_LUMINY
+MAT_MADRAGUE_MONTREDON,maternelle,MADRAGUE MONTREDON,13008,43.232395,5.361162,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_madrague_montredon
+MAT_MALPASSE_LES_FLORALIES,maternelle,MALPASSÉ LES FLORALIES,13013,43.31998,5.4119897,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_malpasse_les_floralies
+MAT_MALPASSE_LES_LAURIERS,maternelle,MALPASSÉ LES LAURIERS,13013,43.326828,5.4130664,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_malpasse_les_oliviers
+MAT_MALPASSE_LES_OLIVIERS,maternelle,MALPASSÉ LES OLIVIERS,13013,43.328552,5.4071484,1,true,Rénovation / extension,,19300000,https://www.marseille.fr/ecoles/ecole?maternelle_MALPASS%C3%89%20LES%20OLIVIERS
+MAT_MARCEAU,maternelle,SIMONE DE BEAUVOIR,13003,43.30894212698542,5.38477312801568,1,true,Construction neuve,2024,15000000,https://www.marseille.fr/ecoles/ecole?maternelle_SIMONE%20DE%20BEAUVOIR
+MAT_MARIUS_THOMAS,maternelle,MARIUS THOMAS,13007,43.284916,5.362097,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_marius_thomas
+MAT_MARTEGAUX,maternelle,LES MARTEGAUX,13013,43.326405,5.440318,,false,,,,https://www.marseille.fr/ecoles/ecole?MATERNELLE_LES_MARTEGAUX
+MAT_MAURELETTE,maternelle,MAURELETTE,13015,43.34475,5.3762765,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_maurelette
+MAT_MAURELLE,maternelle,MAURELLE,13013,43.320446,5.4398394,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_MAURELLE
+MAT_MAURELLE_JONQUILLES,maternelle,MAURELLE JONQUILLES,13013,43.320786,5.438353,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_MAURELLE%20JONQUILLES
+MAT_MAURELLE_PETIT_SEMINAIRE,maternelle,MAURELLE PETIT SEMINAIRE,13012,43.32038844345434,5.43988330970852,,false,,,,https://www.marseille.fr/ecoles/ecole?MATERNELLE_MAURELLE_PETIT_SEMINAIRE
+MAT_MAZARGUES,maternelle,MAZARGUES,13009,43.24966,5.401057,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_mazargues
+MAT_MAZARGUES_BEAUCHENE,maternelle,MAZARGUES BEAUCHÊNE,13009,43.25001,5.4056773,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_mazargues_beauchene
+MAT_MAZARGUES_GRANDE_BASTIDE,maternelle,MAZARGUES GRANDE BASTIDE,13009,43.254242,5.4055,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_mazargues_grande_bastide
+MAT_MAZARGUES_VACCARO,maternelle,MAZARGUES VACCARO,13009,43.241802,5.411018,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_mazargues_vaccaro
+MAT_MENPENTI,maternelle,MENPENTI,13010,43.284576,5.39608,3,true,Rénovation,,,https://www.marseille.fr/ecoles/ecole?maternelle_menpenti
+MAT_MERLAN,maternelle,MERLAN,13014,43.338486,5.40853,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_merlan
+MAT_MERLAN_CERISAIE,maternelle,MERLAN CERISAIE,13014,43.33931,5.4055157,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_merlan_cerisaie
+MAT_MICHELET_FOCH,maternelle,MICHELET FOCH,13004,43.301224,5.3991756,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_MICHELET%20FOCH
+MAT_MILLIERE,maternelle,LA MILLIÈRE,13011,43.280354,5.5034175,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_la_milliere
+MAT_MONTOLIEU,maternelle,MONTOLIEU,13002,43.303383,5.3727465,2,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_montolieu
+MAT_MONTOLIVET,maternelle,MONTOLIVET,13012,43.31802,5.4277744,,false,,,,https://www.marseille.fr/ecoles/ecole?MATERNELLE_MONTOLIVET
+MAT_MONTREDON,maternelle,MONTREDON,13008,43.237804,5.3658924,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_montredon
+MAT_MOULINS,maternelle,MOULINS,13002,43.298256,5.367805,,true,,,,https://www.marseille.fr/ecoles/ecole?maternelle_moulins
+MAT_N.D_LIMITE_CHATEAU_BURZIO,maternelle,N.D LIMITE CHÂTEAU BURZIO,13015,43.3833,5.3597627,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_N.D_LIMITE_CHATEAU_BURZIO
+MAT_N.D_LIMITE_JEAN_PERRIN,maternelle,N.D LIMITE JEAN PERRIN,13015,43.38409,5.3613563,2,true,Démolition / Reconstruction,,13200000,https://www.marseille.fr/ecoles/ecole?maternelle_N.D_LIMITE_JEAN_PERRIN
+MAT_NEREIDES,maternelle,LES NÉRÉIDES,13011,43.284496,5.4608526,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_les_nereides
+MAT_NEUVE_SAINTE_CATHERINE,maternelle,NEUVE SAINTE-CATHERINE,13007,43.292007,5.369634,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_neuve_sainte-catherine
+MAT_ODDO,maternelle,ODDO,13015,43.329384,5.360504,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_oddo
+MAT_OLIVES,maternelle,LES OLIVES,13013,43.325542,5.4551897,3,true,Démolition / Reconstruction,,13500000,https://www.marseille.fr/ecoles/ecole?MATERNELLE_LES_OLIVES
+MAT_PAIX,maternelle,PAIX,13006,43.291004,5.372641,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_PAIX
+MAT_PARADE,maternelle,PARADE,13013,43.35735,5.4398456,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_parade
+MAT_PARC_BELLEVUE,maternelle,PARC BELLEVUE,13003,43.317406,5.3739376,2,true,Rénovation / extension,,7000000,https://www.marseille.fr/ecoles/ecole?maternelle_parc_bellevue
+MAT_PARC_BERGER,maternelle,PARC BERGER,13009,43.26031,5.4222474,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_parc_berger
+MAT_PARC_DES_CHARTREUX,maternelle,PARC DES CHARTREUX,13013,43.317684,5.4046564,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_parc_des_chartreux
+MAT_PARC_DROMEL,maternelle,PARC DROMEL,13009,43.270306,5.4062867,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_parc_dromel
+MAT_PARC_KALLISTE~maternelle~13015~PARC KALLISTE,maternelle,PARC KALLISTÉ,13015,43.385685,5.3655405,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_PARC_KALLIST%C3%89
+MAT_PARC_KALLISTE~maternelle~13015~PARC KALLISTE NOUVELLE,maternelle,PARC KALLISTE NOUVELLE,13015,43.38532609012266,5.364718715497082,2,true,Construction neuve,,9600000,https://www.marseille.fr/ecoles/ecole?maternelle_PARC_KALLISTE_NOUVELLE
+MAT_PARC_SEVIGNE,maternelle,PARC SÉVIGNÉ,13009,43.262894,5.4039636,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_parc_sevigne
+MAT_PARETTE_MAZENODE,maternelle,PARETTE-MAZENODE,13011,43.286736,5.430461,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_parette-mazenode
+MAT_PARMENTIER,maternelle,PARMENTIER,13001,43.29974,5.3792596,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_parmentier
+MAT_PAUL_CODACCIONI,maternelle,PAUL CODACCIONI,13007,43.28814,5.360461,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_paul_codaccioni
+MAT_PAULINE,maternelle,LA PAULINE,13009,43.27147,5.4099107,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_la_pauline
+MAT_PETIT_BOSQUET,maternelle,PETIT BOSQUET,13012,43.315437,5.415689,,false,,,,https://www.marseille.fr/ecoles/ecole?MATERNELLE_PETIT_BOSQUET
+MAT_PEYSSONNEL,maternelle,PEYSSONNEL,13003,43.30733,5.373189,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_peyssonnel
+MAT_PHARO_CATALANS,maternelle,PHARO CATALANS,13007,43.292744,5.3553834,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_pharo_catalans
+MAT_PLAN_DAOU,maternelle,PLAN D'AOU,13015,43.36926,5.354277,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_plan_d%27aou
+MAT_POINTE_ROUGE,maternelle,POINTE ROUGE,13008,43.242516,5.371972,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_pointe_rouge
+MAT_POMME_HECKEL,maternelle,POMME HECKEL,13011,43.289127,5.440684,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_pomme_heckel
+MAT_POMME_SAINTE_MADELEINE,maternelle,POMME SAINTE-MADELEINE,13011,43.2946,5.4476056,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_pomme_sainte-madeleine
+MAT_POMMIER,maternelle,POMMIER,13003,43.309246,5.3811245,2,true,,,,https://www.marseille.fr/ecoles/ecole?maternelle_pommier
+MAT_PONT_DE_VIVAUX_SACCOMAN,maternelle,PONT DE VIVAUX SACCOMAN,13010,43.27546,5.415577,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_pont_de_vivaux_saccoman
+MAT_PRADO_PLAGE,maternelle,PRADO PLAGE,13008,43.269512,5.3788075,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_prado_plage
+MAT_PRAIRIES,maternelle,LES PRAIRIES,13013,43.343803,5.4176345,3,true,Rénovation / extension,,,https://www.marseille.fr/ecoles/ecole?maternelle_les_prairies
+MAT_RAYMOND_TEISSEIRE,maternelle,RAYMOND TEISSEIRE,13008,43.275135,5.397006,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_raymond_teisseire
+MAT_REVOLUTION,maternelle,RÉVOLUTION,13003,43.315807,5.3802123,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_revolution
+MAT_ROSE_CASTORS,maternelle,ROSE CASTORS,13013,43.33728,5.4334126,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_rose_castors
+MAT_ROSE_FRAIS_VALLON_CENTRE,maternelle,ROSE FRAIS VALLON CENTRE,13013,43.326115,5.4310513,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_rose_frais_vallon_centre
+MAT_ROSE_FRAIS_VALLON_NORD,maternelle,ROSE FRAIS VALLON NORD,13013,43.325077,5.4263253,2,true,,,,https://www.marseille.fr/ecoles/ecole?maternelle_rose_frais_vallon_nord
+MAT_ROSE_FRAIS_VALLON_SUD,maternelle,ROSE FRAIS VALLON SUD,13013,43.32403,5.424101,2,true,Rénovation / extension,,4400000,https://www.marseille.fr/ecoles/ecole?maternelle_rose_frais_vallon_sud
+MAT_ROSE_LA_GARDE,maternelle,ROSE LA GARDE,13013,43.332287,5.427786,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_rose_la_garde
+MAT_ROSE_PLACE,maternelle,ROSE PLACE,13013,43.328606,5.428024,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_rose_place
+MAT_ROSE_SAINT_THEODORE,maternelle,ROSE SAINT-THEODORE,13013,43.331184,5.4358416,3,true,Rénovation,,,https://www.marseille.fr/ecoles/ecole?maternelle_rose_saint-theodore
+MAT_ROSE_SAUVAGINE,maternelle,ROSE SAUVAGINE,13013,43.33525,5.4263306,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_rose_sauvagine
+MAT_ROSE_VAL_PLAN,maternelle,ROSE VAL PLAN,13013,43.33276,5.4336553,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_rose_val_plan
+MAT_ROSERAIE,maternelle,LA ROSERAIE,13007,43.2832,5.3522534,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_la_roseraie
+MAT_ROSIERE_FIGONE,maternelle,ROSIÈRE FIGONE,13012,43.305786,5.43854,3,true,Rénovation,,,https://www.marseille.fr/ecoles/ecole?MATERNELLE_ROSIERE_FIGONE
+MAT_ROUCAS_BLANC,maternelle,ROUCAS BLANC,13007,43.286682,5.3660164,,false,Rénovation,,,https://www.marseille.fr/ecoles/ecole?maternelle_roucas_blanc
+MAT_ROUET,maternelle,ROUET,13008,43.27809,5.393813,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_rouet
+MAT_ROUET_CHARLES_ALLE,maternelle,ROUET CHARLES ALLÉ,13008,43.279747,5.392141,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_rouet_charles_alle
+MAT_ROUGUIERE,maternelle,LA ROUGUIÈRE,13011,43.295147,5.4597754,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_la_rouguiere
+MAT_ROUVIERE,maternelle,LA ROUVIÈRE,13009,43.250763,5.423673,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_la_rouviere
+MAT_ROY_DESPAGNE,maternelle,ROY D'ESPAGNE,13008,43.23978,5.3861794,3,true,Rénovation / extension,,,https://www.marseille.fr/ecoles/ecole?maternelle_roy_d%27espagne
+MAT_SAINT_ANDRE_BARNIER,maternelle,SAINT-ANDRÉ BARNIER,13015,43.365177,5.34233,3,false,Rénovation,,,https://www.marseille.fr/ecoles/ecole?maternelle_SAINT-ANDRE_BARNIER
+MAT_SAINT_ANDRE_BOISSEAU,maternelle,SAINT-ANDRÉ BOISSEAU,13016,43.35596,5.3441076,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_saint-andre_boisseau
+MAT_SAINT_ANDRE_LA_CASTELLANE,maternelle,SAINT-ANDRÉ LA CASTELLANE,13016,43.368744,5.340201,1,true,Rénovation / extension,,15700000,https://www.marseille.fr/ecoles/ecole?maternelle_saint-andre_la_castellane
+MAT_SAINT_ANTOINE_CENTRE,maternelle,SAINT-ANTOINE CENTRE,13015,43.36961,5.3591027,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_SAINT-ANTOINE%20CENTRE
+MAT_SAINT_ANTOINE_PALANQUE,maternelle,SAINT-ANTOINE PALANQUE,13015,43.373493,5.3638587,,false,,,,https://www.marseille.fr/ecoles/ecole?elementaire_SAINT-antoine_palanque
+MAT_SAINT_BARNABE,maternelle,SAINT-BARNABÉ,13012,43.304905,5.415024,,false,,,,https://www.marseille.fr/ecoles/ecole?MATERNELLE_SAINT-BARNABE
+MAT_SAINT_BARTHELEMY_FLAMANTS,maternelle,SAINT-BARTHÉLÉMY FLAMANTS,13014,43.330986,5.4032893,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_saint-barthelemy_flamants
+MAT_SAINT_BARTHELEMY_SNCF,maternelle,SAINT-BARTHÉLÉMY SNCF,13014,43.32361,5.3907313,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_saint-barthelemy_sncf
+MAT_SAINT_CHARLES,maternelle,SAINT-CHARLES,13003,43.306625,5.3766227,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_saint-charles
+MAT_SAINT_GABRIEL,maternelle,SAINT-GABRIEL,13014,43.32203,5.3815055,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_saint-gabriel
+MAT_SAINT_HENRI_RABELAIS_2,maternelle,SAINT-HENRI RABELAIS 2,13016,43.357944,5.332709,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_SAINT-HENRI%20RABELAIS%202
+MAT_SAINT_HENRI_RAPHEL_1,maternelle,SAINT-HENRI RAPHEL 1,13016,43.36164,5.3305902,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_saint-henri_raphel_1
+MAT_SAINT_JEROME_LES_LILAS,maternelle,SAINT-JÉRÔME LES LILAS,13013,43.33128,5.4110017,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_saint-jerome_les_lilas
+MAT_SAINT_JEROME_PLACE,maternelle,SAINT-JÉRÔME PLACE,13013,43.32994,5.4194655,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_saint-jerome_place
+MAT_SAINT_JEROME_SUSINI,maternelle,SAINT-JÉRÔME SUSINI,13013,43.334114,5.41973,2,true,Rénovation,,5200000,https://www.marseille.fr/ecoles/ecole?maternelle_saint-jerome_susini
+MAT_SAINT_JEROME_VILLAGE,maternelle,SAINT-JÉRÔME VILLAGE,13013,43.330017,5.4168787,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_saint-jerome_village
+MAT_SAINT_JOSEPH_LES_MICOCOULIERS,maternelle,SAINT-JOSEPH LES MICOCOULIERS,13014,43.346718,5.380016,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_saint-joseph_les_micocouliers
+MAT_SAINT_JOSEPH_SERVIERES,maternelle,SAINT-JOSEPH SERVIÈRES,13015,43.344337,5.3740597,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_SAINT-JOSEPH%20SERVI%C3%88RES
+MAT_SAINT_JULIEN,maternelle,SAINT-JULIEN,13012,43.315434,5.4491167,,false,,,,https://www.marseille.fr/ecoles/ecole?MATERNELLE_SAINT-JULIEN
+MAT_SAINT_JUST_CENTRE,maternelle,SAINT-JUST CENTRE,13013,43.319168,5.4060464,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_saint-just_centre
+MAT_SAINT_JUST_COROT,maternelle,SAINT-JUST COROT,13013,43.32407,5.405283,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_saint-just_corot
+MAT_SAINT_LOUIS_CONSOLAT,maternelle,SAINT-LOUIS CONSOLAT,13015,43.347443,5.353115,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_saint-louis_consolat
+MAT_SAINT_LOUIS_GARE,maternelle,SAINT-LOUIS GARE,13015,43.347763,5.3599033,1,false,Démolition / Reconstruction,,,https://www.marseille.fr/ecoles/ecole?maternelle_SAINT-LOUIS%20GARE
+MAT_SAINT_LOUIS_LE_ROVE,maternelle,SAINT-LOUIS LE ROVE,13015,43.349472,5.3554664,3,true,Rénovation / extension,,,https://www.marseille.fr/ecoles/ecole?maternelle_saint_louis_le_rove
+MAT_SAINT_LOUIS_LEVEQUE,maternelle,SAINT-LOUIS LÉVÊQUE,13015,43.342518,5.358014,,false,Rénovation / extension,,,https://www.marseille.fr/ecoles/ecole?maternelle_saint-louis_leveque
+MAT_SAINT_LOUP_CASTEL_JOLI,maternelle,SAINT-LOUP CASTEL JOLI,13010,43.280987,5.429891,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_saint-loup_castel_joli
+MAT_SAINT_LOUP_CENTRE,maternelle,SAINT-LOUP CENTRE,13010,43.283916,5.433639,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_saint-loup_centre
+MAT_SAINT_MARCEL,maternelle,SAINT-MARCEL,13011,43.28596,5.4629154,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_saint-marcel
+MAT_SAINT_PIERRE,maternelle,SAINT-PIERRE,13005,43.293964,5.4084187,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_saint-pierre
+MAT_SAINT_SAVOURNIN,maternelle,SAINT-SAVOURNIN,13001,43.297478,5.387159,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_saint-savournin
+MAT_SAINT_THYS,maternelle,SAINT-THYS,13010,43.280205,5.4392867,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_saint-thys
+MAT_SAINT_TRONC_CASTEL_ROC,maternelle,SAINT-TRONC CASTEL ROC,13010,43.270943,5.430388,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_saint-tronc_castel_roc
+MAT_SAINT_VINCENT_DE_PAUL,maternelle,SAINT-VINCENT DE PAUL,13004,43.30046,5.3914514,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_SAINT-VINCENT%20DE%20PAUL
+MAT_SAINTE_ANNE,maternelle,SAINTE-ANNE,13008,43.254894,5.3935857,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_sainte-anne
+MAT_SAINTE_CATHERINE,maternelle,SAINTE-CATHERINE,13008,43.237423,5.3732386,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_sainte-catherine
+MAT_SAINTE_MARGUERITE,maternelle,SAINTE-MARGUERITE,13009,43.267525,5.4060254,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_sainte-marguerite
+MAT_SAINTE_MARTHE,maternelle,SAINTE-MARTHE,13014,43.338406,5.3890243,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_sainte-marthe
+MAT_SAINTE_MARTHE_AUDISIO,maternelle,SAINTE-MARTHE AUDISIO,13014,43.342556,5.3996773,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_sainte-marthe_audisio
+MAT_SAINTE_SOPHIE,maternelle,SAINTE-SOPHIE,13004,43.306164,5.4029603,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_sainte-sophie
+MAT_SAUVAGERE,maternelle,LA SAUVAGÈRE,13010,43.271496,5.4153266,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_la_sauvagere
+MAT_SAVINE,maternelle,SAVINE,13015,43.367638,5.368609,2,true,Rénovation,,3300000,https://www.marseille.fr/ecoles/ecole?maternelle_SAVINE
+MAT_SIMIANE,maternelle,SIMIANE,13014,43.343784,5.3838816,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_simiane
+MAT_SINONCELLI,maternelle,SINONCELLI,13014,43.31879,5.3886333,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_sinoncelli
+MAT_SOLIDARITE_I,maternelle,SOLIDARITÉ I,13015,43.388046,5.3718386,2,true,Rénovation / extension,,9000000,https://www.marseille.fr/ecoles/ecole?maternelle_SOLIDARIT%C3%89%20I
+MAT_SOLIDARITE_II,maternelle,SOLIDARITÉ II,13015,43.388153,5.372637,2,true,Rénovation / extension,,9000000,https://www.marseille.fr/ecoles/ecole?maternelle_SOLIDARIT%C3%89%20II
+MAT_SQUARE_MICHELET,maternelle,SQUARE MICHELET,13009,43.26715,5.3985868,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_square_michelet
+MAT_STRASBOURG,maternelle,STRASBOURG,13003,43.307255,5.3781753,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_strasbourg
+MAT_TIMONE,maternelle,LA TIMONE,13010,43.28593,5.4050856,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_la_timone
+MAT_TREILLE,maternelle,LA TREILLE,13011,43.313114,5.512168,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_LA%20TREILLE
+MAT_TROIS_LUCS,maternelle,LES TROIS LUCS,13012,43.31526,5.462602,,false,,,,https://www.marseille.fr/ecoles/ecole?MATERNELLE_LES_TROIS_LUCS
+MAT_TROIS_PONTS,maternelle,LES TROIS PONTS,13010,43.27286,5.4357786,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_les_trois_ponts
+MAT_VALBARELLE,maternelle,LA VALBARELLE,13011,43.28699,5.454563,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_la_valbarelle
+MAT_VALLON_DES_TUVES,maternelle,VALLON DES TUVES,13015,43.371716,5.3690834,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_vallon_des_tuves
+MAT_VALLON_REGNY,maternelle,DENISE TOROS-MARTER,13009,43.263626,5.420307,1,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_denise_toros-marter
+MAT_VALMANTE,maternelle,VALMANTE,13009,43.247868,5.4205527,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_valmante
+MAT_VALMONT_REDON,maternelle,VALMONT REDON,13009,43.244293,5.426883,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_valmont_redon
+MAT_VAUBAN,maternelle,VAUBAN,13006,43.282295,5.373193,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_vauban
+MAT_VERDURON_HAUT,maternelle,VERDURON HAUT,13015,43.374878,5.3440275,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_verduron_haut
+MAT_VINCENT_LEBLANC,maternelle,VINCENT LEBLANC,13002,43.305717,5.368197,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_vincent_leblanc
+MAT_VISITATION,maternelle,VISITATION,13014,43.337105,5.368733,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_visitation
+MAT_VISTE_BOUSQUET,maternelle,VISTE BOUSQUET,13015,43.357098,5.3589125,,false,,,,https://www.marseille.fr/ecoles/ecole?maternelle_viste_bousquet

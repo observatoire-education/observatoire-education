@@ -1,0 +1,58 @@
+{
+  "id": "marseille_carte_ecoles",
+  "titre": "Écoles de Marseille : travaux du quotidien et Plan Écoles (carte « Votre école »)",
+  "producteur": "Ville de Marseille",
+  "licence": null,
+  "pageUrl": "https://www.marseille.fr/ecoles#plan-ecoles",
+  "commune": "13055",
+  "dateDonnees": "2026-12-01",
+  "script": "scripts/figees/releve-marseille-carte.ts",
+  "release": "figee-marseille-carte-ecoles",
+  "releves": [
+    {
+      "date": "2026-12-01",
+      "fichiers": [
+        {
+          "url": "https://www.marseille.fr/sites/default/files/contenu/ecoles/fichier/base_10_09_26.csv",
+          "nom": "base_10_09_26.csv",
+          "statut": "extrait",
+          "sha256": "68fdce23f67a7f5231cc3698045bda580e2d82af2385eb813960747e433a06a6",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-carte-ecoles/2026-12-01_base_10_09_26.csv",
+          "essaiLe": "2026-12-01"
+        },
+        {
+          "url": "https://www.marseille.fr/sites/default/files/contenu/ecoles/fichier/base_ecole_121225.csv",
+          "nom": "base_ecole_121225.csv",
+          "statut": "archive",
+          "sha256": "2920c5642f06c9f83004ea33e0fb5167c19a1fa8fb8840a4ba34a01a0baa2024",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-carte-ecoles/2026-12-01_base_ecole_121225.csv",
+          "essaiLe": "2026-12-01"
+        },
+        {
+          "url": "https://www.marseille.fr/sites/default/files/contenu/ecoles/fichier/base_information9.csv",
+          "nom": "base_information9.csv",
+          "statut": "archive",
+          "sha256": "e6fa251964ddf31fdd1fae68546366a2196664bdfc96aeb9b6a7a4d0928d1217",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-carte-ecoles/2026-12-01_base_information9.csv",
+          "essaiLe": "2026-12-01"
+        },
+        {
+          "url": "https://www.marseille.fr/sites/default/files/contenu/ecoles/fichier/base_securite4.csv",
+          "nom": "base_securite4.csv",
+          "statut": "archive",
+          "sha256": "fea1e5b2b27fbf9c2b12e02dfd3fa64e26a228ffcb11b506986c558b79bcca56",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-carte-ecoles/2026-12-01_base_securite4.csv",
+          "essaiLe": "2026-12-01"
+        },
+        {
+          "url": "https://www.marseille.fr/sites/default/files/contenu/ecoles/fichier/base_vague6.csv",
+          "nom": "base_vague6.csv",
+          "statut": "archive",
+          "sha256": "c196fc260cac0c94deda8e88281803257e17d6be704f764ca85b3dbf34ff3627",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-carte-ecoles/2026-12-01_base_vague6.csv",
+          "essaiLe": "2026-12-01"
+        }
+      ]
+    }
+  ]
+}

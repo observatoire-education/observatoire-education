@@ -1,0 +1,1296 @@
+id_ville,annee,categories,montant
+ELEM_ABBE_DE_LEPEE,2024,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Travaux d’électricité | Études en vue de réaliser des travaux,200000
+ELEM_ABBE_DE_LEPEE,2025,Travaux de réaménagement de la cour | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),364000
+ELEM_ABEILLE_NOUVELLE,2026,Travaux de réaménagement de la cour,2900
+ELEM_ACCATES_LA_VALENTINE,2023,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),61900
+ELEM_ACCATES_LA_VALENTINE,2024,Travaux de clôture | Études en vue de réaliser des travaux,24000
+ELEM_ACCATES_LA_VALENTINE,2025,Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Rénovation du restaurant scolaire,75000
+ELEM_AHMED_LITIM,2023,Travaux d’électricité | Plan chaudière : installation d’une nouvelle chaudière plus performante,19000
+ELEM_AHMED_LITIM,2024,Plan chaudière : installation d’une nouvelle chaudière plus performante | Travaux de clôture | Travaux d’électricité,37000
+ELEM_AHMED_LITIM,2025,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Travaux de clôture | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Travaux de réaménagement de la cour | Travaux de clôture,93826
+ELEM_AIR_BEL,2024,Études en vue de réaliser des travaux,5000
+ELEM_ALBERT_CHABANON,2023,Travaux d'aménagement intérieur (amélioration des conditions de travail),3200
+ELEM_ALBERT_CHABANON,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail),49000
+ELEM_ALBERT_CHABANON,2025,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Travaux de réaménagement de la cour | Travaux d’électricité | Rénovation de salles de classe | Réfection/ rénovation des menuiseries extérieures | Rénovation des parties communes | Travaux de SSI | Installation d'équipements numériques dans les salles de classe | Travaux de réaménagement de la cour | Rénovation du restaurant scolaire,494410
+ELEM_ALBERT_CHABANON,2026,Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),144300
+ELEM_ALLEE_DES_PINS_LE_CABOT,2024,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),34000
+ELEM_ALLEE_DES_PINS_LE_CABOT,2025,Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Plan sécurité : installation d’un système d’alarme anti-intrusion | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),147694
+ELEM_ALLEE_DES_PINS_LE_CABOT,2026,Rénovation de salles de classe | Travaux de SSI,141800
+ELEM_ANDRE_ALLAR,2024,Plan sécurité : installation d’un système d’alarme incendie,18074
+ELEM_ANDRE_ALLAR,2025,Travaux d'aménagement intérieur (amélioration des conditions de travail),6500
+ELEM_ANDRE_ALLAR,2026,Plan sécurité : installation d’un système d’alarme anti-intrusion,11800
+ELEM_ANTOINE_DE_RUFFI,2023,Travaux d’électricité | Travaux de clôture | Travaux d'aménagement intérieur (amélioration des conditions de travail),27116
+ELEM_ANTOINE_DE_RUFFI,2024,Travaux d’électricité,2000
+ELEM_ANTOINE_DE_RUFFI,2026,Rénovation du restaurant scolaire,16000
+ELEM_ARENC_BACHAS_EXTERIEUR,2023,Travaux d'aménagement intérieur (amélioration des conditions de travail),8682
+ELEM_ARENC_BACHAS_EXTERIEUR,2024,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Travaux d'aménagement intérieur (amélioration des conditions de travail),43460
+ELEM_ARENC_BACHAS_EXTERIEUR,2025,Travaux de clôture | Travaux d'aménagement intérieur (amélioration des conditions de travail),7500
+ELEM_ARENC_BACHAS_EXTERIEUR,2026,Travaux de rénovation de la toiture | Rénovation des parties communes,45100
+ELEM_BARASSE,2024,Travaux de réaménagement de la cour,4600
+ELEM_BARASSE,2026,Travaux d’électricité | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),117000
+ELEM_BASTIDES,2023,Travaux d'aménagement intérieur (amélioration des conditions de travail),5832
+ELEM_BASTIDES,2024,Rénovation des parties communes,5832
+ELEM_BASTIDES,2025,Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Rénovation de l’étanchéité des toitures | Rénovation des parties communes,85000
+ELEM_BASTIDES,2026,Plan sécurité : installation d’un système d’alarme anti-intrusion | Rénovation des parties communes | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),114800
+ELEM_BATARELLE,2023,Travaux d'évacuation des eaux usées | Travaux d'assainissement | Travaux sur sanitaires,17200
+ELEM_BATARELLE,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail),61000
+ELEM_BATARELLE,2025,Travaux sur sanitaires | Rénovation des parties communes | Travaux de mise en accessibilité pour les personnes à mobilité réduite. | Travaux sur sanitaires | Rénovation des parties communes,12400
+ELEM_BATARELLE,2026,Travaux de mise en accessibilité pour les personnes à mobilité réduite. | Travaux sur sanitaires,49800
+ELEM_BAUME,2025,Travaux de réaménagement de la cour | Travaux de SSI | Travaux de réaménagement de la cour | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),190000
+ELEM_BEAUMONT_BOMBARDIERE,2023,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Études en vue de réaliser des travaux,13600
+ELEM_BEAUMONT_BOMBARDIERE,2024,Réfection/ rénovation des menuiseries extérieures | Études en vue de réaliser des travaux,7500
+ELEM_BEAUMONT_BOMBARDIERE,2025,Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Travaux de SSI,60975
+ELEM_BEAUMONT_BOMBARDIERE,2026,Réfection/ rénovation des menuiseries extérieures | Travaux d’électricité,20000
+ELEM_BERNARD_CADENAT,2023,Plan sécurité : installation d’un système d’alarme incendie,2000
+ELEM_BERNARD_CADENAT,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Rénovation de l’étanchéité des toitures,82000
+ELEM_BLANCARDE,2023,Travaux d’électricité | Travaux sur sanitaires | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Études en vue de réaliser des travaux,135900
+ELEM_BLANCARDE,2024,Travaux de clôture | Travaux d’électricité,66000
+ELEM_BLANCARDE,2025,Rénovation de salles de classe,20000
+ELEM_BOIS_LEMAITRE,2023,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Installation d'équipements numériques dans les salles de classe | Études en vue de réaliser des travaux,197000
+ELEM_BOIS_LEMAITRE,2024,Plan sécurité : installation d’un système d’alarme anti-intrusion | Travaux d'aménagement intérieur (amélioration des conditions de travail),59000
+ELEM_BOIS_LUZY,2023,Plan chaudière : installation d’une nouvelle chaudière plus performante | Travaux d’électricité | Installation d'équipements numériques dans les salles de classe | Études en vue de réaliser des travaux,237600
+ELEM_BOIS_LUZY,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail),28000
+ELEM_BOIS_LUZY,2026,Réfection/ rénovation des menuiseries extérieures,12200
+ELEM_BOISSON,2024,Études en vue de réaliser des travaux | Travaux d’électricité,3000
+ELEM_BOISSON,2025,Travaux sur sanitaires,50000
+ELEM_BOISSON,2026,Travaux sur sanitaires | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),35000
+ELEM_BOMPARD,2023,Travaux d'isolation,
+ELEM_BOMPARD,2024,Études en vue de réaliser des travaux,4000
+ELEM_BOMPARD,2025,Installation d'équipements numériques dans les salles de classe,50000
+ELEM_BONNEVEINE_1,2023,Travaux sur sanitaires,29000
+ELEM_BONNEVEINE_1,2024,Travaux d’électricité,2000
+ELEM_BONNEVEINE_2,2023,Travaux sur sanitaires,13000
+ELEM_BONNEVEINE_2,2024,Travaux d’électricité,2000
+ELEM_BONNEVEINE_ZENATTI,2023,Plan sécurité : installation d’un système d’alarme incendie,17000
+ELEM_BONNEVEINE_ZENATTI,2024,Travaux sur sanitaires | Rénovation de salles de classe | Ravalement de façade | Plan sécurité : installation d’un système d’alarme anti-intrusion | Réfection/ rénovation des menuiseries extérieures | Travaux d’électricité | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),446000
+ELEM_BONNEVEINE_ZENATTI,2025,Rénovation des parties communes,14000
+ELEM_BONNEVEINE_ZENATTI,2026,Rénovation des parties communes | Rénovation de salles de classe,178700
+ELEM_BORELS,2023,Travaux d'aménagement intérieur (amélioration des conditions de travail),9624
+ELEM_BORELS,2024,Réfection/ rénovation des menuiseries extérieures | Études en vue de réaliser des travaux,17100
+ELEM_BORELS,2025,Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Travaux d'isolation | Travaux d’électricité | Travaux de réaménagement de la cour | Travaux de clôture,73500
+ELEM_BORELS,2026,Travaux de réaménagement de la cour,3500
+ELEM_BOTINELLY,2024,Études en vue de réaliser des travaux | Travaux d’électricité,8500
+ELEM_BRETEUIL,2023,Ravalement de façade | Travaux d’électricité | Rénovation de salles de classe | Travaux sur sanitaires | Réfection/ rénovation des menuiseries extérieures | Travaux de clôture | Changement de VMC,311000
+ELEM_BRETEUIL,2024,Travaux d’électricité | Rénovation de salles de classe | Plan sécurité : installation d’un système d’alarme anti-intrusion | Ravalement de façade,200000
+ELEM_BRETEUIL,2025,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),45685
+ELEM_BRETEUIL,2026,Travaux d'aménagement intérieur (amélioration des conditions de travail),23400
+ELEM_BRICARDE,2023,Plan sécurité : installation d’un système d’alarme incendie,11143
+ELEM_BRICARDE,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail),56292
+ELEM_BUSSERADE_MASSENA,2023,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),23000
+ELEM_BUSSERADE_MASSENA,2024,Travaux sur sanitaires,3500
+ELEM_BUSSERADE_MASSENA,2025,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Travaux d’électricité | Travaux de rénovation de la toiture | Rénovation des parties communes | Travaux de réaménagement de la cour | Création de jeux de cour | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Installation d'équipements numériques dans les salles de classe | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Plan sécurité : installation d’un système d’alarme anti-intrusion,239194
+ELEM_BUSSERINE,2024,Travaux sur sanitaires | Réfection/ rénovation des menuiseries extérieures | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),20000
+ELEM_CABOT,2024,Travaux d’électricité | Travaux d'aménagement intérieur (amélioration des conditions de travail),35000
+ELEM_CABOT,2025,Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Travaux de clôture,141574
+ELEM_CABOT,2026,Ravalement de façade | Travaux d’électricité | Rénovation de salles de classe | Travaux sur sanitaires | Rénovation des parties communes | Rénovation salle des maîtres,96050
+ELEM_CABUCELLE,2024,Travaux sur sanitaires | Rénovation de salles de classe | Rénovation des parties communes,39347
+ELEM_CAILLOLS,2023,Plan sécurité : installation d’un système d’alarme anti-intrusion | Études en vue de réaliser des travaux,22000
+ELEM_CAILLOLS,2024,Travaux de clôture | Études en vue de réaliser des travaux,56000
+ELEM_CAILLOLS,2025,Installation d'équipements numériques dans les salles de classe | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),73000
+ELEM_CALADE,2023,Travaux de clôture,14288
+ELEM_CALADE,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Changement de VMC | Rénovation du restaurant scolaire,34590
+ELEM_CALANQUE_DE_SORMIOU,2025,Travaux de réaménagement de la cour | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),100000
+ELEM_CALANQUE_DE_SORMIOU,2026,Travaux de rénovation de la toiture | Travaux sur sanitaires | Rénovation des parties communes,127500
+ELEM_CAMOINS,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Installation d'équipements numériques dans les salles de classe,65000
+ELEM_CAMOINS,2025,Travaux d'évacuation des eaux usées | Travaux de clôture,21000
+ELEM_CAMOINS,2026,Rénovation du restaurant scolaire,50000
+ELEM_CANDOLLE,2023,Études en vue de réaliser des travaux,15000
+ELEM_CANDOLLE,2024,Études en vue de réaliser des travaux,3500
+ELEM_CANDOLLE,2025,Travaux de réaménagement de la cour,21500
+ELEM_CANET_AMBROSINI,2023,Installation d'équipements numériques dans les salles de classe | Rénovation de salles de classe | Travaux de clôture | Travaux d’électricité,670500
+ELEM_CANET_AMBROSINI,2025,Rénovation des parties communes,5182
+ELEM_CANET_BARBES,2023,Travaux sur sanitaires,1800
+ELEM_CANET_BARBES,2024,Rénovation des parties communes,25000
+ELEM_CANET_JEAN_JAURES,2023,Plan chaudière : installation d’une nouvelle chaudière plus performante | Travaux sur sanitaires | Ravalement de façade,37000
+ELEM_CANET_JEAN_JAURES,2024,Rénovation de salles de classe | Rénovation des parties communes | Ravalement de façade,619000
+ELEM_CANET_JEAN_JAURES,2025,Rénovation de salles de classe | Rénovation des parties communes,35000
+ELEM_CANET_LAROUSSE,2023,Installation d'équipements numériques dans les salles de classe | Travaux d’électricité | Travaux sur sanitaires,200500
+ELEM_CANET_LAROUSSE,2024,Pose d'équipement sportif | Travaux de clôture,197000
+ELEM_CANET_LAROUSSE,2025,Rénovation des parties communes,4468
+ELEM_CAPELETTE_LAUGIER,2023,Installation d'équipements numériques dans les salles de classe,
+ELEM_CAPELETTE_LAUGIER,2024,Travaux d’électricité,55000
+ELEM_CAPELETTE_LAUGIER,2026,Travaux d’électricité | Installation d'équipements numériques dans les salles de classe,49400
+ELEM_CAPELETTE_MIREILLE_LAUZE,2024,Plan sécurité : installation d’un système d’alarme anti-intrusion | Rénovation de salles de classe,107000
+ELEM_CAPELETTE_MIREILLE_LAUZE,2025,Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),31312
+ELEM_CAPELETTE_MIREILLE_LAUZE,2026,Rénovation des parties communes,5800
+ELEM_CASTELLAS_LES_LIONS,2023,Réfection/ rénovation des menuiseries extérieures,16715
+ELEM_CASTELLAS_LES_LIONS,2024,Travaux de clôture | Rénovation de salles de classe | Rénovation des parties communes,42620
+ELEM_CASTELLAS_LES_LIONS,2025,Travaux de clôture | Rénovation du restaurant scolaire | Travaux d'aménagement intérieur (amélioration des conditions de travail),20500
+ELEM_CASTELLAS_LES_LIONS,2026,Travaux de SSI,60000
+ELEM_CHANTEPERDRIX,2023,Travaux de clôture,130000
+ELEM_CHANTEPERDRIX,2024,Travaux de clôture,55000
+ELEM_CHANTEPERDRIX,2025,Travaux d’électricité | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Rénovation de salles de classe,33334
+ELEM_CHANTEPERDRIX,2026,Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Rénovation des parties communes | Création de jeux de cour,105700
+ELEM_CHANTERELLE,2024,Études en vue de réaliser des travaux,3500
+ELEM_CHANTERELLE,2025,Installation d'équipements numériques dans les salles de classe,
+ELEM_CHANTERELLE,2026,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),136000
+ELEM_CHARTREUX,2024,Rénovation des parties communes | Travaux d'assainissement | Travaux d'isolation | Travaux de rénovation de la toiture | Plan chaudière : installation d’une nouvelle chaudière plus performante | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),1242000
+ELEM_CHARTREUX,2025,Travaux de réaménagement de la cour | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Ravalement de façade,270000
+ELEM_CHARTREUX_EUGENE_CAS_1,2023,Plan sécurité : installation d’un système d’alarme anti-intrusion | Études en vue de réaliser des travaux,183000
+ELEM_CHARTREUX_EUGENE_CAS_1,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail),7000
+ELEM_CHARTREUX_EUGENE_CAS_1,2026,Travaux d’électricité,6300
+ELEM_CHATEAU_GOMBERT,2023,Ravalement de façade | Travaux d’électricité,183000
+ELEM_CHATEAU_GOMBERT,2024,Installation d'équipements numériques dans les salles de classe | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Plan sécurité : installation d’un système d’alarme anti-intrusion,116000
+ELEM_CHATEAU_GOMBERT,2025,Travaux d'assainissement,25000
+ELEM_CHATEAU_GOMBERT_ATHENA,2023,Travaux d’électricité | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),8800
+ELEM_CHATEAU_GOMBERT_ATHENA,2024,Rénovation de l’étanchéité des toitures | Études en vue de réaliser des travaux,13000
+ELEM_CHATEAU_SAINT_CYR,2023,Travaux d’électricité,2000
+ELEM_CHATEAU_SAINT_CYR,2024,Plan sécurité : installation d’un système d’alarme anti-intrusion,22000
+ELEM_CHATEAU_SAINT_CYR,2025,Travaux de réaménagement de la cour,180000
+ELEM_CHATEAU_SAINT_CYR,2026,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Rénovation des parties communes,51300
+ELEM_CHATEAU_SEC,2024,Rénovation de l’étanchéité des toitures,31000
+ELEM_CHATEAU_SEC,2025,Travaux de clôture,36000
+ELEM_CHATEAU_SEC,2026,Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),553000
+ELEM_CHATEAUBRIAND,2023,Plan sécurité : installation d’un système d’alarme anti-intrusion | Études en vue de réaliser des travaux,50000
+ELEM_CHATEAUBRIAND,2024,Études en vue de réaliser des travaux,3500
+ELEM_CHATEAUBRIAND,2025,Travaux de réaménagement de la cour | Réfection/ rénovation des menuiseries extérieures,160000
+ELEM_CHATEAUBRIAND,2026,Travaux d'aménagement intérieur (amélioration des conditions de travail),26300
+ELEM_CHAVE,2023,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Études en vue de réaliser des travaux,17000
+ELEM_CHAVE,2024,Études en vue de réaliser des travaux | Travaux d’électricité | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),140000
+ELEM_CHAVE,2026,Réfection/ rénovation des menuiseries extérieures,60000
+ELEM_CHEVALIER_PAUL,2023,Travaux de clôture | Travaux d’électricité | Travaux sur sanitaires,87000
+ELEM_CHEVALIER_PAUL,2024,Travaux d’électricité,7000
+ELEM_CHEVALIER_PAUL,2025,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Travaux de réaménagement de la cour,47832
+ELEM_CHEVALIER_PAUL,2026,Travaux d'aménagement intérieur (amélioration des conditions de travail),4860
+ELEM_CITE_AZOULAY,2023,Travaux d’électricité,67000
+ELEM_CITE_AZOULAY,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail),37500
+ELEM_CITE_MICHELIS_I_OU_II,2023,Travaux de clôture | Travaux d’électricité | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Études en vue de réaliser des travaux,159000
+ELEM_CITE_MICHELIS_I_OU_II,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail),223000
+ELEM_CITE_MICHELIS_I_OU_II,2026,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),31000
+ELEM_CITE_MICHELIS_II_OU_I,2023,Plan sécurité : installation d’un système d’alarme incendie | Travaux sur sanitaires | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Études en vue de réaliser des travaux,206000
+ELEM_CITE_MICHELIS_II_OU_I,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail),206000
+ELEM_CITE_MICHELIS_II_OU_I,2025,Réfection/ rénovation des menuiseries extérieures,49000
+ELEM_CITE_MICHELIS_II_OU_I,2026,Travaux portail,10200
+ELEM_CLAIR_SOLEIL,2024,Travaux d'assainissement | Travaux de réaménagement de la cour | Rénovation des parties communes | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),98000
+ELEM_CLAIR_SOLEIL,2026,Rénovation du restaurant scolaire | Travaux portail | Travaux de clôture,84200
+ELEM_COIN_JOLI,2024,Travaux sur sanitaires,6500
+ELEM_CONVALESCENTS_KORSEC,2024,Études en vue de réaliser des travaux,3500
+ELEM_CORDERIE,2023,Travaux d’électricité,96000
+ELEM_CORDERIE,2024,Études en vue de réaliser des travaux | Travaux d’électricité,9000
+ELEM_CORDERIE,2025,Études en vue de réaliser des travaux | Travaux d’électricité,12171
+ELEM_COURS_JULIEN,2023,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),37000
+ELEM_COURS_JULIEN,2024,Plan sécurité : installation d’un système d’alarme anti-intrusion | Travaux d’électricité | Travaux sur sanitaires | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),56000
+ELEM_COURS_JULIEN,2025,Travaux d’électricité,30000
+ELEM_COURS_JULIEN,2026,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),54271
+ELEM_CROIX_ROUGE_CAMPAGNE,2023,Travaux d’électricité,16500
+ELEM_CROIX_ROUGE_CAMPAGNE,2024,Travaux d'isolation | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Travaux de rénovation de la toiture | Travaux sur sanitaires,227000
+ELEM_CROIX_ROUGE_CAMPAGNE,2025,Travaux de clôture,47000
+ELEM_CROIX_ROUGE_VILLAGE,2023,Travaux d'aménagement intérieur (amélioration des conditions de travail),115200
+ELEM_CROIX_ROUGE_VILLAGE,2024,Travaux d'assainissement | Réfection/ rénovation des menuiseries extérieures | Travaux d’électricité,120000
+ELEM_CROIX_ROUGE_VILLAGE,2025,Réfection/ rénovation des menuiseries extérieures | Rénovation de salles de classe,25000
+ELEM_DAHDAH,2024,Études en vue de réaliser des travaux | Travaux d’électricité,4300
+ELEM_DAHDAH,2025,Installation d'équipements numériques dans les salles de classe,95000
+ELEM_DAHDAH,2026,Rénovation du restaurant scolaire | Travaux d'assainissement | Rénovation de salles de classe,33200
+ELEM_EDOUARD_VAILLANT,2023,Travaux de clôture | Rénovation des parties communes | Ravalement de façade | Travaux d’électricité | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),420000
+ELEM_EDOUARD_VAILLANT,2024,Travaux de rénovation de la toiture,237000
+ELEM_EDOUARD_VAILLANT,2025,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),35856
+ELEM_EDOUARD_VAILLANT,2026,Travaux de rénovation de la toiture,77300
+ELEM_EMILE_VAYSSIERE_1,2023,Plan chaudière : installation d’une nouvelle chaudière plus performante,23300
+ELEM_EMILE_VAYSSIERE_2,2023,Création de jeux de cour | Plan chaudière : installation d’une nouvelle chaudière plus performante,14000
+ELEM_EMILE_VAYSSIERE_2,2024,Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),50000
+ELEM_EMILE_VAYSSIERE_2,2025,Rénovation des parties communes | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),40000
+ELEM_EMILE_VAYSSIERE_2,2026,Travaux sur sanitaires | Travaux de rénovation de la toiture,84400
+ELEM_EOURES,2024,Études en vue de réaliser des travaux | Rénovation de l’étanchéité des toitures,11000
+ELEM_EOURES,2025,Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),200000
+ELEM_EOURES,2026,Travaux de réaménagement de la cour,190000
+ELEM_ESTAQUE_GARE,2023,Rénovation de l’étanchéité des toitures | Études en vue de réaliser des travaux,90155
+ELEM_ESTAQUE_GARE,2024,Études en vue de réaliser des travaux,42638
+ELEM_ESTAQUE_PLAGE,2023,Études en vue de réaliser des travaux,35148
+ELEM_ESTAQUE_PLAGE,2024,Rénovation des parties communes | Travaux d'aménagement intérieur (amélioration des conditions de travail),61943
+ELEM_ESTAQUE_PLAGE,2025,Rénovation des parties communes,
+ELEM_ESTAQUE_PLAGE,2026,Travaux d’électricité | Travaux d'assainissement,87000
+ELEM_ETIENNE_MILAN,2023,Travaux sur sanitaires,2500
+ELEM_ETIENNE_MILAN,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Travaux de clôture,26000
+ELEM_EYDOUX,2023,Rénovation de salles de classe | Travaux d’électricité | Travaux de clôture | Travaux sur sanitaires,216000
+ELEM_EYDOUX,2024,Travaux d’électricité | Rénovation de salles de classe | Études en vue de réaliser des travaux,85000
+ELEM_EYDOUX,2025,Rénovation du restaurant scolaire | Rénovation de salles de classe,17717
+ELEM_FELIX_PYAT,2023,Rénovation de salles de classe | Travaux d'assainissement | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),150000
+ELEM_FELIX_PYAT,2024,Plan sécurité : installation d’un système d’alarme anti-intrusion | Rénovation de l’étanchéité des toitures | Travaux de clôture | Ravalement de façade | Réfection/ rénovation des menuiseries extérieures | Rénovation de salles de classe | Travaux sur sanitaires,386000
+ELEM_FELIX_PYAT,2025,Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),22339
+ELEM_FELIX_PYAT,2026,Travaux sur sanitaires | Rénovation des parties communes | Plan sécurité : installation d’un système d’alarme anti-intrusion,81000
+ELEM_FEUILLERAIE,2023,Études en vue de réaliser des travaux,14500
+ELEM_FEUILLERAIE,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Études en vue de réaliser des travaux,89000
+ELEM_FEUILLERAIE,2025,Rénovation des parties communes,31000
+ELEM_FLOTTE,2023,Travaux d'isolation | Travaux sur sanitaires,4100
+ELEM_FONT_VERT,2023,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),9000
+ELEM_FONT_VERT,2024,Travaux sur sanitaires | Études en vue de réaliser des travaux,37800
+ELEM_FOURRAGERE,2023,Études en vue de réaliser des travaux,20000
+ELEM_FOURRAGERE,2024,Installation d'équipements numériques dans les salles de classe | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Rénovation de salles de classe,86500
+ELEM_FOURRAGERE,2025,Rénovation de salles de classe | Travaux de clôture,35000
+ELEM_FOURRAGERE,2026,Travaux de SSI | Rénovation de salles de classe,48300
+ELEM_FRAISSINET,2023,Réfection/ rénovation des menuiseries extérieures | Travaux d’électricité | Études en vue de réaliser des travaux,187800
+ELEM_FRAISSINET,2024,Études en vue de réaliser des travaux | Réfection/ rénovation des menuiseries extérieures | Plan sécurité : installation d’un système d’alarme incendie | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),105000
+ELEM_FRAISSINET,2025,Rénovation du restaurant scolaire,42000
+ELEM_FRAISSINET,2026,Rénovation de l’étanchéité des toitures | Plan sécurité : installation d’un système d’alarme anti-intrusion,59700
+ELEM_FRANCOIS_MOISSON,2023,Travaux d’électricité | Rénovation de salles de classe | Travaux de rénovation de la toiture | Travaux de clôture | Travaux d'évacuation des eaux usées | Travaux d'aménagement intérieur (amélioration des conditions de travail),211000
+ELEM_FRANCOIS_MOISSON,2024,Travaux d’électricité,25000
+ELEM_FRANCOIS_MOISSON,2025,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Réfection/ rénovation des menuiseries extérieures | Installation d'équipements numériques dans les salles de classe | Travaux d’électricité | Travaux sur sanitaires | Travaux de clôture | Travaux d’électricité | Rénovation des parties communes,186534
+ELEM_FRANCOIS_MOISSON,2026,Rénovation salle des maîtres,11500
+ELEM_FRANKLIN_ROOSEVELT,2023,Travaux sur sanitaires | Travaux d’électricité | Plan sécurité : installation d’un système d’alarme incendie | Études en vue de réaliser des travaux,305000
+ELEM_FRANKLIN_ROOSEVELT,2024,Études en vue de réaliser des travaux | Travaux sur sanitaires | Réfection/ rénovation des menuiseries extérieures | Travaux d’électricité,240000
+ELEM_FRANKLIN_ROOSEVELT,2025,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Rénovation des parties communes | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Travaux de réaménagement de la cour,104000
+ELEM_FRANKLIN_ROOSEVELT,2026,Rénovation de salles de classe | Travaux de réaménagement de la cour,90000
+ELEM_FRIEDLAND,2023,Rénovation de salles de classe | Travaux d’électricité | Réfection/ rénovation des menuiseries extérieures,145000
+ELEM_FRIEDLAND,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Rénovation de salles de classe,155000
+ELEM_FRIEDLAND,2025,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Travaux sur sanitaires | Plan sécurité : installation d’un système d’alarme incendie | Travaux d'aménagement intérieur (amélioration des conditions de travail),87361
+ELEM_FRIEDLAND,2026,Rénovation des parties communes,2128
+ELEM_GRANADOS_ROY_DESPAGNE,2023,Travaux d’électricité,30000
+ELEM_GRANADOS_ROY_DESPAGNE,2024,Travaux de réaménagement de la cour,148824
+ELEM_GRAND_SAINT_GINIEZ,2023,Réfection/ rénovation des menuiseries extérieures | Travaux d’électricité | Travaux d'assainissement | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),134000
+ELEM_GRAND_SAINT_GINIEZ,2024,Plan sécurité : installation d’un système d’alarme anti-intrusion | Travaux de clôture,112000
+ELEM_GRAND_SAINT_GINIEZ,2026,Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Rénovation des parties communes,177700
+ELEM_GRANDE_BASTIDE_CAZAULX,2023,(amélioration des conditions de travail) | Études en vue de réaliser des travaux,61200
+ELEM_GRANDE_BASTIDE_CAZAULX,2024,Plan sécurité : installation d’un système d’alarme anti-intrusion,67000
+ELEM_GRANDE_BASTIDE_CAZAULX,2025,Études en vue de réaliser des travaux | Travaux de clôture,7700
+ELEM_GROGNARDE,2023,Travaux de mise en accessibilité pour les personnes à mobilité réduite. | Études en vue de réaliser des travaux,4500
+ELEM_GROGNARDE,2024,Travaux de clôture,14000
+ELEM_GROGNARDE,2025,Études en vue de réaliser des travaux | Travaux de clôture | Travaux de SSI,28900
+ELEM_GROGNARDE,2026,Travaux d’électricité | Rénovation de salles de classe | Réfection/ rénovation des menuiseries extérieures | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),83600
+ELEM_GROTTE_ROLLAND,2023,Plan sécurité : installation d’un système d’alarme incendie,114842
+ELEM_GROTTE_ROLLAND,2024,Travaux de clôture,37000
+ELEM_GROTTE_ROLLAND,2025,Travaux sur sanitaires,16000
+ELEM_GUADELOUPE,2023,Travaux d’électricité | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),43000
+ELEM_GUADELOUPE,2024,Rénovation de salles de classe | Travaux d’électricité,206000
+ELEM_GUADELOUPE,2025,Ravalement de façade | Travaux de clôture | Études en vue de réaliser des travaux | Rénovation des parties communes | Travaux de clôture,110981
+ELEM_GUADELOUPE,2026,Ravalement de façade | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),56000
+ELEM_HOZIER,2023,Réfection/ rénovation des menuiseries extérieures | Travaux d’électricité | Travaux sur sanitaires,65000
+ELEM_HOZIER,2024,Ravalement de façade | Rénovation de salles de classe | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),50000
+ELEM_HOZIER,2025,Travaux d'assainissement | Plan sécurité : installation d’un système d’alarme incendie,32300
+ELEM_HOZIER,2026,Rénovation des parties communes | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),51700
+ELEM_JEAN_FIOLLE,2023,Rénovation de salles de classe | Travaux d’électricité | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Rénovation de l’étanchéité des toitures | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),364000
+ELEM_JEAN_FIOLLE,2024,Désimperméabilisation et végétalisation de la cour | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),54000
+ELEM_JEAN_FIOLLE,2025,Études en vue de réaliser des travaux,1264
+ELEM_JEAN_FIOLLE,2026,Travaux d'aménagement intérieur (amélioration des conditions de travail),12900
+ELEM_JEAN_MERMOZ,2023,Travaux d’électricité,23000
+ELEM_KLEBER,2023,Travaux d’électricité,25000
+ELEM_KLEBER,2024,Plan sécurité : installation d’un système d’alarme anti-intrusion | Changement de VMC,62000
+ELEM_KLEBER,2025,Travaux d’électricité | Travaux de désamiantage | Rénovation de salles de classe | Rénovation des parties communes | Installation d'équipements numériques dans les salles de classe,55505
+ELEM_KLEBER,2026,Travaux de rénovation de la toiture | Rénovation salle des maîtres,10200
+ELEM_LA_SOUDE,2024,Travaux d’électricité | Travaux de clôture,36276
+ELEM_LA_SOUDE,2025,Rénovation du restaurant scolaire,6100
+ELEM_LA_SOUDE,2026,Travaux d’électricité | Rénovation des parties communes,5500
+ELEM_LAPIN_BLANC,2023,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Travaux de réaménagement de la cour,103700
+ELEM_LAPIN_BLANC,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail),78000
+ELEM_LAPIN_BLANC,2025,Rénovation du restaurant scolaire | Travaux d'isolation,7500
+ELEM_LAPIN_BLANC_DES_NEIGES,2023,Désimperméabilisation et végétalisation de la cour | Travaux d'aménagement intérieur (amélioration des conditions de travail),54000
+ELEM_LAPIN_BLANC_DES_NEIGES,2024,Rénovation de salles de classe,62000
+ELEM_LAPIN_BLANC_DES_NEIGES,2025,Rénovation des parties communes,
+ELEM_LES_ACCOULES,2023,Travaux de clôture,9600
+ELEM_LES_ACCOULES,2024,Études en vue de réaliser des travaux | Travaux d'aménagement intérieur (amélioration des conditions de travail),25000
+ELEM_LES_ACCOULES,2025,Ravalement de façade | Travaux de rénovation de la toiture | Travaux sur sanitaires | Rénovation du restaurant scolaire | Rénovation de salles de classe | Rénovation des parties communes,124905
+ELEM_LES_ACCOULES,2026,Travaux d’électricité | Installation d'un visiophone | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Travaux sur sanitaires,204755
+ELEM_LEVERRIER,2023,Travaux d'assainissement,2500
+ELEM_LEVERRIER,2024,Études en vue de réaliser des travaux | Travaux d'aménagement intérieur (amélioration des conditions de travail),58000
+ELEM_LEVERRIER,2026,Travaux sur sanitaires | Travaux d’électricité | Travaux de SSI | Rénovation de salles de classe | Études en vue de réaliser des travaux,120300
+ELEM_LODI,2023,Travaux sur sanitaires | Travaux d’électricité | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),65000
+ELEM_LODI,2024,Ravalement de façade | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Rénovation de salles de classe | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),50000
+ELEM_LODI,2025,Travaux d’électricité | Travaux sur sanitaires | Travaux de clôture,44842
+ELEM_LODI,2026,Rénovation des parties communes,2200
+ELEM_LOUBIERE,2023,Études en vue de réaliser des travaux | Travaux d’électricité,32000
+ELEM_LOUBIERE,2024,Études en vue de réaliser des travaux | Travaux d’électricité | Travaux d'isolation,23000
+ELEM_LOUBIERE,2025,Travaux de réaménagement de la cour,65000
+ELEM_LOUBIERE,2026,Rénovation des parties communes | Réfection/ rénovation des menuiseries extérieures,41000
+ELEM_MADRAGUE_MONTREDON,2023,Travaux de clôture,243000
+ELEM_MADRAGUE_MONTREDON,2024,Ravalement de façade | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Travaux de clôture,122000
+ELEM_MADRAGUE_MONTREDON,2025,Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Travaux d’électricité | Ravalement de façade | Travaux sur sanitaires | Rénovation des parties communes,158990
+ELEM_MADRAGUE_MONTREDON,2026,Rénovation des parties communes,33873
+ELEM_MADRAGUE_VILLE,2023,Travaux d’électricité | Désimperméabilisation et végétalisation de la cour | Travaux de clôture,207000
+ELEM_MADRAGUE_VILLE,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail),10000
+ELEM_MADRAGUE_VILLE,2025,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Travaux de rénovation de la toiture | Travaux d'aménagement intérieur (amélioration des conditions de travail),149461
+ELEM_MADRAGUE_VILLE,2026,Installation d'équipements numériques dans les salles de classe,4500
+ELEM_MAJOR,2023,Travaux sur sanitaires,5600
+ELEM_MAJOR,2024,Rénovation de salles de classe | Travaux d’électricité,241000
+ELEM_MAJOR,2025,Rénovation des parties communes | Travaux sur sanitaires | Plan sécurité : installation d’un système d’alarme anti-intrusion | Réfection/ rénovation des menuiseries extérieures | Rénovation des parties communes,191944
+ELEM_MAJOR,2026,Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),99910
+ELEM_MALPASSE,2023,Travaux d'aménagement intérieur (amélioration des conditions de travail),6000
+ELEM_MALPASSE,2024,Travaux d’électricité | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),98000
+ELEM_MALPASSE,2025,Travaux d'assainissement | Plan sécurité : installation d’un système d’alarme anti-intrusion | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),113647
+ELEM_MALPASSE_LES_LAURIERS,2023,Réfection/ rénovation des menuiseries extérieures | Travaux d'assainissement | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),834700
+ELEM_MALPASSE_LES_LAURIERS,2024,Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Plan sécurité : installation d’un système d’alarme anti-intrusion | Plan chaudière : installation d’une nouvelle chaudière plus performante,75000
+ELEM_MALPASSE_LES_OLIVIERS,2023,Travaux d’électricité,10700
+ELEM_MARCEAU,2026,Travaux d'assainissement,8800
+ELEM_MARIUS_THOMAS,2023,Études en vue de réaliser des travaux,17000
+ELEM_MARIUS_THOMAS,2024,Études en vue de réaliser des travaux,4000
+ELEM_MARIUS_THOMAS,2025,Travaux de réaménagement de la cour,205000
+ELEM_MARIUS_THOMAS,2026,Rénovation de salles de classe,9200
+ELEM_MARTEGAUX,2023,Plan chaudière : installation d’une nouvelle chaudière plus performante | Travaux d’électricité,73000
+ELEM_MARTEGAUX,2024,Études en vue de réaliser des travaux | Travaux de réaménagement de la cour,37000
+ELEM_MARTEGAUX,2025,Rénovation de l’étanchéité des toitures,
+ELEM_MARTEGAUX,2026,Travaux d’électricité,15300
+ELEM_MAURELETTE,2023,Travaux d'assainissement | Travaux de clôture | Réfection/ rénovation des menuiseries extérieures,34722
+ELEM_MAURELETTE,2024,Travaux de clôture | Rénovation de salles de classe | Plan sécurité : installation d’un système d’alarme incendie | Rénovation des parties communes | Rénovation du restaurant scolaire,180922
+ELEM_MAURELETTE,2025,Ravalement de façade,3500
+ELEM_MAURELETTE,2026,Rénovation de salles de classe,10000
+ELEM_MAURELLE_BOMBARDIERE,2023,Études en vue de réaliser des travaux,3000
+ELEM_MAURELLE_BOMBARDIERE,2024,Travaux de clôture,23000
+ELEM_MAURELLE_BOMBARDIERE,2025,Rénovation des parties communes | Travaux de SSI,49193
+ELEM_MAURELLE_BOMBARDIERE,2026,Travaux sur sanitaires | Travaux d’électricité | Réfection/ rénovation des menuiseries extérieures | Travaux de mise en accessibilité pour les personnes à mobilité réduite.,25000
+ELEM_MAURICE_KORSEC,2023,Travaux d'assainissement,4800
+ELEM_MAURICE_KORSEC,2024,Études en vue de réaliser des travaux,3500
+ELEM_MAURICE_KORSEC,2025,Études en vue de réaliser des travaux,3480
+ELEM_MAURICE_KORSEC,2026,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Travaux d'aménagement intérieur (amélioration des conditions de travail),88600
+ELEM_MAZARGUES,2023,Rénovation des parties communes | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),396000
+ELEM_MAZARGUES,2024,Ravalement de façade | Travaux sur sanitaires,35000
+ELEM_MAZARGUES,2026,Travaux de réaménagement de la cour,130000
+ELEM_MAZARGUES_BEAUCHENE,2025,Ravalement de façade | Travaux de SSI,113200
+ELEM_MAZARGUES_VACCARO,2025,Réfection/ rénovation des menuiseries extérieures | Travaux sur sanitaires | Travaux d'isolation,275000
+ELEM_MERLAN,2023,Travaux d’électricité | Travaux d'aménagement intérieur (amélioration des conditions de travail),24000
+ELEM_MERLAN,2024,Travaux de rénovation de la toiture | Travaux d’électricité | Rénovation des parties communes | Rénovation de salles de classe | Travaux d'aménagement intérieur (amélioration des conditions de travail),259000
+ELEM_MERLAN,2025,Rénovation des parties communes,11000
+ELEM_MERLAN,2026,Plan sécurité : installation d’un système d’alarme incendie | Travaux de rénovation de la toiture,57000
+ELEM_MERLAN_CERISAIE,2023,Rénovation de salles de classe,104400
+ELEM_MERLAN_CERISAIE,2024,Travaux de réaménagement de la cour | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Travaux d’électricité | Réfection/ rénovation des menuiseries extérieures | Travaux d’électricité,193000
+ELEM_MERLAN_CERISAIE,2025,Travaux d'aménagement intérieur (amélioration des conditions de travail),4786
+ELEM_MERLAN_CERISAIE,2026,Installation d'équipements numériques dans les salles de classe | Rénovation salle des maîtres,24000
+ELEM_MICHELET_FOCH,2023,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Études en vue de réaliser des travaux,22000
+ELEM_MICHELET_FOCH,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Travaux d’électricité,106000
+ELEM_MICHELET_FOCH,2025,Rénovation de l’étanchéité des toitures | Travaux sur sanitaires,51800
+ELEM_MICHELET_FOCH,2026,Travaux de clôture | Rénovation de salles de classe | Rénovation du restaurant scolaire | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),132400
+ELEM_MILLIERE,2023,Travaux d'assainissement | Travaux de clôture | Travaux d’électricité | Rénovation de salles de classe,374500
+ELEM_MILLIERE,2024,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),86000
+ELEM_MILLIERE,2025,Travaux de clôture | Travaux de réaménagement de la cour,90000
+ELEM_MONTOLIVET,2023,Rénovation des parties communes | Études en vue de réaliser des travaux,31400
+ELEM_MONTOLIVET,2024,Études en vue de réaliser des travaux,138000
+ELEM_MONTOLIVET,2025,Rénovation de l’étanchéité des toitures | Rénovation des parties communes,184000
+ELEM_MONTOLIVET,2026,Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Ravalement de façade,31000
+ELEM_N.D_LIMITE_JEAN_PERRIN,2023,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Rénovation des parties communes,7775
+ELEM_N.D_LIMITE_JEAN_PERRIN,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail),9110
+ELEM_N.D_LIMITE_LES_FABRETTES,2023,Études en vue de réaliser des travaux,41163
+ELEM_N.D_LIMITE_LES_FABRETTES,2025,Rénovation de l’étanchéité des toitures,150000
+ELEM_N.D_LIMITE_LES_FABRETTES,2026,Travaux de rénovation de la toiture,186100
+ELEM_NATIONAL,2023,Travaux de clôture | Ravalement de façade | Travaux sur sanitaires | Travaux d’électricité,78000
+ELEM_NATIONAL,2024,Travaux sur sanitaires,11000
+ELEM_NEREIDES,2023,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Travaux d’électricité,53900
+ELEM_NEREIDES,2024,Rénovation des parties communes,4600
+ELEM_NEREIDES,2026,Travaux de SSI | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),140000
+ELEM_ODDO,2023,Désimperméabilisation et végétalisation de la cour,153523
+ELEM_ODDO,2024,Travaux d’électricité | Réfection/ rénovation des menuiseries extérieures | Installation d'équipements numériques dans les salles de classe | Plan sécurité : installation d’un système d’alarme incendie | Plan sécurité : installation d’un système d’alarme anti-intrusion,108615
+ELEM_ODDO,2025,Rénovation du restaurant scolaire | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Travaux de SSI | Travaux sur sanitaires,73500
+ELEM_ODDO,2026,Travaux sur sanitaires | Travaux de mise en accessibilité pour les personnes à mobilité réduite.,71000
+ELEM_OLIVES,2023,Réfection/ rénovation des menuiseries extérieures,68000
+ELEM_OLIVES,2024,Travaux d'assainissement,4000
+ELEM_OLIVES,2025,Rénovation du restaurant scolaire | Rénovation de salles de classe,10000
+ELEM_OLIVIER_GILLIBERT,2023,Plan sécurité : installation d’un système d’alarme incendie | Travaux d’électricité | Études en vue de réaliser des travaux,49000
+ELEM_OLIVIER_GILLIBERT,2024,Travaux d’électricité | Plan sécurité : installation d’un système d’alarme incendie,16000
+ELEM_OLIVIER_GILLIBERT,2025,Installation d'équipements numériques dans les salles de classe | Rénovation des parties communes | Travaux d'assainissement,185448
+ELEM_OLIVIER_GILLIBERT,2026,Travaux de rénovation de la toiture | Rénovation des parties communes,48300
+ELEM_PAIX,2023,Travaux d’électricité,6700
+ELEM_PAIX,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Plan sécurité : installation d’un système d’alarme anti-intrusion | Travaux d’électricité,101000
+ELEM_PAIX,2025,Rénovation des parties communes,21127
+ELEM_PAIX,2026,Ravalement de façade,35000
+ELEM_PARADE,2023,Réfection/ rénovation des menuiseries extérieures | Travaux d'assainissement | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),246900
+ELEM_PARADE,2024,Rénovation des parties communes,47000
+ELEM_PARADE,2026,Travaux sur sanitaires,6700
+ELEM_PARC_BELLEVUE,2023,Travaux d’électricité,18000
+ELEM_PARC_BELLEVUE,2024,Réfection/ rénovation des menuiseries extérieures | Travaux d’électricité,12000
+ELEM_PARC_BERGER,2025,Travaux de clôture | Rénovation de salles de classe,16421
+ELEM_PARC_DROMEL,2023,Réfection/ rénovation des menuiseries extérieures,33000
+ELEM_PARC_DROMEL,2024,Rénovation de salles de classe,14000
+ELEM_PARC_DROMEL,2025,Travaux de clôture,7934
+ELEM_PARC_KALLISTE~elementaire~13015~PARC KALLISTE,2023,Rénovation des parties communes,9288
+ELEM_PARC_KALLISTE~elementaire~13015~PARC KALLISTE,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail),1471
+ELEM_PARETTE_MAZENODE,2023,Travaux d'aménagement intérieur (amélioration des conditions de travail),32000
+ELEM_PARETTE_MAZENODE,2024,Études en vue de réaliser des travaux | Travaux d'aménagement intérieur (amélioration des conditions de travail),29000
+ELEM_PAULINE,2023,Travaux d’électricité | Rénovation de salles de classe | Ravalement de façade,34000
+ELEM_PAULINE,2024,Rénovation de salles de classe,62000
+ELEM_PAULINE,2025,Travaux d’électricité | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),26483
+ELEM_PAULINE,2026,Travaux de SSI,85200
+ELEM_PETIT_BOSQUET,2023,Réfection/ rénovation des menuiseries extérieures | Études en vue de réaliser des travaux,77700
+ELEM_PETIT_BOSQUET,2024,Études en vue de réaliser des travaux | Plan sécurité : installation d’un système d’alarme incendie | Rénovation de l’étanchéité des toitures,56000
+ELEM_PEYSSONNEL_I,2023,Travaux d’électricité | Création de jeux de cour | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),43000
+ELEM_PEYSSONNEL_I,2024,Ravalement de façade | Travaux de clôture | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),400000
+ELEM_PEYSSONNEL_I,2026,Rénovation des parties communes | Travaux de SSI | Travaux d’électricité,255775
+ELEM_PEYSSONNEL_II,2023,Travaux de clôture | Travaux d’électricité | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),130000
+ELEM_PEYSSONNEL_II,2024,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Ravalement de façade | Travaux de clôture | Travaux d'aménagement intérieur (amélioration des conditions de travail),350000
+ELEM_PEYSSONNEL_II,2026,Travaux de réaménagement de la cour,1089
+ELEM_PHARO_CATALANS,2023,Réfection/ rénovation des menuiseries extérieures | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Travaux d’électricité | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),776000
+ELEM_PHARO_CATALANS,2024,Études en vue de réaliser des travaux,8000
+ELEM_PHARO_CATALANS,2025,Installation d'équipements numériques dans les salles de classe,65000
+ELEM_PHARO_CATALANS,2026,Réfection/ rénovation des menuiseries extérieures | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Traitement des fissures,72300
+ELEM_PLAN_DAOU,2023,Réfection/ rénovation des menuiseries extérieures,19640
+ELEM_PLAN_DAOU,2024,Travaux de clôture | Installation d'équipements numériques dans les salles de classe | Rénovation de salles de classe | Plan sécurité : installation d’un système d’alarme anti-intrusion | Rénovation des parties communes | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),191556
+ELEM_PLAN_DAOU,2025,Travaux de rénovation de la toiture | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Travaux de rénovation de la toiture | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Travaux de rénovation de la toiture,264000
+ELEM_PLAN_DAOU,2026,Études en vue de réaliser des travaux | Travaux de rénovation de la toiture | Travaux portail,158800
+ELEM_POINTE_ROUGE,2023,Désimperméabilisation et végétalisation de la cour | Ravalement de façade | Travaux d’électricité,370500
+ELEM_POINTE_ROUGE,2024,Réfection/ rénovation des menuiseries extérieures | Travaux sur sanitaires | Travaux d’électricité | Désimperméabilisation et végétalisation de la cour | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),519000
+ELEM_POINTE_ROUGE,2025,Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Travaux d’électricité | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Travaux sur sanitaires | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Travaux d'aménagement intérieur (amélioration des conditions de travail),205106
+ELEM_POINTE_ROUGE,2026,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),50000
+ELEM_POMME_HECKEL,2023,Études en vue de réaliser des travaux | Réfection/ rénovation des menuiseries extérieures | Rénovation des parties communes | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Travaux d’électricité | Travaux de clôture,337000
+ELEM_POMME_HECKEL,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail),38000
+ELEM_POMME_HECKEL,2025,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Plan chaudière : installation d’une nouvelle chaudière plus performante,94300
+ELEM_POMME_SAINTE_MADELEINE,2023,Études en vue de réaliser des travaux,7000
+ELEM_POMME_SAINTE_MADELEINE,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail),64800
+ELEM_POMME_SAINTE_MADELEINE,2025,Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),120000
+ELEM_PONT_DE_VIVAUX_SACCOMAN,2023,Rénovation de salles de classe | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),346000
+ELEM_PRADO_PLAGE,2023,Réfection/ rénovation des menuiseries extérieures | Rénovation de salles de classe | Rénovation du restaurant scolaire,368000
+ELEM_PRADO_PLAGE,2024,Plan sécurité : installation d’un système d’alarme anti-intrusion | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Travaux de clôture | Changement de VMC | Travaux sur sanitaires,250000
+ELEM_PRADO_PLAGE,2025,Rénovation des parties communes | Plan sécurité : installation d’un système d’alarme anti-intrusion | Études en vue de réaliser des travaux,88487
+ELEM_RAYMOND_TEISSEIRE,2023,Travaux d’électricité,38000
+ELEM_RAYMOND_TEISSEIRE,2026,Rénovation des parties communes,37300
+ELEM_REVOLUTION,2023,Travaux d’électricité,3500
+ELEM_REVOLUTION,2024,Rénovation de l’étanchéité des toitures,1700
+ELEM_REVOLUTION,2025,Travaux de rénovation de la toiture | Travaux d’électricité | Rénovation des parties communes | Travaux sur sanitaires,78431
+ELEM_REVOLUTION,2026,Travaux d’électricité | Travaux de réaménagement de la cour | Rénovation de salles de classe,41400
+ELEM_REVOLUTION_VAILLANT,2023,Réfection/ rénovation des menuiseries extérieures | Travaux d'aménagement intérieur (amélioration des conditions de travail),19000
+ELEM_REVOLUTION_VAILLANT,2024,Travaux d’électricité | Rénovation de salles de classe,112000
+ELEM_REVOLUTION_VAILLANT,2026,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),4700
+ELEM_ROSE_CASTORS,2023,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),79000
+ELEM_ROSE_CASTORS,2024,Travaux de clôture | Travaux d’électricité | Travaux de réaménagement de la cour,217000
+ELEM_ROSE_CASTORS,2025,Travaux sur sanitaires | Rénovation du restaurant scolaire,1800
+ELEM_ROSE_CASTORS,2026,Rénovation de l’étanchéité des toitures | Rénovation du restaurant scolaire,25000
+ELEM_ROSE_FRAIS_VALLON_NORD,2023,Réfection/ rénovation des menuiseries extérieures | Travaux de réaménagement de la cour,120300
+ELEM_ROSE_FRAIS_VALLON_NORD,2024,Travaux d'évacuation des eaux usées | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),400000
+ELEM_ROSE_FRAIS_VALLON_NORD,2025,Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Rénovation du restaurant scolaire | Travaux sur sanitaires | Travaux de réaménagement de la cour,207856
+ELEM_ROSE_FRAIS_VALLON_NORD,2026,Rénovation des parties communes,180000
+ELEM_ROSE_FRAIS_VALLON_SUD,2023,Plan chaudière : installation d’une nouvelle chaudière plus performante,7100
+ELEM_ROSE_FRAIS_VALLON_SUD,2024,Études en vue de réaliser des travaux | Travaux d’électricité | Travaux d'évacuation des eaux usées,17000
+ELEM_ROSE_LA_GARDE,2023,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),16100
+ELEM_ROSE_LA_GARDE,2024,Travaux de clôture | Rénovation des parties communes | Études en vue de réaliser des travaux | Travaux d'évacuation des eaux usées,51000
+ELEM_ROSE_LA_GARDE,2026,Travaux de clôture | Rénovation de l’étanchéité des toitures,93000
+ELEM_ROSE_PLACE,2023,Travaux d'aménagement intérieur (amélioration des conditions de travail),19600
+ELEM_ROSE_PLACE,2024,Ravalement de façade | Travaux de réaménagement de la cour,47000
+ELEM_ROSE_PLACE,2025,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Rénovation du restaurant scolaire | Travaux de désamiantage,116734
+ELEM_ROSE_SAINT_THEODORE,2023,Travaux d’électricité,900
+ELEM_ROSE_SAINT_THEODORE,2024,Travaux de clôture | Plan sécurité : installation d’un système d’alarme anti-intrusion | Études en vue de réaliser des travaux | Plan sécurité : installation d’un système d’alarme anti-intrusion | Études en vue de réaliser des travaux,4000
+ELEM_ROSE_SAINT_THEODORE,2025,Travaux de réaménagement de la cour,7000
+ELEM_ROSE_SAUVAGINE,2023,Études en vue de réaliser des travaux,2600
+ELEM_ROSE_SAUVAGINE,2024,Rénovation des parties communes | Travaux d’électricité | Plan sécurité : installation d’un système d’alarme anti-intrusion,106000
+ELEM_ROSE_SAUVAGINE,2025,Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),10000
+ELEM_ROSE_VAL_PLAN,2023,Travaux d'assainissement,232000
+ELEM_ROSE_VAL_PLAN,2024,Travaux d’électricité | Travaux d'assainissement | Réfection/ rénovation des menuiseries extérieures | Travaux d'isolation | Travaux d'aménagement intérieur (amélioration des conditions de travail),102000
+ELEM_ROSE_VAL_PLAN,2025,Travaux d'aménagement intérieur (amélioration des conditions de travail),3000
+ELEM_ROSE_VAL_PLAN,2026,Rénovation de l’étanchéité des toitures,107000
+ELEM_ROSERAIE,2023,Changement de VMC,
+ELEM_ROSERAIE,2024,Études en vue de réaliser des travaux,3500
+ELEM_ROSERAIE,2025,Travaux de réaménagement de la cour,11000
+ELEM_ROSERAIE,2026,Travaux de réaménagement de la cour | Travaux sur sanitaires,29200
+ELEM_ROSIERE_FIGONE,2024,Études en vue de réaliser des travaux | Travaux d'assainissement,15000
+ELEM_ROUCAS_BLANC,2023,Réfection/ rénovation des menuiseries extérieures,100000
+ELEM_ROUCAS_BLANC,2024,Études en vue de réaliser des travaux | Réfection/ rénovation des menuiseries extérieures,87000
+ELEM_ROUCAS_BLANC,2026,Ravalement de façade | Rénovation de salles de classe | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),35100
+ELEM_ROUET,2023,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Travaux d’électricité | Travaux sur sanitaires,103000
+ELEM_ROUET,2024,Fresque,3200
+ELEM_ROUET,2025,Rénovation du restaurant scolaire,9000
+ELEM_ROUET_CHARLES_ALLE,2023,Travaux de clôture | Travaux d’électricité | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),14000
+ELEM_ROUET_CHARLES_ALLE,2024,Plan sécurité : installation d’un système d’alarme anti-intrusion | Travaux d'évacuation des eaux usées | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),20000
+ELEM_ROUET_CHARLES_ALLE,2026,Installation d'un caniveau,4300
+ELEM_ROUGUIERE,2023,Études en vue de réaliser des travaux,5500
+ELEM_ROUGUIERE,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Études en vue de réaliser des travaux,64000
+ELEM_ROUVIERE,2024,Rénovation de salles de classe | Travaux de clôture,500000
+ELEM_ROUVIERE,2026,Travaux de SSI,98600
+ELEM_ROY_DESPAGNE,2023,Travaux de clôture,33000
+ELEM_ROY_DESPAGNE,2024,Rénovation de l’étanchéité des toitures,1400
+ELEM_SAINT_ANDRE_BARNIER,2023,Travaux de clôture,27972
+ELEM_SAINT_ANDRE_BARNIER,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Rénovation de l’étanchéité des toitures | Études en vue de réaliser des travaux,89165
+ELEM_SAINT_ANDRE_BARNIER,2025,Études en vue de réaliser des travaux,4200
+ELEM_SAINT_ANDRE_BARNIER,2026,Études en vue de réaliser des travaux,23000
+ELEM_SAINT_ANDRE_CONDORCET,2024,Réfection/ rénovation des menuiseries extérieures,16662
+ELEM_SAINT_ANDRE_CONDORCET,2025,Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Travaux d’électricité,18600
+ELEM_SAINT_ANDRE_LA_CASTELLANE,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail),12380
+ELEM_SAINT_ANDRE_LA_CASTELLANE,2025,Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Travaux d’électricité | Rénovation des parties communes | Travaux de clôture,78200
+ELEM_SAINT_ANDRE_LA_CASTELLANE,2026,Travaux de SSI,95000
+ELEM_SAINT_ANTOINE_PALANQUE,2023,Réfection/ rénovation des menuiseries extérieures | Travaux d’électricité | Travaux sur sanitaires | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Travaux de mise en accessibilité pour les personnes à mobilité réduite. | Rénovation des parties communes | Rénovation du restaurant scolaire | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Changement de VMC | Rénovation de l’étanchéité des toitures,375070
+ELEM_SAINT_ANTOINE_PALANQUE,2024,Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Installation d'équipements numériques dans les salles de classe | Réfection/ rénovation des menuiseries extérieures | Rénovation du restaurant scolaire | Travaux d’électricité | Travaux d'isolation | Travaux sur sanitaires | Rénovation de l’étanchéité des toitures,217761
+ELEM_SAINT_ANTOINE_PALANQUE,2025,Travaux de clôture,47000
+ELEM_SAINT_ANTOINE_PALANQUE,2026,Plan sécurité : installation d’un système d’alarme anti-intrusion | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),38500
+ELEM_SAINT_BARNABE,2024,Études en vue de réaliser des travaux,3000
+ELEM_SAINT_BARNABE,2025,Ravalement de façade | Travaux de réaménagement de la cour,126000
+ELEM_SAINT_BARNABE,2026,Plan sécurité : installation d’un système d’alarme incendie,46000
+ELEM_SAINT_BARTHELEMY_FLAMANTS,2023,Travaux d’électricité | Études en vue de réaliser des travaux | Travaux de SSI | Rénovation de salles de classe,222400
+ELEM_SAINT_BARTHELEMY_FLAMANTS,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Études en vue de réaliser des travaux,40000
+ELEM_SAINT_BARTHELEMY_FLAMANTS,2025,Travaux sur sanitaires | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Travaux d’électricité | Rénovation du restaurant scolaire | Installation d'équipements numériques dans les salles de classe | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),393911
+ELEM_SAINT_BARTHELEMY_FLAMANTS,2026,Rénovation de salles de classe | Rénovation des parties communes,135000
+ELEM_SAINT_BARTHELEMY_SNCF,2023,Travaux de rénovation de la toiture | Travaux sur sanitaires,361000
+ELEM_SAINT_BARTHELEMY_SNCF,2024,Travaux sur sanitaires | Travaux de clôture,36000
+ELEM_SAINT_BARTHELEMY_SNCF,2025,Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Travaux sur sanitaires | Rénovation du restaurant scolaire | Réfection/ rénovation des menuiseries extérieures | Travaux d’électricité | Travaux sur sanitaires,230073
+ELEM_SAINT_BARTHELEMY_SNCF,2026,Rénovation des parties communes,16000
+ELEM_SAINT_CHARLES_1,2023,Travaux d’électricité | Travaux d'évacuation des eaux usées | Travaux de clôture | Travaux d'aménagement intérieur (amélioration des conditions de travail),166000
+ELEM_SAINT_CHARLES_1,2024,Travaux sur sanitaires,16000
+ELEM_SAINT_CHARLES_1,2026,Travaux d’électricité,15500
+ELEM_SAINT_CHARLES_2,2023,Rénovation de salles de classe | Travaux de clôture | Travaux d’électricité,35000
+ELEM_SAINT_CHARLES_2,2024,Études en vue de réaliser des travaux,3300
+ELEM_SAINT_CHARLES_2,2025,Rénovation des parties communes | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),32060
+ELEM_SAINT_CHARLES_2,2026,Réfection/ rénovation des menuiseries extérieures | Travaux d’électricité | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),54700
+ELEM_SAINT_GABRIEL,2023,Travaux de rénovation de la toiture | Réfection/ rénovation des menuiseries extérieures | Travaux d’électricité | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Travaux de rénovation de la toiture | Réfection/ rénovation des menuiseries extérieures | Travaux d’électricité | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),429500
+ELEM_SAINT_GABRIEL,2024,Travaux sur sanitaires | Installation d'équipements numériques dans les salles de classe | Réfection/ rénovation des menuiseries extérieures | Travaux d’électricité | Études en vue de réaliser des travaux,280000
+ELEM_SAINT_GABRIEL,2025,Rénovation de salles de classe,50000
+ELEM_SAINT_GABRIEL,2026,Travaux sur sanitaires | Rénovation du restaurant scolaire,32900
+ELEM_SAINT_HENRI_RABELAIS_2,2023,Travaux d'aménagement intérieur (amélioration des conditions de travail),4415
+ELEM_SAINT_HENRI_RABELAIS_2,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail),5532
+ELEM_SAINT_HENRI_RABELAIS_2,2025,Désimperméabilisation et végétalisation de la cour | Travaux de réaménagement de la cour,187000
+ELEM_SAINT_HENRI_RABELAIS_2,2026,Travaux sur sanitaires | Travaux de réaménagement de la cour | Études en vue de réaliser des travaux | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Travaux de mise en accessibilité pour les personnes à mobilité réduite.,120800
+ELEM_SAINT_HENRI_RAPHEL_1,2023,Études en vue de réaliser des travaux,19207
+ELEM_SAINT_HENRI_RAPHEL_1,2024,Études en vue de réaliser des travaux | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Travaux d’électricité,36953
+ELEM_SAINT_HENRI_RAPHEL_1,2026,Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Travaux d’électricité | Rénovation des parties communes | Travaux de SSI,112000
+ELEM_SAINT_JEROME_LES_LILAS,2023,Changement de VMC | Rénovation des parties communes | Travaux d’électricité | Rénovation de salles de classe,1075000
+ELEM_SAINT_JEROME_LES_LILAS,2024,Changement de VMC | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Rénovation des parties communes,350000
+ELEM_SAINT_JEROME_LES_LILAS,2025,Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),127026
+ELEM_SAINT_JEROME_LES_LILAS,2026,Rénovation des parties communes,300000
+ELEM_SAINT_JEROME_VILLAGE_1,2023,Travaux d’électricité,29000
+ELEM_SAINT_JEROME_VILLAGE_1,2024,Rénovation de l’étanchéité des toitures | Rénovation de salles de classe | Rénovation des parties communes,110000
+ELEM_SAINT_JEROME_VILLAGE_1,2025,Rénovation des parties communes | Travaux d’électricité | Travaux sur sanitaires | Travaux de clôture | Rénovation des parties communes,174744
+ELEM_SAINT_JEROME_VILLAGE_2,2024,Plan sécurité : installation d’un système d’alarme anti-intrusion,8000
+ELEM_SAINT_JEROME_VILLAGE_2,2025,Travaux d’électricité | Travaux sur sanitaires,48800
+ELEM_SAINT_JEROME_VILLAGE_2,2026,Travaux portail,15000
+ELEM_SAINT_JOSEPH_LES_MICOCOULIERS,2023,Réfection/ rénovation des menuiseries extérieures | Travaux de rénovation de la toiture | Travaux d’électricité | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),504300
+ELEM_SAINT_JOSEPH_LES_MICOCOULIERS,2024,Rénovation des parties communes,12000
+ELEM_SAINT_JOSEPH_LES_MICOCOULIERS,2026,Travaux sur sanitaires,7000
+ELEM_SAINT_JOSEPH_SERVIERES,2023,Travaux de mise en accessibilité pour les personnes à mobilité réduite. | Travaux sur sanitaires | Rénovation de salles de classe,60781
+ELEM_SAINT_JOSEPH_SERVIERES,2024,Travaux de mise en accessibilité pour les personnes à mobilité réduite. | Rénovation de salles de classe | Travaux de clôture,52629
+ELEM_SAINT_JOSEPH_SERVIERES,2025,Travaux de clôture | Travaux sur sanitaires,16100
+ELEM_SAINT_JULIEN_2,2023,Études en vue de réaliser des travaux | Plan sécurité : installation d’un système d’alarme incendie | Réfection/ rénovation des menuiseries extérieures | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Installation d'équipements numériques dans les salles de classe | Travaux de clôture,573000
+ELEM_SAINT_JULIEN_2,2024,Désimperméabilisation et végétalisation de la cour | Travaux d'assainissement | Plan sécurité : installation d’un système d’alarme anti-intrusion,421000
+ELEM_SAINT_JULIEN_2,2026,Travaux portail,6000
+ELEM_SAINT_JULIEN_I,2023,Études en vue de réaliser des travaux,3700
+ELEM_SAINT_JULIEN_I,2024,Études en vue de réaliser des travaux | Installation d'équipements numériques dans les salles de classe | Rénovation des parties communes,72000
+ELEM_SAINT_JULIEN_I,2026,Rénovation des parties communes,8000
+ELEM_SAINT_JUST_CENTRE_1,2023,Travaux de rénovation de la toiture,25000
+ELEM_SAINT_JUST_CENTRE_1,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),25000
+ELEM_SAINT_JUST_CENTRE_1,2025,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Travaux de clôture,43100
+ELEM_SAINT_JUST_CENTRE_2,2023,Travaux de rénovation de la toiture,59600
+ELEM_SAINT_JUST_COROT,2023,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),173000
+ELEM_SAINT_JUST_COROT,2024,Plan sécurité : installation d’un système d’alarme anti-intrusion | Pose d'équipement sportif | Réfection/ rénovation des menuiseries extérieures,77000
+ELEM_SAINT_JUST_COROT,2025,Plan sécurité : installation d’un système d’alarme anti-intrusion | Travaux d’électricité | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),229953
+ELEM_SAINT_LOUIS_CAMPAGNE_LEVEQUE,2023,Travaux d'aménagement intérieur (amélioration des conditions de travail),8886
+ELEM_SAINT_LOUIS_CAMPAGNE_LEVEQUE,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Études en vue de réaliser des travaux,7761
+ELEM_SAINT_LOUIS_CAMPAGNE_LEVEQUE,2025,Travaux de clôture,12500
+ELEM_SAINT_LOUIS_CONSOLAT,2024,Travaux d'isolation | Travaux d'aménagement intérieur (amélioration des conditions de travail),28427
+ELEM_SAINT_LOUIS_CONSOLAT,2025,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Études en vue de réaliser des travaux | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Études en vue de réaliser des travaux,74000
+ELEM_SAINT_LOUIS_CONSOLAT,2026,Rénovation des parties communes | Rénovation de salles de classe | Travaux d’électricité | Travaux sur sanitaires | Travaux de rénovation de la toiture,179400
+ELEM_SAINT_LOUIS_GARE,2026,Travaux d’électricité,6500
+ELEM_SAINT_LOUIS_LE_ROVE,2023,Travaux d'aménagement intérieur (amélioration des conditions de travail),9106
+ELEM_SAINT_LOUIS_LE_ROVE,2024,Rénovation des parties communes | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Réfection/ rénovation des menuiseries extérieures | Rénovation de salles de classe | Études en vue de réaliser des travaux,66841
+ELEM_SAINT_LOUIS_LE_ROVE,2025,Désimperméabilisation et végétalisation de la cour | Rénovation des parties communes | Travaux d'assainissement,114400
+ELEM_SAINT_LOUP_CASTEL_JOLI,2023,Rénovation de salles de classe,40000
+ELEM_SAINT_LOUP_CASTEL_JOLI,2024,Réfection/ rénovation des menuiseries extérieures | Rénovation de salles de classe,86000
+ELEM_SAINT_LOUP_CASTEL_JOLI,2025,Travaux de clôture,6000
+ELEM_SAINT_LOUP_CASTEL_JOLI,2026,Rénovation des parties communes,12500
+ELEM_SAINT_LOUP_CENTRE,2023,Rénovation de salles de classe,12500
+ELEM_SAINT_LOUP_CENTRE,2024,Travaux sur sanitaires | Rénovation de salles de classe,26000
+ELEM_SAINT_LOUP_GABRIEL_FAURE,2024,Travaux d’électricité | Installation d'équipements numériques dans les salles de classe | Rénovation de salles de classe,100000
+ELEM_SAINT_LOUP_GABRIEL_FAURE,2026,Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Plan sécurité : installation d’un système d’alarme anti-intrusion,96100
+ELEM_SAINT_MARCEL,2023,Travaux d’électricité,1300
+ELEM_SAINT_MARCEL,2024,Plan sécurité : installation d’un système d’alarme incendie | Travaux d'aménagement intérieur (amélioration des conditions de travail),54000
+ELEM_SAINT_MARCEL,2025,Travaux sur sanitaires | Travaux de SSI,45000
+ELEM_SAINT_MARCEL,2026,Rénovation de salles de classe | Rénovation du restaurant scolaire,15800
+ELEM_SAINT_MITRE,2023,Travaux d’électricité,137100
+ELEM_SAINT_MITRE,2024,Réfection/ rénovation des menuiseries extérieures | Travaux d'isolation | Rénovation de l’étanchéité des toitures,116000
+ELEM_SAINT_MITRE,2025,Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Travaux sur sanitaires,31163
+ELEM_SAINT_MITRE,2026,Rénovation de l’étanchéité des toitures,23000
+ELEM_SAINT_PIERRE,2023,Études en vue de réaliser des travaux | Travaux d’électricité | Travaux d'aménagement intérieur (amélioration des conditions de travail),234000
+ELEM_SAINT_PIERRE,2024,Études en vue de réaliser des travaux | Travaux sur sanitaires | Plan sécurité : installation d’un système d’alarme incendie | Travaux d'aménagement intérieur (amélioration des conditions de travail),86000
+ELEM_SAINT_PIERRE,2025,Travaux d'assainissement | Études en vue de réaliser des travaux,105000
+ELEM_SAINT_PIERRE,2026,Travaux d’électricité | Travaux de SSI | Travaux de rénovation de la toiture,125900
+ELEM_SAINT_SAVOURNIN,2024,Études en vue de réaliser des travaux,3500
+ELEM_SAINT_SAVOURNIN,2025,Travaux d'assainissement,23348
+ELEM_SAINT_SAVOURNIN,2026,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Traitement des fissures,11300
+ELEM_SAINT_TRONC_CASTEL_ROC,2024,Travaux d’électricité,15000
+ELEM_SAINT_TRONC_CASTEL_ROC,2025,Études en vue de réaliser des travaux,1500
+ELEM_SAINTE_ANNE,2023,Plan sécurité : installation d’un système d’alarme incendie,28000
+ELEM_SAINTE_ANNE,2024,Changement de VMC | Études en vue de réaliser des travaux,6000
+ELEM_SAINTE_ANNE,2025,Travaux d'aménagement intérieur (amélioration des conditions de travail),13000
+ELEM_SAINTE_CECILE,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail),22700
+ELEM_SAINTE_MARGUERITE,2023,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Travaux d’électricité,23000
+ELEM_SAINTE_MARGUERITE,2024,Travaux sur sanitaires,12000
+ELEM_SAINTE_MARGUERITE,2025,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Travaux de réaménagement de la cour | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Travaux de réaménagement de la cour | Rénovation de l’étanchéité des toitures,50676
+ELEM_SAINTE_MARGUERITE,2026,Rénovation des parties communes,9900
+ELEM_SAINTE_MARTHE,2023,Travaux d’électricité,24700
+ELEM_SAINTE_MARTHE,2024,Travaux d'assainissement | Travaux sur sanitaires | Études en vue de réaliser des travaux | Rénovation des parties communes,218000
+ELEM_SAINTE_MARTHE,2025,Travaux sur sanitaires | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Travaux sur sanitaires,48516
+ELEM_SAINTE_MARTHE,2026,Travaux sur sanitaires,17000
+ELEM_SAINTE_MARTHE_AUDISIO,2023,Travaux d’électricité,4300
+ELEM_SAINTE_MARTHE_AUDISIO,2024,Travaux de clôture | Travaux d'aménagement intérieur (amélioration des conditions de travail),90000
+ELEM_SAINTE_MARTHE_AUDISIO,2025,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),29054
+ELEM_SAINTE_MARTHE_AUDISIO,2026,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Rénovation de salles de classe,38700
+ELEM_SAINTE_SOPHIE,2024,Travaux d'évacuation des eaux usées | Travaux sur sanitaires,72000
+ELEM_SAINTE_SOPHIE,2025,Rénovation du restaurant scolaire,42000
+ELEM_SAINTE_SOPHIE,2026,Travaux de réaménagement de la cour | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Rénovation de salles de classe,73000
+ELEM_SAUVAGERE,2023,Travaux de clôture | Réfection/ rénovation des menuiseries extérieures | Travaux sur sanitaires,750000
+ELEM_SAUVAGERE,2024,Rénovation de salles de classe,70000
+ELEM_SAUVAGERE,2025,Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Travaux de SSI,100000
+ELEM_SAUVAGERE,2026,Rénovation des parties communes | Travaux de réaménagement de la cour,64600
+ELEM_SAVINE,2024,Réfection/ rénovation des menuiseries extérieures,3169
+ELEM_SINONCELLI,2023,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Études en vue de réaliser des travaux,115400
+ELEM_SINONCELLI,2024,Rénovation de salles de classe | Travaux d’électricité | Études en vue de réaliser des travaux,162000
+ELEM_SINONCELLI,2025,Travaux sur sanitaires | Rénovation des parties communes,300370
+ELEM_SINONCELLI,2026,Travaux de SSI,86200
+ELEM_SOLIDARITE,2023,Travaux sur sanitaires,2211
+ELEM_SOLIDARITE,2025,Travaux de clôture,100000
+ELEM_SQUARE_MICHELET,2023,Travaux d’électricité,5500
+ELEM_SQUARE_MICHELET,2025,Travaux sur sanitaires,17750
+ELEM_SQUARE_MICHELET,2026,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),28400
+ELEM_TIMONE,2023,Travaux d’électricité | Travaux de rénovation de la toiture,
+ELEM_TIMONE,2024,Travaux d’électricité | Travaux de rénovation de la toiture,210000
+ELEM_TIMONE,2026,Travaux de réaménagement de la cour | Plan sécurité : installation d’un système d’alarme anti-intrusion,28500
+ELEM_TREILLE,2024,Études en vue de réaliser des travaux | Travaux d’électricité,9800
+ELEM_TREILLE,2025,Rénovation du restaurant scolaire | Rénovation des parties communes,10000
+ELEM_TROIS_LUCS,2024,Études en vue de réaliser des travaux | Plan sécurité : installation d’un système d’alarme incendie | Travaux d'aménagement intérieur (amélioration des conditions de travail),67000
+ELEM_TROIS_LUCS,2026,Rénovation des parties communes,28000
+ELEM_TROIS_PONTS,2023,Travaux d’électricité,32000
+ELEM_TROIS_PONTS,2024,Travaux de réaménagement de la cour | Travaux d’électricité,40000
+ELEM_TROIS_PONTS,2026,Travaux portail | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),48400
+ELEM_VALBARELLE,2023,Travaux de clôture | Travaux d'aménagement intérieur (amélioration des conditions de travail),77900
+ELEM_VALBARELLE,2024,Rénovation des parties communes,16000
+ELEM_VALBARELLE,2025,Travaux sur sanitaires,10000
+ELEM_VALENTINE,2024,Rénovation de l’étanchéité des toitures,52000
+ELEM_VALENTINE,2025,Installation d'équipements numériques dans les salles de classe | Rénovation du restaurant scolaire | Travaux de rénovation de la toiture,115000
+ELEM_VALLON_DES_TUVES,2023,Travaux de mise en accessibilité pour les personnes à mobilité réduite. | Travaux d'aménagement intérieur (amélioration des conditions de travail),26761
+ELEM_VALLON_DES_TUVES,2024,Travaux de mise en accessibilité pour les personnes à mobilité réduite. | Travaux d'évacuation des eaux usées | Études en vue de réaliser des travaux,78798
+ELEM_VALLON_DES_TUVES,2025,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Travaux de mise en accessibilité pour les personnes à mobilité réduite. | Travaux de clôture | Études en vue de réaliser des travaux | Travaux de rénovation de la toiture | Travaux de clôture,398200
+ELEM_VALLON_DES_TUVES,2026,Études en vue de réaliser des travaux | Ravalement de façade,45400
+ELEM_VALLON_REGNY,2024,Travaux d’électricité,15000
+ELEM_VALLON_REGNY,2025,Travaux sur sanitaires,
+ELEM_VALLON_REGNY,2026,Travaux d’électricité,41300
+ELEM_VALMANTE,2024,Rénovation de salles de classe | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),208000
+ELEM_VALMONT_REDON,2024,Travaux de clôture | Ravalement de façade | Travaux sur sanitaires,59000
+ELEM_VALMONT_REDON,2026,Travaux portail | Travaux de clôture,61400
+ELEM_VERDURON_HAUT,2023,Réfection/ rénovation des menuiseries extérieures | Travaux d'aménagement intérieur (amélioration des conditions de travail),22104
+ELEM_VERDURON_HAUT,2024,Réfection/ rénovation des menuiseries extérieures,13492
+ELEM_VERDURON_HAUT,2026,Travaux d’électricité,5500
+ELEM_VINCENT_LEBLANC,2023,Travaux d’électricité | Rénovation de salles de classe | Travaux d'évacuation des eaux usées,58000
+ELEM_VINCENT_LEBLANC,2024,Travaux d’électricité,30000
+ELEM_VINCENT_LEBLANC,2025,Réfection/ rénovation des menuiseries extérieures | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Rénovation des parties communes | Travaux d'aménagement intérieur (amélioration des conditions de travail),88708
+ELEM_VINCENT_LEBLANC,2026,Réfection/ rénovation des menuiseries extérieures | Rénovation des parties communes | Rénovation de l’étanchéité des toitures | Rénovation salle des maîtres,109200
+ELEM_VISITATION,2024,Travaux sur sanitaires,8000
+ELEM_VISTE_BOUSQUET,2023,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Réfection/ rénovation des menuiseries extérieures,40830
+ELEM_VISTE_BOUSQUET,2024,Rénovation du restaurant scolaire | Rénovation des parties communes | Études en vue de réaliser des travaux,88356
+GS_AMEDEE_AUTRAN,2023,Études en vue de réaliser des travaux,4000
+GS_AMEDEE_AUTRAN,2024,Rénovation des parties communes | Études en vue de réaliser des travaux,6500
+GS_AMEDEE_AUTRAN,2025,Plan sécurité : installation d’un système d’alarme incendie,111415
+GS_AMEDEE_AUTRAN,2026,Rénovation de salles de classe,2500
+MAT_ABBE_DE_LEPEE,2023,Études en vue de réaliser des travaux,10400
+MAT_ABBE_DE_LEPEE,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Études en vue de réaliser des travaux,28800
+MAT_ABBE_DE_LEPEE,2026,Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Travaux de SSI,100100
+MAT_ABEILLES,2024,Travaux d'isolation | Études en vue de réaliser des travaux,3500
+MAT_AHMED_LITIM,2023,Travaux d’électricité | Plan chaudière : installation d’une nouvelle chaudière plus performante,19000
+MAT_AHMED_LITIM,2024,Création de jeux de cour | Plan chaudière : installation d’une nouvelle chaudière plus performante | Travaux de clôture | Travaux d’électricité,37000
+MAT_AHMED_LITIM,2025,Travaux de clôture | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Travaux de réaménagement de la cour | Réfection/ rénovation des menuiseries extérieures,43231
+MAT_AIR_BEL,2024,Travaux de rénovation de la toiture | Études en vue de réaliser des travaux,15000
+MAT_ALEXANDRE_COPELLO,2023,Études en vue de réaliser des travaux | Travaux d’électricité,4300
+MAT_ALEXANDRE_COPELLO,2024,Travaux d’électricité | Études en vue de réaliser des travaux,35000
+MAT_ALEXANDRE_COPELLO,2025,Travaux d’électricité,70000
+MAT_ALEXANDRE_COPELLO,2026,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),37000
+MAT_ALLEE_DES_PINS_LE_CABOT,2024,Rénovation de salles de classe | Travaux d’électricité | Travaux sur sanitaires | Travaux de clôture,100000
+MAT_AMEDEE_AUTRAN,2023,Études en vue de réaliser des travaux,4000
+MAT_AMEDEE_AUTRAN,2024,Études en vue de réaliser des travaux | Création de jeux de cour,41000
+MAT_AMEDEE_AUTRAN,2026,Installation d'un visiophone | Rénovation du restaurant scolaire,6400
+MAT_ANTOINE_DE_RUFFI,2023,Travaux de clôture | Travaux sur sanitaires,22724
+MAT_ANTOINE_DE_RUFFI,2024,Travaux d’électricité,2000
+MAT_ARENC_BACHAS_EXTERIEUR,2023,Travaux de rénovation de la toiture,99661
+MAT_ARENC_BACHAS_EXTERIEUR,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Travaux d'isolation | Rénovation des parties communes | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),163426
+MAT_ARENC_BACHAS_EXTERIEUR,2026,Travaux de rénovation de la toiture | Travaux d’électricité,22700
+MAT_AYGALADES_NOUVELLES,2023,Travaux d’électricité,26017
+MAT_AYGALADES_NOUVELLES,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail),13576
+MAT_AYGALADES_NOUVELLES,2025,Études en vue de réaliser des travaux | Travaux de clôture | Études en vue de réaliser des travaux,80500
+MAT_AYGALADES_NOUVELLES,2026,Rénovation des parties communes,39900
+MAT_AYGALADES_OASIS,2024,Plan sécurité : installation d’un système d’alarme anti-intrusion,2815
+MAT_BAILLE,2023,Études en vue de réaliser des travaux | Travaux d’électricité,44000
+MAT_BAILLE,2024,Études en vue de réaliser des travaux | Travaux d’électricité,10000
+MAT_BAILLE,2025,Travaux sur sanitaires,10000
+MAT_BAILLE,2026,Travaux d'assainissement | Travaux de rénovation de la toiture | Travaux d'aménagement intérieur (amélioration des conditions de travail),53500
+MAT_BALUSTRES,2024,Création de jeux de cour | Réfection/ rénovation des menuiseries extérieures | Études en vue de réaliser des travaux,95000
+MAT_BALUSTRES,2025,Réfection/ rénovation des menuiseries extérieures | Travaux de clôture,74669
+MAT_BALUSTRES,2026,Études en vue de réaliser des travaux | Travaux de rénovation de la toiture,375068
+MAT_BARASSE,2023,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Études en vue de réaliser des travaux,11600
+MAT_BARASSE,2024,Études en vue de réaliser des travaux | Travaux d'assainissement | Réfection/ rénovation des menuiseries extérieures,13000
+MAT_BARASSE,2025,Rénovation de salles de classe | Travaux de clôture,85000
+MAT_BARASSE,2026,Travaux d’électricité | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),123000
+MAT_BASTIDE_SAINT_JEAN,2023,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Études en vue de réaliser des travaux,14500
+MAT_BASTIDE_SAINT_JEAN,2024,Travaux de clôture | Études en vue de réaliser des travaux,19600
+MAT_BATARELLE,2024,Réfection/ rénovation des menuiseries extérieures,95000
+MAT_BATARELLE,2025,Travaux de clôture,
+MAT_BAUME,2025,Rénovation des parties communes | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),110000
+MAT_BAUME,2026,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Travaux d'assainissement | Travaux local vélo | Rénovation de salles de classe,45800
+MAT_BEAUMONT_BOMBARDIERE,2024,Études en vue de réaliser des travaux | Travaux d’électricité,3800
+MAT_BEAUMONT_BOMBARDIERE,2026,Travaux d’électricité | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Rénovation des parties communes,64700
+MAT_BELLE_DE_MAI,2024,Réfection/ rénovation des menuiseries extérieures | Travaux d’électricité | Travaux d'assainissement | Rénovation de salles de classe,101000
+MAT_BELLE_DE_MAI,2025,Rénovation des parties communes,2009
+MAT_BELLE_DE_MAI,2026,Rénovation du restaurant scolaire | Travaux de réaménagement de la cour,29320
+MAT_BERGERS,2023,Travaux d’électricité | Travaux sur sanitaires,18000
+MAT_BERGERS,2024,Création de jeux de cour | Travaux d'aménagement intérieur (amélioration des conditions de travail),80000
+MAT_BERGERS,2025,Travaux d’électricité,38868
+MAT_BERGERS,2026,Travaux d’électricité,22200
+MAT_BERNABO,2024,Rénovation des parties communes,9081
+MAT_BERNABO,2025,Rénovation des parties communes | Travaux sur sanitaires,39500
+MAT_BERNABO,2026,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Travaux sur sanitaires,59000
+MAT_BERNARD_CADENAT,2023,Travaux d’électricité,19000
+MAT_BERNARD_CADENAT,2024,Rénovation du restaurant scolaire,15200
+MAT_BERNARD_CADENAT,2025,Travaux sur sanitaires | Création de jeux de cour | Plan sécurité : installation d’un système d’alarme incendie | Travaux de réaménagement de la cour | Rénovation des parties communes,42984
+MAT_BERNARD_CADENAT,2026,Travaux d'assainissement,5800
+MAT_BLANCARDE,2023,Travaux d’électricité | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Études en vue de réaliser des travaux,57400
+MAT_BLANCARDE,2024,Travaux de clôture | Travaux d'assainissement | Travaux d’électricité,270000
+MAT_BOIS_LEMAITRE,2023,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Installation d'équipements numériques dans les salles de classe | Études en vue de réaliser des travaux,115000
+MAT_BOIS_LEMAITRE,2024,Plan sécurité : installation d’un système d’alarme anti-intrusion | Travaux de clôture | Travaux d'aménagement intérieur (amélioration des conditions de travail),95000
+MAT_BOIS_LUZY,2024,Travaux de clôture,16000
+MAT_BOIS_LUZY,2025,Rénovation de salles de classe | Travaux de clôture,66000
+MAT_BOMPARD,2023,Création de jeux de cour | Rénovation des parties communes,59000
+MAT_BOMPARD,2024,Études en vue de réaliser des travaux,3500
+MAT_BOMPARD,2025,Ravalement de façade | Travaux de réaménagement de la cour,108000
+MAT_BOMPARD,2026,Travaux de réaménagement de la cour | Traitement des moisissures,24800
+MAT_BONNEVEINE,2023,Travaux d’électricité | Création de jeux de cour,18000
+MAT_BONNEVEINE,2024,Création de jeux de cour | Travaux d'aménagement intérieur (amélioration des conditions de travail),20000
+MAT_BONNEVEINE_ZENATTI,2023,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),134000
+MAT_BONNEVEINE_ZENATTI,2024,Création de jeux de cour | Plan sécurité : installation d’un système d’alarme anti-intrusion | Réfection/ rénovation des menuiseries extérieures | Rénovation de salles de classe | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Travaux d’électricité | Travaux sur sanitaires | Travaux de réaménagement de la cour | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),451000
+MAT_BONNEVEINE_ZENATTI,2025,Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),50000
+MAT_BONNEVEINE_ZENATTI,2026,Rénovation de salles de classe | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Travaux sur sanitaires,16200
+MAT_BORELS,2023,Travaux d'aménagement intérieur (amélioration des conditions de travail),14470
+MAT_BORELS,2024,Travaux sur sanitaires | Études en vue de réaliser des travaux | Plan sécurité : installation d’un système d’alarme incendie,21005
+MAT_BORELS,2025,Travaux d’électricité | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Travaux de réaménagement de la cour,47500
+MAT_BOTINELLY,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail),5000
+MAT_BRICARDE,2024,Rénovation des parties communes,38647
+MAT_BUSSERADE_MASSENA,2023,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),23000
+MAT_BUSSERADE_MASSENA,2024,Travaux sur sanitaires,3500
+MAT_BUSSERADE_MASSENA,2025,Travaux d’électricité | Travaux de rénovation de la toiture | Rénovation des parties communes | Travaux de réaménagement de la cour | Création de jeux de cour | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Installation d'équipements numériques dans les salles de classe | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Plan sécurité : installation d’un système d’alarme anti-intrusion,209194
+MAT_BUSSERINE,2024,Travaux d’électricité | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),3000
+MAT_BUTTE_DES_CARMES,2023,Travaux d’électricité | Rénovation de salles de classe | Travaux sur sanitaires | Réfection/ rénovation des menuiseries extérieures | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),98000
+MAT_BUTTE_DES_CARMES,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Travaux d’électricité,33000
+MAT_BUTTE_DES_CARMES,2025,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Création de jeux de cour | Travaux d'aménagement intérieur (amélioration des conditions de travail),39639
+MAT_BUTTE_DES_CARMES,2026,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),14173
+MAT_BUZINE,2024,Études en vue de réaliser des travaux,2300
+MAT_BUZINE,2025,Rénovation des parties communes,20000
+MAT_BUZINE,2026,Rénovation de l’étanchéité des toitures | Travaux de rénovation de la toiture,191400
+MAT_CABUCELLE,2023,Travaux d'aménagement intérieur (amélioration des conditions de travail),6850
+MAT_CABUCELLE,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Rénovation du restaurant scolaire | Études en vue de réaliser des travaux,27293
+MAT_CABUCELLE,2025,Rénovation du restaurant scolaire | Rénovation de salles de classe | Travaux d’électricité | Travaux de réaménagement de la cour | Changement de VMC,77000
+MAT_CABUCELLE,2026,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),31800
+MAT_CAILLOLS,2023,Études en vue de réaliser des travaux,22000
+MAT_CAILLOLS,2024,Études en vue de réaliser des travaux | Travaux de clôture,40000
+MAT_CAILLOLS,2025,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),25000
+MAT_CALADE,2023,Travaux de mise en accessibilité pour les personnes à mobilité réduite.,8311
+MAT_CALADE,2024,Plan sécurité : installation d’un système d’alarme incendie,5539
+MAT_CALADE,2025,Rénovation des parties communes | Plan sécurité : installation d’un système d’alarme incendie,17500
+MAT_CALADE,2026,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Rénovation de salles de classe,49000
+MAT_CALANQUE_DE_SORMIOU,2024,Travaux d’électricité | Désimperméabilisation et végétalisation de la cour,68000
+MAT_CALANQUE_DE_SORMIOU,2025,Travaux de clôture | Travaux de réaménagement de la cour,104300
+MAT_CAMOINS,2023,Travaux d'aménagement intérieur (amélioration des conditions de travail),3700
+MAT_CAMOINS,2024,Études en vue de réaliser des travaux | Travaux d’électricité,11000
+MAT_CAMOINS,2025,Travaux d'aménagement intérieur (amélioration des conditions de travail),53000
+MAT_CAMOINS,2026,Travaux sur sanitaires,45000
+MAT_CANET_AMBROSINI,2023,Rénovation de salles de classe | Installation d'équipements numériques dans les salles de classe,26500
+MAT_CANET_AMBROSINI,2024,Création de jeux de cour | Rénovation de salles de classe | Études en vue de réaliser des travaux,48000
+MAT_CANET_AMBROSINI,2026,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),8600
+MAT_CANET_JEAN_JAURES,2023,Travaux de réaménagement de la cour | Travaux de clôture,48000
+MAT_CANET_JEAN_JAURES,2024,Ravalement de façade | Création de jeux de cour | Travaux de clôture,82000
+MAT_CANET_JEAN_JAURES,2025,Rénovation de salles de classe | Rénovation des parties communes | Travaux sur sanitaires | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Rénovation des parties communes,161652
+MAT_CANET_JEAN_JAURES,2026,Travaux de clôture,250000
+MAT_CANET_LAROUSSE,2023,Création de jeux de cour | Travaux sur sanitaires | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),112000
+MAT_CANET_LAROUSSE,2024,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Ravalement de façade,39000
+MAT_CANET_LAROUSSE,2025,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),9000
+MAT_CANET_LAROUSSE,2026,Rénovation des parties communes,11100
+MAT_CAPELETTE,2023,Installation d'équipements numériques dans les salles de classe,
+MAT_CAPELETTE,2024,Installation d'équipements numériques dans les salles de classe,25000
+MAT_CAPELETTE_CAP_EST,2023,Installation d'équipements numériques dans les salles de classe | Création de jeux de cour,
+MAT_CAPELETTE_CAP_EST,2024,Travaux d’électricité | Installation d'équipements numériques dans les salles de classe | Création de jeux de cour,60000
+MAT_CAPELETTE_CURTEL,2023,Travaux portail,15100
+MAT_CAPELETTE_MIREILLE_LAUZE,2024,Travaux d’électricité,16000
+MAT_CAPELETTE_MIREILLE_LAUZE,2025,Réfection/ rénovation des menuiseries extérieures,2550
+MAT_CASTELLAS_LES_LIONS,2023,Rénovation du restaurant scolaire,42140
+MAT_CASTELLAS_LES_LIONS,2024,Travaux de clôture | Rénovation des parties communes | Rénovation du restaurant scolaire,49010
+MAT_CASTELLAS_LES_LIONS,2025,Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Travaux de réaménagement de la cour,59000
+MAT_CASTELLAS_LES_LIONS,2026,Travaux d’électricité | Rénovation des parties communes | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Travaux sur sanitaires,76400
+MAT_CHANTEPERDRIX,2023,Travaux de clôture,130000
+MAT_CHANTEPERDRIX,2024,Travaux de clôture,55000
+MAT_CHANTEPERDRIX,2025,Travaux de clôture,19500
+MAT_CHANTERELLE,2024,Études en vue de réaliser des travaux,3500
+MAT_CHANTERELLE,2026,Réfection/ rénovation des menuiseries extérieures | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),148600
+MAT_CHARTREUX_ALBE,2023,Réfection/ rénovation des menuiseries extérieures | Études en vue de réaliser des travaux,
+MAT_CHARTREUX_ALBE,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Travaux d’électricité,8000
+MAT_CHARTREUX_ALBE,2026,Travaux d’électricité | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),19000
+MAT_CHARTREUX_EUGENE_CAS,2023,Études en vue de réaliser des travaux,3200
+MAT_CHARTREUX_EUGENE_CAS,2026,Travaux de clôture,27360
+MAT_CHATEAU_GOMBERT,2023,Ravalement de façade | Travaux d’électricité,190700
+MAT_CHATEAU_GOMBERT,2024,Plan sécurité : installation d’un système d’alarme anti-intrusion | Création de jeux de cour,20000
+MAT_CHATEAU_GOMBERT_ATHENA,2023,Travaux d’électricité,15700
+MAT_CHATEAU_GOMBERT_ATHENA,2024,Travaux de rénovation de la toiture | Rénovation de salles de classe | Travaux d'aménagement intérieur (amélioration des conditions de travail),108000
+MAT_CHATEAU_GOMBERT_ATHENA,2026,Rénovation du restaurant scolaire | Rénovation des parties communes,123200
+MAT_CHATEAU_SAINT_JACQUES,2023,Travaux de clôture | Création de jeux de cour | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),60600
+MAT_CHATEAU_SAINT_JACQUES,2024,Réfection/ rénovation des menuiseries extérieures | Études en vue de réaliser des travaux,37000
+MAT_CHATEAU_SEC~maternelle~13009~CHATEAU SEC,2023,Travaux d’électricité,14000
+MAT_CHATEAU_SEC~maternelle~13009~CHATEAU SEC,2024,Rénovation de l’étanchéité des toitures,2700
+MAT_CHATEAU_SEC~maternelle~13009~CHATEAU SEC,2025,Travaux de clôture,19000
+MAT_CHATEAU_SEC~maternelle~13009~CHATEAU SEC,2026,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),25000
+MAT_CHATEAU_SEC~maternelle~13010~CHATEAU SAINT CYR,2023,Travaux de réaménagement de la cour,
+MAT_CHATEAU_SEC~maternelle~13010~CHATEAU SAINT CYR,2025,Travaux de réaménagement de la cour,8000
+MAT_CHAVE,2023,Études en vue de réaliser des travaux,8800
+MAT_CHAVE,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Études en vue de réaliser des travaux,120000
+MAT_CHAVE,2025,Rénovation de salles de classe | Travaux sur sanitaires,119000
+MAT_CHAVE,2026,Rénovation des parties communes,16000
+MAT_CHUTES_LAVIE,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail),11000
+MAT_CHUTES_LAVIE_HLM_MEDITERRANEE,2023,Création de jeux de cour | Études en vue de réaliser des travaux,122000
+MAT_CHUTES_LAVIE_HLM_MEDITERRANEE,2024,Travaux sur sanitaires | Réfection/ rénovation des menuiseries extérieures | Travaux d’électricité,194000
+MAT_CHUTES_LAVIE_HLM_MEDITERRANEE,2025,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),6400
+MAT_CITE_AZOULAY,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail),12500
+MAT_CITE_MICHELIS,2023,Travaux d’électricité | Plan sécurité : installation d’un système d’alarme incendie | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),43700
+MAT_CITE_MICHELIS,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail),34800
+MAT_CLAIR_SOLEIL,2024,Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Travaux d'assainissement | Travaux de réaménagement de la cour,375000
+MAT_CLAIR_SOLEIL,2025,Réfection/ rénovation des menuiseries extérieures | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Travaux d’électricité | Travaux de réaménagement de la cour,91349
+MAT_CLAIR_SOLEIL,2026,Rénovation de salles de classe,19300
+MAT_CLAIR_SOLEIL_2,2024,Réfection/ rénovation des menuiseries extérieures,5000000
+MAT_CLAIR_SOLEIL_2,2025,Réfection/ rénovation des menuiseries extérieures | Rénovation du restaurant scolaire | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Travaux sur sanitaires,502000
+MAT_CONSOLAT_ABEILLES,2023,Changement de VMC | Désimperméabilisation et végétalisation de la cour,
+MAT_CONSOLAT_ABEILLES,2024,Études en vue de réaliser des travaux,3500
+MAT_CONSOLAT_ABEILLES,2025,Travaux de réaménagement de la cour | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Travaux de réaménagement de la cour,45000
+MAT_CONSOLAT_ABEILLES,2026,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Travaux de réaménagement de la cour,39100
+MAT_CROIX_ROUGE_CAMPAGNE,2023,Travaux de rénovation de la toiture,101200
+MAT_CROIX_ROUGE_CAMPAGNE,2024,Création de jeux de cour | Travaux d'isolation | Travaux d’électricité | Travaux de rénovation de la toiture | Travaux d'aménagement intérieur (amélioration des conditions de travail),108000
+MAT_CROIX_ROUGE_CAMPAGNE,2025,Travaux de clôture,15000
+MAT_CROIX_ROUGE_CAMPAGNE,2026,Rénovation des parties communes,45000
+MAT_CROIX_ROUGE_VILLAGE,2024,Travaux sur sanitaires,27000
+MAT_DAMES,2023,Création de jeux de cour | Rénovation de l’étanchéité des toitures | Rénovation de salles de classe | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Travaux sur sanitaires | Travaux d’électricité | Travaux de clôture | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),342000
+MAT_DAMES,2024,Travaux d’électricité | Rénovation de salles de classe | Ravalement de façade | Travaux de clôture,115000
+MAT_DAMES,2025,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Travaux d'aménagement intérieur (amélioration des conditions de travail),131006
+MAT_DAMES,2026,Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),61930
+MAT_DELPHES,2023,Réfection/ rénovation des menuiseries extérieures | Création de jeux de cour | Travaux de réaménagement de la cour,260000
+MAT_DELPHES,2024,Rénovation de salles de classe | Travaux d’électricité | Études en vue de réaliser des travaux | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Travaux sur sanitaires,160000
+MAT_DELPHES,2025,Rénovation de salles de classe | Travaux d’électricité | Création de jeux de cour | Travaux de clôture | Études en vue de réaliser des travaux,183875
+MAT_DELPHES,2026,Fresque | Travaux de réaménagement de la cour,174400
+MAT_DESIREE_CLARY,2023,Travaux d’électricité | Rénovation de salles de classe | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),131000
+MAT_DESIREE_CLARY,2024,Création de jeux de cour | Ravalement de façade | Travaux d’électricité | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),108000
+MAT_DESIREE_CLARY,2025,Travaux sur sanitaires | Rénovation des parties communes,11126
+MAT_DESIREE_CLARY,2026,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),10000
+MAT_EDOUARD_VAILLANT,2023,Travaux d’électricité | Réfection/ rénovation des menuiseries extérieures | Ravalement de façade | Travaux sur sanitaires | Création de jeux de cour | Rénovation des parties communes | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),975000
+MAT_EDOUARD_VAILLANT,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Travaux d’électricité | Travaux sur sanitaires,86000
+MAT_EDOUARD_VAILLANT,2025,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Travaux de clôture,45503
+MAT_EDOUARD_VAILLANT,2026,Travaux de SSI,53500
+MAT_EMILE_VAYSSIERE_2,2026,Rénovation du restaurant scolaire | Rénovation de salles de classe,11100
+MAT_EMILE_VAYSSIERE_3,2025,Rénovation des parties communes | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),30000
+MAT_EOURES,2024,Études en vue de réaliser des travaux | Travaux de clôture,4400
+MAT_EOURES,2025,Rénovation de l’étanchéité des toitures | Travaux de réaménagement de la cour | Travaux d'aménagement intérieur (amélioration des conditions de travail),370000
+MAT_EOURES,2026,Travaux de réaménagement de la cour,190000
+MAT_ESTAQUE_GARE,2023,Rénovation de l’étanchéité des toitures | Études en vue de réaliser des travaux,106944
+MAT_ESTAQUE_GARE,2024,Études en vue de réaliser des travaux,13348
+MAT_ESTAQUE_GARE,2026,Rénovation de salles de classe,2100
+MAT_ESTAQUE_PLAGE,2023,Études en vue de réaliser des travaux,33025
+MAT_ESTAQUE_PLAGE,2024,Changement de VMC | Rénovation de salles de classe | Études en vue de réaliser des travaux | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),113687
+MAT_ESTAQUE_RIAUX,2023,Rénovation des parties communes | Rénovation de salles de classe | Ravalement de façade | Travaux de rénovation de la toiture | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Réfection/ rénovation des menuiseries extérieures | Rénovation du restaurant scolaire | Études en vue de réaliser des travaux | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),933665
+MAT_ESTAQUE_RIAUX,2024,Rénovation des parties communes,48837
+MAT_ESTAQUE_RIAUX,2026,Travaux de réaménagement de la cour,14300
+MAT_ETIENNE_MILAN,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail),10000
+MAT_EVECHE,2023,Travaux d’électricité | Rénovation de salles de classe | Travaux sur sanitaires | Travaux d'aménagement intérieur (amélioration des conditions de travail),224000
+MAT_EVECHE,2024,Travaux d’électricité | Travaux de clôture,187000
+MAT_EVECHE,2025,Rénovation de salles de classe | Création de jeux de cour | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Réfection/ rénovation des menuiseries extérieures | Plan sécurité : installation d’un système d’alarme anti-intrusion | Rénovation du restaurant scolaire | Travaux sur sanitaires,489846
+MAT_EVECHE,2026,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Travaux de rénovation de la toiture,23800
+MAT_EYDOUX,2023,Rénovation de salles de classe | Travaux d’électricité | Réfection/ rénovation des menuiseries extérieures | Travaux d'aménagement intérieur (amélioration des conditions de travail),171000
+MAT_EYDOUX,2024,Rénovation de salles de classe | Travaux d’électricité,70000
+MAT_EYDOUX,2025,Rénovation de salles de classe,9091
+MAT_FELIX_PYAT,2023,Travaux d’électricité,27000
+MAT_FEUILLERAIE,2023,Travaux d'aménagement intérieur (amélioration des conditions de travail),31000
+MAT_FIOLLE_BRETEUIL,2023,Travaux sur sanitaires,3200
+MAT_FIOLLE_BRETEUIL,2025,Travaux de réaménagement de la cour,4176
+MAT_FIOLLE_FALQUE,2023,Travaux d’électricité | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Rénovation de l’étanchéité des toitures,28000
+MAT_FIOLLE_FALQUE,2024,Plan sécurité : installation d’un système d’alarme anti-intrusion | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),165000
+MAT_FIOLLE_FALQUE,2025,Travaux d’électricité | Travaux d'assainissement | Plan sécurité : installation d’un système d’alarme anti-intrusion | Travaux de clôture,168362
+MAT_FIOLLE_FALQUE,2026,Travaux d’électricité,39800
+MAT_FLOTTE,2023,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Création de jeux de cour,31000
+MAT_FLOTTE,2024,Travaux sur sanitaires,3000
+MAT_FONDACLE,2023,Création de jeux de cour | Travaux sur sanitaires | Travaux d’électricité,165300
+MAT_FONDACLE,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail),8000
+MAT_FONDACLE,2025,Travaux sur sanitaires,50000
+MAT_FONSCOLOMBE,2023,Travaux d’électricité,27000
+MAT_FONSCOLOMBE,2024,Travaux de clôture | Plan sécurité : installation d’un système d’alarme anti-intrusion,88000
+MAT_FONT_VERT,2023,Travaux d’électricité,8200
+MAT_FOURRAGERE,2023,Études en vue de réaliser des travaux,15000
+MAT_FOURRAGERE,2024,Études en vue de réaliser des travaux,2500
+MAT_FOURRAGERE,2025,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Travaux de clôture,43540
+MAT_FRAISSINET,2023,Travaux d’électricité | Études en vue de réaliser des travaux,80000
+MAT_FRAISSINET,2024,Réfection/ rénovation des menuiseries extérieures | Travaux d’électricité | Travaux de rénovation de la toiture,10000
+MAT_FRAISSINET,2025,Création de jeux de cour,39000
+MAT_FRANCOIS_MOISSON_REPUBLIQUE,2023,Travaux d’électricité | Travaux d'évacuation des eaux usées | Travaux sur sanitaires,45000
+MAT_FRANCOIS_MOISSON_REPUBLIQUE,2024,Réfection/ rénovation des menuiseries extérieures | Travaux d’électricité | Travaux d'aménagement intérieur (amélioration des conditions de travail),160000
+MAT_FRANCOIS_MOISSON_REPUBLIQUE,2025,Plan sécurité : installation d’un système d’alarme anti-intrusion | Travaux d’électricité | Travaux de rénovation de la toiture | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),132757
+MAT_GRANADOS_ROY_DESPAGNE,2023,Travaux sur sanitaires,16000
+MAT_GRANADOS_ROY_DESPAGNE,2024,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),150138
+MAT_GRANADOS_ROY_DESPAGNE,2025,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Travaux sur sanitaires | Rénovation des parties communes,65000
+MAT_GRAND_SAINT_GINIEZ,2023,Travaux d'assainissement | Rénovation de salles de classe | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),99000
+MAT_GRAND_SAINT_GINIEZ,2024,Rénovation de salles de classe | Travaux d’électricité | Plan sécurité : installation d’un système d’alarme anti-intrusion,223000
+MAT_GRAND_SAINT_GINIEZ,2025,Rénovation des parties communes | Travaux de réaménagement de la cour,26599
+MAT_GRANDE_BASTIDE_CAZAULX,2023,Création de jeux de cour | Travaux d’électricité | Études en vue de réaliser des travaux,23400
+MAT_GRANDE_BASTIDE_CAZAULX,2024,Travaux d’électricité | Rénovation de l’étanchéité des toitures | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),80000
+MAT_GRANIERE,2024,Réfection/ rénovation des menuiseries extérieures,20840
+MAT_GRANIERE,2025,Rénovation des parties communes | Travaux de mise en accessibilité pour les personnes à mobilité réduite.,44000
+MAT_GRANIERE,2026,Travaux d’électricité,10000
+MAT_GROGNARDE,2023,Création de jeux de cour | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),44600
+MAT_GROGNARDE,2024,Travaux de rénovation de la toiture,41000
+MAT_GROGNARDE,2025,Travaux de SSI,30000
+MAT_GROGNARDE,2026,Réfection/ rénovation des menuiseries extérieures | Travaux de clôture,69800
+MAT_HAITI,2024,Travaux d’électricité | Rénovation de l’étanchéité des toitures,20000
+MAT_HAITI,2025,Rénovation de l’étanchéité des toitures,54000
+MAT_HAITI,2026,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),15000
+MAT_HOTEL_DES_POSTES,2023,Rénovation des parties communes,9600
+MAT_HOTEL_DES_POSTES,2024,Études en vue de réaliser des travaux | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),3500
+MAT_HOTEL_DES_POSTES,2025,Travaux d'aménagement intérieur (amélioration des conditions de travail),12398
+MAT_JEAN_MERMOZ,2023,Création de jeux de cour,38000
+MAT_JEAN_MERMOZ,2025,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Rénovation des parties communes | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Ravalement de façade,116923
+MAT_JEAN_MERMOZ,2026,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),88750
+MAT_JOUVENE_VALENTINE,2023,Création de jeux de cour | Travaux d’électricité | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),119400
+MAT_JOUVENE_VALENTINE,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail),11000
+MAT_JOUVENE_VALENTINE,2025,Travaux de réaménagement de la cour | Création de jeux de cour,100000
+MAT_KLEBER,2024,Plan sécurité : installation d’un système d’alarme anti-intrusion | Travaux d'assainissement | Travaux d’électricité | Rénovation de l’étanchéité des toitures,71000
+MAT_KLEBER,2025,Travaux d'aménagement intérieur (amélioration des conditions de travail),4596
+MAT_KLEBER,2026,Travaux de rénovation de la toiture,9800
+MAT_LA_SOUDE,2024,Travaux sur sanitaires | Travaux d’électricité | Travaux de clôture,85000
+MAT_LA_SOUDE,2025,Rénovation des parties communes | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),20000
+MAT_LA_SOUDE,2026,Création de jeux de cour,7900
+MAT_LAPIN_BLANC,2023,Travaux sur sanitaires,3100
+MAT_LAPIN_BLANC,2024,Travaux d’électricité,5000
+MAT_LAPIN_BLANC,2026,Rénovation des parties communes | Rénovation de salles de classe,27400
+MAT_LAPIN_BLANC_DES_NEIGES,2023,Travaux sur sanitaires | Création de jeux de cour | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),27000
+MAT_LAPIN_BLANC_DES_NEIGES,2024,Rénovation du restaurant scolaire | Réfection/ rénovation des menuiseries extérieures | Rénovation de salles de classe | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),66000
+MAT_LAPIN_BLANC_DES_NEIGES,2025,Rénovation des parties communes,26000
+MAT_LAPIN_BLANC_DES_NEIGES,2026,Travaux de SSI | Travaux d’électricité | Rénovation de salles de classe,118900
+MAT_LE_CORBUSIER,2023,Rénovation des parties communes,6000
+MAT_LE_CORBUSIER,2024,Travaux d’électricité,30000
+MAT_LIERRES,2024,Études en vue de réaliser des travaux | Travaux d’électricité,12000
+MAT_LIERRES,2026,Travaux de clôture,50000
+MAT_LONGCHAMP,2023,Travaux d’électricité | Études en vue de réaliser des travaux | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),137000
+MAT_LONGCHAMP,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),17000
+MAT_LONGCHAMP,2026,Rénovation des parties communes,21500
+MAT_LOUBIERE,2023,Travaux d’électricité | Études en vue de réaliser des travaux,35000
+MAT_LOUBIERE,2024,Études en vue de réaliser des travaux | Travaux d’électricité | Travaux d'isolation,17700
+MAT_LOUBIERE,2025,Travaux d’électricité | Travaux de désamiantage,49000
+MAT_LOUBIERE,2026,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Rénovation des parties communes,60500
+MAT_LUMINY~elementaire~13009~LUMINY,2025,Travaux d’électricité,27636
+MAT_LUMINY~maternelle~13009~LUMINY,2025,Travaux de rénovation de la toiture,923
+MAT_MADRAGUE_MONTREDON,2023,Création de jeux de cour | Ravalement de façade | Travaux d’électricité | Travaux de clôture | Travaux sur sanitaires | Réfection/ rénovation des menuiseries extérieures | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),502000
+MAT_MADRAGUE_MONTREDON,2024,Travaux d’électricité | Rénovation de salles de classe | Travaux d'aménagement intérieur (amélioration des conditions de travail),78000
+MAT_MADRAGUE_MONTREDON,2025,Travaux sur sanitaires,12600
+MAT_MALPASSE_LES_FLORALIES,2023,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Réfection/ rénovation des menuiseries extérieures,6000
+MAT_MALPASSE_LES_FLORALIES,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Travaux d’électricité | Réfection/ rénovation des menuiseries extérieures,39000
+MAT_MALPASSE_LES_FLORALIES,2025,Travaux d’électricité | Travaux sur sanitaires | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Travaux de clôture,166054
+MAT_MALPASSE_LES_LAURIERS,2023,Réfection/ rénovation des menuiseries extérieures | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),567500
+MAT_MALPASSE_LES_LAURIERS,2024,Travaux de réaménagement de la cour | Travaux d’électricité,40000
+MAT_MALPASSE_LES_LAURIERS,2025,Travaux de réaménagement de la cour,13607
+MAT_MARIUS_THOMAS,2023,Études en vue de réaliser des travaux,16000
+MAT_MARIUS_THOMAS,2024,Études en vue de réaliser des travaux | Rénovation des parties communes,12000
+MAT_MARIUS_THOMAS,2025,Travaux de réaménagement de la cour,61696
+MAT_MARIUS_THOMAS,2026,Rénovation des parties communes,1150
+MAT_MARTEGAUX,2023,Plan chaudière : installation d’une nouvelle chaudière plus performante | Travaux d’électricité,93000
+MAT_MARTEGAUX,2024,Travaux de réaménagement de la cour,4000
+MAT_MARTEGAUX,2026,Travaux sur sanitaires | Travaux d’électricité,42800
+MAT_MAURELETTE,2023,Réfection/ rénovation des menuiseries extérieures | Travaux de clôture,7350
+MAT_MAURELETTE,2024,Travaux sur sanitaires | Rénovation de salles de classe | Travaux de clôture,100095
+MAT_MAURELETTE,2025,Rénovation de salles de classe | Rénovation des parties communes,16700
+MAT_MAURELETTE,2026,Travaux de réaménagement de la cour | Création de jeux de cour,50000
+MAT_MAURELLE,2025,Rénovation des parties communes,35000
+MAT_MAURELLE_JONQUILLES,2025,Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),30000
+MAT_MAURELLE_JONQUILLES,2026,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Rénovation des parties communes,20900
+MAT_MAURELLE_PETIT_SEMINAIRE,2024,Rénovation des parties communes | Travaux sur sanitaires,30000
+MAT_MAURELLE_PETIT_SEMINAIRE,2025,Rénovation des parties communes,35000
+MAT_MAZARGUES,2023,Travaux sur sanitaires | Travaux d’électricité | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Rénovation des parties communes | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),463000
+MAT_MAZARGUES,2024,Ravalement de façade | Travaux d’électricité,70000
+MAT_MAZARGUES,2026,Travaux de rénovation de la toiture,11000
+MAT_MAZARGUES_BEAUCHENE,2024,Création de jeux de cour,8400
+MAT_MAZARGUES_BEAUCHENE,2026,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),25000
+MAT_MAZARGUES_GRANDE_BASTIDE,2023,Travaux de clôture | Réfection/ rénovation des menuiseries extérieures,41000
+MAT_MAZARGUES_GRANDE_BASTIDE,2024,Changement de VMC | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),358000
+MAT_MAZARGUES_VACCARO,2024,Études en vue de réaliser des travaux,19000
+MAT_MAZARGUES_VACCARO,2025,Réfection/ rénovation des menuiseries extérieures | Rénovation des parties communes,215000
+MAT_MENPENTI,2023,Travaux d’électricité,8000
+MAT_MENPENTI,2024,Travaux d’électricité,
+MAT_MERLAN,2024,Création de jeux de cour | Travaux d’électricité | Travaux de réaménagement de la cour,68000
+MAT_MERLAN_CERISAIE,2023,Rénovation de salles de classe,112000
+MAT_MERLAN_CERISAIE,2024,Travaux de réaménagement de la cour | Travaux d'aménagement intérieur (amélioration des conditions de travail),49000
+MAT_MERLAN_CERISAIE,2025,Travaux d'aménagement intérieur (amélioration des conditions de travail),2164
+MAT_MILLIERE,2023,Travaux d’électricité | Travaux d'aménagement intérieur (amélioration des conditions de travail),54600
+MAT_MILLIERE,2024,Plan sécurité : installation d’un système d’alarme incendie | Rénovation de l’étanchéité des toitures | Travaux d'aménagement intérieur (amélioration des conditions de travail),180000
+MAT_MILLIERE,2025,Travaux de clôture,70000
+MAT_MILLIERE,2026,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Rénovation de salles de classe | Travaux d’électricité,112800
+MAT_MONTOLIEU,2023,Plan sécurité : installation d’un système d’alarme incendie,2681
+MAT_MONTOLIEU,2024,Plan sécurité : installation d’un système d’alarme incendie,14500
+MAT_MONTOLIEU,2025,Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),
+MAT_MONTOLIEU,2026,Rénovation des parties communes | Travaux conciergerie,17000
+MAT_MONTOLIVET,2023,Création de jeux de cour | Études en vue de réaliser des travaux,13000
+MAT_MONTOLIVET,2024,Études en vue de réaliser des travaux | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Travaux d’électricité | Travaux sur sanitaires,140000
+MAT_MONTREDON,2023,Travaux sur sanitaires,8400
+MAT_MONTREDON,2024,Travaux d’électricité | Travaux sur sanitaires | Réfection/ rénovation des menuiseries extérieures,68000
+MAT_MOULINS,2023,Réfection/ rénovation des menuiseries extérieures,25000
+MAT_MOULINS,2025,Rénovation du restaurant scolaire* | Rénovation des parties communes | Réfection/ rénovation des menuiseries extérieures,10340
+MAT_MOULINS,2026,Travaux de rénovation de la toiture,7464
+MAT_N.D_LIMITE_CHATEAU_BURZIO,2024,Travaux d'assainissement | Pose d'équipement sportif,22400
+MAT_N.D_LIMITE_JEAN_PERRIN,2023,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Travaux sur sanitaires,36921
+MAT_N.D_LIMITE_JEAN_PERRIN,2024,Travaux sur sanitaires,1000
+MAT_N.D_LIMITE_JEAN_PERRIN,2025,Rénovation des parties communes,4500
+MAT_NEREIDES,2023,Travaux d’électricité | Travaux d'aménagement intérieur (amélioration des conditions de travail),31800
+MAT_NEREIDES,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail),28000
+MAT_NEREIDES,2025,Rénovation de salles de classe,53000
+MAT_NEREIDES,2026,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),70000
+MAT_NEUVE_SAINTE_CATHERINE,2023,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Études en vue de réaliser des travaux,32000
+MAT_NEUVE_SAINTE_CATHERINE,2024,Études en vue de réaliser des travaux | Travaux d’électricité | Travaux d'assainissement,166000
+MAT_NEUVE_SAINTE_CATHERINE,2025,Études en vue de réaliser des travaux | Rénovation des parties communes | Travaux de maçonnerie,13859
+MAT_NEUVE_SAINTE_CATHERINE,2026,Rénovation des parties communes | Travaux sur sanitaires | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),96200
+MAT_ODDO,2023,Création de jeux de cour | Travaux sur sanitaires | Installation d'équipements numériques dans les salles de classe | Rénovation de salles de classe | Rénovation du restaurant scolaire | Travaux d’électricité | Travaux d'évacuation des eaux usées | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),255050
+MAT_ODDO,2024,Travaux d'évacuation des eaux usées,13169
+MAT_ODDO,2025,Travaux d'aménagement intérieur (amélioration des conditions de travail),3500
+MAT_ODDO,2026,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),19800
+MAT_OLIVES,2023,Réfection/ rénovation des menuiseries extérieures,10000
+MAT_OLIVES,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Création de jeux de cour | Plan sécurité : installation d’un système d’alarme incendie | Travaux d'isolation | Études en vue de réaliser des travaux,165000
+MAT_OLIVES,2025,Travaux d'aménagement intérieur (amélioration des conditions de travail),60000
+MAT_PAIX,2025,Travaux d'aménagement intérieur (amélioration des conditions de travail),5000
+MAT_PARADE,2023,Travaux d'assainissement | Réfection/ rénovation des menuiseries extérieures | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),39000
+MAT_PARADE,2024,Travaux d'isolation | Études en vue de réaliser des travaux,113000
+MAT_PARADE,2026,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Rénovation de l’étanchéité des toitures | Rénovation des parties communes | Travaux de réaménagement de la cour,311700
+MAT_PARC_BELLEVUE,2023,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),18000
+MAT_PARC_BERGER,2024,Travaux de clôture,59000
+MAT_PARC_BERGER,2026,Création de jeux de cour | Travaux portail,32350
+MAT_PARC_DES_CHARTREUX,2023,Études en vue de réaliser des travaux,56000
+MAT_PARC_DES_CHARTREUX,2024,Travaux d’électricité | Études en vue de réaliser des travaux | Plan sécurité : installation d’un système d’alarme anti-intrusion | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),31000
+MAT_PARC_DES_CHARTREUX,2025,Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Travaux sur sanitaires,20125
+MAT_PARC_DES_CHARTREUX,2026,Travaux portail,14000
+MAT_PARC_DROMEL,2023,Travaux de clôture,62000
+MAT_PARC_DROMEL,2024,Rénovation de salles de classe,10000
+MAT_PARC_DROMEL,2026,Création de jeux de cour,19000
+MAT_PARC_SEVIGNE,2024,Travaux d’électricité,29000
+MAT_PARETTE_MAZENODE,2023,Création de jeux de cour | Travaux de clôture | Travaux d'aménagement intérieur (amélioration des conditions de travail),101000
+MAT_PARETTE_MAZENODE,2024,Études en vue de réaliser des travaux,4600
+MAT_PARMENTIER,2024,Études en vue de réaliser des travaux | Rénovation des parties communes,85000
+MAT_PARMENTIER,2026,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Travaux sur sanitaires,44900
+MAT_PAUL_CODACCIONI,2023,Études en vue de réaliser des travaux,7000
+MAT_PAUL_CODACCIONI,2024,Études en vue de réaliser des travaux | Réfection/ rénovation des menuiseries extérieures | Travaux d’électricité,101000
+MAT_PAUL_CODACCIONI,2025,Études en vue de réaliser des travaux | Réfection/ rénovation des menuiseries extérieures | Travaux d'assainissement,67548
+MAT_PAUL_CODACCIONI,2026,Rénovation de l’étanchéité des toitures | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),90100
+MAT_PAULINE,2023,Travaux d’électricité | Ravalement de façade,114000
+MAT_PAULINE,2024,Travaux de réaménagement de la cour,2700
+MAT_PAULINE,2025,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),0
+MAT_PETIT_BOSQUET,2023,Études en vue de réaliser des travaux,2600
+MAT_PETIT_BOSQUET,2024,Études en vue de réaliser des travaux | Travaux d'aménagement intérieur (amélioration des conditions de travail),51000
+MAT_PETIT_BOSQUET,2025,Travaux d’électricité | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),34000
+MAT_PETIT_BOSQUET,2026,Travaux portail,7000
+MAT_PEYSSONNEL,2023,Travaux sur sanitaires | Travaux de clôture | Travaux d’électricité | Création de jeux de cour | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),600000
+MAT_PEYSSONNEL,2024,Ravalement de façade | Travaux de clôture | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),350000
+MAT_PEYSSONNEL,2025,Travaux de réaménagement de la cour | Rénovation des parties communes | Travaux de réaménagement de la cour | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Rénovation des parties communes,123704
+MAT_PEYSSONNEL,2026,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Rénovation des parties communes | Travaux de SSI | Travaux d’électricité,275800
+MAT_PHARO_CATALANS,2023,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Plan sécurité : installation d’un système d’alarme anti-intrusion | Réfection/ rénovation des menuiseries extérieures | Travaux d’électricité,639000
+MAT_PHARO_CATALANS,2024,Études en vue de réaliser des travaux,3500
+MAT_PHARO_CATALANS,2025,Travaux de réaménagement de la cour,22000
+MAT_PHARO_CATALANS,2026,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),38400
+MAT_PLAN_DAOU,2023,Réfection/ rénovation des menuiseries extérieures,50946
+MAT_PLAN_DAOU,2024,Travaux de clôture | Plan sécurité : installation d’un système d’alarme anti-intrusion | Réfection/ rénovation des menuiseries extérieures | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Rénovation des parties communes | Rénovation du restaurant scolaire,333702
+MAT_PLAN_DAOU,2025,Travaux de rénovation de la toiture | Travaux d'aménagement intérieur (amélioration des conditions de travail),39000
+MAT_PLAN_DAOU,2026,Travaux de rénovation de la toiture | Travaux portail,134500
+MAT_POINTE_ROUGE,2023,Création de jeux de cour | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Ravalement de façade | Réfection/ rénovation des menuiseries extérieures | Rénovation de salles de classe | Rénovation du restaurant scolaire,717000
+MAT_POINTE_ROUGE,2024,Études en vue de réaliser des travaux | Réfection/ rénovation des menuiseries extérieures | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Travaux d’électricité | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Rénovation des parties communes,114000
+MAT_POINTE_ROUGE,2025,Rénovation de salles de classe | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),32000
+MAT_POMME_HECKEL,2023,Création de jeux de cour | Travaux d'aménagement intérieur (amélioration des conditions de travail),113400
+MAT_POMME_HECKEL,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail),13000
+MAT_POMME_HECKEL,2026,Rénovation du restaurant scolaire | Réfection/ rénovation des menuiseries extérieures,74000
+MAT_POMME_SAINTE_MADELEINE,2023,Création de jeux de cour | Études en vue de réaliser des travaux | Travaux d’électricité,59600
+MAT_POMME_SAINTE_MADELEINE,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail),87000
+MAT_POMMIER,2023,Travaux d’électricité | Travaux d'aménagement intérieur (amélioration des conditions de travail),33000
+MAT_POMMIER,2024,Travaux sur sanitaires,2700
+MAT_POMMIER,2025,Rénovation de salles de classe | Installation d'équipements numériques dans les salles de classe | Travaux sur sanitaires | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Rénovation des parties communes | Travaux de réaménagement de la cour,243297
+MAT_PONT_DE_VIVAUX_SACCOMAN,2023,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),176000
+MAT_PONT_DE_VIVAUX_SACCOMAN,2024,Travaux de réaménagement de la cour,25000
+MAT_PRADO_PLAGE,2023,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Ravalement de façade,68000
+MAT_PRADO_PLAGE,2024,Études en vue de réaliser des travaux | Création de jeux de cour | Plan sécurité : installation d’un système d’alarme anti-intrusion | Travaux d'aménagement intérieur (amélioration des conditions de travail),110000
+MAT_PRADO_PLAGE,2025,Rénovation du restaurant scolaire,21239
+MAT_PRAIRIES,2023,Création de jeux de cour | Travaux de réaménagement de la cour,114300
+MAT_PRAIRIES,2024,Travaux d’électricité | Réfection/ rénovation des menuiseries extérieures | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),162000
+MAT_RAYMOND_TEISSEIRE,2023,Ravalement de façade | Travaux sur sanitaires | Rénovation de l’étanchéité des toitures | Travaux d’électricité | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Rénovation du restaurant scolaire,125000
+MAT_RAYMOND_TEISSEIRE,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Travaux d’électricité | Travaux de clôture | Travaux d’électricité | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Travaux d’électricité | Travaux de clôture | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),80000
+MAT_RAYMOND_TEISSEIRE,2025,Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Travaux de clôture | Rénovation de salles de classe | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Rénovation des parties communes,200313
+MAT_RAYMOND_TEISSEIRE,2026,Travaux d'aménagement intérieur (amélioration des conditions de travail),6200
+MAT_REVOLUTION,2023,Réfection/ rénovation des menuiseries extérieures,19000
+MAT_REVOLUTION,2024,Travaux d’électricité | Rénovation de salles de classe,112000
+MAT_ROSE_CASTORS,2023,Création de jeux de cour | Réfection/ rénovation des menuiseries extérieures,140100
+MAT_ROSE_CASTORS,2024,Travaux de clôture | Travaux de réaménagement de la cour,10000
+MAT_ROSE_CASTORS,2025,Rénovation des parties communes,2200
+MAT_ROSE_FRAIS_VALLON_CENTRE,2023,Création de jeux de cour | Rénovation de salles de classe,130000
+MAT_ROSE_FRAIS_VALLON_CENTRE,2024,Travaux d'isolation | Plan chaudière : installation d’une nouvelle chaudière plus performante | Travaux d’électricité | Travaux de réaménagement de la cour,29000
+MAT_ROSE_FRAIS_VALLON_CENTRE,2025,Réfection/ rénovation des menuiseries extérieures | Rénovation des parties communes,15253
+MAT_ROSE_FRAIS_VALLON_NORD,2023,Travaux d'évacuation des eaux usées,2100
+MAT_ROSE_FRAIS_VALLON_NORD,2024,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Études en vue de réaliser des travaux | Travaux d'aménagement intérieur (amélioration des conditions de travail),9000
+MAT_ROSE_FRAIS_VALLON_NORD,2025,Rénovation du restaurant scolaire,12021
+MAT_ROSE_FRAIS_VALLON_SUD,2023,Travaux d’électricité,10100
+MAT_ROSE_FRAIS_VALLON_SUD,2024,Études en vue de réaliser des travaux | Travaux d’électricité,11000
+MAT_ROSE_LA_GARDE,2023,Travaux d'assainissement,7800
+MAT_ROSE_LA_GARDE,2024,Création de jeux de cour | Travaux de réaménagement de la cour | Études en vue de réaliser des travaux | Travaux d'évacuation des eaux usées,2000
+MAT_ROSE_LA_GARDE,2026,Travaux d’électricité | Ravalement de façade | Installation d'équipements numériques dans les salles de classe,41000
+MAT_ROSE_PLACE,2023,Travaux d'aménagement intérieur (amélioration des conditions de travail),7800
+MAT_ROSE_PLACE,2024,Travaux de rénovation de la toiture | Création de jeux de cour | Travaux de réaménagement de la cour | Rénovation de l’étanchéité des toitures,64000
+MAT_ROSE_PLACE,2026,Rénovation des parties communes,274945
+MAT_ROSE_SAINT_THEODORE,2023,Création de jeux de cour,4100
+MAT_ROSE_SAINT_THEODORE,2024,Études en vue de réaliser des travaux,3000
+MAT_ROSE_SAUVAGINE,2023,Plan chaudière : installation d’une nouvelle chaudière plus performante,11000
+MAT_ROSE_SAUVAGINE,2024,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),10000
+MAT_ROSE_SAUVAGINE,2026,Travaux local vélo,32000
+MAT_ROSE_VAL_PLAN,2023,Travaux d'assainissement,39500
+MAT_ROSE_VAL_PLAN,2024,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Travaux d'aménagement intérieur (amélioration des conditions de travail),28000
+MAT_ROSE_VAL_PLAN,2026,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),12000
+MAT_ROSERAIE,2024,Études en vue de réaliser des travaux | Rénovation des parties communes,9000
+MAT_ROSERAIE,2026,Rénovation des parties communes | Rénovation de l’étanchéité des toitures | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),36500
+MAT_ROSIERE_FIGONE,2024,Études en vue de réaliser des travaux,10000
+MAT_ROUCAS_BLANC,2023,Réfection/ rénovation des menuiseries extérieures,110000
+MAT_ROUCAS_BLANC,2024,Études en vue de réaliser des travaux | Réfection/ rénovation des menuiseries extérieures,111000
+MAT_ROUCAS_BLANC,2026,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),14200
+MAT_ROUET,2023,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Réfection/ rénovation des menuiseries extérieures,77000
+MAT_ROUET,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail),6000
+MAT_ROUET,2025,Rénovation du restaurant scolaire,15091
+MAT_ROUET_CHARLES_ALLE,2023,Travaux d’électricité | Travaux de clôture | Création de jeux de cour | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),60000
+MAT_ROUET_CHARLES_ALLE,2024,Travaux sur sanitaires | Travaux d’électricité | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),125000
+MAT_ROUET_CHARLES_ALLE,2025,Rénovation de salles de classe,15303
+MAT_ROUGUIERE,2023,Création de jeux de cour | Travaux de clôture,58400
+MAT_ROUGUIERE,2024,Réfection/ rénovation des menuiseries extérieures | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Travaux d’électricité | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),64000
+MAT_ROUVIERE,2024,Rénovation de salles de classe | Travaux de clôture | Désimperméabilisation et végétalisation de la cour | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),400000
+MAT_ROUVIERE,2025,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),27000
+MAT_ROUVIERE,2026,Travaux de réaménagement de la cour,59500
+MAT_ROY_DESPAGNE,2023,Travaux de clôture | Rénovation de l’étanchéité des toitures,32000
+MAT_ROY_DESPAGNE,2024,Travaux d’électricité,4000
+MAT_SAINT_ANDRE_BARNIER,2023,Travaux de clôture,9581
+MAT_SAINT_ANDRE_BARNIER,2024,Travaux sur sanitaires | Travaux de clôture | Travaux d'aménagement intérieur (amélioration des conditions de travail),45195
+MAT_SAINT_ANDRE_BOISSEAU,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail),7923
+MAT_SAINT_ANDRE_BOISSEAU,2025,Ravalement de façade,202500
+MAT_SAINT_ANDRE_BOISSEAU,2026,Réfection/ rénovation des menuiseries extérieures,63300
+MAT_SAINT_ANDRE_LA_CASTELLANE,2024,Travaux de réaménagement de la cour | Plan sécurité : installation d’un système d’alarme incendie | Travaux de clôture,123560
+MAT_SAINT_ANDRE_LA_CASTELLANE,2025,Études en vue de réaliser des travaux,63500
+MAT_SAINT_ANTOINE_CENTRE,2023,Création de jeux de cour,14154
+MAT_SAINT_ANTOINE_CENTRE,2026,Travaux de SSI | Travaux de réaménagement de la cour,41700
+MAT_SAINT_ANTOINE_PALANQUE,2023,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),580877
+MAT_SAINT_ANTOINE_PALANQUE,2024,Rénovation des parties communes | Travaux de mise en accessibilité pour les personnes à mobilité réduite. | Travaux d'aménagement intérieur (amélioration des conditions de travail),20724
+MAT_SAINT_ANTOINE_PALANQUE,2025,Travaux de clôture,66000
+MAT_SAINT_ANTOINE_PALANQUE,2026,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),32000
+MAT_SAINT_BARNABE,2024,Études en vue de réaliser des travaux | Travaux sur sanitaires,11000
+MAT_SAINT_BARTHELEMY_FLAMANTS,2023,Plan chaudière : installation d’une nouvelle chaudière plus performante | Travaux de SSI | Rénovation de salles de classe,211300
+MAT_SAINT_BARTHELEMY_FLAMANTS,2024,Réfection/ rénovation des menuiseries extérieures | Études en vue de réaliser des travaux,8000
+MAT_SAINT_BARTHELEMY_FLAMANTS,2025,Travaux sur sanitaires | Travaux d’électricité | Rénovation des parties communes,115148
+MAT_SAINT_BARTHELEMY_FLAMANTS,2026,Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Rénovation de salles de classe,57000
+MAT_SAINT_BARTHELEMY_SNCF,2023,Travaux de rénovation de la toiture | Réfection/ rénovation des menuiseries extérieures,112000
+MAT_SAINT_BARTHELEMY_SNCF,2024,Changement de VMC,
+MAT_SAINT_BARTHELEMY_SNCF,2025,Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Travaux sur sanitaires,64200
+MAT_SAINT_BARTHELEMY_SNCF,2026,Rénovation de l’étanchéité des toitures | Rénovation de salles de classe | Installation d'équipements numériques dans les salles de classe,56700
+MAT_SAINT_CHARLES,2023,Travaux d’électricité | Travaux d'assainissement | Travaux d'évacuation des eaux usées | Travaux de clôture | Désimperméabilisation et végétalisation de la cour | Travaux d'aménagement intérieur (amélioration des conditions de travail),166000
+MAT_SAINT_CHARLES,2024,Travaux sur sanitaires,5000
+MAT_SAINT_CHARLES,2026,Travaux d’électricité,15500
+MAT_SAINT_GABRIEL,2023,Travaux de rénovation de la toiture | Réfection/ rénovation des menuiseries extérieures | Travaux d’électricité | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),
+MAT_SAINT_GABRIEL,2024,Rénovation de l’étanchéité des toitures | Réfection/ rénovation des menuiseries extérieures | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),435000
+MAT_SAINT_GABRIEL,2025,Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),40000
+MAT_SAINT_GABRIEL,2026,Rénovation de salles de classe,4500
+MAT_SAINT_HENRI_RABELAIS_2,2023,Travaux de rénovation de la toiture | Travaux d'aménagement intérieur (amélioration des conditions de travail),49590
+MAT_SAINT_HENRI_RABELAIS_2,2025,Rénovation de salles de classe | Rénovation des parties communes,31000
+MAT_SAINT_HENRI_RABELAIS_2,2026,Travaux d'assainissement | Création de jeux de cour,29000
+MAT_SAINT_HENRI_RAPHEL_1,2023,Études en vue de réaliser des travaux,12711
+MAT_SAINT_HENRI_RAPHEL_1,2024,Installation d'équipements numériques dans les salles de classe,23000
+MAT_SAINT_HENRI_RAPHEL_1,2025,Travaux d'aménagement intérieur (amélioration des conditions de travail),63000
+MAT_SAINT_HENRI_RAPHEL_1,2026,Travaux de rénovation de la toiture,41400
+MAT_SAINT_JEROME_LES_LILAS,2023,Études en vue de réaliser des travaux | Changement de VMC | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),1700000
+MAT_SAINT_JEROME_LES_LILAS,2024,Rénovation des parties communes | Rénovation de salles de classe | Changement de VMC,122000
+MAT_SAINT_JEROME_LES_LILAS,2026,Rénovation de salles de classe,5600
+MAT_SAINT_JEROME_PLACE,2023,Ravalement de façade,57200
+MAT_SAINT_JEROME_PLACE,2024,Travaux d’électricité | Réfection/ rénovation des menuiseries extérieures | Travaux sur sanitaires | Changement de VMC,45000
+MAT_SAINT_JEROME_SUSINI,2023,Travaux sur sanitaires,80000
+MAT_SAINT_JEROME_SUSINI,2024,Travaux d’électricité | Réfection/ rénovation des menuiseries extérieures | Travaux sur sanitaires,15000
+MAT_SAINT_JEROME_VILLAGE,2023,Travaux d’électricité | Études en vue de réaliser des travaux | Ravalement de façade,131500
+MAT_SAINT_JEROME_VILLAGE,2024,Rénovation de l’étanchéité des toitures | Ravalement de façade | Plan sécurité : installation d’un système d’alarme anti-intrusion | Travaux sur sanitaires,26000
+MAT_SAINT_JEROME_VILLAGE,2025,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Création de jeux de cour | Travaux d’électricité,103564
+MAT_SAINT_JEROME_VILLAGE,2026,Travaux portail | Travaux de SSI,18500
+MAT_SAINT_JOSEPH_LES_MICOCOULIERS,2023,Rénovation de l’étanchéité des toitures | Réfection/ rénovation des menuiseries extérieures | Travaux d’électricité | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),386200
+MAT_SAINT_JOSEPH_LES_MICOCOULIERS,2024,Rénovation des parties communes,7000
+MAT_SAINT_JOSEPH_SERVIERES,2025,Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),45000
+MAT_SAINT_JOSEPH_SERVIERES,2026,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),32500
+MAT_SAINT_JULIEN,2023,Travaux d’électricité,10500
+MAT_SAINT_JULIEN,2024,Études en vue de réaliser des travaux | Installation d'équipements numériques dans les salles de classe | Travaux d'aménagement intérieur (amélioration des conditions de travail),108000
+MAT_SAINT_JULIEN,2026,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Réfection/ rénovation des menuiseries extérieures,151000
+MAT_SAINT_JUST_CENTRE,2023,Travaux de rénovation de la toiture | Études en vue de réaliser des travaux,3800
+MAT_SAINT_JUST_CENTRE,2024,Études en vue de réaliser des travaux,1000
+MAT_SAINT_JUST_CENTRE,2026,Travaux d’électricité,25700
+MAT_SAINT_JUST_COROT,2023,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),35000
+MAT_SAINT_JUST_COROT,2024,Création de jeux de cour | Plan sécurité : installation d’un système d’alarme anti-intrusion | Création de jeux de cour | Plan sécurité : installation d’un système d’alarme anti-intrusion,3000
+MAT_SAINT_JUST_COROT,2025,Travaux d’électricité | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…),85000
+MAT_SAINT_LOUIS_CONSOLAT,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Travaux de clôture | Réfection/ rénovation des menuiseries extérieures | Travaux d'isolation,41881
+MAT_SAINT_LOUIS_CONSOLAT,2025,Travaux de clôture | Création de jeux de cour,12000
+MAT_SAINT_LOUIS_CONSOLAT,2026,Rénovation de salles de classe | Travaux de réaménagement de la cour,30000
+MAT_SAINT_LOUIS_GARE,2026,Rénovation de salles de classe,15000
+MAT_SAINT_LOUIS_LE_ROVE,2023,Création de jeux de cour | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),14150
+MAT_SAINT_LOUIS_LE_ROVE,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Plan sécurité : installation d’un système d’alarme incendie,10315
+MAT_SAINT_LOUIS_LE_ROVE,2025,Désimperméabilisation et végétalisation de la cour,42500
+MAT_SAINT_LOUIS_LE_ROVE,2026,Rénovation de salles de classe,8000
+MAT_SAINT_LOUIS_LEVEQUE,2023,Travaux d'aménagement intérieur (amélioration des conditions de travail),19600
+MAT_SAINT_LOUIS_LEVEQUE,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Études en vue de réaliser des travaux,13377
+MAT_SAINT_LOUP_CASTEL_JOLI,2024,Rénovation de salles de classe,9000
+MAT_SAINT_LOUP_CASTEL_JOLI,2025,Rénovation des parties communes | Travaux d’électricité | Rénovation de l’étanchéité des toitures,39503
+MAT_SAINT_LOUP_CASTEL_JOLI,2026,Travaux de réaménagement de la cour | Plan sécurité : installation d’un système d’alarme anti-intrusion,15400
+MAT_SAINT_LOUP_CENTRE,2023,Rénovation de salles de classe,3500
+MAT_SAINT_LOUP_CENTRE,2024,Rénovation de salles de classe,20000
+MAT_SAINT_LOUP_CENTRE,2026,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),10000
+MAT_SAINT_MARCEL,2023,Études en vue de réaliser des travaux,4900
+MAT_SAINT_MARCEL,2024,Études en vue de réaliser des travaux,4400
+MAT_SAINT_MARCEL,2025,Réfection/ rénovation des menuiseries extérieures,20000
+MAT_SAINT_PIERRE,2023,Études en vue de réaliser des travaux | Réfection/ rénovation des menuiseries extérieures | Travaux d’électricité,116000
+MAT_SAINT_PIERRE,2024,Études en vue de réaliser des travaux | Réfection/ rénovation des menuiseries extérieures | Travaux d’électricité,6200
+MAT_SAINT_PIERRE,2025,Travaux de SSI,21000
+MAT_SAINT_PIERRE,2026,Travaux d’électricité,34000
+MAT_SAINT_SAVOURNIN,2024,Études en vue de réaliser des travaux,5300
+MAT_SAINT_SAVOURNIN,2025,Études en vue de réaliser des travaux | Réfection/ rénovation des menuiseries extérieures,21641
+MAT_SAINT_SAVOURNIN,2026,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),4900
+MAT_SAINT_THYS,2023,Travaux de clôture | Travaux d’électricité,79000
+MAT_SAINT_THYS,2024,Travaux de clôture,105000
+MAT_SAINT_THYS,2026,Rénovation des parties communes,4200
+MAT_SAINT_TRONC_CASTEL_ROC,2024,Travaux d’électricité,15000
+MAT_SAINT_VINCENT_DE_PAUL,2023,Rénovation des parties communes,8000
+MAT_SAINT_VINCENT_DE_PAUL,2025,Rénovation des parties communes | Travaux de réaménagement de la cour | Désimperméabilisation et végétalisation de la cour | Rénovation de l’étanchéité des toitures,10840
+MAT_SAINTE_ANNE,2023,Réfection/ rénovation des menuiseries extérieures | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Travaux d'aménagement intérieur (amélioration des conditions de travail),354000
+MAT_SAINTE_ANNE,2024,Rénovation de salles de classe | Réfection/ rénovation des menuiseries extérieures | Ravalement de façade | Création de jeux de cour | Travaux d’électricité | Travaux de clôture,384000
+MAT_SAINTE_ANNE,2025,Plan sécurité : installation d’un système d’alarme incendie,56201
+MAT_SAINTE_ANNE,2026,Rénovation de salles de classe | Travaux d'aménagement intérieur (amélioration des conditions de travail),21600
+MAT_SAINTE_CATHERINE,2023,Travaux sur sanitaires | Travaux de clôture | Travaux d’électricité | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Travaux de réaménagement de la cour | Travaux d'assainissement | Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Ravalement de façade,413000
+MAT_SAINTE_CATHERINE,2024,Travaux d’électricité | Création de jeux de cour | Travaux de clôture | Travaux d'aménagement intérieur (amélioration des conditions de travail),214000
+MAT_SAINTE_CATHERINE,2025,Travaux d'aménagement intérieur (amélioration des conditions de travail),18550
+MAT_SAINTE_MARGUERITE,2024,Rénovation des parties communes,3200
+MAT_SAINTE_MARGUERITE,2026,Travaux d'assainissement,3100
+MAT_SAINTE_MARTHE,2023,Travaux d’électricité,24700
+MAT_SAINTE_MARTHE,2024,Travaux sur sanitaires | Rénovation de salles de classe,28000
+MAT_SAINTE_MARTHE,2025,Travaux sur sanitaires | Travaux de réaménagement de la cour,36198
+MAT_SAINTE_MARTHE_AUDISIO,2023,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),4300
+MAT_SAINTE_MARTHE_AUDISIO,2024,Travaux de clôture,55000
+MAT_SAINTE_SOPHIE,2024,Travaux d'assainissement | Travaux d’électricité | Travaux de rénovation de la toiture,131000
+MAT_SAINTE_SOPHIE,2026,Travaux de réaménagement de la cour | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),60400
+MAT_SAUVAGERE,2023,Travaux de clôture | Réfection/ rénovation des menuiseries extérieures | Rénovation de salles de classe,202000
+MAT_SAUVAGERE,2024,Rénovation de salles de classe,20000
+MAT_SAUVAGERE,2025,Plan sécurité : installation d’un système d’alarme incendie | Travaux de SSI | Plan sécurité : installation d’un système d’alarme anti-intrusion,128000
+MAT_SAUVAGERE,2026,Rénovation de salles de classe,18200
+MAT_SIMIANE,2023,Travaux de rénovation de la toiture | Travaux d’électricité | Ravalement de façade,383000
+MAT_SIMIANE,2024,Travaux d’électricité | Création de jeux de cour | Études en vue de réaliser des travaux | Réfection/ rénovation des menuiseries extérieures,96000
+MAT_SIMIANE,2025,Travaux de clôture | Travaux de réaménagement de la cour | Travaux sur sanitaires,10407
+MAT_SINONCELLI,2023,Travaux d'aménagement intérieur (amélioration des conditions de travail),24700
+MAT_SINONCELLI,2024,Travaux d’électricité | Études en vue de réaliser des travaux,81000
+MAT_SINONCELLI,2025,Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Travaux d’électricité,150000
+MAT_SINONCELLI,2026,Rénovation des parties communes | Travaux de SSI,109800
+MAT_SOLIDARITE_II,2023,Travaux sur sanitaires | Rénovation des parties communes | Travaux d’électricité,41302
+MAT_SQUARE_MICHELET,2024,Travaux sur sanitaires,3000
+MAT_STRASBOURG,2023,Ravalement de façade | Rénovation des parties communes | Rénovation de l’étanchéité des toitures,84000
+MAT_STRASBOURG,2024,Travaux d’électricité | Rénovation de salles de classe,107000
+MAT_STRASBOURG,2025,Plan sécurité : installation d’un système d’alarme incendie | Travaux de réaménagement de la cour,5386
+MAT_TIMONE,2024,Changement de VMC,3500
+MAT_TIMONE,2026,Plan sécurité : installation d’un système d’alarme anti-intrusion | Rénovation de salles de classe | Travaux de réaménagement de la cour,63650
+MAT_TREILLE,2025,Rénovation des parties communes,100000
+MAT_TROIS_LUCS,2023,Travaux de clôture | Études en vue de réaliser des travaux,27000
+MAT_TROIS_LUCS,2024,Travaux d’électricité | Travaux d'évacuation des eaux usées,5000
+MAT_TROIS_PONTS,2023,Travaux d’électricité,40000
+MAT_TROIS_PONTS,2024,Travaux d’électricité | Installation d'équipements numériques dans les salles de classe,60000
+MAT_VALBARELLE,2023,Création de jeux de cour | Travaux de clôture | Études en vue de réaliser des travaux,121900
+MAT_VALBARELLE,2024,Création de jeux de cour | Travaux de clôture,92000
+MAT_VALLON_DES_TUVES,2023,Travaux d'aménagement intérieur (amélioration des conditions de travail),4353
+MAT_VALLON_DES_TUVES,2024,Travaux d'aménagement intérieur (amélioration des conditions de travail),1041
+MAT_VALLON_DES_TUVES,2025,Rénovation de l’étanchéité des toitures | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Études en vue de réaliser des travaux,37000
+MAT_VALLON_DES_TUVES,2026,Travaux de mise en accessibilité pour les personnes à mobilité réduite. | Travaux sur sanitaires,54500
+MAT_VALLON_REGNY,2024,Travaux de clôture | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Travaux d’électricité,100000
+MAT_VALLON_REGNY,2026,Réfection/ rénovation des menuiseries extérieures | Création de jeux de cour,75200
+MAT_VALMANTE,2023,Travaux d’électricité,9000
+MAT_VALMANTE,2024,Rénovation de salles de classe | Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),340000
+MAT_VALMANTE,2025,Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Rénovation de salles de classe,140000
+MAT_VALMANTE,2026,Rénovation de salles de classe | Rénovation des parties communes | Travaux local vélo,77400
+MAT_VALMONT_REDON,2024,Travaux de clôture,120000
+MAT_VALMONT_REDON,2025,Rénovation de salles de classe,1900
+MAT_VALMONT_REDON,2026,Travaux portail,5300
+MAT_VAUBAN,2024,Création de jeux de cour | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Ravalement de façade,95000
+MAT_VAUBAN,2025,Ravalement de façade | Réfection/ rénovation des menuiseries extérieures | Rénovation des parties communes | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Installation d'équipements numériques dans les salles de classe | Pose d'équipement sportif | Travaux d’électricité,233524
+MAT_VAUBAN,2026,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas) | Rénovation de salles de classe,25400
+MAT_VERDURON_HAUT,2023,Travaux d'aménagement intérieur (amélioration des conditions de travail) | Travaux de clôture,41311
+MAT_VERDURON_HAUT,2024,Ravalement de façade | Rénovation des parties communes,45607
+MAT_VERDURON_HAUT,2025,Rénovation globale des salles de classe (exemples : peinture / installation de faux plafonds / éclairage LED / prises informatiques…) | Travaux de clôture | Études en vue de réaliser des travaux | Travaux d'aménagement intérieur (amélioration des conditions de travail) | Études en vue de réaliser des travaux,22800
+MAT_VERDURON_HAUT,2026,Travaux de SSI | Travaux de clôture | Travaux de rénovation de la toiture | Rénovation des parties communes,285900
+MAT_VINCENT_LEBLANC,2023,Travaux d’électricité | Rénovation de salles de classe | Travaux sur sanitaires,57000
+MAT_VINCENT_LEBLANC,2024,Travaux sur sanitaires | Travaux d’électricité,30000
+MAT_VINCENT_LEBLANC,2026,Rénovation de salles de classe,9721
+MAT_VISITATION,2024,Travaux de clôture | Travaux d’électricité,33000
+MAT_VISITATION,2026,Plan canicule (exemples : isolation des toitures / installation de pare-soleil et de brasseurs d’airs / pergolas),11000
+MAT_VISTE_BOUSQUET,2024,Études en vue de réaliser des travaux | Rénovation de salles de classe | Travaux de clôture,68478
