@@ -55,3 +55,27 @@ select secteur, year(try_cast(annee as date))::integer as rentree,
   trim(replace(trim(niveau), 'Total Département', '')) as dep_libelle, nombre(h_e) as h_e, nombre(e_s) as e_s
 from moyens_brut
 where starts_with(trim(niveau), 'Total Département');
+
+-- Sommes par niveau de formation, secteur, territoire et rentrée (moyennes Σ / Σ). H/E : lignes « ok » d'élèves > 0 ;
+-- E/S : lignes « ok » d'heures de structure > 0. Territoire : département, académie (codes de fiches_etab) ou France.
+create or replace table sommes_moyens as
+with m as (
+  select m.*, f.dep, f.aca,
+    statut_h_e = 'ok' and eleves > 0 and heures is not null as pour_h_e,
+    statut_e_s = 'ok' and heures_structures > 0 and eleves_ponderes is not null as pour_e_s
+  from moyens m join fiches_etab f using (uai)
+),
+t as (
+  select *, 'departement' as niveau_territoire, dep as territoire from m
+  union all select *, 'academie', aca from m
+  union all select *, 'france', 'FR' from m
+)
+select niveau as niveau_formation, secteur, niveau_territoire as niveau, territoire, rentree,
+  sum(heures) filter (where pour_h_e) as heures,
+  sum(eleves) filter (where pour_h_e) as eleves,
+  sum(eleves_ponderes) filter (where pour_e_s) as eleves_ponderes,
+  sum(heures_structures) filter (where pour_e_s) as heures_structures,
+  count(*) filter (where pour_h_e)::integer as n_h_e,
+  count(*) filter (where pour_e_s)::integer as n_e_s
+from t
+group by all;

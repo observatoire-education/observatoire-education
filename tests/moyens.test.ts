@@ -3,6 +3,7 @@ import { copyFile, mkdtemp } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { type Db, ouvrir } from "../pipeline/src/db.ts";
+import { calculerMoyens } from "../pipeline/src/moyens.ts";
 import { connexion, executer, litteral } from "../pipeline/src/duck.ts";
 import { cheminsFixtures, dbTest, FIGEES_TEST } from "./aide.ts";
 
@@ -58,4 +59,66 @@ describe("normalisation des moyens", () => {
   test("libellé de niveau inconnu : échec qui le nomme", async () => {
     await expect(ouvrirAvecNiveau("ULIS")).rejects.toThrow(/niveau de formation inconnu : ULIS/);
   }, 60_000);
+});
+
+describe("moyennes Σ / Σ", () => {
+  const somme = (niveau: string, secteur: string, nv: string, territoire: string | null) =>
+    un(`select heures, eleves, n_h_e from sommes_moyens where niveau_formation = '${niveau}' and secteur = '${secteur}' and niveau = '${nv}'
+      ${territoire ? `and territoire = '${territoire}'` : ""} and rentree = 2025`);
+
+  test("département, collège public : Σ heures / Σ élèves, sans l'UAI sans fiche ni la ligne vide", async () => {
+    expect(await somme("college", "public", "departement", "44")).toEqual({ heures: 990, eleves: 760, n_h_e: 3 });
+  });
+
+  test("France, collège public", async () => {
+    expect(await somme("college", "public", "france", "FR")).toEqual({ heures: 1390, eleves: 1160, n_h_e: 4 });
+  });
+
+  test("ns exclu : lycée pro du département = le seul 0440103C", async () => {
+    expect(await somme("lp", "public", "departement", "44")).toEqual({ heures: 500, eleves: 250, n_h_e: 1 });
+  });
+});
+
+describe("bloc de la fiche", () => {
+  const moyens = async () => calculerMoyens(await dbTest());
+
+  test("collège avec SEGPA : deux niveaux, dans l'ordre", async () => {
+    const m = (await moyens()).get("0440001A")!;
+    expect(m.source).toBe("moyens_public");
+    expect(m.rentree).toBe(2025);
+    expect(m.niveaux.map((n) => n.niveau)).toEqual(["college", "segpa"]);
+    const he = m.niveaux[0]!.valeurs[0]!;
+    expect(he).toMatchObject({ code: "h_e", valeur: 1.2, statut: "ok" });
+    expect(he.comparaisons.map((c) => c.niveau)).toEqual(["departement", "academie", "france"]);
+    const dep = he.comparaisons.find((c) => c.niveau === "departement")!;
+    expect(dep.public).toBeCloseTo(990 / 760, 10);
+    expect(dep.n).toEqual({ public: 3, prive: 2 });
+    expect(dep.prive).toBeCloseTo(600 / 500, 10);
+  });
+
+  test("E/S : Σ élèves pondérés / Σ heures de structure", async () => {
+    const es = (await moyens()).get("0440001A")!.niveaux[0]!.valeurs[1]!;
+    expect(es.code).toBe("e_s");
+    expect(es.comparaisons.find((c) => c.niveau === "departement")!.public).toBeCloseTo((12000 + 7200 + 1800) / (600 + 300 + 90), 10);
+  });
+
+  test("LPO : lgt, lp, sts", async () => {
+    expect((await moyens()).get("0440103C")!.niveaux.map((n) => n.niveau)).toEqual(["lgt", "lp", "sts"]);
+  });
+
+  test("privé : source moyens_prive", async () => {
+    expect((await moyens()).get("0440002B")!.source).toBe("moyens_prive");
+  });
+
+  test("absent de la dernière rentrée : null, même avec une rentrée plus ancienne", async () => {
+    expect((await moyens()).get("0350002B")).toBeNull();
+  });
+
+  test("dénominateur nul : valeur non publiée", async () => {
+    expect((await moyens()).get("0350003C")!.niveaux[0]!.valeurs[0]).toMatchObject({ valeur: null, statut: "non_publie" });
+  });
+
+  test("école : pas d'entrée", async () => {
+    expect((await moyens()).has("0440104D")).toBe(false);
+  });
 });

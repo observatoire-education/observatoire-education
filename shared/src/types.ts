@@ -60,6 +60,17 @@ export type SourceCollectee = Exclude<SourceId, SourceFigee>;
 /** Niveau de formation des indicateurs d'encadrement H/E et E/S de la DEPP (une ligne par UAI et par niveau). */
 export type NiveauFormation = "college" | "segpa" | "lgt" | "lp" | "prepa_seconde" | "sts" | "cpge" | "erea";
 
+/** Indicateurs d'encadrement : H/E (heures financées par élève), E/S (élèves par classe ou groupe). */
+export type CodeMoyens = "h_e" | "e_s";
+export type StatutMoyens = "ok" | "non_significatif" | "non_publie";
+/** Moyenne Σ / Σ du même niveau de formation, par secteur, et nombre d'établissements retenus. */
+export interface ReferenceMoyens { niveau: Niveau; public: number | null; prive: number | null; n: { public: number; prive: number } }
+export interface ValeurMoyens { code: CodeMoyens; valeur: number | null; statut: StatutMoyens; comparaisons: ReferenceMoyens[] }
+/** Valeurs d'un niveau de formation de l'établissement : h_e puis e_s. */
+export interface MoyensNiveau { niveau: NiveauFormation; valeurs: ValeurMoyens[] }
+/** Indicateurs d'encadrement d'un établissement à la dernière rentrée de sa source. */
+export interface MoyensEnseignement { source: SourceId; rentree: number; niveaux: MoyensNiveau[] }
+
 /** Une valeur, son statut et son origine (source et rentrée de septembre). */
 export interface Mesure {
   valeur: number | null;
