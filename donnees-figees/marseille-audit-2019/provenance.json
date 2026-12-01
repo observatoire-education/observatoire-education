@@ -79,7 +79,7 @@
           "nom": "1240_Synthese_Maternelle_Saint Vincent de Paul.pdf",
           "statut": "extrait",
           "sha256": "836feafdbb898d77faf3b569eb6e237e104cc8b214badbe5ea69512945231c60",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/69495198_1240_Synthese_Maternelle_Saint Vincent de Paul.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/69495198_1240_Synthese_Maternelle_Saint.Vincent.de.Paul.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -184,7 +184,7 @@
           "nom": "1274-Synthese_élémentaire-Kléber.pdf",
           "statut": "extrait",
           "sha256": "34d3e44c0d167418245b1e2b2f5d201e9ffd20b281644d9021bf47390e2c99a7",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/21870aa2_1274-Synthese_élémentaire-Kléber.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/21870aa2_1274-Synthese_elementaire-Kleber.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -2913,7 +2913,7 @@
           "nom": "1856-Synthese_élémentaire-Saint Pierre.pdf",
           "statut": "extrait",
           "sha256": "b1d5b137164d89fd9f8ee2240348a7cef38d5ed0a40c4405e99d6ffb503e821c",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/d8972360_1856-Synthese_élémentaire-Saint Pierre.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/d8972360_1856-Synthese_elementaire-Saint.Pierre.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -2948,7 +2948,7 @@
           "nom": "1872-Synthese_maternelle-Parc Bellevue.pdf",
           "statut": "extrait",
           "sha256": "d04655a66b9cc5c7f45086583de2dcb575e579109d0054cb94bf85a5fa5c404c",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/10e90dda_1872-Synthese_maternelle-Parc Bellevue.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/10e90dda_1872-Synthese_maternelle-Parc.Bellevue.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -3062,7 +3062,7 @@
           "nom": "18846_Synthése_Elémentaire_Sainte Sophie.pdf",
           "statut": "archive",
           "sha256": "8f8f3d2747407f988828b382ed044123b6080ad2ab68fd36bb4abad779daf1e6",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/26a5c9c9_18846_Synthése_Elémentaire_Sainte Sophie.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/26a5c9c9_18846_Synthese_Elementaire_Sainte.Sophie.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -3070,7 +3070,7 @@
           "nom": "18847_Synthése_Maternelle_Sainte Sophie.pdf",
           "statut": "archive",
           "sha256": "d8d21bfa1d68980a528509502cb5858140d6deda1c0766c3c595a66759958ce9",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/3f47de78_18847_Synthése_Maternelle_Sainte Sophie.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/3f47de78_18847_Synthese_Maternelle_Sainte.Sophie.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -3078,7 +3078,7 @@
           "nom": "1885_Synthese_Elementaire_Franklin Roosevelt.pdf",
           "statut": "extrait",
           "sha256": "8367425cbd4ea07df117a661ac3701eebbe8874d773f9853607908ded1d8e8fe",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/8ecaaf9f_1885_Synthese_Elementaire_Franklin Roosevelt.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/8ecaaf9f_1885_Synthese_Elementaire_Franklin.Roosevelt.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -3345,7 +3345,7 @@
           "nom": "2475-Synthese_élémentaire-Saint Charles 1.pdf",
           "statut": "extrait",
           "sha256": "49c6fe51708e683d6ef2af9374c6b65b29b0c2e4f2f0d6bacc317a2365dc2a66",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/7ed91e1b_2475-Synthese_élémentaire-Saint Charles 1.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/7ed91e1b_2475-Synthese_elementaire-Saint.Charles.1.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -3353,7 +3353,7 @@
           "nom": "2479_Synthese_Maternelle_Abbe de l epee.pdf",
           "statut": "extrait",
           "sha256": "f3c9c0a7dbaceaa4dd2c84c4ace5aebd19aa85e472a01557f1d9b88c26050137",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/30e7909c_2479_Synthese_Maternelle_Abbe de l epee.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/30e7909c_2479_Synthese_Maternelle_Abbe.de.l.epee.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -3396,7 +3396,7 @@
           "nom": "2504-Synthese_maternelle-Révolution annexe.pdf",
           "statut": "extrait",
           "sha256": "14c4572feaa56914c924ed693ddd88a07c01e1c6bdefe057ecf1dd8f38b32f36",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/94198186_2504-Synthese_maternelle-Révolution annexe.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/94198186_2504-Synthese_maternelle-Revolution.annexe.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -3470,7 +3470,7 @@
           "nom": "25172_Synthese_Primaire_Michelet Foch.pdf",
           "statut": "extrait",
           "sha256": "96fa24384b915236bf81fac10dafdf94a91b7dc2b2d0bd81d617d5f6d96f5cd5",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/de86cbcc_25172_Synthese_Primaire_Michelet Foch.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/de86cbcc_25172_Synthese_Primaire_Michelet.Foch.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -3692,7 +3692,7 @@
           "nom": "25955_Synthése_Maternelle_Chutes Lavie HLM Méditerrannée.pdf",
           "statut": "archive",
           "sha256": "c85921a409c3d314a674b19e9a596c1bfa751bcd92101bec600f453fd580aaf0",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/5e23592c_25955_Synthése_Maternelle_Chutes Lavie HLM Méditerrannée.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/5e23592c_25955_Synthese_Maternelle_Chutes.Lavie.HLM.Mediterrannee.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -3718,7 +3718,7 @@
           "nom": "26983_Synthése_Maternelle_Chartreux Eugene Cas.pdf",
           "statut": "archive",
           "sha256": "aa48ddd6014bab024f17977ffcafac677c429bf3bbe7e4b90eaf591b8d97f196",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/88ec6b19_26983_Synthése_Maternelle_Chartreux Eugene Cas.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/88ec6b19_26983_Synthese_Maternelle_Chartreux.Eugene.Cas.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -3941,7 +3941,7 @@
           "nom": "31068_Synthese_Elementaire_Chartreux Eugene Cas 2.pdf",
           "statut": "extrait",
           "sha256": "159ecddcad2690307c93a180f26708baee071cf39c2890dd58e7d56ecd57ef94",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/05eda79e_31068_Synthese_Elementaire_Chartreux Eugene Cas 2.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/05eda79e_31068_Synthese_Elementaire_Chartreux.Eugene.Cas.2.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -3958,7 +3958,7 @@
           "nom": "3129_Synthese_Maternelle_Chutes Lavie HLM Mediterranee.pdf",
           "statut": "extrait",
           "sha256": "0d75689cb226657a84db5474ed411659bf8591437261fcd169b07c8fb710cd6f",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/151c84db_3129_Synthese_Maternelle_Chutes Lavie HLM Mediterranee.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/151c84db_3129_Synthese_Maternelle_Chutes.Lavie.HLM.Mediterranee.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -4002,7 +4002,7 @@
           "nom": "3140-Synthese_élémentaire-Parc Bellevue.pdf",
           "statut": "extrait",
           "sha256": "f1313e19c3bd3be0c5c9b5b619e5d489aa7cd351178c2f0bb3040655ed41058f",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/f48e5698_3140-Synthese_élémentaire-Parc Bellevue.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/f48e5698_3140-Synthese_elementaire-Parc.Bellevue.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -4026,7 +4026,7 @@
           "nom": "3151_Synthése_Maternelle_St Pierre.pdf",
           "statut": "archive",
           "sha256": "c37d69565b625ec71c15f4e852a426a739ab9e9b141d783e3bc659399d4358ca",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/316f28c3_3151_Synthése_Maternelle_St Pierre.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/316f28c3_3151_Synthese_Maternelle_St.Pierre.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -4295,7 +4295,7 @@
           "nom": "3811_Synthése_Primaire_Loubiére.pdf",
           "statut": "archive",
           "sha256": "d20b84bd0c86819a02fc70f92523c00cd112603f30eb1c905deb9bcb40aefbdc",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/9e78626d_3811_Synthése_Primaire_Loubiére.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/9e78626d_3811_Synthese_Primaire_Loubiere.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -4321,7 +4321,7 @@
           "nom": "3821-Synthese_élémentaire-National.pdf",
           "statut": "extrait",
           "sha256": "8aeb8b80fe01d7d25f00d5e6110677976c0893608261e36f4baaa66e3f35c2f6",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/e0c5c4eb_3821-Synthese_élémentaire-National.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/e0c5c4eb_3821-Synthese_elementaire-National.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -4329,7 +4329,7 @@
           "nom": "3823-Synthese_maternelle-Chartreux Albe HMB.pdf",
           "statut": "extrait",
           "sha256": "e9997991617307cd08b2bc73a99f7422aa8d45b7bfb86d5a90c3f64c0c5c124c",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/ff2e9ece_3823-Synthese_maternelle-Chartreux Albe HMB.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/ff2e9ece_3823-Synthese_maternelle-Chartreux.Albe.HMB.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -4345,7 +4345,7 @@
           "nom": "390-Synthese_élémentaire-Révolution Jet d'Eau.pdf",
           "statut": "extrait",
           "sha256": "04506de82e87d7ca173e626e0a9980684a05ba4f67b56d77fd881fece4164a40",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/9f40bdf0_390-Synthese_élémentaire-Révolution Jet d_Eau.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/9f40bdf0_390-Synthese_elementaire-Revolution.Jet.d_Eau.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -4416,7 +4416,7 @@
           "nom": "4194_Synthese_Elementaire_Abbe de l epee.pdf",
           "statut": "extrait",
           "sha256": "e96f7303747cae06cf1120c24412f149bfc36c6edc7254f73c0c4109f98dc729",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/ba554f84_4194_Synthese_Elementaire_Abbe de l epee.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/ba554f84_4194_Synthese_Elementaire_Abbe.de.l.epee.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -4520,7 +4520,7 @@
           "nom": "4425_Synthése_Maternelle_Alexandre Copello.pdf",
           "statut": "archive",
           "sha256": "0fafd21e0914c455d5c3150e16b11e91c4b96f25d4b7a18fb1394cbde414dc32",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/19cfab85_4425_Synthése_Maternelle_Alexandre Copello.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/19cfab85_4425_Synthese_Maternelle_Alexandre.Copello.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -4650,7 +4650,7 @@
           "nom": "5028-Synthese_élémentaire-Révolution annexe.pdf",
           "statut": "extrait",
           "sha256": "d7b81debc1cd4ffa13179a55c2706a1e2eec74c25e3538c38a12ad64d1d01a5f",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/cc375b80_5028-Synthese_élémentaire-Révolution annexe.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/cc375b80_5028-Synthese_elementaire-Revolution.annexe.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -4683,7 +4683,7 @@
           "nom": "5037_Synthése_Elementaire_Chartreux Eugene Cas 1.pdf",
           "statut": "archive",
           "sha256": "6ab08da8f9e464dd601a47c5188751fb17ecf3d72178e1d36247d9649fd5125d",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/f8538c10_5037_Synthése_Elementaire_Chartreux Eugene Cas 1.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/f8538c10_5037_Synthese_Elementaire_Chartreux.Eugene.Cas.1.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -4743,7 +4743,7 @@
           "nom": "606-Synthese_élémentaire-Chartreux.pdf",
           "statut": "extrait",
           "sha256": "66857d95dba5c16960c88d255ede1af4b2c02e4c74bb8f7980f9ad8d044b64d3",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/5ed4b7e0_606-Synthese_élémentaire-Chartreux.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/5ed4b7e0_606-Synthese_elementaire-Chartreux.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -4796,7 +4796,7 @@
           "nom": "623-Synthese_élémentaire-Saint Charles 2.pdf",
           "statut": "extrait",
           "sha256": "ebd31c35c6d767a5d9c658fb006e2a9f817834b27d4afdf8b0c9944e83f306f8",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/0837e385_623-Synthese_élémentaire-Saint Charles 2.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/0837e385_623-Synthese_elementaire-Saint.Charles.2.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -4855,7 +4855,7 @@
           "nom": "657-Synthese_maternelle-Saint Charles.pdf",
           "statut": "extrait",
           "sha256": "6aedcfa8a74f0d5bfe660c5e418f89ddee1f13d728f4ed0ed1a12c76bfde1ef0",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/925250ea_657-Synthese_maternelle-Saint Charles.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/925250ea_657-Synthese_maternelle-Saint.Charles.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -4980,7 +4980,7 @@
           "nom": "rapport_1277-Ecole élémentaire-Abeilles.pdf",
           "statut": "archive",
           "sha256": "ece822f281d98410ebaf9ff77f25d29a9f9eac49d1375dbdb6814f84019e4989",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/89c5f3ac_rapport_1277-Ecole élémentaire-Abeilles.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/89c5f3ac_rapport_1277-Ecole.elementaire-Abeilles.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -5636,7 +5636,7 @@
           "nom": "rapport_1900-Ecole élémentaire-Maurice Korsec.pdf",
           "statut": "archive",
           "sha256": "4c7e2ba663b887d3b29abc0a1cff935115a5cd65e71472e6dca2b2fdd6898ca4",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/ea63295b_rapport_1900-Ecole élémentaire-Maurice Korsec.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/ea63295b_rapport_1900-Ecole.elementaire-Maurice.Korsec.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -5644,7 +5644,7 @@
           "nom": "rapport_1901-Ecole maternelle-Hotel des Postes.pdf",
           "statut": "archive",
           "sha256": "77f678be765a5035e19e41a7ad98921aa8c6961edf78e1558a1cac9ca1eee2be",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/b17ddc63_rapport_1901-Ecole maternelle-Hotel des Postes.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/b17ddc63_rapport_1901-Ecole.maternelle-Hotel.des.Postes.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -5958,7 +5958,7 @@
           "nom": "rapport_2476-Ecole maternelle-Parmentier.pdf",
           "statut": "archive",
           "sha256": "9e08b1ea39bf0c4f3e275e8e275ecb39ab705bf2dfa428ab493e7da53ed62cd5",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/919d8273_rapport_2476-Ecole maternelle-Parmentier.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/919d8273_rapport_2476-Ecole.maternelle-Parmentier.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -6173,7 +6173,7 @@
           "nom": "rapport_25276-Ecole élémentaire-Saint Savournin.pdf",
           "statut": "archive",
           "sha256": "bf4f1712e83b30bbf9e00578f85da94d086a879ceb35d185e5bcf08ace9bbe47",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/dd9a0b04_rapport_25276-Ecole élémentaire-Saint Savournin.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/dd9a0b04_rapport_25276-Ecole.elementaire-Saint.Savournin.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -6316,7 +6316,7 @@
           "nom": "rapport_25998-Réfectoire-Abeilles Elem.pdf",
           "statut": "archive",
           "sha256": "73f15d75f509047fc76fab70f28e78c419f30fdbf4c6c647e5fdaa35e3f43508",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/ee6723dd_rapport_25998-Réfectoire-Abeilles Elem.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/ee6723dd_rapport_25998-Refectoire-Abeilles.Elem.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -7557,7 +7557,7 @@
           "nom": "rapport_30075-Réfectoire-Saint Savournin Mat.pdf",
           "statut": "archive",
           "sha256": "a0bd68ff69a1540a94a8f3105c039cd9c551788e483af4375ebe33db1e330f74",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/50edcbac_rapport_30075-Réfectoire-Saint Savournin Mat.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/50edcbac_rapport_30075-Refectoire-Saint.Savournin.Mat.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -7565,7 +7565,7 @@
           "nom": "rapport_30076-Réfectoire-Convalescent elem.pdf",
           "statut": "archive",
           "sha256": "036528a8f4b742c1c880724ef066974cb7a7ae853b3b41428ccfd2b967f298ad",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/56f11128_rapport_30076-Réfectoire-Convalescent elem.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/56f11128_rapport_30076-Refectoire-Convalescent.elem.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -7573,7 +7573,7 @@
           "nom": "rapport_30077-Réfectoire-Korsec elem.pdf",
           "statut": "archive",
           "sha256": "12af445cbbcbb0180425774296c183e922c99d010e9de77649d7e939566653bc",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/eb2c81de_rapport_30077-Réfectoire-Korsec elem.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/eb2c81de_rapport_30077-Refectoire-Korsec.elem.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -7581,7 +7581,7 @@
           "nom": "rapport_30078-Réfectoire-Consolat-Abeille mat.pdf",
           "statut": "archive",
           "sha256": "10d758f9e1041f8fa2ce36850e1832215987be374b8de3266f3204a267e722ad",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/5f1afe97_rapport_30078-Réfectoire-Consolat-Abeille mat.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/5f1afe97_rapport_30078-Refectoire-Consolat-Abeille.mat.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -7940,7 +7940,7 @@
           "nom": "rapport_30154-Réfectoire-Hotel Des Postes Mat.pdf",
           "statut": "archive",
           "sha256": "ee984ea83383c3379e6d5ecc3ab9d0590915a8450c923fe0812ddb4afec07321",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/e6d6c013_rapport_30154-Réfectoire-Hotel Des Postes Mat.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/e6d6c013_rapport_30154-Refectoire-Hotel.Des.Postes.Mat.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -8101,7 +8101,7 @@
           "nom": "rapport_30641-Réfectoire-Parmentier Mat.pdf",
           "statut": "archive",
           "sha256": "f0498d1aa784129a0bde919a28eba15b2543a5ffa9d02d6c97a06c8bed29112e",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/3ddaf5f1_rapport_30641-Réfectoire-Parmentier Mat.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/3ddaf5f1_rapport_30641-Refectoire-Parmentier.Mat.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -8280,7 +8280,7 @@
           "nom": "rapport_31661-Conciergerie-Saint Savournin.pdf",
           "statut": "archive",
           "sha256": "c1344be9ad162f86c62980950434706ea5946e786cf8ee9cfe6dbc9f53a60a5f",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/209e784d_rapport_31661-Conciergerie-Saint Savournin.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/209e784d_rapport_31661-Conciergerie-Saint.Savournin.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -8486,7 +8486,7 @@
           "nom": "rapport_3813-Ecole maternelle-Consolat Abeilles.pdf",
           "statut": "archive",
           "sha256": "8519ca30b2e3511d844e8d89f0192a1e8070676f83fae33004216dc5da62f63e",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/f52fc954_rapport_3813-Ecole maternelle-Consolat Abeilles.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/f52fc954_rapport_3813-Ecole.maternelle-Consolat.Abeilles.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -8611,7 +8611,7 @@
           "nom": "rapport_4421-Ecole maternelle-Saint Savournin.pdf",
           "statut": "archive",
           "sha256": "58da43bd1be0bb6397f45c3c55e9e5adbacd96da9bee0f963c7476457abe51d9",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/219b301c_rapport_4421-Ecole maternelle-Saint Savournin.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/219b301c_rapport_4421-Ecole.maternelle-Saint.Savournin.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -8988,7 +8988,7 @@
           "nom": "rapport_640-Ecole élémentaire-Convalescents Korsec.pdf",
           "statut": "archive",
           "sha256": "c3bb89f5d7cd32830d9e72a5101fc02ebeb3ba724a52a4171a10332633456d41",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/e9824e6e_rapport_640-Ecole élémentaire-Convalescents Korsec.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/e9824e6e_rapport_640-Ecole.elementaire-Convalescents.Korsec.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -9203,7 +9203,7 @@
           "nom": "rapport_synthese_1277-Ecole élémentaire-Abeilles.pdf",
           "statut": "extrait",
           "sha256": "38d61929af7a9d41e742890c90d4bfa818060196f7791c6ca7ec2b4b422872a7",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/f048747e_rapport_synthese_1277-Ecole élémentaire-Abeilles.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/f048747e_rapport_synthese_1277-Ecole.elementaire-Abeilles.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -9859,7 +9859,7 @@
           "nom": "rapport_synthese_1900-Ecole élémentaire-Maurice Korsec.pdf",
           "statut": "extrait",
           "sha256": "bd757d752dac421a2dfd05ab1d070292061335fd8f49aed7302d94fe4f0fc3be",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/70afcd76_rapport_synthese_1900-Ecole élémentaire-Maurice Korsec.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/70afcd76_rapport_synthese_1900-Ecole.elementaire-Maurice.Korsec.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -9867,7 +9867,7 @@
           "nom": "rapport_synthese_1901-Ecole maternelle-Hotel des Postes.pdf",
           "statut": "extrait",
           "sha256": "137e754f9c448d5bf5f6766e0977bf9a78e27b1d7262450901155f3e5707213c",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/c7a0b561_rapport_synthese_1901-Ecole maternelle-Hotel des Postes.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/c7a0b561_rapport_synthese_1901-Ecole.maternelle-Hotel.des.Postes.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -10181,7 +10181,7 @@
           "nom": "rapport_synthese_2476-Ecole maternelle-Parmentier.pdf",
           "statut": "extrait",
           "sha256": "fd8656019d6cba869370d0cbbaef5fe6e4bc434119a1f0222fb5b534c400f188",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/099bfc86_rapport_synthese_2476-Ecole maternelle-Parmentier.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/099bfc86_rapport_synthese_2476-Ecole.maternelle-Parmentier.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -10396,7 +10396,7 @@
           "nom": "rapport_synthese_25276-Ecole élémentaire-Saint Savournin.pdf",
           "statut": "extrait",
           "sha256": "10381c40b94c30f894a71846e1a523af4ecd78e2ad25875fbfccab6028873626",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/352a0f5e_rapport_synthese_25276-Ecole élémentaire-Saint Savournin.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/352a0f5e_rapport_synthese_25276-Ecole.elementaire-Saint.Savournin.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -10539,7 +10539,7 @@
           "nom": "rapport_synthese_25998-Réfectoire-Abeilles Elem.pdf",
           "statut": "extrait",
           "sha256": "09a0b04714bad948b0f8927ac44607afc362430312f1d245709427f45bb330f3",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/a457138f_rapport_synthese_25998-Réfectoire-Abeilles Elem.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/a457138f_rapport_synthese_25998-Refectoire-Abeilles.Elem.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -11789,7 +11789,7 @@
           "nom": "rapport_synthese_30075-Réfectoire-Saint Savournin Mat.pdf",
           "statut": "extrait",
           "sha256": "c9aa34888ad1bb1bd1b24fbff303f61240c5185216aec8ae68c937d567b14b1f",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/e031f65d_rapport_synthese_30075-Réfectoire-Saint Savournin Mat.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/e031f65d_rapport_synthese_30075-Refectoire-Saint.Savournin.Mat.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -11797,7 +11797,7 @@
           "nom": "rapport_synthese_30076-Réfectoire-Convalescent elem.pdf",
           "statut": "extrait",
           "sha256": "df96cf812768965315bfadb28c9b3b0e309dcb88726734f942145ea1450e17be",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/38051fb4_rapport_synthese_30076-Réfectoire-Convalescent elem.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/38051fb4_rapport_synthese_30076-Refectoire-Convalescent.elem.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -11805,7 +11805,7 @@
           "nom": "rapport_synthese_30077-Réfectoire-Korsec elem.pdf",
           "statut": "extrait",
           "sha256": "885ab7058b2062f5252da322f481c2edc303b7db46436e0d72f503f21062e8ac",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/02ee2618_rapport_synthese_30077-Réfectoire-Korsec elem.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/02ee2618_rapport_synthese_30077-Refectoire-Korsec.elem.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -11813,7 +11813,7 @@
           "nom": "rapport_synthese_30078-Réfectoire-Consolat-Abeille mat.pdf",
           "statut": "extrait",
           "sha256": "31d1284618cf6e7b3d2ef89903a6f3c98650fe41e45385aa5ff7eea4bbaf9796",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/30acb0b9_rapport_synthese_30078-Réfectoire-Consolat-Abeille mat.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/30acb0b9_rapport_synthese_30078-Refectoire-Consolat-Abeille.mat.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -12163,7 +12163,7 @@
           "nom": "rapport_synthese_30154-Réfectoire-Hotel Des Postes Mat.pdf",
           "statut": "extrait",
           "sha256": "699ed3f94033fd92e25405b023d566935fbe76ef7784ef5c91b5e8ce872356fe",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/9d3d73ff_rapport_synthese_30154-Réfectoire-Hotel Des Postes Mat.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/9d3d73ff_rapport_synthese_30154-Refectoire-Hotel.Des.Postes.Mat.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -12324,7 +12324,7 @@
           "nom": "rapport_synthese_30641-Réfectoire-Parmentier Mat.pdf",
           "statut": "extrait",
           "sha256": "dc6421b495417081250c409849d9320ab7f04fbd11cc518a0ee1b3aef5260659",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/2d8a56f0_rapport_synthese_30641-Réfectoire-Parmentier Mat.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/2d8a56f0_rapport_synthese_30641-Refectoire-Parmentier.Mat.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -12503,7 +12503,7 @@
           "nom": "rapport_synthese_31661-Conciergerie-Saint Savournin.pdf",
           "statut": "extrait",
           "sha256": "3f0d872f0ca837ce45adf6afe2fdd11f3f6a3137e5ea9973b2ef33f3fc6100db",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/1cac83e0_rapport_synthese_31661-Conciergerie-Saint Savournin.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/1cac83e0_rapport_synthese_31661-Conciergerie-Saint.Savournin.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -12709,7 +12709,7 @@
           "nom": "rapport_synthese_3813-Ecole maternelle-Consolat Abeilles.pdf",
           "statut": "extrait",
           "sha256": "385744706ca85535d1a1f24c5a8bc3a192630e8cb5ffc58dd7210d46d488b4bf",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/0ba9c601_rapport_synthese_3813-Ecole maternelle-Consolat Abeilles.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/0ba9c601_rapport_synthese_3813-Ecole.maternelle-Consolat.Abeilles.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -12834,7 +12834,7 @@
           "nom": "rapport_synthese_4421-Ecole maternelle-Saint Savournin.pdf",
           "statut": "extrait",
           "sha256": "9caf30bb93530a9f0dbf6ebc6551ff38f5812f54d28ba71945861869ab08fa2c",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/38c2f778_rapport_synthese_4421-Ecole maternelle-Saint Savournin.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/38c2f778_rapport_synthese_4421-Ecole.maternelle-Saint.Savournin.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -13211,7 +13211,7 @@
           "nom": "rapport_synthese_640-Ecole élémentaire-Convalescents Korsec.pdf",
           "statut": "extrait",
           "sha256": "5b33888057b5a0fc4d1443b8838478b1884304266de9d106126dff88a9546a5f",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/2eb02485_rapport_synthese_640-Ecole élémentaire-Convalescents Korsec.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/2eb02485_rapport_synthese_640-Ecole.elementaire-Convalescents.Korsec.pdf",
           "essaiLe": "2026-12-01"
         },
         {
@@ -13318,7 +13318,7 @@
           "nom": "Sainte Sophie Synthése.pdf",
           "statut": "archive",
           "sha256": "714c031e3ea13d8d8af666f239d7597a08f0af34621f105a4e9159385bc6ecfa",
-          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/6ad4b16f_Sainte Sophie Synthése.pdf",
+          "archive": "https://github.com/observatoire-education/observatoire-education/releases/download/figee-marseille-audit-2019/6ad4b16f_Sainte.Sophie.Synthese.pdf",
           "essaiLe": "2026-12-01"
         }
       ]

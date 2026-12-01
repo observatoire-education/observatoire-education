@@ -7,7 +7,8 @@
 // redemandés. Les documents indisponibles (redirection vers la page de maintenance) sont listés dans
 // indisponibles.csv. Nécessite `pdftotext` (poppler) sur le poste ; jamais appelé par le pipeline ni la CI.
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { basename, join, resolve } from "node:path";
 import { choisirDepot, lireConfig } from "../../pipeline/src/cli.ts";
 import type { Depot } from "../../pipeline/src/depot.ts";
@@ -62,6 +63,16 @@ export function decrireFichier(nom: string): DescriptionFichier {
   const s = /^(\d+)[_-]Synthese[_-](?:(Maternelle|Elementaire|Élémentaire|Primaire|Gymnase)[_-])?(.+)\.pdf$/i.exec(nom);
   if (s) return { equipement: s[1]!, role: "synthese", prestataire: "second", type: s[2] ? typeOuAutre(s[2]) : null, nom: s[3]!.replace(/_/g, " ").trim() };
   return { equipement: null, role: "rapport", prestataire: null, type: null, nom: nom.replace(/\.[a-z]+$/i, "") };
+}
+
+/** Nom de fichier joint accepté tel quel par GitHub (qui retire les accents et remplace les espaces) : sans accent, espace ni signe. */
+export const nomArchive = (nom: string): string =>
+  nom.normalize("NFD").replace(/\p{M}/gu, "").replace(/[^A-Za-z0-9._-]+/g, ".").replace(/\.{2,}/g, ".");
+
+async function publierSousNomSur(depot: Depot, chemin: string): Promise<string> {
+  const copie = join(mkdtempSync(join(tmpdir(), "archive-audit-")), nomArchive(basename(chemin)));
+  copyFileSync(chemin, copie);
+  return depot.publier(RELEASE_AUDIT, copie, NOTES_RELEASE);
 }
 
 export interface OptionsAudit {
@@ -121,7 +132,7 @@ export async function extraireAudit(o: OptionsAudit): Promise<{ archives: number
       indisponibles.push([l.ARRONDISSEMENT ?? null, l.SITE ?? null, nom, url]);
     } else {
       const empreinte = sha256(cache);
-      const archive = dejaArchives.get(`${url}|${empreinte}`) ?? (await o.depot.publier(RELEASE_AUDIT, cache, NOTES_RELEASE));
+      const archive = dejaArchives.get(`${url}|${empreinte}`) ?? (await publierSousNomSur(o.depot, cache));
       let statut: FichierFigee["statut"] = "archive";
       let motif: string | undefined;
       let q: ReturnType<typeof lireSyntheseQualiconsult> | null = null;

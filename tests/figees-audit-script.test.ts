@@ -46,6 +46,9 @@ describe("extraireAudit", () => {
     expect(r).toEqual({ archives: 3, indisponibles: 1, extraits: 2 });
     expect(readdirSync(join(archives, "figee-marseille-audit-2019"))).toHaveLength(3);
     expect(readdirSync(join(archives, "figee-marseille-audit-2019")).every((n) => /^[0-9a-f]{8}_/.test(n))).toBe(true);
+    // Noms sans accent ni espace : GitHub renommerait sinon le fichier joint, et le lien enregistré serait mort.
+    expect(readdirSync(join(archives, "figee-marseille-audit-2019")).every((n) => /^[A-Za-z0-9._-]+$/.test(n))).toBe(true);
+    expect(lireProvenance(sortie).releves[0]!.fichiers.filter((f) => f.archive).every((f) => /\/[A-Za-z0-9._-]+$/.test(f.archive!))).toBe(true);
 
     const sites = lire(sortie, "sites.csv");
     expect(sites.split("\n")[0]).toBe("equipement,site,type,nom,arrondissement,adresse,lat,lon,prestataire,date_visite,categorie_erp,effectif,uai,methode,verifie,statut,url_synthese,archive_synthese");
