@@ -3,9 +3,10 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { connexion, lignes, litteral } from "../pipeline/src/duck.ts";
+import { decrireParquet, motifRejet } from "../pipeline/src/archive.ts";
 import { FichierClient } from "../pipeline/src/fichier.ts";
 import { ErreurParquetInvalide, OdsClient, USER_AGENT } from "../pipeline/src/ods.ts";
-import { API_ECO, developper, EXERCICES_BUDGET, FILTRE_BUDGET, SOURCES, sourceBudget } from "../pipeline/src/sources.ts";
+import { API_ECO, API_FICHIER, developper, EXERCICES_BUDGET, FILTRE_BUDGET, SOURCES, sourceBudget } from "../pipeline/src/sources.ts";
 
 type Appel = { url: string; headers: Headers };
 
@@ -213,6 +214,23 @@ describe("recherche d'un jeu au catalogue", () => {
 describe("client fichier (CSV à une URL directe)", () => {
   const s = SOURCES.cog_communes;
   const csv = (corps: string) => new Response(corps, { status: 200, headers: { "content-type": "text/csv" } });
+
+  test("colonnes requises en minuscules pour toute source fichier : le client met les noms en minuscules", () => {
+    for (const x of Object.values(SOURCES).filter((y) => y.api === API_FICHIER)) {
+      expect({ id: x.id, colonnes: x.colonnesRequises }).toEqual({ id: x.id, colonnes: x.colonnesRequises.map((c) => c.toLowerCase()) });
+    }
+  });
+
+  test("amiante de Marseille : le fichier de la Ville, converti par le client, passe le contrôle des colonnes", async () => {
+    const m = SOURCES.marseille_dta;
+    const { f } = fauxFetch([csv(await Bun.file(join(import.meta.dir, "fixtures", "marseille_dta.csv")).text())]);
+    const dest = join(dossier, "marseille_dta.parquet");
+    await new FichierClient(f, USER_AGENT, sansAttente).telechargerParquet(m, dest);
+    const duck = await connexion();
+    const d = await decrireParquet(duck, dest);
+    duck.closeSync();
+    expect(motifRejet(m, d)).toBeNull();
+  });
 
   test("métadonnées : la date du millésime déclarée, sans requête", async () => {
     const { f, appels } = fauxFetch([]);

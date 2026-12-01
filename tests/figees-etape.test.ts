@@ -8,14 +8,13 @@ import { SOURCES } from "../pipeline/src/sources.ts";
 import { cheminsFixtures, dbTest } from "./aide.ts";
 
 describe("source amiante de la Ville de Marseille", () => {
-  test("fichier CSV servi par data.gouv.fr, référentiel, colonnes lues par l'étape", () => {
+  test("fichier CSV de datasud.fr, référentiel, colonnes lues par l'étape (en minuscules, comme les écrit le client)", () => {
     const s = SOURCES.marseille_dta;
     expect(s.api).toBe("fichier");
-    // Copie servie par data.gouv.fr : datasud.fr refuse les serveurs de GitHub Actions (publication du 2026-12-01)
-    expect(s.url).toBe("https://tabular-api.data.gouv.fr/api/resources/e9c9863e-2e3e-4c92-93ef-e45cc8316e1d/data/csv/");
+    expect(s.url).toBe("https://www.datasud.fr/fr/dataset/datasets/4129/resource/5246/download/");
     expect(s.producteur).toBe("Ville de Marseille");
     expect(s.referentiel).toBe(true);
-    expect(s.colonnesRequises).toEqual(["ETAB_CODE_UAI", "ETAB_BATIMENT", "DTA_ANNEE", "DTA_URL"]);
+    expect(s.colonnesRequises).toEqual(["etab_code_uai", "etab_batiment", "dta_annee", "dta_url"]);
   });
 });
 

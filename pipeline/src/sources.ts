@@ -449,9 +449,8 @@ export const SOURCES: Record<SourceCollectee, Source> = {
     collecteLocale: true,
   },
   // Ville de Marseille : diagnostics techniques amiante des écoles (fiche récapitulative par école ou bâtiment, avec UAI).
-  // Fichier CSV retéléchargé chaque nuit ; une version n'est archivée que si son contenu change. Copie servie par l'API
-  // tabulaire de data.gouv.fr : datasud.fr, qui héberge l'original, refuse les serveurs de GitHub Actions (vérifié le
-  // 2026-12-01 : la collecte de la publication a reçu autre chose que le CSV).
+  // Fichier CSV de datasud.fr, retéléchargé chaque nuit ; une version n'est archivée que si son contenu change. Le client
+  // fichier met les noms de colonnes en minuscules : les colonnes requises le sont aussi.
   marseille_dta: {
     id: "marseille_dta",
     datasetId: "marseille-diagnotic-technique-amiante-des-ecoles",
@@ -459,9 +458,9 @@ export const SOURCES: Record<SourceCollectee, Source> = {
     producteur: "Ville de Marseille",
     pageUrl: "https://www.data.gouv.fr/datasets/marseille-diagnotic-technique-amiante-des-ecoles",
     api: API_FICHIER,
-    url: "https://tabular-api.data.gouv.fr/api/resources/e9c9863e-2e3e-4c92-93ef-e45cc8316e1d/data/csv/",
+    url: "https://www.datasud.fr/fr/dataset/datasets/4129/resource/5246/download/",
     millesimeLe: "2024-10-22",
-    colonnesRequises: ["ETAB_CODE_UAI", "ETAB_BATIMENT", "DTA_ANNEE", "DTA_URL"],
+    colonnesRequises: ["etab_code_uai", "etab_batiment", "dta_annee", "dta_url"],
     referentiel: true,
   },
 };
