@@ -35,8 +35,8 @@ afterAll(async () => {
 });
 
 describe("registre des sources", () => {
-  test("trente-deux sources ; l'annuaire, la carte scolaire, le Code officiel géographique, les bâtiments bretons et l'amiante marseillais sont les référentiels", () => {
-    expect(Object.keys(SOURCES)).toHaveLength(32);
+  test("trente-quatre sources ; l'annuaire, la carte scolaire, le Code officiel géographique, les bâtiments bretons et l'amiante marseillais sont les référentiels", () => {
+    expect(Object.keys(SOURCES)).toHaveLength(34);
     expect(SOURCES.annuaire.referentiel).toBe(true);
     expect(SOURCES.carte_scolaire.referentiel).toBe(true);
     expect(SOURCES.cog_communes.referentiel).toBe(true);

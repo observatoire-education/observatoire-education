@@ -255,7 +255,7 @@ describe("territoires en onglets", () => {
 
   test("département : élèves en collège et lycée = somme des cases « Élèves » des familles, familles non publiées dites", () => {
     const d = doc("departement/44");
-    const familles = [...d.querySelectorAll("#o-colleges > section[id], #o-lycees > section[id]")];
+    const familles = [...d.querySelectorAll("#o-colleges > section[id]:not([id^='heures-']), #o-lycees > section[id]:not([id^='heures-'])")];
     const eleves = familles.map((s) => nombreDe(s.querySelector(".kpis > div .v")!.textContent!));
     const somme = eleves.reduce<number>((a, n) => a + (n ?? 0), 0);
     const cas = d.querySelector("#o-synthese .eleves-second-degre")!;

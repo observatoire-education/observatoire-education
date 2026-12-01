@@ -3,7 +3,7 @@ import { mkdir, rm } from "node:fs/promises";
 import { join } from "node:path";
 import type { DonneesSource, DonneesSourceFigee, EntreeIndex } from "@obs/shared/donnees";
 import type {
-  Batiment, Classes, CodeIndicateur, EcoleVille, Famille, FamilleEcole, FamilleSecondDegre, Fiche, Identite, Indicateur, LigneEcole, Mesure, Rattachements,
+  Batiment, Classes, CodeIndicateur, EcoleVille, Famille, FamilleEcole, FamilleSecondDegre, Fiche, Identite, Indicateur, LigneEcole, Mesure, MoyensEnseignement, Rattachements,
   Repartition, ResultatsVoie, Rpi, Secteur, Site, SourceFigee, SourceId, SourceRef, Voisin,
 } from "@obs/shared/types";
 import { estEcole, FAMILLES_SECOND_DEGRE } from "@obs/shared/libelles";
@@ -17,6 +17,7 @@ import { calculerClasses, calculerEcolesProches, rentreeEffectifsEcoles } from "
 import { calculerEleves } from "./eleves.ts";
 import { NOM_NON_PUBLIE } from "./noms-cites.ts";
 import { calculerPial, type RapportPial } from "./pial.ts";
+import { calculerMoyens } from "./moyens.ts";
 import { calculerResultats, dernieresSessions, resume } from "./resultats.ts";
 import { calculerSecteurs, ecolesDesSecteurs, type RapportSecteurs } from "./secteurs.ts";
 import { calculerIndicateurs, calculerRepartitions } from "./indicateurs.ts";
@@ -217,8 +218,8 @@ function millesimesClasses(c: Classes | null | undefined): [SourceId, number][] 
 function sourcesUtilisees(
   manifest: Manifest, indicateurs: Indicateur[], repartitions: Repartition[], eleves: Fiche["eleves"], resultats: ResultatsVoie[],
   classes: Classes | null | undefined,
-  { historique = false, fermes = false, listes = [], batiment, ecoleVille, figees = {} }: {
-    historique?: boolean; fermes?: boolean; listes?: RentreeListe[]; batiment?: Batiment;
+  { historique = false, fermes = false, listes = [], batiment, ecoleVille, figees = {}, moyens }: {
+    historique?: boolean; fermes?: boolean; listes?: RentreeListe[]; batiment?: Batiment; moyens?: MoyensEnseignement | null;
     ecoleVille?: EcoleVille; figees?: Partial<Record<SourceFigee, SourceRef>>;
   } = {},
 ): SourceRef[] {
@@ -235,6 +236,7 @@ function sourcesUtilisees(
   }
   for (const r of repartitions) if (r.statut === "ok") noter(r.source, r.rentree);
   for (const s of eleves?.source ?? []) noter(s, eleves!.rentree);
+  if (moyens) noter(moyens.source, moyens.rentree);
   for (const r of resultats) noter(r.source, r.session); // la « rentrée » d'une source de résultats est sa session
   for (const [s, rentree] of millesimesClasses(classes)) noter(s, rentree);
   // Chiffres des écoles listées sur la fiche (écoles du secteur d'un collège)
@@ -288,6 +290,7 @@ export function millesimesAffiches(f: Fiche): Map<SourceId, Set<number>> {
   for (const ex of (f.budget.colleges ?? f.budget.lycees ?? f.budget.ecoles)?.exercices ?? []) noter(ex.source, ex.exercice);
   for (const r of f.resultats) for (const [session] of r.historique) noter(r.source, session);
   for (const r of f.resultats) noter(r.source, r.session);
+  if (f.moyensEnseignement) noter(f.moyensEnseignement.source, f.moyensEnseignement.rentree);
   return affiches;
 }
 
@@ -424,6 +427,7 @@ export async function assemblerFiches(db: Db, manifest: Manifest, registre: Regi
   const eleves = await calculerEleves(db);
   const classes = await calculerClasses(db);
   const resultats = await calculerResultats(db);
+  const moyens = await calculerMoyens(db);
   const voisins = await calculerVoisins(db, 6, 30, indicateurs, resultats);
   const actives = await identitesActives(db);
   // Rattachements (écoles ouvertes) ; PIAL et écoles du secteur (second degré)
@@ -471,6 +475,7 @@ export async function assemblerFiches(db: Db, manifest: Manifest, registre: Regi
       ? {}
       : {
           pial: ouverte ? (pial.get(uai) ?? null) : null,
+          moyensEnseignement: moyens.get(uai) ?? null,
           ecolesDuSecteur: ouverte && identite.famille === "college" && identite.secteur === "public" ? (ecolesSecteur.get(uai) ?? null) : null,
         };
     return {
@@ -490,7 +495,7 @@ export async function assemblerFiches(db: Db, manifest: Manifest, registre: Regi
       budget: { france: [] }, // remplacé plus bas, quand toutes les fiches (disparues comprises) sont connues
       voisins: disparuLe === null ? (voisins.get(uai) ?? null) : null,
       resultats: res,
-      sources: sourcesUtilisees(manifest, ind, rep, el, res, cl),
+      sources: sourcesUtilisees(manifest, ind, rep, el, res, cl, { moyens: moyens.get(uai) ?? null }),
     };
   };
 
@@ -525,6 +530,7 @@ export async function assemblerFiches(db: Db, manifest: Manifest, registre: Regi
       ].filter((l) => l !== null),
       ...(f.batiment ? { batiment: f.batiment } : {}),
       ...(f.ecoleVille ? { ecoleVille: f.ecoleVille, figees } : {}),
+      moyens: f.moyensEnseignement ?? null,
     });
   }
   if (opts.rapport) {

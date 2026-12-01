@@ -14,6 +14,7 @@ import type { RapportPial } from "./pial.ts";
 import type { RapportSecteurs } from "./secteurs.ts";
 import { derniereRentreeIps } from "./ips-historique.ts";
 import { controlerPonderation, ipsMoyens, verifierPonderation } from "./territoires.ts";
+import { controlerTotaux } from "./moyens.ts";
 
 interface Config {
   SITE_URL: string;
@@ -119,6 +120,9 @@ async function data(): Promise<void> {
   console.log(`  successeurs : ${successeurs.regle1} règle 1, ${successeurs.regle2} règle 2, ${successeurs.manuels} manuels, ${successeurs.ambigus} ambigus, ${successeurs.sansFiche} sans fiche`);
   const ignores = await db.sql<{ source: string; n: number }>("select source, n from resultats_ignores order by source");
   console.log(`  résultats ignorés (UAI sans fiche) : ${ignores.map((l) => `${l.source} ${l.n}`).join(", ") || "aucun"}`);
+  const ecartsMoyens = await controlerTotaux(db);
+  console.log(`  contrôle des moyens (totaux DEPP) : ${ecartsMoyens.length ? `${ecartsMoyens.length} écart(s)` : "aucun écart"}`);
+  for (const e of ecartsMoyens) console.log(`    ${e.secteur} ${e.rentree} ${e.departement} ${e.code} publié ${e.publie} calculé ${e.calcule}`);
   const ecoles = await db.sql<{ source: string; n: number }>("select source, n from ecoles_ignorees order by source");
   console.log(`  écoles ignorées (UAI sans fiche) : ${ecoles.map((l) => `${l.source} ${l.n}`).join(", ") || "aucune"}`);
   // Rattachements calculés par assemblerFiches (écoles ouvertes)

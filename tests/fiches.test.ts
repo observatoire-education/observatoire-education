@@ -218,7 +218,7 @@ describe("fiches", () => {
 
   test("sources d'une fiche : seulement celles utilisées, avec millésime et lien brut", () => {
     const s = fiche("0440003C").sources;
-    expect(s.map((x) => x.id)).toEqual(["annuaire", "ips_lycees", "effectifs_lycees_gt", "personnels", "ips_lycees_2016", "ips_lycees_2022", "idf_lycees", "idf_ppi", "idf_operations"]);
+    expect(s.map((x) => x.id)).toEqual(["annuaire", "ips_lycees", "effectifs_lycees_gt", "personnels", "moyens_public", "ips_lycees_2016", "ips_lycees_2022", "idf_lycees", "idf_ppi", "idf_operations"]);
     expect(s.find((x) => x.id === "ips_lycees")).toMatchObject({
       producteur: "MEN-DEPP", rentree: 2025, collecteLe: "2026-11-22T02:17:00Z",
       brutUrl: "https://github.com/org/depot/releases/download/archives-ips_lycees-2026/ips_lycees.parquet",
@@ -249,7 +249,17 @@ describe("fiches", () => {
   });
 
   test("établissement dont seul l'effectif du brevet est publié : annuaire et IVAC cités", () => {
-    expect(fiche("0440007G").sources.map((x) => x.id)).toEqual(["annuaire", "ivac"]); // effectif publié, aucune valeur
+    // effectif publié, aucune valeur ; moyens_prive : heures d'enseignement publiées pour ce collège
+    expect(fiche("0440007G").sources.map((x) => x.id)).toEqual(["annuaire", "moyens_prive", "ivac"]); // ordre du registre
+  });
+
+  test("heures d'enseignement : source du secteur, dernière rentrée, millésime affiché ; rien sur une école", () => {
+    expect(fiche("0440001A").sources.find((x) => x.id === "moyens_public")!.rentree).toBe(2025);
+    expect(millesimesAffiches(fiche("0440001A")).get("moyens_public")).toEqual(new Set([2025]));
+    expect(fiche("0440002B").sources.map((x) => x.id)).toContain("moyens_prive");
+    expect(fiche("0350002B").moyensEnseignement).toBeNull();
+    expect(fiche("0350002B").sources.map((x) => x.id)).not.toContain("moyens_public");
+    expect("moyensEnseignement" in fiche("0440104D")).toBe(false);
   });
 });
 
@@ -521,7 +531,7 @@ describe("export des données du site", () => {
     expect(france.carte.genre).toBe("departements");
 
     const sources: Record<string, DonneesSource> = await Bun.file(join(sortie, "sources.json")).json();
-    expect(Object.keys(sources).filter((k) => !k.startsWith("budget_") && !k.startsWith("transport_"))).toHaveLength(32);
+    expect(Object.keys(sources).filter((k) => !k.startsWith("budget_") && !k.startsWith("transport_"))).toHaveLength(34);
     expect(Object.keys(sources).filter((k) => k.startsWith("transport_")).sort()).toEqual([2020, 2021, 2022, 2023, 2024, 2025].map((e) => `transport_${e}`));
     expect(Object.keys(sources)).toContain("budget_2024");
     expect(sources.ips_colleges!.actuelle!.collecteLe).toBe("2026-11-22T02:17:00Z");

@@ -44,6 +44,8 @@ export type SourceId =
   | "idf_operations"
   | "bzh_batiments"
   | "marseille_dta"
+  | "moyens_public"
+  | "moyens_prive"
   /** Données figées (donnees-figees/) : pas de collecte, la provenance tient lieu de version archivée. */
   | "figee_marseille_carte_ecoles"
   | "figee_marseille_audit_2019"
@@ -54,6 +56,20 @@ export type SourceId =
 export type SourceFigee = "figee_marseille_carte_ecoles" | "figee_marseille_audit_2019";
 /** Sources collectées (registre `SOURCES`, manifeste, collecte nocturne). */
 export type SourceCollectee = Exclude<SourceId, SourceFigee>;
+
+/** Niveau de formation des indicateurs d'encadrement H/E et E/S de la DEPP (une ligne par UAI et par niveau). */
+export type NiveauFormation = "college" | "segpa" | "lgt" | "lp" | "prepa_seconde" | "sts" | "cpge" | "erea";
+
+/** Indicateurs d'encadrement : H/E (heures financées par élève), E/S (élèves par classe ou groupe). */
+export type CodeMoyens = "h_e" | "e_s";
+export type StatutMoyens = "ok" | "non_significatif" | "non_publie";
+/** Moyenne Σ / Σ du même niveau de formation, par secteur, et nombre d'établissements retenus. */
+export interface ReferenceMoyens { niveau: Niveau; public: number | null; prive: number | null; n: { public: number; prive: number } }
+export interface ValeurMoyens { code: CodeMoyens; valeur: number | null; statut: StatutMoyens; comparaisons: ReferenceMoyens[] }
+/** Valeurs d'un niveau de formation de l'établissement : h_e puis e_s. */
+export interface MoyensNiveau { niveau: NiveauFormation; valeurs: ValeurMoyens[] }
+/** Indicateurs d'encadrement d'un établissement à la dernière rentrée de sa source. */
+export interface MoyensEnseignement { source: SourceId; rentree: number; niveaux: MoyensNiveau[] }
 
 /** Une valeur, son statut et son origine (source et rentrée de septembre). */
 export interface Mesure {
@@ -462,6 +478,8 @@ export interface Fiche extends Identite {
   voisins: Voisin[] | null;
   /** Résultats aux examens, dans l'ordre brevet général, brevet pro, bac GT, bac pro ; [] si aucun. */
   resultats: ResultatsVoie[];
+  /** Second degré : heures d'enseignement financées et élèves par groupe (H/E, E/S) ; null si non publié. Absent sur une école. */
+  moyensEnseignement?: MoyensEnseignement | null;
   sources: SourceRef[];
   /**
    * Moyens de la collectivité ; seul le niveau de la famille est présent, null = collectivité non identifiée.

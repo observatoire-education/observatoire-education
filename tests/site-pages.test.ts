@@ -18,7 +18,7 @@ describe("page département", () => {
     expect(noms).toEqual([...noms].sort((a, b) => a.localeCompare(b, "fr")));
     // familles du second degré (collèges, puis lycées et EREA), puis le bloc du premier degré, chacun dans son onglet
     expect([...d.querySelectorAll("nav.onglets a")].map((a) => a.getAttribute("href")).slice(1, 4)).toEqual(["#o-colleges", "#o-lycees", "#o-ecoles"]);
-    expect([...d.querySelectorAll("#o-colleges > section[id], #o-lycees > section[id]")].map((s) => `#${s.id}`)).toEqual(["#college", "#legt", "#lpo", "#erea"]);
+    expect([...d.querySelectorAll("#o-colleges > section[id]:not([id^='heures-']), #o-lycees > section[id]:not([id^='heures-'])")].map((s) => `#${s.id}`)).toEqual(["#college", "#legt", "#lpo", "#erea"]);
     expect(d.querySelector("#o-ecoles #premier-degre")).not.toBeNull();
     expect(texte("departement/44")).toContain("non couvert par les statistiques publiques");
   });
