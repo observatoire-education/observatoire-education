@@ -453,3 +453,4 @@
 {"date":"2026-11-30T11:39:05.681Z","source":"transport_2024","action":"inchange","modified":"2025-12-09T16:38:00+00:00"}
 {"date":"2026-11-30T11:39:05.681Z","source":"transport_2025","action":"inchange","modified":"2026-07-13T16:06:26+00:00"}
 {"date":"2026-12-01T16:14:08.381Z","source":"marseille_dta","action":"rejete","modified":"2024-10-22","motif":"colonne manquante : ETAB_CODE_UAI, ETAB_BATIMENT, DTA_ANNEE, DTA_URL"}
+{"date":"2026-12-01T16:20:16.602Z","source":"marseille_dta","action":"rejete","modified":"2024-10-22","motif":"colonne manquante : ETAB_CODE_UAI, ETAB_BATIMENT, DTA_ANNEE, DTA_URL"}
