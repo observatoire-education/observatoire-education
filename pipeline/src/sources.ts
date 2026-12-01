@@ -1,6 +1,6 @@
 // Registre des sources de la phase 1 (data.education.gouv.fr, API Opendatasoft v2.1).
 // Champs vérifiés sur l'API le 2026-11-23.
-import type { SourceId } from "@obs/shared/types";
+import type { SourceCollectee, SourceId } from "@obs/shared/types";
 import type { Manifest } from "./archive.ts";
 import { colonnesDe, JEUX_EFFECTIFS } from "./colonnes-eleves.ts";
 import { FILTRE_TRANSPORT } from "./transport-constantes.ts";
@@ -111,7 +111,7 @@ const IVAL = noms(
   "annee,uai,secteur,presents_total,taux_reu_total,va_reu_total,taux_acces_2nde,va_acces_2nde,taux_men_total,va_men_total",
 );
 
-export const SOURCES: Record<SourceId, Source> = {
+export const SOURCES: Record<SourceCollectee, Source> = {
   annuaire: source(
     "annuaire",
     "fr-en-annuaire-education",

@@ -1,7 +1,7 @@
 // Définition déclarative des niveaux et des langues dans les jeux d'effectifs.
 // Sert à générer le SQL (eleves.ts) et les colonnes requises de la collecte (sources.ts) :
 // toute colonne lue par le calcul est exigée à la collecte.
-import type { Famille, SourceId } from "@obs/shared/types";
+import type { Famille, SourceCollectee, SourceId } from "@obs/shared/types";
 
 /** Une partie d'un niveau : ses élèves et, si la source les publie, filles et garçons. */
 export interface Composante {
@@ -31,7 +31,7 @@ export interface DefLangue {
 }
 
 export interface DefJeu {
-  source: SourceId;
+  source: SourceCollectee;
   rentree: string;
   uai: string;
   /** Secteur déclaré par le jeu (lu pour les écoles fermées, qui n'en ont plus dans l'Annuaire). */

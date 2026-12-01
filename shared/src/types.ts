@@ -43,8 +43,16 @@ export type SourceId =
   | "idf_ppi"
   | "idf_operations"
   | "bzh_batiments"
+  /** Données figées (donnees-figees/) : pas de collecte, la provenance tient lieu de version archivée. */
+  | "figee_marseille_carte_ecoles"
+  | "figee_marseille_audit_2019"
   | `budget_${number}`
   | `transport_${number}`;
+
+/** Sources figées : déclarées par leur provenance (donnees-figees/), absentes du registre des sources collectées. */
+export type SourceFigee = "figee_marseille_carte_ecoles" | "figee_marseille_audit_2019";
+/** Sources collectées (registre `SOURCES`, manifeste, collecte nocturne). */
+export type SourceCollectee = Exclude<SourceId, SourceFigee>;
 
 /** Une valeur, son statut et son origine (source et rentrée de septembre). */
 export interface Mesure {
