@@ -4,8 +4,8 @@ import { basename, dirname, join, resolve } from "node:path";
 import type { Version } from "./archive.ts";
 
 export interface Depot {
-  /** Publie `fichier` sous `tag` et renvoie son URL permanente. */
-  publier(tag: string, fichier: string): Promise<string>;
+  /** Publie `fichier` sous `tag` et renvoie son URL permanente ; `notes` : texte de la release si elle est créée. */
+  publier(tag: string, fichier: string, notes?: string): Promise<string>;
   /** Récupère une version archivée vers `dest`. */
   recuperer(v: Version, dest: string): Promise<void>;
 }
@@ -36,6 +36,9 @@ export const lanceurGh: Lanceur = async (args) => {
 };
 
 /** Archives en fichiers joints de GitHub Releases. Le jeton vient de l'environnement (GH_TOKEN). */
+/** Texte des releases d'archives des sources collectées. */
+export const NOTES_ARCHIVES = "Archives des versions collectées de cette source (Licence Ouverte 2.0).";
+
 export class DepotGithub implements Depot {
   constructor(
     readonly depot: string,
@@ -47,12 +50,12 @@ export class DepotGithub implements Depot {
     if (r.code !== 0) throw new Error(`gh ${quoi} a échoué : ${r.sortie}`);
   }
 
-  async publier(tag: string, fichier: string): Promise<string> {
+  async publier(tag: string, fichier: string, notes = NOTES_ARCHIVES): Promise<string> {
     const vue = await this.lancer(["release", "view", tag, "--repo", this.depot]);
     if (vue.code !== 0) {
       await this.gh(
         ["release", "create", tag, "--title", tag, "--latest=false",
-          "--notes", "Archives des versions collectées de cette source (Licence Ouverte 2.0)."],
+          "--notes", notes],
         "release create",
       );
     }

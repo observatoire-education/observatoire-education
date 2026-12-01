@@ -460,6 +460,17 @@ describe("dépôt GitHub", () => {
     expect(appels[2]).toContain("--repo");
   });
 
+  test("release créée avec la note fournie (données figées sans licence affichée)", async () => {
+    const appels: string[][] = [];
+    const lanceur: Lanceur = async (args) => {
+      appels.push(args);
+      return args[1] === "view" ? { code: 1, sortie: "release not found" } : { code: 0, sortie: "" };
+    };
+    await new DepotGithub("org/depot", lanceur).publier("figee-x", "/tmp/a.csv", "Fichiers bruts relevés sur marseille.fr.");
+    const creation = appels.find((a) => a[1] === "create")!;
+    expect(creation[creation.indexOf("--notes") + 1]).toBe("Fichiers bruts relevés sur marseille.fr.");
+  });
+
   test("échec de téléversement : erreur", async () => {
     const lanceur: Lanceur = async (args) => (args[1] === "upload" ? { code: 1, sortie: "HTTP 403" } : { code: 0, sortie: "" });
     await expect(new DepotGithub("org/depot", lanceur).publier("t", "/tmp/f.parquet")).rejects.toThrow(/403/);
