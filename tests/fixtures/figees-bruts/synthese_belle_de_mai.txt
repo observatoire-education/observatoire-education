@@ -1,0 +1,95 @@
+                               FICHE DE SYNTHESE
+
+
+
+       Belle de Mai
+     Ecole maternelle
+
+
+2 rue du Dr Leon Perrin, 13003
+
+
+  Numéro d'équipement : 1279
+                     Notation
+    1      Dégradation critique                                                                                           Numéro d'UPEP                      I0005574
+    2      Médiocre
+    3      Moyen
+    4      Satisfaisant
+    5      Parfait
+
+                                 UPEP                                                                                                 02A
+                                                                                                                                  5
+Structure                                                02A          4
+Fondations                                               02B          4                                                           4
+
+Couverture, étanchéité, toitures                          03          4                                                           3
+Façades, isolation parois verticales, doublage            04          3                                                           2
+
+                                                                                                                                  1
+Les notations présentent dans le tableau UPEP sont la moyenne des notes de
+chaque UPEP de l'équipement concerné                                                                  04                          0                               02B
+
+
+
+
+                                                                                                                                       03
+
+
+                                 LOCAUX                                                                                                05A
+                                                                                                                                 5,0
+Menuiseries intérieures                                  05A         3,7
+                                                                                                              08D                                          05B
+Menuiseries extérieures                                  05B         2,9                                                         4,0
+Cloisons légères et non porteuses                        05C         4,0
+Faux plafonds                                            05D         3,8                                                         3,0
+
+Revêtement murs et cloisons intérieures                  07B         3,7                        08C                              2,0                                    05C
+Revêtement de sols                                       07C         3,8
+Equipement mobiliers                                     07D         3,1                                                         1,0
+
+Acoustique                                               08A         3,0                                                         0,0
+Qualité de l'air                                         08B         3,0
+                                                                                           08B                                                                               05D
+Eclairage                                                08C         3,9
+Hygiène                                                  08D         3,8
+
+Les notations présentent dans le tableau LOCAUX sont la moyenne des notes de
+                                                                                                       08A                                                       07B
+chaque local de l'équipement concerné
+
+
+                                                                                                                          07D                  07C
+
+
+
+                             EQUIPEMENT
+                                                                                                                                      06A
+Chauffage                                                06A          4
+                                                                                                                    14B           5                  06B
+Eau chaude sanitaire                                     06B          4
+Ascenseurs, Monte personnes, Levage                      06C         SO                               14A                         4                              09A
+VMC, CTA                                                 06D         SO
+Evacuation en cas d'urgence                              09A          1                                                           3
+
+Chef étab., Registre sécu., PV com. Sécu.                09B          3                   13B                                                                                09B
+                                                                                                                                  2
+Alarme incendie, SSI                                     09C          4
+Elements de sécurité général                             09D          3                                                           1
+Alarme anti-intrusion                                    09E          1             13A                                                                                            09C
+Cour                                                     10A          4                                                           0
+Préau                                                    10B         SO
+Jeux, tracés                                             10C          4
+                                                                                      12                                                                                       09D
+Clotures                                                 10D          4
+Arbres                                                   10E          4
+Réseaux Eau                                               11          3                          11                                                                    09E
+Réseaux Gaz, chauffage fuel                               12          4
+Courant fort                                             13A          3
+                                                                                                             10E                                           10A
+Courant faible                                           13B          3
+                                                                                                                           10D               10C
+Accessibilité                                            14A          3
+Praticabilité                                            14B          4
+
+Les notations présentent dans le tableau EQUIPEMENT reprennent les notes de l'entité concernée
+
