@@ -56,7 +56,7 @@ describe("synthèse de la commune", () => {
     expect(t.find((x) => x.annee === 2025)).toMatchObject({ ecoles: 1, montant: 0, sansMontant: 1 });
     expect(t.find((x) => x.annee === 2024)!.parArrondissement).toEqual([{ cp: "13002", ecoles: 1, montant: 10000 }, { cp: "13015", ecoles: 1, montant: 5000 }]);
     expect(t.find((x) => x.annee === 2026)!.categories).toEqual([
-      { categorie: "Travaux de réaménagement de la cour", ecoles: 1 }, { categorie: "Travaux de SSI", ecoles: 1 },
+      { categorie: "Travaux de SSI", ecoles: 2 }, { categorie: "Travaux de clôture", ecoles: 1 }, { categorie: "Travaux de réaménagement de la cour", ecoles: 1 },
     ]);
   });
 
@@ -83,5 +83,14 @@ describe("sources figées citées", () => {
       brutUrl: "https://github.com/org/depot/releases/tag/figee-marseille-carte-ecoles",
     });
     expect(r.figee_marseille_audit_2019!.brutUrl).toBe("https://www.data.gouv.fr/datasets/marseille-audit-des-ecoles-et-suivi-traitement-des-criticites");
+  });
+});
+
+describe("école primaire décrite par deux lignes de la Ville", () => {
+  test("travaux d'une même année réunis : catégories sans doublon, montants additionnés", async () => {
+    const e = (await calculerEcolesVille(await dbTest())).get("0440201A")!;
+    expect(e.travaux).toEqual([
+      { annee: 2026, categories: ["Travaux de SSI", "Travaux de réaménagement de la cour", "Travaux de clôture"], montant: 42700 },
+    ]);
   });
 });

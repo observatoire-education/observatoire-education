@@ -5,6 +5,7 @@
 import { openSync, readSync, closeSync } from "node:fs";
 import { connexion, lignes, litteral } from "../duck.ts";
 import { lireMontant } from "./montants.ts";
+import { normaliserNom } from "./rattachement.ts";
 
 export type TypeEcole = "maternelle" | "elementaire" | "primaire";
 
@@ -88,11 +89,21 @@ export async function lireCarte(chemin: string): Promise<{ ecoles: LignePlan[]; 
       if (!presentes.includes(col)) throw new ReleveInvalide(`${chemin} : colonne « ${col} » absente`);
     }
     const lues = await lignes<Record<string, string | null>>(c, `select * from ${source}`);
+    // La Ville reprend parfois un identifiant pour deux écoles (Château Sec et Château Saint-Cyr, Luminy élémentaire et
+    // maternelle) : chacune reçoit alors une clé unique et stable (identifiant, type, code postal, nom normalisé).
+    const occurrences = new Map<string, number>();
+    for (const l of lues) {
+      const id = texte(l["ID ECOLE"]);
+      if (id) occurrences.set(id, (occurrences.get(id) ?? 0) + 1);
+    }
     const ecoles: LignePlan[] = [];
     const travaux: LigneTravauxVille[] = [];
     for (const l of lues) {
-      const idVille = texte(l["ID ECOLE"]);
-      if (!idVille) continue;
+      const id = texte(l["ID ECOLE"]);
+      if (!id) continue;
+      const idVille = occurrences.get(id)! > 1
+        ? `${id}~${typeEcole(l["Type école"] ?? "")}~${texte(l["cp"]) ?? ""}~${normaliserNom(l["Nom école"] ?? "")}`
+        : id;
       const vague = nombre(l["Vague"]);
       ecoles.push({
         idVille,

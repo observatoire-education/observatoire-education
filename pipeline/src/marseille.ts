@@ -54,7 +54,16 @@ export async function calculerEcolesVille(db: Db): Promise<Map<string, EcoleVill
   for (const t of travaux) {
     const e = entree(t.uai);
     e.releveLe = releve;
-    e.travaux.push({ annee: Number(t.annee), categories: t.categories.split(" | ").filter(Boolean), montant: n(t.montant) });
+    const annee = Number(t.annee);
+    const categories = t.categories.split(" | ").filter(Boolean);
+    const montant = n(t.montant);
+    // École primaire décrite par deux lignes de la Ville (élémentaire et maternelle) : une seule année, catégories
+    // réunies, montants publiés additionnés (null si aucun ne l'est).
+    const meme = e.travaux.find((x) => x.annee === annee);
+    if (meme) {
+      meme.categories = [...new Set([...meme.categories, ...categories])];
+      meme.montant = meme.montant === null && montant === null ? null : (meme.montant ?? 0) + (montant ?? 0);
+    } else e.travaux.push({ annee, categories, montant });
   }
 
   // Audit 2019 : synthèse rattachée et relue ; la première par UAI (numéro d'équipement croissant)

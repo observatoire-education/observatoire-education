@@ -61,6 +61,22 @@ describe("lireCarte", () => {
     });
   });
 
+  test("identifiant de la Ville repris pour deux écoles : chacune garde la sienne, rendue unique", async () => {
+    const d = mkdtempSync(join(tmpdir(), "carte-"));
+    const f = join(d, "base.csv");
+    writeFileSync(f, [
+      "Type école,Nom école,cp,SPEM ou autre,Vague,ID ECOLE,intervention2024,Montant2024",
+      "École maternelle,CHÂTEAU SEC,13009,FALSE,,MAT_CHATEAU_SEC,Travaux de clôture,1 000 €",
+      "École maternelle,CHÂTEAU SAINT-CYR,13010,FALSE,,MAT_CHATEAU_SEC,Travaux sur sanitaires,2 000 €",
+      "École maternelle,ABEILLES,13001,FALSE,,MAT_ABEILLES,Travaux de SSI,3 000 €",
+    ].join("\n"));
+    const { ecoles, travaux } = await lireCarte(f);
+    expect(ecoles.map((e) => e.idVille)).toEqual(["MAT_CHATEAU_SEC~maternelle~13009~CHATEAU SEC", "MAT_CHATEAU_SEC~maternelle~13010~CHATEAU SAINT CYR", "MAT_ABEILLES"]);
+    expect(travaux.map((t) => [t.idVille, t.montant])).toEqual([
+      ["MAT_CHATEAU_SEC~maternelle~13009~CHATEAU SEC", 1000], ["MAT_CHATEAU_SEC~maternelle~13010~CHATEAU SAINT CYR", 2000], ["MAT_ABEILLES", 3000],
+    ]);
+  });
+
   test("page de vérification anti-robot déposée à la place du CSV : refusée", async () => {
     const d = mkdtempSync(join(tmpdir(), "carte-"));
     const f = join(d, "base_10_09_26.csv");

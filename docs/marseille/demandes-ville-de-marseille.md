@@ -58,6 +58,9 @@ rapprochement doit se faire par le nom et la position, avec un risque d'erreur.
 
 Questions précises sur `base_10_09_26.csv` :
 
+- **Identifiants en double** : `ID ECOLE` désigne deux écoles différentes pour `MAT_CHATEAU_SEC` (Château Sec, 13009, et
+  Château Saint-Cyr, 13010), `MAT_LUMINY` (élémentaire et maternelle de Luminy), `MAT_PARC_KALLISTE` et
+  `ELEM_PARC_KALLISTE` (Parc Kallisté et Parc Kallisté Nouvelle). Un identifiant unique par école serait nécessaire.
 - **Montants HT ou TTC ?** Exemple : école Aygalades-Oasis, colonne « Montant trx SPEM » = 16 000 000 €, alors que le
   texte de la même école indique « 25 millions d'euros TTC » ; écoles Bouge : 12 000 000 € contre « 19,6 millions
   d'euros TTC ». Que mesure la colonne (coût des travaux seuls, enveloppe, part SPEM…) ?
