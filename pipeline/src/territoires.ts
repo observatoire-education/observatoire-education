@@ -13,6 +13,7 @@ import type { Manifest } from "./archive.ts";
 import type { Budgets } from "./budget-eleves.ts";
 import { lireTransport, transportDepartement, transportRegion, transportRegions } from "./transport-export.ts";
 import { lignesTravaux, surfacesParDecennie } from "./batiments.ts";
+import { syntheseEcolesVille } from "./marseille.ts";
 import { centreCommune, chargerCommunes, type TableCommunes } from "./communes.ts";
 import { ecolesProchesDesPoints } from "./ecoles.ts";
 import { lignesEcoles, rentreesEcoles } from "./fiches.ts";
@@ -514,6 +515,9 @@ export async function exporterTerritoires(
   const table = await chargerCommunes(db);
   const transport = await lireTransport(db);
   const ecolesCommunes = await ecolesDesCommunes(db, actives, table);
+  // Écoles de la Ville (données figées) : sur la page de la commune nommée par leur provenance
+  const ville = await syntheseEcolesVille(db);
+  const ecolesVilleDe = (code: string): Pick<DonneesTerritoire, "ecolesVille"> => (ville?.commune === code ? { ecolesVille: ville.synthese } : {});
   const pagesCommune = new Map<string, string>();
   const ecolesParDep = Map.groupBy(actives.filter((f) => estEcole(f.famille)), (f) => f.dep);
   const lignesDep = lignesEcoles(new Map(actives.map((f) => [f.uai, f])), new Map(actives.map((f) => [f.uai, f.indicateurs])));
@@ -693,6 +697,7 @@ export async function exporterTerritoires(
       horsContrat: horsContrat((l) => communeDeRattachement(l.code_commune) === code),
       enfants: [], communes: [], carte: points(groupe),
       ...(ecolesCommunes.has(code) ? { ecoles: ecolesCommunes.get(code)!.ecoles } : {}),
+      ...ecolesVilleDe(code),
     };
     await ecrireJson(fichierCommune(sortie, code), donnees);
     pagesCommune.set(code, ref.libelle);
@@ -712,6 +717,7 @@ export async function exporterTerritoires(
       ],
       rentree, familles: {}, horsContrat: 0, enfants: [], communes: [], carte: { genre: "points", points: [] },
       ecoles: c.ecoles,
+      ...ecolesVilleDe(code),
     };
     await ecrireJson(fichierCommune(sortie, code), donnees);
     pagesCommune.set(code, c.libelle);

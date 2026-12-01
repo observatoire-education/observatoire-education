@@ -378,6 +378,34 @@ export interface BatimentDetail {
   niveaux: number | null;
 }
 
+/**
+ * École publique de Marseille : travaux du quotidien et Plan Écoles (carte « Votre école » de la Ville, relevée à la
+ * main), état constaté par l'audit de 2019, diagnostics amiante. Présent si au moins une des parties existe.
+ */
+export interface EcoleVille {
+  /** Date (AAAA-MM-JJ) du relevé de la carte ; null si l'école n'y figure pas. */
+  releveLe: string | null;
+  /** Fiche de l'école sur marseille.fr. */
+  lienVille: string | null;
+  plan: { vague: 1 | 2 | 3; spem: boolean | null; typeGrosTravaux: string | null; livraison: number | null; montant: number | null } | null;
+  /** Années croissantes ; montant tel que publié, null = non communiqué. */
+  travaux: { annee: number; categories: string[]; montant: number | null }[];
+  audit: {
+    dateVisite: string | null;
+    prestataire: "qualiconsult" | "second";
+    /** Moyenne des notes (1 à 5) par famille de postes ; [] quand la synthèse n'est pas lisible (Qualiconsult, indisponible). */
+    familles: { famille: "upep" | "locaux" | "equipement"; moyenne: number | null }[];
+    /** Postes notés 1 ou 2 (moyenne ≤ 2 pour les locaux du second prestataire), du plus bas au plus haut. */
+    critiques: { code: string; libelle: string; note: number }[];
+    /** Copie archivée de la synthèse (release) ; null si elle n'a pas pu être téléchargée. */
+    archive: string | null;
+    origine: string;
+    indisponible: boolean;
+  } | null;
+  /** Du plus récent au plus ancien. */
+  amiante: { batiment: string | null; annee: number | null; ficheUrl: string }[];
+}
+
 /** Bâtiment et travaux d'un lycée, publiés par sa région (Île-de-France et Bretagne à ce jour). */
 export interface Batiment {
   /**
@@ -428,6 +456,8 @@ export interface Fiche extends Identite {
   ecolesDuSecteur?: LigneEcole[] | null;
   /** Bâtiment et travaux publiés par la région ; absent quand la région ne publie rien pour l'établissement. */
   batiment?: Batiment;
+  /** Écoles publiques de Marseille : données de la Ville (travaux, Plan Écoles, audit 2019, amiante) ; absent sinon. */
+  ecoleVille?: EcoleVille;
   /** null = voisins non calculables (coordonnées absentes ou page disparue). */
   voisins: Voisin[] | null;
   /** Résultats aux examens, dans l'ordre brevet général, brevet pro, bac GT, bac pro ; [] si aucun. */

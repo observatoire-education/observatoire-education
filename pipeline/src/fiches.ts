@@ -3,13 +3,14 @@ import { mkdir, rm } from "node:fs/promises";
 import { join } from "node:path";
 import type { DonneesSource, EntreeIndex } from "@obs/shared/donnees";
 import type {
-  Batiment, Classes, CodeIndicateur, Famille, FamilleEcole, FamilleSecondDegre, Fiche, Identite, Indicateur, LigneEcole, Mesure, Rattachements,
-  Repartition, ResultatsVoie, Rpi, Secteur, Site, SourceId, SourceRef, Voisin,
+  Batiment, Classes, CodeIndicateur, EcoleVille, Famille, FamilleEcole, FamilleSecondDegre, Fiche, Identite, Indicateur, LigneEcole, Mesure, Rattachements,
+  Repartition, ResultatsVoie, Rpi, Secteur, Site, SourceFigee, SourceId, SourceRef, Voisin,
 } from "@obs/shared/types";
 import { estEcole, FAMILLES_SECOND_DEGRE } from "@obs/shared/libelles";
 import type { Manifest } from "./archive.ts";
 import type { Db } from "./db.ts";
 import { calculerBatiments } from "./batiments.ts";
+import { calculerEcolesVille, refsFigees } from "./marseille.ts";
 import { budgetDeFiche, calculerBudgets } from "./budget-eleves.ts";
 import { collectivitesCorrigees, correctionEnVigueur, type EntreeCorrection, resoudreCorrection } from "./corrections.ts";
 import { calculerClasses, calculerEcolesProches, rentreeEffectifsEcoles } from "./ecoles.ts";
@@ -216,7 +217,10 @@ function millesimesClasses(c: Classes | null | undefined): [SourceId, number][] 
 function sourcesUtilisees(
   manifest: Manifest, indicateurs: Indicateur[], repartitions: Repartition[], eleves: Fiche["eleves"], resultats: ResultatsVoie[],
   classes: Classes | null | undefined,
-  { historique = false, fermes = false, listes = [], batiment }: { historique?: boolean; fermes?: boolean; listes?: RentreeListe[]; batiment?: Batiment } = {},
+  { historique = false, fermes = false, listes = [], batiment, ecoleVille, figees = {} }: {
+    historique?: boolean; fermes?: boolean; listes?: RentreeListe[]; batiment?: Batiment;
+    ecoleVille?: EcoleVille; figees?: Partial<Record<SourceFigee, SourceRef>>;
+  } = {},
 ): SourceRef[] {
   const rentrees = new Map<SourceId, number | null>([[historique ? "fermes" : "annuaire", null]]);
   if (fermes) rentrees.set("fermes", null);
@@ -240,6 +244,12 @@ function sourcesUtilisees(
   else if (batiment?.anneeConstruction != null) noter("idf_lycees", null);
   if (batiment?.ppi.length) noter("idf_ppi", null);
   if (batiment?.operations.length) noter("idf_operations", null);
+  // Écoles de Marseille : amiante (source collectée), carte et audit (sources figées, citées d'après leur provenance)
+  if (ecoleVille?.amiante.length) noter("marseille_dta", null);
+  const citeesFigees = [
+    ecoleVille?.releveLe ? figees.figee_marseille_carte_ecoles : undefined,
+    ecoleVille?.audit ? figees.figee_marseille_audit_2019 : undefined,
+  ].filter((r): r is SourceRef => r !== undefined);
 
   return Object.values(SOURCES)
     .filter((s) => rentrees.has(s.id))
@@ -250,7 +260,8 @@ function sourcesUtilisees(
         id: s.id, producteur: s.producteur, titre: s.titre, pageUrl: s.pageUrl,
         rentree: rentrees.get(s.id) ?? null, collecteLe: v.collecteLe, brutUrl: v.url,
       };
-    });
+    })
+    .concat(citeesFigees);
 }
 
 // --- Corrections de millésime ---
@@ -429,6 +440,8 @@ export async function assemblerFiches(db: Db, manifest: Manifest, registre: Regi
   );
   const rentreesListes = rentreesEcoles(actives, indicateurs);
   const batiments = await calculerBatiments(db);
+  const ecolesVille = await calculerEcolesVille(db);
+  const figees = await refsFigees(db);
   const ecolesSecteur = await ecolesDesSecteurs(db, secteurs, lignesEcoles(actives, indicateurs, rentreesListes));
   const disparus = await db.sql<{ uai: string }>("select uai from disparus order by uai");
   const historiques = await identitesHistoriques(db);
@@ -472,6 +485,8 @@ export async function assemblerFiches(db: Db, manifest: Manifest, registre: Regi
       ...secondDegre,
       // bâtiment et travaux : second degré public (patrimoine de la région), quand elle publie quelque chose pour l'établissement
       ...(!estEcole(identite.famille) && identite.secteur === "public" && batiments.has(uai) ? { batiment: batiments.get(uai)! } : {}),
+      // écoles publiques de Marseille : données de la Ville (travaux, Plan Écoles, audit, amiante)
+      ...(estEcole(identite.famille) && identite.secteur === "public" && ecolesVille.has(uai) ? { ecoleVille: ecolesVille.get(uai)! } : {}),
       budget: { france: [] }, // remplacé plus bas, quand toutes les fiches (disparues comprises) sont connues
       voisins: disparuLe === null ? (voisins.get(uai) ?? null) : null,
       resultats: res,
@@ -509,6 +524,7 @@ export async function assemblerFiches(db: Db, manifest: Manifest, registre: Regi
         ...(f.ecolesProches?.liste.length && rentreeProches !== null ? [{ rentree: rentreeProches, source: "effectifs_ecoles" as const }] : []),
       ].filter((l) => l !== null),
       ...(f.batiment ? { batiment: f.batiment } : {}),
+      ...(f.ecoleVille ? { ecoleVille: f.ecoleVille, figees } : {}),
     });
   }
   if (opts.rapport) {

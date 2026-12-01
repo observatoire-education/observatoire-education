@@ -42,6 +42,17 @@ export function etapeFigees(dossier: string): (db: Db) => Promise<string> {
          from src_marseille_dta
          where nullif(trim(ETAB_CODE_UAI::varchar), '') is not null and nullif(trim(DTA_URL::varchar), '') is not null;`
       : "create or replace table amiante (uai varchar, batiment varchar, annee integer, fiche_url varchar);";
+    const provenances = [["figee_marseille_carte_ecoles", carte], ["figee_marseille_audit_2019", audit]]
+      .filter(([, d]) => existsSync(join(d!, "provenance.json")))
+      .map(([id, d]) => {
+        const p = lireProvenance(d!);
+        const r = dernierReleve(p);
+        const archive = r.fichiers.find((f) => f.archive)?.archive ?? null;
+        return `(${[id!, p.titre, p.producteur, p.licence, p.pageUrl, p.commune, r.date, archive].map((v) => (v === null ? "null" : litteral(v))).join(", ")})`;
+      });
+    const provenance = provenances.length
+      ? `create or replace table fg_provenance as select * from (values ${provenances.join(", ")}) t(id, titre, producteur, licence, page_url, commune, releve, archive);`
+      : "create or replace table fg_provenance (id varchar, titre varchar, producteur varchar, licence varchar, page_url varchar, commune varchar, releve varchar, archive varchar);";
     return [
       table("fg_carte_ecoles", join(carte, "ecoles.csv")),
       table("fg_carte_plan", releve && join(releve, "plan.csv")),
@@ -49,6 +60,7 @@ export function etapeFigees(dossier: string): (db: Db) => Promise<string> {
       table("fg_audit_sites", join(audit, "sites.csv")),
       table("fg_audit_postes", join(audit, "postes.csv")),
       amiante,
+      provenance,
     ].join("\n");
   };
 }

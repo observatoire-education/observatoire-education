@@ -232,7 +232,29 @@ export interface SynthesePremierDegre {
   horsContrat: number;
 }
 
+/** Page commune de Marseille : travaux des écoles, Plan Écoles et couverture de l'audit 2019 (données de la Ville). */
+export interface SyntheseEcolesVille {
+  releveLe: string | null;
+  /** Toutes les écoles de la carte de la Ville, rattachées ou non à une fiche. */
+  travaux: {
+    annee: number;
+    ecoles: number;
+    /** Somme des montants publiés. */
+    montant: number;
+    /** Écoles avec des travaux cette année-là mais sans montant publié. */
+    sansMontant: number;
+    parArrondissement: { cp: string; ecoles: number; montant: number }[];
+    /** Catégories de travaux, de la plus fréquente à la moins fréquente. */
+    categories: { categorie: string; ecoles: number }[];
+  }[];
+  /** Un projet = un nom de groupe scolaire dans une vague (élémentaire et maternelle comptées une fois). */
+  plan: { vague: 1 | 2 | 3; ecoles: number; projets: number; projetsChiffres: number; montant: number; parArrondissement: { cp: string; ecoles: number }[] }[];
+  audit: { sites: number; extraits: number; indisponibles: number; parArrondissement: { arrondissement: string; extraits: number; indisponibles: number }[] };
+}
+
 export interface DonneesTerritoire {
+  /** Page commune de Marseille : écoles de la Ville (données figées) ; absent ailleurs. */
+  ecolesVille?: SyntheseEcolesVille;
   /** Pages commune : écoles de la commune ; absent si elle n'a ni n'a eu d'école depuis 2012. */
   ecoles?: EcolesCommune;
   /** Département, académie, région et France : premier degré (absent pour une commune). */

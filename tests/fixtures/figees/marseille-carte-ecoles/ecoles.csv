@@ -1,5 +1,5 @@
 id_ville,type,nom,cp,uai,methode,verifie
 ELEM_HORS,elementaire,HORS,13002,,aucun,false
-ELEM_JULES_FERRY,elementaire,JULES-FERRY,13015,0440202B,auto-nom,true
+ELEM_JULES_FERRY,elementaire,JULES-FERRY,13015,0440108H,auto-nom,true
 ELEM_NON_RELUE,elementaire,BOURG,13015,0440104D,auto-nom-distance,false
 MAT_JULES_FERRY,maternelle,JULES-FERRY,13015,0440201A,manuel,true

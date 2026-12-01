@@ -356,6 +356,18 @@ export const LIBELLES_TRANSPORT = {
   colonnes: { collectivite: "Collectivité", fonctionnement: "Fonctionnement", investissement: "Investissement", produitsServices: "Produits des services" },
 } as const;
 
+/** Postes de la grille de l'audit des écoles de Marseille (2019), notés de 1 (dégradation critique) à 5 (parfait). */
+export const LIBELLES_POSTES_AUDIT: Record<string, string> = {
+  "02A": "Structure", "02B": "Fondations", "03": "Couverture, étanchéité, toitures", "04": "Façades, isolation des murs, doublages",
+  "05A": "Menuiseries intérieures", "05B": "Menuiseries extérieures", "05C": "Cloisons légères", "05D": "Faux plafonds",
+  "07B": "Revêtements des murs", "07C": "Revêtements de sols", "07D": "Mobilier", "08A": "Acoustique", "08B": "Qualité de l'air",
+  "08C": "Éclairage des salles", "08D": "Hygiène", "06A": "Chauffage", "06B": "Eau chaude sanitaire", "06C": "Ascenseurs, monte-personnes",
+  "06D": "Ventilation", "09A": "Évacuation en cas d'urgence", "09B": "Registre de sécurité, procès-verbaux", "09C": "Alarme incendie",
+  "09D": "Éléments de sécurité générale", "09E": "Alarme anti-intrusion", "10A": "Cour", "10B": "Préau", "10C": "Jeux, tracés au sol",
+  "10D": "Clôtures", "10E": "Arbres, ombrage", "11": "Réseaux d'eau", "12": "Réseaux de gaz, chauffage", "13A": "Courants forts",
+  "13B": "Courants faibles", "14A": "Accessibilité", "14B": "Circulations verticales",
+};
+
 /** Bâtiment et travaux des lycées (jeux de la Région Île-de-France). */
 export const LIBELLES_BATIMENT = {
   titre: "Bâtiment et travaux",

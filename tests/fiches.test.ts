@@ -477,6 +477,10 @@ describe("export des données du site", () => {
 
     const commune: DonneesTerritoire = await Bun.file(join(sortie, "communes", "44109.json")).json();
     expect(commune.ref).toEqual({ niveau: "commune", code: "44109", libelle: "Nantes" });
+    // Écoles de la Ville (données figées de test, rattachées à cette commune par leur provenance) ; absent ailleurs
+    expect(commune.ecolesVille?.releveLe).toBe("2026-12-01");
+    expect(commune.ecolesVille?.plan.map((p) => p.vague)).toEqual([1, 2]);
+    expect((await Bun.file(join(sortie, "communes", "44150.json")).json() as DonneesTerritoire).ecolesVille).toBeUndefined();
     expect(commune.parents.map((p) => `${p.niveau} ${p.code}`)).toEqual(["france FR", "region 52", "academie 17", "departement 44"]);
     // Collèges et lycées : aucun bloc sur la page commune ; écoles : la commune et la moyenne France des écoles.
     expect(commune.budget.collectivites.map((c) => `${c.niveau} ${c.id}`)).toEqual(["ecoles com-44109"]);
@@ -830,5 +834,27 @@ describe("budget des fiches et des territoires", () => {
       expect(d75.corrections).toBeUndefined();
       expect(((await lire(sortie, "france.json")) as DonneesFrance).corrections).toBeUndefined();
     });
+  });
+});
+
+describe("écoles de Marseille (données figées et amiante)", () => {
+  test("école publique relue : bloc présent, sources figées et amiante citées", () => {
+    const f = fiches.find((x) => x.uai === "0440108H")!;
+    expect(f.ecoleVille?.travaux.map((t) => t.annee)).toEqual([2023, 2025]);
+    expect(f.sources.map((s) => s.id)).toEqual(expect.arrayContaining(["figee_marseille_carte_ecoles", "figee_marseille_audit_2019", "marseille_dta"]));
+  });
+
+  test("école privée : jamais de bloc, même avec un diagnostic amiante", () => {
+    const f = fiches.find((x) => x.uai === "0440203C")!;
+    expect(f.ecoleVille).toBeUndefined();
+    expect(f.sources.map((s) => s.id)).not.toContain("marseille_dta");
+  });
+
+  test("école sans aucune donnée de la Ville : pas de bloc", () => {
+    expect(fiches.find((x) => x.uai === "0440105E")!.ecoleVille).toBeUndefined();
+  });
+
+  test("lycée : jamais de bloc", () => {
+    expect(fiches.find((x) => x.uai === "0440003C")!.ecoleVille).toBeUndefined();
   });
 });

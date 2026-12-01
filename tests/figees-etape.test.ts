@@ -40,8 +40,8 @@ describe("étape des données figées", () => {
 
   test("amiante : UAI en majuscules, année en entier", async () => {
     const db = await dbTest();
-    const a = await db.sql<{ uai: string; batiment: string | null; annee: number }>("select uai, batiment, annee from amiante order by annee desc");
-    expect(a).toEqual([{ uai: "0440202B", batiment: null, annee: 2024 }, { uai: "0440202B", batiment: "Préfabriqué", annee: 2021 }]);
+    const a = await db.sql<{ uai: string; batiment: string | null; annee: number }>("select uai, batiment, annee from amiante where uai = '0440108H' order by annee desc");
+    expect(a).toEqual([{ uai: "0440108H", batiment: null, annee: 2024 }, { uai: "0440108H", batiment: "Préfabriqué", annee: 2021 }]);
   });
 
   test("dossier figé absent : tables vides, pas d'erreur", async () => {
