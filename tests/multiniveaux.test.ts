@@ -1,16 +1,18 @@
 import { describe, expect, test } from "bun:test";
-import type { Classes, Secteur } from "@obs/shared/types";
+import type { Classes, FamilleEcole, Secteur } from "@obs/shared/types";
 import { syntheseMultiniveaux } from "../pipeline/src/multiniveaux.ts";
 
 /** École minimale : secteur et typologie d'une rentrée (`niveaux` = segments séparés par « - »). */
-const ecole = (secteur: Secteur, rentree: number, types: [string, number][]) => ({
-  secteur,
+const typesDe = (types: [string, number][]) =>
+  types.map(([libelle, classes]) => ({ libelle, niveaux: libelle.split("-").length, classes }));
+const ecole = (secteur: Secteur, rentree: number, types: [string, number][], famille: FamilleEcole = "primaire") => ({
+  secteur, famille,
   classes: {
     rentree, total: null, historique: [], source: [],
-    types: types.map(([libelle, classes]) => ({ libelle, niveaux: libelle.split("-").length, classes })),
+    types: typesDe(types),
   } satisfies Classes,
 });
-const sansClasses = (secteur: Secteur) => ({ secteur, classes: null });
+const sansClasses = (secteur: Secteur, famille: FamilleEcole = "primaire") => ({ secteur, famille, classes: null });
 
 describe("classes multiniveaux (calcul)", () => {
   test("maternelle seule : rien", () => {
@@ -51,5 +53,28 @@ describe("classes multiniveaux (calcul)", () => {
   test("secteur sans classe élémentaire : part null", () => {
     const m = syntheseMultiniveaux([ecole("public", 2025, [["CP-CE1", 1]])])!;
     expect(m.prive).toEqual({ classes: 0, multiniveaux: 0, part: null });
+  });
+
+  test("maternelle sans typologie : pas comptée parmi les écoles sans typologie", () => {
+    const m = syntheseMultiniveaux([ecole("public", 2025, [["CP-CE1", 1]]), sansClasses("public", "maternelle")])!;
+    expect(m.ecoles.sansTypologie).toBe(0);
+  });
+
+  test("typologie d'une rentrée antérieure aux effectifs : retenue", () => {
+    const e = {
+      secteur: "public" as const, famille: "primaire" as const,
+      classes: { rentree: 2026, total: 2, historique: [], source: [], types: null,
+        typologie: { rentree: 2025, types: typesDe([["CP-CE1", 1], ["CE2", 1]]) } } satisfies Classes,
+    };
+    const m = syntheseMultiniveaux([e])!;
+    expect(m.rentree).toBe(2025);
+    expect(m.ensemble).toEqual({ classes: 2, multiniveaux: 1, part: 50 });
+  });
+
+  test("rentrée de référence imposée : une typologie plus ancienne ne compte pas", () => {
+    expect(syntheseMultiniveaux([ecole("public", 2024, [["CP-CE1", 1]])], 2025)).toBeNull();
+    const m = syntheseMultiniveaux([ecole("public", 2024, [["CP-CE1", 1]]), ecole("public", 2025, [["CP", 1]])], 2025)!;
+    expect(m.rentree).toBe(2025);
+    expect(m.ecoles.sansTypologie).toBe(1);
   });
 });

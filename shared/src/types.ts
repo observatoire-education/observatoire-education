@@ -178,6 +178,11 @@ export interface Classes {
   sourcesHistorique?: SourceId[];
   /** null si la typologie n'est pas publiée pour la rentrée. */
   types: TypeClasses[] | null;
+  /**
+   * Typologie la plus récente quand elle n'est pas de la rentrée `rentree` (effectifs publiés avant la typologie) :
+   * sert aux classes multiniveaux des territoires, pas à la fiche ; absente sinon.
+   */
+  typologie?: { rentree: number; types: TypeClasses[] };
   source: SourceId[];
 }
 

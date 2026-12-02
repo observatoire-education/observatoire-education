@@ -22,7 +22,7 @@ import type { Db } from "./db.ts";
 import { depCanonique } from "./normalise.ts";
 import { resumeInsertion } from "./insertion.ts";
 import { moyensTerritoire } from "./moyens.ts";
-import { syntheseMultiniveaux } from "./multiniveaux.ts";
+import { rentreeTypologie, syntheseMultiniveaux } from "./multiniveaux.ts";
 import { dernieresSessions, type DernieresSessions, type IpsRentree, nuages, resume, VOIES_NUAGE } from "./resultats.ts";
 import { calculerSegregation } from "./segregation.ts";
 import {
@@ -251,6 +251,7 @@ export async function ecolesDesCommunes(db: Db, actives: Fiche[], table?: TableC
     group by all`);
 
   const ouvertesPar = Map.groupBy(ouvertes, (f) => t.actuelle(f.codeCommune));
+  const rentreeTypes = rentreeTypologie(ouvertes); // même rentrée de typologie pour toutes les communes
   const fermeesPar = Map.groupBy(fermes, (l) => t.actuelle(l.code));
   const historiques = new Map<string, Map<number, { eleves: number; classes: number; sansEleves: boolean; sansClasses: boolean }>>();
   for (const s of series) {
@@ -312,7 +313,7 @@ export async function ecolesDesCommunes(db: Db, actives: Fiche[], table?: TableC
         points: fo.flatMap((f) => f.lat !== null && f.lon !== null
           ? [{ uai: f.uai, nom: f.nom, lat: f.lat, lon: f.lon, secteur: f.secteur, eleves: lignes.get(f.uai)!.eleves }]
           : []),
-        multiniveaux: syntheseMultiniveaux(fo),
+        multiniveaux: syntheseMultiniveaux(fo, rentreeTypes),
       },
     });
   }
@@ -443,6 +444,7 @@ export async function synthesesPremierDegre(
     }
     return classes > 0 ? arrondi1(eleves / classes) : null;
   };
+  const rentreeTypes = rentreeTypologie(ouvertes); // même rentrée de typologie pour tous les territoires
   const ipsDe = (g: Fiche[]) => g.map((f) => ipsCourant(valeur(f, "ips"), rentreeIps)).filter((v) => v !== null);
 
   return (t) => {
@@ -471,7 +473,7 @@ export async function synthesesPremierDegre(
       sansClasses: rentreesTriees.filter(([, x]) => x.sansClasses > 0).map(([r, x]): [number, number] => [r, x.sansClasses]),
       fermetures: [...parAnnee].sort((a, b) => a[0] - b[0]),
       horsContrat: horsContrat.filter((l) => t.contient(l)).length,
-      multiniveaux: syntheseMultiniveaux(g),
+      multiniveaux: syntheseMultiniveaux(g, rentreeTypes),
     };
   };
 }
@@ -624,6 +626,8 @@ export async function exporterTerritoires(
   // Classes multiniveaux : part de chaque territoire (écoles ouvertes de `toutes`, `actives` ne gardant ici que le
   // second degré), pour la colonne des sous-territoires et la comparaison au parent le plus proche.
   const partsMultiniveaux = new Map<string, number | null>();
+  const ecolesOuvertes = toutes.filter((f) => estEcole(f.famille) && f.disparuLe === null);
+  const rentreeTypes = rentreeTypologie(ecolesOuvertes);
   const partMultiniveaux = (r: RefTerritoire): number | null => {
     const cle = `${r.niveau}|${r.code}`;
     if (!partsMultiniveaux.has(cle)) {
@@ -633,8 +637,7 @@ export async function exporterTerritoires(
             : r.niveau === "region" ? regionDe(f.dep) === r.code
               : r.niveau === "france" ? true
                 : f.codeCommune !== null && communeDeRattachement(f.codeCommune) === r.code;
-      const ecoles = toutes.filter((f) => estEcole(f.famille) && f.disparuLe === null && contient(f));
-      partsMultiniveaux.set(cle, syntheseMultiniveaux(ecoles)?.ensemble.part ?? null);
+      partsMultiniveaux.set(cle, syntheseMultiniveaux(ecolesOuvertes.filter(contient), rentreeTypes)?.ensemble.part ?? null);
     }
     return partsMultiniveaux.get(cle)!;
   };

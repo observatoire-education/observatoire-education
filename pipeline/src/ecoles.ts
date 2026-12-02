@@ -25,6 +25,19 @@ function trierTypes(types: TypeClasses[]): TypeClasses[] {
 /** Ordre des sources dans le registre. */
 const ordreSource = (s: SourceId) => Object.keys(SOURCES).indexOf(s);
 
+/**
+ * Typologie d'une école : celle de la rentrée des effectifs (`types`, affichée sur la fiche) ; sinon la plus récente,
+ * à part (`typologie`), pour que les classes multiniveaux des territoires ne dépendent pas de l'ordre de publication.
+ */
+export function choisirTypologie(
+  parRentree: { rentree: number; types: TypeClasses[] }[], rentreeEffectifs: number,
+): Pick<Classes, "types" | "typologie"> {
+  const meme = parRentree.find((t) => t.rentree === rentreeEffectifs);
+  if (meme) return { types: meme.types };
+  const recente = parRentree.reduce<(typeof parRentree)[number] | undefined>((a, t) => (!a || t.rentree > a.rentree ? t : a), undefined);
+  return recente ? { types: null, typologie: recente } : { types: null };
+}
+
 /** Classes de chaque école qui a une fiche et au moins une rentrée d'effectifs ou de l'éducation prioritaire. */
 export async function calculerClasses(db: Db): Promise<Map<string, Classes>> {
   const series = Map.groupBy(
@@ -33,24 +46,29 @@ export async function calculerClasses(db: Db): Promise<Map<string, Classes>> {
     ),
     (l) => l.uai,
   );
-  const types = Map.groupBy(
+  const typesParEcole = Map.groupBy(
     await db.sql<TypeClasses & { uai: string; rentree: number }>(
       "select uai, rentree, libelle, niveaux, classes from classes_types",
     ),
-    (t) => `${t.uai}|${t.rentree}`,
+    (t) => t.uai,
   );
 
   const resultat = new Map<string, Classes>();
   for (const [uai, serie] of series) {
     const derniere = serie.at(-1)!;
-    const typesRentree = types.get(`${uai}|${derniere.rentree}`);
+    const typologie = choisirTypologie(
+      [...Map.groupBy(typesParEcole.get(uai) ?? [], (t) => t.rentree)].map(([rentree, ts]) => ({
+        rentree, types: trierTypes(ts.map(({ libelle, niveaux, classes }) => ({ libelle, niveaux, classes }))),
+      })),
+      derniere.rentree,
+    );
     const sources = new Set<SourceId>(serie.map((l) => l.source));
-    if (typesRentree) sources.add("classes_ecoles");
+    if (typologie.types) sources.add("classes_ecoles");
     const c: Classes = {
       rentree: derniere.rentree,
       total: derniere.classes,
       historique: serie.map((l) => [l.rentree, l.eleves, l.classes]),
-      types: typesRentree ? trierTypes(typesRentree.map(({ libelle, niveaux, classes }) => ({ libelle, niveaux, classes }))) : null,
+      ...typologie,
       source: [...sources].sort((a, b) => ordreSource(a) - ordreSource(b)),
     };
     if (serie.some((l) => l.source !== derniere.source)) c.sourcesHistorique = serie.map((l) => l.source);

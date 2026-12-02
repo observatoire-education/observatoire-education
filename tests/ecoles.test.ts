@@ -6,7 +6,7 @@ import type { Db } from "../pipeline/src/db.ts";
 import { connexion } from "../pipeline/src/duck.ts";
 import { calculerEleves } from "../pipeline/src/eleves.ts";
 import {
-  calculerClasses, calculerEcolesProches, DEPUIS, ecolesProchesDesPoints, rentreeEffectifsEcoles, SEUILS_ISOLEMENT_KM, seuilIsolement,
+  calculerClasses, calculerEcolesProches, choisirTypologie, DEPUIS, ecolesProchesDesPoints, rentreeEffectifsEcoles, SEUILS_ISOLEMENT_KM, seuilIsolement,
 } from "../pipeline/src/ecoles.ts";
 import { distanceKm, FAMILLES_COMPATIBLES_ECOLES } from "../pipeline/src/fiches.ts";
 import { calculerIndicateurs, calculerRepartitions } from "../pipeline/src/indicateurs.ts";
@@ -328,5 +328,19 @@ describe("élèves des écoles", () => {
 
   test("second degré : pas de champ UEEA", () => {
     expect(eleves.get("0440001A")).not.toHaveProperty("ueea");
+  });
+});
+
+describe("typologie des classes rattachée à sa propre rentrée", () => {
+  const t = (libelle: string) => [{ libelle, niveaux: libelle.split("-").length, classes: 1 }];
+  test("même rentrée que les effectifs : types, sans typologie séparée", () => {
+    expect(choisirTypologie([{ rentree: 2025, types: t("CP") }], 2025)).toEqual({ types: t("CP") });
+  });
+  test("effectifs plus récents que la typologie : typologie la plus récente, séparée", () => {
+    expect(choisirTypologie([{ rentree: 2024, types: t("CP") }, { rentree: 2025, types: t("CE1") }], 2026))
+      .toEqual({ types: null, typologie: { rentree: 2025, types: t("CE1") } });
+  });
+  test("aucune typologie", () => {
+    expect(choisirTypologie([], 2025)).toEqual({ types: null });
   });
 });

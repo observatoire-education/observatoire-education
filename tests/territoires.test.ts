@@ -290,8 +290,8 @@ describe("premier degré sur les territoires (spec, section 6.8)", () => {
   test("multiniveaux : Loire-Atlantique", () => {
     const m = dep.premierDegre!.multiniveaux!;
     expect(m.ensemble).toEqual({ classes: 15, multiniveaux: 4, part: 26.7 });
-    // 0440105E et 0440108H : ouvertes, sans typologie
-    expect(m.ecoles).toEqual({ elementaires: 3, avecMultiniveaux: 2, sansTypologie: 2 });
+    // 0440108H : ouverte, sans typologie ; 0440105E, maternelle sans typologie, n'est pas comptée
+    expect(m.ecoles).toEqual({ elementaires: 3, avecMultiniveaux: 2, sansTypologie: 1 });
     expect(m.comparaison!.ref).toEqual(dep.parents.at(-1)!);
   });
 
@@ -302,7 +302,7 @@ describe("premier degré sur les territoires (spec, section 6.8)", () => {
     expect(nantes.parents.at(-1)!.niveau).toBe("departement");
     const s = saintAubin.ecoles!.multiniveaux!;
     expect(s.ensemble.part).toBe(100);
-    expect(s.ecoles.sansTypologie).toBe(1);
+    expect(s.ecoles.sansTypologie).toBe(0); // 0440105E : maternelle
   });
 
   test("multiniveaux : France sans comparaison", () => {
