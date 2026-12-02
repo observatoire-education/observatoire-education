@@ -15,7 +15,7 @@ const JEUX = "https://data.education.gouv.fr/explore/dataset";
     <p class="mute">L'observatoire reproduit des données publiques. Il les croise par établissement, les situe par rapport à des moyennes et indique pour chaque chiffre sa source et son millésime. Il ne commente pas les chiffres et ne note aucun établissement. <a href="/sources/#fiche">Un exemple montre d'où vient chaque chiffre d'une fiche.</a></p>
 
     <h2 id="perimetre">Périmètre</h2>
-    <p>Une page par collège, lycée (général et technologique, polyvalent, professionnel) et établissement régional d'enseignement adapté (EREA), public ou privé sous contrat, en métropole, dans les départements d'outre-mer (dont Saint-Barthélemy et Saint-Martin, avec la Guadeloupe) et à Saint-Pierre-et-Miquelon, tels que les recense l'Annuaire de l'éducation.</p>
+    <p>Une page par collège, lycée (général et technologique, polyvalent, professionnel) et établissement régional d'enseignement adapté (EREA), public ou privé sous contrat, en métropole, dans les départements d'outre-mer (dont Saint-Barthélemy et Saint-Martin, avec la Guadeloupe) et à Saint-Pierre-et-Miquelon, tels que les recense l'Annuaire de l'éducation et, pour les maisons familiales rurales et les IREO, le répertoire RefEA.</p>
     <ul>
       <li>Le <b>privé hors contrat</b> n'a pas de page : il est absent des statistiques publiques. Les pages de département en donnent le nombre, avec la mention « non couvert par les statistiques publiques ».</li>
       <li>Saint-Barthélemy et Saint-Martin figurent avec la Guadeloupe : anciennes communes de la Guadeloupe, collectivités d'outre-mer depuis 2007, elles restent rattachées au rectorat de Guadeloupe, et la DEPP les range dans le département de la Guadeloupe. Saint-Pierre-et-Miquelon a sa propre page de département. Les collectivités du Pacifique ne sont pas couvertes.</li>
@@ -139,8 +139,7 @@ const JEUX = "https://data.education.gouv.fr/explore/dataset";
       <li><b>Moyenne France</b> : Σ dépenses / Σ élèves des communes qui publient, calculée par l'observatoire. Les écoles privées sous contrat n'ont pas de bloc budget : la part de la commune pour le privé n'est pas isolable dans ses comptes.</li>
     </ul>
 
-    <section id="insertion">
-    <h2>Insertion des sortants</h2>
+    <h2 id="insertion">Insertion des sortants</h2>
     <p>Le dispositif Inserjeunes, de la DEPP (Éducation nationale) et de la DGER (Agriculture), suit ce que deviennent les jeunes qui quittent un lycée professionnel ou un apprentissage préparé dans un établissement. Les taux sont repris tels que publiés (jeux <a href={`${JEUX}/fr-en-inserjeunes-lycee_pro/information/`}>fr-en-inserjeunes-lycee_pro</a> pour l'Éducation nationale et <a href={`${JEUX}/fr-en-inserjeunes-lycee_pro_agri/information/`}>fr-en-inserjeunes-lycee_pro_agri</a> pour l'enseignement agricole), avec la liste des établissements agricoles du répertoire <a href="https://enseignement-agricole.opendatasoft.com/explore/dataset/refea-liste-des-etablissements-proposant-des-formations-agricoles-2026-2027/information/">RefEA</a>.</p>
     <ul>
       <li><b>Cumul</b> : chaque taux porte sur les sortants de deux années consécutives réunies. Le « cumul 2023-2024 » regroupe les sortants de ces deux années. Une fiche affiche le dernier cumul de la source ; un établissement absent de ce cumul, même s'il figure dans un cumul plus ancien, est dit « non publiée pour ce cumul ».</li>
@@ -152,7 +151,6 @@ const JEUX = "https://data.education.gouv.fr/explore/dataset";
       <li><b>Pas de moyenne</b> : la source ne publie que des taux, sans le nombre de sortants. L'observatoire ne calcule donc aucune moyenne d'insertion, ni pondérée, ni médiane, ni par famille d'établissements, et ne classe ni ne colore les taux.</li>
       <li><b>Établissements non rattachés</b> : des établissements agricoles du jeu n'ont pas de fiche (établissement fermé, hors du périmètre) ; ils sont comptés et non affichés.</li>
     </ul>
-    </section>
 
     <h2 id="heures-enseignement">Heures d'enseignement financées par l'État</h2>
     <p>La DEPP publie, pour chaque collège et lycée public ou privé sous contrat et pour chaque niveau de formation (collège, SEGPA, lycée général et technologique, lycée professionnel, prépa seconde, BTS, classes prépa, EREA), deux indicateurs d'encadrement à la rentrée :</p>

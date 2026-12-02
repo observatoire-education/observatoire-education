@@ -114,6 +114,12 @@ describe("fiche établissement", () => {
     expect(t).toContain("Annexe du lycée Guist'hau");
   });
 
+  test("sources d'une fiche : un cumul Inserjeunes n'est pas une rentrée", () => {
+    const t = texte("etablissement/0440003C");
+    expect(t).toMatch(/cumul \d{4}-\d{4}/);
+    expect(t).not.toMatch(/Inserjeunes[^·]*· rentrée/);
+  });
+
   test("lycée : pas de bloc SEGPA ni de langues de collège", () => {
     const t = texte("etablissement/0440003C");
     expect(t).not.toContain("pas de SEGPA");

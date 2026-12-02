@@ -3,7 +3,7 @@ import { mkdtemp } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { estMfr, estSecondDegre } from "@obs/shared/libelles";
-import { assemblerFiches } from "../pipeline/src/fiches.ts";
+import { assemblerFiches, sourcesUtilisees } from "../pipeline/src/fiches.ts";
 import { dbTest, manifestTest } from "./aide.ts";
 
 const un = async (q: string) => (await (await dbTest()).sql(q))[0] as Record<string, unknown>;
@@ -38,6 +38,14 @@ describe("famille mfr et tutelle", () => {
       { uai: "0440001A", tutelle: "education" },
       { uai: "0440301B", tutelle: "agriculture" },
     ]);
+  });
+
+  test("MFR fermée (fiche historique) : source d'identité des fermés, ni Annuaire ni RefEA", async () => {
+    const manifest = manifestTest(await mkdtemp(join(tmpdir(), "obs-mfr-")));
+    const ids = sourcesUtilisees(manifest, [], [], null, [], null, { historique: true, mfr: true }).map((s) => s.id);
+    expect(ids).toContain("fermes");
+    expect(ids).not.toContain("annuaire");
+    expect(ids).not.toContain("refea");
   });
 
   test("identité de fiche : tutelle et mfr", async () => {

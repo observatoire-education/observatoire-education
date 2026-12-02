@@ -569,11 +569,14 @@ describe("méthode de l'insertion des sortants", () => {
   test("méthode : ancre insertion, trois liens vers les jeux, périmètre des MFR, pas de moyenne", () => {
     const d = doc("methode");
     expect(d.getElementById("insertion")).not.toBeNull();
-    const liens = [...d.querySelectorAll("#insertion a")].map((a) => a.getAttribute("href") ?? "");
+    // la méthode suit la convention des autres sections : l'ancre est sur le <h2>, la section va jusqu'au <h2> suivant
+    const section: Element[] = [];
+    for (let e = d.getElementById("insertion")!.nextElementSibling; e && e.tagName !== "H2"; e = e.nextElementSibling) section.push(e);
+    const liens = section.flatMap((e) => [...e.querySelectorAll("a")]).map((a) => a.getAttribute("href") ?? "");
     expect(liens.some((h) => h.includes("fr-en-inserjeunes-lycee_pro/"))).toBe(true);
     expect(liens.some((h) => h.includes("fr-en-inserjeunes-lycee_pro_agri"))).toBe(true);
     expect(liens.some((h) => h.includes("enseignement-agricole.opendatasoft.com"))).toBe(true);
-    const t = d.getElementById("insertion")!.textContent!.replace(/\s+/g, " ");
+    const t = section.map((e) => e.textContent).join(" ").replace(/\s+/g, " ");
     expect(t).toContain("aucune moyenne");
     expect(t).toContain("2022-2023");
     expect(t).toContain("CAP au BTS");

@@ -1,9 +1,8 @@
 ---
 // Sources de la page : producteur, titre, millésime, date de collecte, lien vers la donnée brute archivée.
-import { date, estCumul, estSession, libelleMillesime } from "@obs/shared/format";
+import { date, libelleMillesime, libelleRentreeSource } from "@obs/shared/format";
 import { LIBELLES, LIBELLES_ECOLE_VILLE } from "@obs/shared/libelles";
 import type { Fiche } from "@obs/shared/types";
-import { anneeScolaire } from "../lib/affichage";
 import { lienPermanent } from "../lib/config";
 
 interface Props { f: Fiche }
@@ -17,7 +16,7 @@ const lien = lienPermanent(`/etablissement/${f.uai}/`);
       {f.sources.map((s) => (
         <li>
           {s.producteur}, <a href={s.pageUrl}>{s.titre}</a>
-          {s.rentree !== null && (estSession(s.id) ? <> · session {s.rentree}</> : estCumul(s.id) ? <> · cumul {anneeScolaire(s.rentree)}</> : <> · rentrée {anneeScolaire(s.rentree)}</>)}
+          {s.rentree !== null && <> · {libelleRentreeSource(s.id, s.rentree)}</>}
           {" · "}collecté le {date(s.collecteLe)} · <a href={s.brutUrl}>donnée brute</a>
           {s.corrections?.map((c) => (
             <div>{LIBELLES.correction(libelleMillesime(s.id, c.millesime), c.le)} : <a href={c.precedente}>{LIBELLES.versionPrecedente}</a> · <a href={c.corrigee}>{LIBELLES.versionCorrigee}</a></div>

@@ -224,10 +224,9 @@ function millesimesClasses(c: Classes | null | undefined): [SourceId, number][] 
 
 /**
  * Les sources effectivement utilisées par la fiche, dans l'ordre du registre, avec le millésime le plus récent.
- * L'identité vient de l'Annuaire (de RefEA pour une maison familiale rurale, `mfr`), ou du jeu des fermés pour une fiche historique (`historique`) ; le jeu des fermés
- * date aussi la fermeture affichée (`fermes` : la fiche ou l'un de ses prédécesseurs a une date de fermeture).
+ * Identité : Annuaire, RefEA (`mfr`) ou jeu des fermés (`historique`, prioritaire) ; `fermes` date aussi la fermeture affichée.
  */
-function sourcesUtilisees(
+export function sourcesUtilisees(
   manifest: Manifest, indicateurs: Indicateur[], repartitions: Repartition[], eleves: Fiche["eleves"], resultats: ResultatsVoie[],
   classes: Classes | null | undefined,
   { insertion = [], historique = false, mfr = false, fermes = false, listes = [], batiment, ecoleVille, figees = {}, moyens }: {

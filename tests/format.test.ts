@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { absence, date, ecart, entier, estCumul, ligneSource, nombre, part } from "@obs/shared/format";
+import { absence, libelleMillesime, libelleRentreeSource, date, ecart, entier, estCumul, ligneSource, nombre, part } from "@obs/shared/format";
 import { CODES_INDICATEURS, CODES_REPARTITIONS, LIBELLES } from "@obs/shared/libelles";
 
 const FINE = " "; // espace fine insécable
@@ -58,6 +58,14 @@ describe("dates et sources", () => {
     expect(ligne).not.toContain("rentrée");
     expect(estCumul("inserjeunes_pro")).toBe(true);
     expect(estCumul("ips_colleges")).toBe(false);
+  });
+
+  test("libellés de millésime cohérents", () => {
+    expect(libelleRentreeSource("ivac", 2025)).toBe("session 2025");
+    expect(libelleRentreeSource("inserjeunes_pro", 2023)).toBe("cumul 2023-2024");
+    expect(libelleRentreeSource("ips_colleges", 2025)).toBe("rentrée 2025-2026");
+    expect(libelleMillesime("inserjeunes_pro", 2023)).toBe("2023-2024");
+    expect(libelleMillesime("ivac", 2025)).toBe("2025");
   });
 
   test("ligne de source sans millésime (annuaire)", () => {
