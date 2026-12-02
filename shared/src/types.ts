@@ -46,6 +46,8 @@ export type SourceId =
   | "marseille_dta"
   | "moyens_public"
   | "moyens_prive"
+  | "inserjeunes_pro"
+  | "inserjeunes_agri"
   /** Données figées (donnees-figees/) : pas de collecte, la provenance tient lieu de version archivée. */
   | "figee_marseille_carte_ecoles"
   | "figee_marseille_audit_2019"

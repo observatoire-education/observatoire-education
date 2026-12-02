@@ -1,0 +1,8 @@
+annee,uai,libelle,region,dont_apprentis_eple,part_en_poursuite_d_etudes,part_en_emploi_6_mois_apres_la_sortie,part_des_autres_situations,taux_poursuite_etudes,taux_emploi_6_mois,taux_emploi_6_mois_attendu,va_emploi_6_mois,taux_emploi_12_mois,taux_emploi_18_mois,taux_emploi_24_mois
+cumul 2023-2024,0440006F,Lycée Polyvalent Exemple,Pays de la Loire,ensemble,38,32,30,38,52,49,3,60,64,
+cumul 2023-2024,0440006F,Lycée Polyvalent Exemple,Pays de la Loire,dont élèves en voie pro sco,42,27,31,42,47,46,1,55,60,
+cumul 2023-2024,0440006F,Lycée Polyvalent Exemple,Pays de la Loire,dont apprentis,20,57,23,20,71,65,6,78,80,
+cumul 2022-2023,0440006F,Lycée Polyvalent Exemple,Pays de la Loire,ensemble,35,32,33,35,50,50,0,58,63,66
+cumul 2023-2024,0440103C,Lycée polyvalent du Port,Pays de la Loire,ensemble,45,,,45,,,,,,
+cumul 2023-2024,0440003C,Lycée Guist'hau,Pays de la Loire,ensemble,60,28,12,60,70,68,2,75,78,
+cumul 2023-2024,0449999Z,Lycée sans fiche,Pays de la Loire,ensemble,30,38,32,30,55,50,5,,,

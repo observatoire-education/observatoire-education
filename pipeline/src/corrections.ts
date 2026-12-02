@@ -42,7 +42,8 @@ export async function comparerVersions(
     `select ${colonnes.map((c) => `coalesce(trim(${ident(c)}::varchar), '') as ${ident(c)}`).join(", ")}
      from read_parquet(${litteral(fichier)})`;
   const cle = cles.map((c) => `d.${ident(c)}`).join(` || '|' || `);
-  const rentree = `case when regexp_matches(d.${ident(colonne)}, '^[0-9]{4}') then left(d.${ident(colonne)}, 4)::integer end`;
+  // Rentrée : premier groupe de quatre chiffres de la valeur (« 2025-01-01 », « cumul 2023-2024 »).
+  const rentree = `case when regexp_matches(d.${ident(colonne)}, '[0-9]{4}') then regexp_extract(d.${ident(colonne)}, '[0-9]{4}')::integer end`;
   const rows = await lignes<{ millesime: number | null; cle: string }>(
     duck,
     `with

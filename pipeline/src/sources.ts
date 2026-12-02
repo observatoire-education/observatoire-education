@@ -118,6 +118,14 @@ const COLONNES_MOYENS = noms(
 );
 const MILLESIME_MOYENS: Source["millesime"] = { colonne: "annee", cles: ["uai", "niveau"] };
 
+// Inserjeunes : taux d'insertion des sortants, une ligne par UAI, cumul de deux années et public (ensemble, scolaires, apprentis).
+const COLONNES_INSERJEUNES = noms(
+  "annee,uai,dont_apprentis_eple,part_en_poursuite_d_etudes,part_en_emploi_6_mois_apres_la_sortie,part_des_autres_situations",
+  "taux_poursuite_etudes,taux_emploi_6_mois,taux_emploi_6_mois_attendu,va_emploi_6_mois",
+  "taux_emploi_12_mois,taux_emploi_18_mois,taux_emploi_24_mois",
+);
+const MILLESIME_INSERJEUNES: Source["millesime"] = { colonne: "annee", cles: ["uai", "dont_apprentis_eple"] };
+
 export const SOURCES: Record<SourceCollectee, Source> = {
   annuaire: source(
     "annuaire",
@@ -242,6 +250,22 @@ export const SOURCES: Record<SourceCollectee, Source> = {
     COLONNES_MOYENS,
     false,
     MILLESIME_MOYENS,
+  ),
+  inserjeunes_pro: source(
+    "inserjeunes_pro",
+    "fr-en-inserjeunes-lycee_pro",
+    "Insertion des sortants des lycées professionnels (Inserjeunes)",
+    COLONNES_INSERJEUNES,
+    false,
+    MILLESIME_INSERJEUNES,
+  ),
+  inserjeunes_agri: source(
+    "inserjeunes_agri",
+    "fr-en-inserjeunes-lycee_pro_agri",
+    "Insertion des sortants des lycées professionnels agricoles (Inserjeunes)",
+    COLONNES_INSERJEUNES,
+    false,
+    MILLESIME_INSERJEUNES,
   ),
   // --- Phase 4 : résultats, IPS des anciennes séries, ségrégation, établissements fermés (champs vérifiés le 2026-11-24) ---
   fermes: {
