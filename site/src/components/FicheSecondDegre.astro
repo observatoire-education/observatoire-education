@@ -10,6 +10,7 @@ import Absence from "./Absence.astro";
 import BlocBatiment from "./BlocBatiment.astro";
 import BlocBudget from "./BlocBudget.astro";
 import BlocEcolesSecteur from "./BlocEcolesSecteur.astro";
+import BlocInsertion from "./BlocInsertion.astro";
 import BlocMoyensEnseignement from "./BlocMoyensEnseignement.astro";
 import BlocPial from "./BlocPial.astro";
 import BlocResultats from "./BlocResultats.astro";
@@ -120,6 +121,7 @@ const barre = onglets([
 ]);
 const avec = plusieursOnglets(barre);
 ---
+{f.tutelle === "agriculture" && <p class="mute agricole" style="font-size:13px">{LIBELLES.agricole}</p>}
 <Onglets onglets={barre} />
 <Panneau id="o-synthese" libelle={LO.synthese} actif avecOnglets={avec}><SyntheseSecondDegre f={f} /></Panneau>
 
@@ -289,7 +291,11 @@ const avec = plusieursOnglets(barre);
 </section>
 </Panneau>
 
-<Panneau id="o-resultats" libelle={LO.resultats} avecOnglets={avec}><BlocResultats f={f} /></Panneau>
+<Panneau id="o-resultats" libelle={LO.resultats} avecOnglets={avec}>
+  <BlocResultats f={f} />
+  {/* Collège, EREA, lycée hors Inserjeunes : pas de bloc (l'absence n'a pas de sens) ; la fiche d'une MFR le dit */}
+  {f.insertion.length > 0 && <BlocInsertion f={f} />}
+</Panneau>
 
 <Panneau id="o-moyens" libelle={LO.moyens} avecOnglets={avec}>
 {f.moyensEnseignement !== undefined && (

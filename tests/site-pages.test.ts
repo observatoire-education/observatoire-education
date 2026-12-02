@@ -478,3 +478,87 @@ describe("cases de la Synthèse cliquables", () => {
     expect(css).toMatch(/:has\(a\.vers\)[^{]*\{[^}]*position:\s*relative/);
   });
 });
+
+describe("insertion des sortants (Inserjeunes), lycées agricoles et fiches MFR", () => {
+  const NOTE = "Les taux portent sur tous les sortants de l'établissement, du CAP au BTS, cumulés sur deux années. Ils ne se comparent pas d'un établissement à l'autre sans tenir compte des formations proposées.";
+  const PHRASE_AGRI = "Les effectifs, l'origine sociale des élèves, les enseignants et les moyens ne sont pas publiés pour l'enseignement agricole.";
+  const occurrences = (t: string, x: string) => t.split(x).length - 1;
+  const onglets = (p: string) => [...doc(p).querySelectorAll("nav.onglets a")].map((a) => a.textContent!.trim());
+
+  test("0440006F : trois publics, valeur ajoutée signée, colonnes sans valeur masquées, note exacte", () => {
+    const p = "etablissement/0440006F";
+    const t = texte(p);
+    for (const x of ["Insertion des sortants", "Inserjeunes, cumul 2023-2024", "Ensemble", "Élèves (voie scolaire)", "Apprentis", "+6", NOTE,
+      "Valeur ajoutée : écart entre le taux d'emploi observé et le taux attendu compte tenu du profil des sortants et du territoire.",
+      "Poursuite d'études", "Emploi à 6 mois", "Emploi à 12 mois", "Emploi à 18 mois"]) expect(t).toContain(x);
+    expect(t).not.toContain("Emploi à 24 mois");
+    const bloc = doc(p).querySelector("#insertion")!;
+    expect(bloc.textContent).toContain("donnée brute");
+    expect(bloc.querySelectorAll("tbody tr").length).toBe(3);
+  });
+
+  test("0440103C : emploi à 6 mois secret, dit, jamais 0", () => {
+    const bloc = doc("etablissement/0440103C").querySelector("#insertion")!;
+    expect(bloc.textContent).toContain("non publiée pour ce cumul");
+    const cellules = [...bloc.querySelectorAll("tbody td")].map((c) => c.textContent!.trim());
+    expect(cellules.some((c) => /^45\s?%$/.test(c))).toBe(true);
+    expect(cellules).not.toContain("0");
+  });
+
+  test("0440401D : UAI absente du dernier cumul, un seul message, aucun tableau", () => {
+    const d = doc("etablissement/0440401D");
+    expect(occurrences(texte("etablissement/0440401D"), "non publiée pour ce cumul")).toBe(1);
+    expect(d.querySelector("#insertion table")).toBeNull();
+  });
+
+  test("0440300A : lycée agricole nommé, phrase agricole une seule fois", () => {
+    const p = "etablissement/0440300A";
+    const d = doc(p);
+    expect(d.querySelector(".badges")!.textContent).toContain("Lycée agricole");
+    expect(d.querySelector(".badges")!.textContent).not.toContain("Lycée polyvalent");
+    expect(occurrences(texte(p), PHRASE_AGRI)).toBe(1);
+    expect(d.querySelector("#insertion")).not.toBeNull();
+    // un lycée de l'Éducation nationale n'a pas la phrase
+    expect(texte("etablissement/0440006F")).not.toContain(PHRASE_AGRI);
+  });
+
+  test("0440400C : fiche réduite d'une MFR, sans onglets ni fiche A4", () => {
+    const p = "etablissement/0440400C";
+    const t = texte(p);
+    for (const x of ["Maison familiale rurale", "privé sous contrat (Agriculture)", "Accueille : élèves, apprentis", "Réseau UNMFREO", "Insertion des sortants"]) expect(t).toContain(x);
+    const d = doc(p);
+    expect(d.querySelector("#insertion")).not.toBeNull();
+    expect(d.querySelector("#sources li")).not.toBeNull();
+    for (const o of ["Composition sociale", "Enseignants", "Moyens"]) expect(onglets(p)).not.toContain(o);
+    expect(d.querySelector("nav.onglets")).toBeNull();
+    expect(d.querySelector(".a4")).toBeNull();
+    expect(d.querySelector("#imprimer")).toBeNull();
+    expect(d.querySelector("#imprimer-tout")).toBeNull();
+    expect(t).not.toContain("Fiche A4");
+  });
+
+  test("MFR : publics adultes et réseau absent ; pas de donnée d'insertion", () => {
+    const t = texte("etablissement/0440401D");
+    expect(t).toContain("Accueille : élèves, adultes");
+    const t2 = texte("etablissement/0440404G");
+    expect(t2).toContain("pas de données d'insertion publiées pour cet établissement");
+  });
+
+  test("0440404G : page présente, sans bouton de carte", () => {
+    const d = doc("etablissement/0440404G");
+    expect(d.querySelector("#afficher-carte")).toBeNull();
+    expect(texte("etablissement/0440404G")).not.toContain("Afficher la carte");
+  });
+
+  test("0440400C : dans la recherche et dans le plan du site", () => {
+    const idx = JSON.parse(page("recherche.json")) as EntreeIndex[];
+    expect(idx.some((e) => e.u === "0440400C")).toBe(true);
+    expect(planDuSite()).toContain("/etablissement/0440400C/");
+  });
+
+  test("description d'une MFR : accord au féminin et tutelle", () => {
+    const m = page("etablissement/0440400C").match(/<meta name="description" content="([^"]*)"/)![1]!;
+    expect(m).toContain("Maison familiale rurale privée sous contrat (Agriculture) à");
+    expect(m).not.toMatch(/rurale privé /);
+  });
+});

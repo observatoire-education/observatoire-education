@@ -20,6 +20,16 @@ export const LIBELLES = {
     const [a, m, j] = isoDate.slice(0, 10).split("-");
     return `Cet établissement n'apparaît plus dans l'Annuaire de l'éducation depuis le ${j}/${m}/${a}.`;
   },
+  /** Phrase en tête d'une fiche de lycée agricole : ce que l'enseignement agricole ne publie pas. */
+  agricole: "Les effectifs, l'origine sociale des élèves, les enseignants et les moyens ne sont pas publiés pour l'enseignement agricole.",
+  /** Maison familiale rurale : secteur et contrat, publics accueillis, réseau. */
+  mfrContrat: "privé sous contrat (Agriculture)",
+  mfrPublics: (publics: string[]): string => `Accueille : ${publics.join(", ")}`,
+  mfrReseau: (reseau: string): string => `Réseau ${reseau}`,
+  /** Compte territorial des maisons familiales rurales. */
+  mfrCompte: (n: number): string => (n === 1 ? "1 maison familiale rurale" : `${n} maisons familiales rurales`),
+  /** Lycée de l'enseignement agricole : remplace le libellé de famille dans l'en-tête. */
+  lyceeAgricole: "Lycée agricole",
   ferme: (isoDate: string): string => `Fermé le ${jjmmaaaa(isoDate)}`,
   /** Fermeture d'une école (accord au féminin). */
   fermee: (isoDate: string): string => `Fermée le ${jjmmaaaa(isoDate)}`,
@@ -567,6 +577,28 @@ export const LIBELLES_BUDGET = {
     `${montant} dépensés par la collectivité pour des cités scolaires (collège et lycée réunis) ne sont pas comptés ici : les comptes ne les répartissent pas entre collèges et lycées.`,
   mentionCitesScolaires: (pourcent: string, exercice: number) =>
     `Les comptes de la collectivité incluent des reversements entre collectivités pour des cités scolaires (environ ${pourcent} % des dépenses retenues, mesurée sur l'exercice ${exercice}).`,
+} as const;
+
+/** Libellés du bloc « Insertion des sortants » (Inserjeunes) et de ses résumés dans les listes. */
+export const LIBELLES_INSERTION = {
+  titre: "Insertion des sortants",
+  entete: (cumul: string): string => `Inserjeunes, cumul ${cumul}`,
+  colonnes: {
+    poursuite: "Poursuite d'études",
+    emploi6: "Emploi à 6 mois",
+    va: "Valeur ajoutée",
+    emploi12: "Emploi à 12 mois",
+    emploi18: "Emploi à 18 mois",
+    emploi24: "Emploi à 24 mois",
+  },
+  lignes: { ensemble: "Ensemble", scolaires: "Élèves (voie scolaire)", apprentis: "Apprentis" },
+  phraseVa: "Valeur ajoutée : écart entre le taux d'emploi observé et le taux attendu compte tenu du profil des sortants et du territoire.",
+  note: "Les taux portent sur tous les sortants de l'établissement, du CAP au BTS, cumulés sur deux années. Ils ne se comparent pas d'un établissement à l'autre sans tenir compte des formations proposées.",
+  nonPublie: "non publiée pour ce cumul",
+  aucune: "pas de données d'insertion publiées pour cet établissement",
+  /** Colonnes des listes. */
+  listes: { poursuite: "Poursuite d'études", emploi6: "Emploi à 6 mois", va: "VA emploi" },
+  cumulsMeles: (pro: string, agri: string): string => `Cumuls différents selon la source : ${pro} (Éducation nationale), ${agri} (Agriculture).`,
 } as const;
 
 /** Libellés de la section « Résultats » (brevet et baccalauréat). */

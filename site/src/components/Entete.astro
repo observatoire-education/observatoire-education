@@ -2,7 +2,7 @@
 // En-tête de fiche : fil d'Ariane (France › région › académie › département › commune ; seuls les maillons dont la page existe sont des liens),
 // nom, pastilles, mention de disparition, sites multiples, actions.
 import type { RefTerritoire } from "@obs/shared/donnees";
-import { CONTRATS, FAMILLES, LIBELLES, LIBELLES_ONGLETS, LIBELLES_RPI, SECTEURS } from "@obs/shared/libelles";
+import { CONTRATS, estMfr, FAMILLES, LIBELLES, LIBELLES_ONGLETS, LIBELLES_RPI, SECTEURS } from "@obs/shared/libelles";
 import { regionDe, REGIONS } from "@obs/shared/collectivites";
 import { communeDeRattachement, LIBELLES_PLM } from "@obs/shared/territoires";
 import type { Fiche } from "@obs/shared/types";
@@ -15,7 +15,14 @@ import LienSignalement from "./LienSignalement.astro";
 interface Props { f: Fiche }
 const { f } = Astro.props;
 const prive = f.secteur === "prive_sous_contrat";
-const contrat = f.contrat ? (CONTRATS[f.contrat] ?? f.contrat) : null;
+const mfr = estMfr(f.famille);
+// Une MFR a le secteur et le contrat agricoles dans une seule pastille ; ni fiche A4 (pas de chiffres à imprimer).
+const contrat = mfr ? null : f.contrat ? (CONTRATS[f.contrat] ?? f.contrat) : null;
+const lyceeAgricole = f.tutelle === "agriculture" && ["legt", "lpo", "lp"].includes(f.famille);
+const familleLibelle = lyceeAgricole ? LIBELLES.lyceeAgricole : FAMILLES[f.famille];
+const publics = f.mfr
+  ? [f.mfr.publics.eleves && "élèves", f.mfr.publics.apprentis && "apprentis", f.mfr.publics.adultes && "adultes"].filter((x): x is string => !!x)
+  : [];
 const url = lienPermanent(`/etablissement/${f.uai}/`);
 // Maillon commune d'une école : la page commune d'aujourd'hui calculée par le pipeline (commune nouvelle d'une
 // ancienne commune, par exemple). Second degré : la ville pour un arrondissement de Paris, Lyon ou Marseille qui a sa page.
@@ -39,9 +46,11 @@ const parents: RefTerritoire[] = [
 <Ariane parents={parents} />
 <h1>{f.nom}</h1>
 <div class="badges">
-  <span class={`badge ${prive ? "pri" : "pub"}`}>{SECTEURS[f.secteur]}</span>
+  <span class={`badge ${prive ? "pri" : "pub"}`}>{mfr ? LIBELLES.mfrContrat : SECTEURS[f.secteur]}</span>
   {contrat && <span class="badge">{contrat}</span>}
-  <span class="badge">{FAMILLES[f.famille]}</span>
+  <span class="badge">{familleLibelle}</span>
+  {publics.length > 0 && <span class="badge">{LIBELLES.mfrPublics(publics)}</span>}
+  {f.mfr?.reseau && <span class="badge">{LIBELLES.mfrReseau(f.mfr.reseau)}</span>}
   {f.ep && <span class="badge">{f.ep}</span>}
   {f.segpa && <span class="badge">SEGPA</span>}
   {f.ulis && <span class="badge">ULIS</span>}
@@ -62,8 +71,8 @@ const parents: RefTerritoire[] = [
   </details>
 )}
 <div class="actions">
-  <button class="btn primary" type="button" id="imprimer">{LIBELLES_ONGLETS.ficheA4}</button>
-  <button class="btn" type="button" id="imprimer-tout">{LIBELLES_ONGLETS.toutImprimer}</button>
+  {!mfr && <button class="btn primary" type="button" id="imprimer">{LIBELLES_ONGLETS.ficheA4}</button>}
+  {!mfr && <button class="btn" type="button" id="imprimer-tout">{LIBELLES_ONGLETS.toutImprimer}</button>}
   {f.lat !== null && f.lon !== null && (
     <button class="btn" type="button" id="afficher-carte" data-lat={f.lat} data-lon={f.lon} aria-controls="carte">◎ Afficher la carte</button>
   )}

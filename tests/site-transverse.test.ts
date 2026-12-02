@@ -61,9 +61,7 @@ describe("contrôles transverses du HTML", () => {
   test("chaque fiche porte ses sources datées", () => {
     const fiches = toutesLesPages().filter((p) => p.startsWith("etablissement/"));
     expect(fiches.length).toBe(48); // 34 collèges, lycées et EREA (dont 2 lycées agricoles), 3 MFR, 11 écoles
-    // MFR : page minimale (en-tête seul) en attendant le gabarit FicheMfr, qui portera ses sources
-    const MFR = ["0440400C", "0440401D", "0440404G"];
-    for (const p of fiches.filter((x) => !MFR.some((u) => x.includes(u)))) {
+    for (const p of fiches) {
       const sources = [...doc(p).querySelectorAll("#sources li")];
       expect(sources.length).toBeGreaterThan(0);
       for (const li of sources) expect(li.textContent).toMatch(/collecté le \d\d\/\d\d\/\d{4}/);

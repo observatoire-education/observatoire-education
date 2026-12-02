@@ -1,0 +1,62 @@
+---
+// Bloc « Insertion des sortants » : un tableau par source Inserjeunes où l'UAI figure (cumul le plus récent).
+// Taux seuls, publiés tels quels : aucune moyenne, aucun rang, aucune couleur. Valeur vide : dite, jamais 0.
+import { LIBELLES_INSERTION as L } from "@obs/shared/libelles";
+import type { Fiche } from "@obs/shared/types";
+import { source } from "../lib/affichage";
+import { tauxEntier, vaSignee } from "../lib/resultats";
+import Absence from "./Absence.astro";
+import Cellule from "./Cellule.astro";
+import LigneSource from "./LigneSource.astro";
+
+interface Props { f: Fiche }
+const { f } = Astro.props;
+
+type Plus = "emploi12" | "emploi18" | "emploi24";
+const PLUS: Plus[] = ["emploi12", "emploi18", "emploi24"];
+---
+<section id="insertion">
+  <h2>{L.titre}</h2>
+  {f.insertion.length === 0 ? (
+    <div class="card"><Absence texte={L.aucune} /></div>
+  ) : (
+    <div class="cols2">
+      {f.insertion.map((e) => {
+        // Les colonnes à 12, 18 ou 24 mois n'apparaissent que si une ligne a une valeur.
+        const colonnes = PLUS.filter((c) => e.lignes.some((l) => l.taux[c] !== null));
+        const sc = source(f, e.source);
+        return (
+          <div class="card wide" style="grid-column:1/-1">
+            <div class="lab"><span>{L.entete(e.cumul.replace(/^cumul /, ""))}</span></div>
+            {e.lignes.length === 0 ? (
+              <div style="margin:6px 0"><Absence texte={L.nonPublie} /></div>
+            ) : (
+              <>
+                <div class="table-wrap"><table class="mini-t cmp">
+                  <thead><tr>
+                    <th></th><th class="n">{L.colonnes.poursuite}</th><th class="n">{L.colonnes.emploi6}</th><th class="n">{L.colonnes.va}</th>
+                    {colonnes.map((c) => <th class="n">{L.colonnes[c]}</th>)}
+                  </tr></thead>
+                  <tbody>
+                    {e.lignes.map((l) => (
+                      <tr>
+                        <td>{L.lignes[l.public]}</td>
+                        <td class="n">{l.taux.poursuite === null ? <Cellule texte={L.nonPublie} absent /> : tauxEntier(l.taux.poursuite)}</td>
+                        <td class="n">{l.taux.emploi6 === null ? <Cellule texte={L.nonPublie} absent /> : tauxEntier(l.taux.emploi6)}</td>
+                        <td class="n">{l.taux.vaEmploi6 === null ? <Cellule texte={L.nonPublie} absent /> : vaSignee(l.taux.vaEmploi6)}</td>
+                        {colonnes.map((c) => <td class="n">{l.taux[c] === null ? <Cellule texte={L.nonPublie} absent /> : tauxEntier(l.taux[c]!)}</td>)}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table></div>
+                <p class="mute" style="font-size:13px;margin:8px 0 0">{L.phraseVa}</p>
+                <div class="mute" style="font-size:12px;margin-top:6px">{L.note}</div>
+              </>
+            )}
+            <LigneSource s={sc} />
+          </div>
+        );
+      })}
+    </div>
+  )}
+</section>

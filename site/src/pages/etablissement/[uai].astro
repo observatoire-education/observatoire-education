@@ -4,6 +4,7 @@
 import { estEcole, estMfr, FAMILLES } from "@obs/shared/libelles";
 import Entete from "../../components/Entete.astro";
 import FicheEcole from "../../components/FicheEcole.astro";
+import FicheMfr from "../../components/FicheMfr.astro";
 import FicheSecondDegre from "../../components/FicheSecondDegre.astro";
 import Base from "../../layouts/Base.astro";
 import { lireFiche, lireIndex } from "../../lib/donnees";
@@ -15,14 +16,15 @@ export function getStaticPaths() {
 const f = lireFiche(Astro.params.uai!);
 const prive = f.secteur === "prive_sous_contrat";
 const ecole = estEcole(f.famille);
-// Une école est publique ou privée sous contrat (accord au féminin).
-const secteur = ecole ? (prive ? "privée sous contrat" : "publique") : prive ? "privé sous contrat" : "public";
+const mfr = estMfr(f.famille);
+// Une école et une maison familiale rurale s'accordent au féminin ; le contrat d'une MFR est celui de l'Agriculture.
+const secteur = mfr ? "privée sous contrat (Agriculture)"
+  : ecole ? (prive ? "privée sous contrat" : "publique") : prive ? "privé sous contrat" : "public";
 ---
 <Base titre={`${f.nom} · ${f.commune}`} chemin={`/etablissement/${f.uai}/`}
   description={`${FAMILLES[f.famille]} ${secteur} à ${f.commune} (UAI ${f.uai}) : chiffres publics sourcés et datés.`}>
   <Entete f={f} />
-  {/* Maison familiale rurale : en-tête seul ; le gabarit réduit (FicheMfr) vient dans une tâche ultérieure */}
-  {estMfr(f.famille) ? null : ecole ? <FicheEcole f={f} /> : <FicheSecondDegre f={f} />}
-  <script is:inline src="/js/onglets.js" defer></script>
+  {mfr ? <FicheMfr f={f} /> : ecole ? <FicheEcole f={f} /> : <FicheSecondDegre f={f} />}
+  {!mfr && <script is:inline src="/js/onglets.js" defer></script>}
   <script is:inline src="/js/fiche.js" defer></script>
 </Base>
