@@ -253,6 +253,20 @@ describe("sources, méthode, 404, sitemap", () => {
     expect(t).toContain("maternelle → maternelle ou primaire");
   });
 
+  test("méthode : centres de formation d'apprentis", () => {
+    const d = doc("methode");
+    const perimetre = d.getElementById("perimetre")!.parentElement!.textContent!.replace(/\s+/g, " ");
+    const insertion = [...d.querySelectorAll("#insertion ~ *")].map((e) => e.textContent).join(" ").replace(/\s+/g, " ");
+    const t = texte("methode").replace(/\s+/g, " ");
+    expect(d.querySelector("a[href$='/fr-en-inserjeunes-cfa/information/']")).not.toBeNull();
+    expect(t).toContain("fr-en-inserjeunes-cfa");
+    expect(perimetre).toContain("centres de formation d'apprentis (CFA)");
+    expect(perimetre).toMatch(/viennent d'Inserjeunes/);
+    expect(perimetre).toMatch(/département est déduit de l'UAI/);
+    expect(perimetre).toMatch(/aucune adresse n'est publiée sous Licence Ouverte/);
+    expect(insertion).toMatch(/taux d'un CFA portent sur les seuls apprentis/);
+  });
+
   test("méthode : périmètre, moyennes, voisinage, absences, pages conservées", () => {
     const d = doc("methode");
     const t = texte("methode");
