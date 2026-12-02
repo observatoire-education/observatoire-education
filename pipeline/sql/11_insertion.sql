@@ -30,7 +30,7 @@ with l as (
   from insertion_brut
 )
 select source, uai, left(cumul, 4)::integer as millesime, cumul,
-  case when public is null then error('public Inserjeunes inconnu : ' || libelle_public) else public end as public,
+  case when public is null then error('public Inserjeunes inconnu : ' || coalesce(libelle_public, '(vide)')) else public end as public,
   part_poursuite, part_emploi_6, part_autres, poursuite, emploi_6, emploi_6_attendu, va_emploi_6, emploi_12, emploi_18, emploi_24
 from l;
 

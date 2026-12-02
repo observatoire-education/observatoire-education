@@ -64,14 +64,16 @@ export const triVa = (r: ResumeResultat[]): string => {
 };
 
 /**
- * Note sous une liste dont les résumés d'insertion viennent de deux sources aux cumuls différents
- * (Éducation nationale et Agriculture) ; null si une seule source, ou le même cumul.
+ * Note sous une liste : le cumul d'insertion, toujours daté (chaque chiffre porte son millésime) ; si les deux sources
+ * (Éducation nationale et Agriculture) ont des cumuls différents, la note les distingue ; null sans aucun résumé.
  */
 export function noteCumuls(lignes: (ResumeInsertion | null)[]): string | null {
   const cumulDe = (source: ResumeInsertion["source"]) => lignes.find((l) => l?.source === source)?.cumul;
   const pro = cumulDe("inserjeunes_pro");
   const agri = cumulDe("inserjeunes_agri");
-  return pro !== undefined && agri !== undefined && pro !== agri ? LIBELLES_INSERTION.cumulsMeles(pro, agri) : null;
+  if (pro !== undefined && agri !== undefined && pro !== agri) return LIBELLES_INSERTION.cumulsMeles(pro, agri);
+  const unique = pro ?? agri;
+  return unique === undefined ? null : LIBELLES_INSERTION.entete(unique);
 }
 
 /** Cellules de liste d'un résumé d'insertion : texte, valeur de tri, absence. Jamais 0 pour une valeur vide. */

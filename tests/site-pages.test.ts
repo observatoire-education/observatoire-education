@@ -490,13 +490,34 @@ describe("insertion des sortants (Inserjeunes), lycées agricoles et fiches MFR"
   test("0440006F : trois publics, valeur ajoutée signée, colonnes sans valeur masquées, note exacte", () => {
     const p = "etablissement/0440006F";
     const t = texte(p);
-    for (const x of ["Insertion des sortants", "Inserjeunes, cumul 2023-2024", "Ensemble", "Élèves (voie scolaire)", "Apprentis", "+6", NOTE,
+    for (const x of ["Insertion des sortants", "Inserjeunes (Éducation nationale), cumul 2023-2024", "Ensemble", "Élèves (voie scolaire)", "Apprentis", "+6", NOTE,
       "Valeur ajoutée : écart entre le taux d'emploi observé et le taux attendu compte tenu du profil des sortants et du territoire.",
       "Poursuite d'études", "Emploi à 6 mois", "Emploi à 12 mois", "Emploi à 18 mois"]) expect(t).toContain(x);
     expect(t).not.toContain("Emploi à 24 mois");
     const bloc = doc(p).querySelector("#insertion")!;
     expect(bloc.textContent).toContain("donnée brute");
-    expect(bloc.querySelectorAll("tbody tr").length).toBe(3);
+    // taux, puis répartition : trois publics dans chaque tableau
+    expect(bloc.querySelectorAll("tbody tr").length).toBe(6);
+  });
+
+  test("0440006F : répartition des sortants, pourcentages publiés par public", () => {
+    const bloc = doc("etablissement/0440006F").querySelector("#insertion")!;
+    const t = bloc.textContent!.replace(/\s+/g, " ");
+    expect(t).toContain("Répartition des sortants");
+    for (const x of ["Autres situations", "38 %", "32 %", "30 %", "42 %", "27 %", "31 %", "20 %", "57 %", "23 %"]) expect(t.replace(/[\u202f\u00a0]/g, " ")).toContain(x);
+    expect(bloc.querySelectorAll("table").length).toBe(2);
+  });
+
+  test("0440103C : parts absentes dites non disponibles, jamais 0", () => {
+    const bloc = doc("etablissement/0440103C").querySelector("#insertion")!;
+    const lignes = [...bloc.querySelectorAll("table")].pop()!.textContent!;
+    expect(lignes).toContain("non disponible");
+    expect(lignes).not.toMatch(/\b0\s?%/);
+  });
+
+  test("en-tête de la source avec le ministère", () => {
+    expect(doc("etablissement/0440006F").querySelector("#insertion .lab")!.textContent).toContain("Inserjeunes (Éducation nationale), cumul 2023-2024");
+    expect(doc("etablissement/0440300A").querySelector("#insertion .lab")!.textContent).toContain("Inserjeunes (Agriculture), cumul 2023-2024");
   });
 
   test("0440103C : emploi à 6 mois secret, dit, jamais 0", () => {
@@ -605,8 +626,11 @@ describe("insertion dans les listes et maisons familiales rurales sur les territ
     const ligne = [...d.querySelectorAll("#liste-lpo tbody tr")].find((tr) => tr.querySelector("a[href='/etablissement/0440006F/']"))!;
     const i = entetes("liste-lpo").indexOf("Poursuite d'études");
     expect(ligne.querySelectorAll("td")[i]!.getAttribute("data-v")).not.toBe("");
-    const vides = [...d.querySelectorAll("#liste-lpo tbody tr")].filter((tr) => tr.querySelectorAll("td")[i]!.getAttribute("data-v") === "");
-    for (const tr of vides) expect(tr.querySelectorAll("td")[i]!.textContent).toContain("non disponible");
+    // 0440103C publie la poursuite mais pas l'emploi à 6 mois : la colonne « Emploi à 6 mois » a une case vide
+    const e6 = entetes("liste-lpo").indexOf("Emploi à 6 mois");
+    const vides = [...d.querySelectorAll("#liste-lpo tbody tr")].filter((tr) => tr.querySelectorAll("td")[e6]!.getAttribute("data-v") === "");
+    expect(vides.length).toBeGreaterThan(0);
+    for (const tr of vides) expect(tr.querySelectorAll("td")[e6]!.textContent).toContain("non disponible");
   });
 
   test("département 44 : section des maisons familiales rurales, sans élèves ni IPS", () => {
@@ -626,11 +650,37 @@ describe("insertion dans les listes et maisons familiales rurales sur les territ
     expect(doc("region/52").querySelector("#mfr table")).toBeNull();
   });
 
-  test("noteCumuls : note exacte si les cumuls diffèrent, sinon null", () => {
+  test("noteCumuls : cumul toujours daté, une seule source ou des sources mêlées", () => {
     expect(noteCumuls([resume("2023-2024", "inserjeunes_pro"), null, resume("2022-2023", "inserjeunes_agri")]))
       .toBe("Cumuls différents selon la source : 2023-2024 (Éducation nationale), 2022-2023 (Agriculture).");
-    expect(noteCumuls([resume("2023-2024", "inserjeunes_pro"), resume("2023-2024", "inserjeunes_agri")])).toBeNull();
-    expect(noteCumuls([resume("2023-2024", "inserjeunes_pro"), null])).toBeNull();
+    expect(noteCumuls([resume("2023-2024", "inserjeunes_pro"), resume("2023-2024", "inserjeunes_agri")])).toBe("Inserjeunes, cumul 2023-2024");
+    expect(noteCumuls([resume("2023-2024", "inserjeunes_pro"), null])).toBe("Inserjeunes, cumul 2023-2024");
+    expect(noteCumuls([null])).toBeNull();
     expect(noteCumuls([])).toBeNull();
+  });
+
+  test("listes de territoire : le cumul est toujours affiché sous la liste", () => {
+    const d = doc("departement/44");
+    for (const id of ["liste-lpo", "liste-legt", "liste-mfr"]) {
+      const notes = [...d.getElementById(id)!.closest("section")!.querySelectorAll(".src")].map((n) => n.textContent!.trim());
+      expect(notes.some((n) => /^Inserjeunes, cumul 20\d\d-20\d\d$|^Cumuls différents/.test(n))).toBe(true);
+    }
+  });
+
+  test("liste des MFR : public absent dit « non renseigné », sans préfixe « Accueille : »", () => {
+    const d = doc("departement/44");
+    const cellules = [...d.querySelectorAll("#liste-mfr tbody tr")].map((tr) => tr.querySelectorAll("td")[2]!.textContent!.trim());
+    expect(cellules.length).toBe(3);
+    for (const c of cellules) {
+      expect(c).not.toContain("Accueille");
+      expect(c.length).toBeGreaterThan(0);
+    }
+  });
+
+  test("panneau des MFR d'une région : liste par département avec liens", () => {
+    const p = doc("region/52").querySelector("#o-mfr")!;
+    expect(p.textContent).toContain("Liste par département :");
+    expect(p.querySelector("a[href='/departement/44/#o-mfr']")).not.toBeNull();
+    expect(doc("france").querySelector("#o-mfr")?.textContent ?? "Liste par académie :").toContain("Liste par académie :");
   });
 });

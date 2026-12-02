@@ -11,7 +11,7 @@ import { cheminsFixtures, dbTest, FIGEES_TEST, manifestTest } from "./aide.ts";
 const un = async (q: string) => (await (await dbTest()).sql(q))[0] as Record<string, unknown>;
 
 /** Base des fixtures dont inserjeunes_agri porte en plus une ligne de public `libelle`. */
-async function ouvrirAvecPublic(libelle: string): Promise<Db> {
+async function ouvrirAvecPublic(libelle: string | null): Promise<Db> {
   const dossier = await mkdtemp(join(tmpdir(), "obs-insertion-"));
   const chemins = await cheminsFixtures(dossier);
   const origine = join(dossier, "inserjeunes_agri_origine.parquet");
@@ -19,7 +19,7 @@ async function ouvrirAvecPublic(libelle: string): Promise<Db> {
   const duck = await connexion();
   await executer(duck, `create view origine as select * from read_parquet(${litteral(origine)});
     copy (select * from origine union all by name
-      select 'cumul 2023-2024' as annee, '0440300A' as uai, ${litteral(libelle)} as dont_apprentis_eple, '10' as taux_poursuite_etudes)
+      select 'cumul 2023-2024' as annee, '0440300A' as uai, ${libelle === null ? "null::varchar" : litteral(libelle)} as dont_apprentis_eple, '10' as taux_poursuite_etudes)
     to ${litteral(chemins.inserjeunes_agri)} (format parquet)`);
   duck.closeSync();
   return ouvrir(chemins, { figees: FIGEES_TEST });
@@ -47,6 +47,10 @@ describe("normalisation de l'insertion", () => {
 
   test("libellé de public inconnu : échec qui le nomme", async () => {
     await expect(ouvrirAvecPublic("dont stagiaires")).rejects.toThrow(/public Inserjeunes inconnu : dont stagiaires/);
+  }, 60_000);
+
+  test("libellé de public vide : échec, jamais ignoré en silence", async () => {
+    await expect(ouvrirAvecPublic(null)).rejects.toThrow(/public Inserjeunes inconnu : \(vide\)/);
   }, 60_000);
 });
 

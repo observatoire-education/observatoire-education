@@ -16,15 +16,21 @@ export const LIBELLES = {
   aucunCommentaire: "Ce document ne contient aucun commentaire : il reproduit des données publiques.",
   piedDePage: "Données : Licence Ouverte 2.0. Code : AGPL-3.0. Ce site ne commente pas les chiffres.",
   multiSites: (n: number): string => `Établissement réparti sur ${n} sites`,
-  disparu: (isoDate: string): string => {
+  disparu: (isoDate: string, famille?: string): string => {
     const [a, m, j] = isoDate.slice(0, 10).split("-");
-    return `Cet établissement n'apparaît plus dans l'Annuaire de l'éducation depuis le ${j}/${m}/${a}.`;
+    const registre = famille === "mfr" ? "le répertoire RefEA" : "l'Annuaire de l'éducation";
+    return `Cet établissement n'apparaît plus dans ${registre} depuis le ${j}/${m}/${a}.`;
   },
   /** Phrase en tête d'une fiche de lycée agricole : ce que l'enseignement agricole ne publie pas. */
   agricole: "Les effectifs, l'origine sociale des élèves, les enseignants et les moyens ne sont pas publiés pour l'enseignement agricole.",
   /** Maison familiale rurale : secteur et contrat, publics accueillis, réseau. */
   mfrContrat: "privé sous contrat (Agriculture)",
   mfrPublics: (publics: string[]): string => `Accueille : ${publics.join(", ")}`,
+  /** Cellule « Publics accueillis » d'une liste : l'en-tête porte déjà le mot. */
+  mfrPublicsListe: (publics: string[]): string => (publics.length > 0 ? publics.join(", ") : "non renseigné"),
+  /** Liste des départements sous un compte de MFR. */
+  mfrParDepartement: "Liste par département :",
+  mfrParAcademie: "Liste par académie :",
   mfrReseau: (reseau: string): string => `Réseau ${reseau}`,
   /** Compte territorial des maisons familiales rurales. */
   mfrCompte: (n: number): string => (n === 1 ? "1 maison familiale rurale" : `${n} maisons familiales rurales`),
@@ -583,7 +589,10 @@ export const LIBELLES_BUDGET = {
 export const LIBELLES_INSERTION = {
   titre: "Insertion des sortants",
   commentLire: "Comment lire ces taux",
-  entete: (cumul: string): string => `Inserjeunes, cumul ${cumul}`,
+  entete: (cumul: string, ministere?: string): string => `Inserjeunes${ministere ? ` (${ministere})` : ""}, cumul ${cumul}`,
+  ministere: { inserjeunes_pro: "Éducation nationale", inserjeunes_agri: "Agriculture" },
+  repartition: "Répartition des sortants",
+  parts: { poursuite: "Poursuite d'études", emploi6: "Emploi à 6 mois", autres: "Autres situations" },
   colonnes: {
     poursuite: "Poursuite d'études",
     emploi6: "Emploi à 6 mois",

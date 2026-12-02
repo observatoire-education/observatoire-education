@@ -59,7 +59,7 @@ const parents: RefTerritoire[] = [
   <span class="badge num">UAI {f.uai}</span>
   <span class="badge">{f.adresse}, {f.codePostal} {f.commune}</span>
 </div>
-{f.fermeLe === null && f.disparuLe && <p class="disparu">{LIBELLES.disparu(f.disparuLe)}</p>}
+{f.fermeLe === null && f.disparuLe && <p class="disparu">{LIBELLES.disparu(f.disparuLe, f.famille)}</p>}
 <Fermeture f={f} />
 {f.autresSites.length > 0 && (
   <details class="sites">

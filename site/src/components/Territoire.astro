@@ -315,7 +315,18 @@ const badges = [
     <Panneau id="o-mfr" libelle={FAMILLES_PLURIEL.mfr} actif={premier === "o-mfr"} avecOnglets={avec}>
       <section id="mfr">
         <h2>{FAMILLES_PLURIEL.mfr}</h2>
-        {mfr.liste.length > 0 ? <ListeMfr liste={mfr.liste} /> : <p>{LIBELLES.mfrCompte(mfr.compte)}</p>}
+        {mfr.liste.length > 0 ? <ListeMfr liste={mfr.liste} /> : (
+          <>
+            <p>{LIBELLES.mfrCompte(mfr.compte)}</p>
+            {d.enfants.length > 0 && (
+              <p class="mfr-enfants">{niveau === "france" ? LIBELLES.mfrParAcademie : LIBELLES.mfrParDepartement}{" "}
+                {[...d.enfants].sort((a, b) => a.ref.libelle.localeCompare(b.ref.libelle, "fr")).map((e, i) => (
+                  <>{i > 0 && ", "}<a href={`${cheminTerritoire(e.ref)}#o-mfr`}>{e.ref.libelle}</a></>
+                ))}
+              </p>
+            )}
+          </>
+        )}
       </section>
     </Panneau>
   )}

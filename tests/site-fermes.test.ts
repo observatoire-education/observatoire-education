@@ -1,4 +1,5 @@
 import { beforeAll, describe, expect, test } from "bun:test";
+import { LIBELLES } from "@obs/shared/libelles";
 import { doc, siteTest } from "./site.ts";
 
 beforeAll(async () => {
@@ -40,6 +41,12 @@ describe("fermetures et successeurs", () => {
     const t = (entete("0440098Y").querySelector(".disparu")?.textContent ?? "").trim();
     expect(t).toMatch(/^Cet établissement n'apparaît plus dans l'Annuaire de l'éducation depuis le \d\d\/\d\d\/\d{4}\.$/);
     expect(entete("0440098Y").body.textContent).not.toContain("Fermé le");
+  });
+
+  test("mention de disparition d'une MFR : renvoie au répertoire RefEA", () => {
+    expect(LIBELLES.disparu("2026-01-05", "mfr")).toBe("Cet établissement n'apparaît plus dans le répertoire RefEA depuis le 05/01/2026.");
+    expect(LIBELLES.disparu("2026-01-05", "college")).toContain("Annuaire de l'éducation");
+    expect(LIBELLES.disparu("2026-01-05")).toContain("Annuaire de l'éducation");
   });
 
   test("fiche A4 fermée : « Fermé le … » dans l'en-tête imprimé", () => {

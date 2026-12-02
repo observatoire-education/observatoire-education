@@ -116,6 +116,11 @@ describe("recherche de l'accueil", () => {
     expect(dep.querySelector("a[href='/departement/44/']")).not.toBeNull();
   });
 
+  test("maison familiale rurale : libellé de la famille", async () => {
+    const res = await rechercher([{ u: "0440400C", n: "MFR de Saint-Aubin", c: "Nantes", d: "44", f: "mfr", s: "prive_sous_contrat" }], "saint-aubin");
+    expect([...res.querySelectorAll("a .s")].map((x) => x.textContent)).toEqual(["Privé s. c. · Maison familiale rurale · Nantes"]);
+  });
+
   test("écoles : libellé de la famille", async () => {
     const e = (u: string, n: string, f: string) => ({ u, n, c: "Nantes", d: "44", f, s: "public" });
     const res = await rechercher([

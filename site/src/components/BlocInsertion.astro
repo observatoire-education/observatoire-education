@@ -1,7 +1,7 @@
 ---
 // Bloc « Insertion des sortants » : un tableau par source Inserjeunes où l'UAI figure (cumul le plus récent).
 // Taux seuls, publiés tels quels : aucune moyenne, aucun rang, aucune couleur. Valeur vide : dite, jamais 0.
-import { LIBELLES_INSERTION as L } from "@obs/shared/libelles";
+import { LIBELLES, LIBELLES_INSERTION as L } from "@obs/shared/libelles";
 import type { Fiche } from "@obs/shared/types";
 import { source } from "../lib/affichage";
 import { tauxEntier, vaSignee } from "../lib/resultats";
@@ -25,9 +25,11 @@ const PLUS: Plus[] = ["emploi12", "emploi18", "emploi24"];
         // Les colonnes à 12, 18 ou 24 mois n'apparaissent que si une ligne a une valeur.
         const colonnes = PLUS.filter((c) => e.lignes.some((l) => l.taux[c] !== null));
         const sc = source(f, e.source);
+        // Répartition des sortants : seulement pour les publics qui ont au moins une part publiée.
+        const avecParts = e.lignes.filter((l) => Object.values(l.taux.parts).some((p) => p !== null));
         return (
           <div class="card wide" style="grid-column:1/-1">
-            <div class="lab"><span>{L.entete(e.cumul.replace(/^cumul /, ""))}</span></div>
+            <div class="lab"><span>{L.entete(e.cumul.replace(/^cumul /, ""), L.ministere[e.source])}</span></div>
             {e.lignes.length === 0 ? (
               <div style="margin:6px 0"><Absence texte={L.nonPublie} /></div>
             ) : (
@@ -49,6 +51,26 @@ const PLUS: Plus[] = ["emploi12", "emploi18", "emploi24"];
                     ))}
                   </tbody>
                 </table></div>
+                {avecParts.length > 0 && (
+                  <>
+                    <h3 style="font-size:14px;margin:14px 0 4px">{L.repartition}</h3>
+                    <div class="table-wrap"><table class="mini-t cmp">
+                      <thead><tr>
+                        <th></th><th class="n">{L.parts.poursuite}</th><th class="n">{L.parts.emploi6}</th><th class="n">{L.parts.autres}</th>
+                      </tr></thead>
+                      <tbody>
+                        {avecParts.map((l) => (
+                          <tr>
+                            <td>{L.lignes[l.public]}</td>
+                            {(["poursuite", "emploi6", "autres"] as const).map((c) => (
+                              <td class="n">{l.taux.parts[c] === null ? <Cellule texte={LIBELLES.nonDisponible} absent /> : tauxEntier(l.taux.parts[c]!)}</td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table></div>
+                  </>
+                )}
                 <p class="mute" style="font-size:13px;margin:8px 0 0">{L.phraseVa}</p>
                 <div class="mute" style="font-size:12px;margin-top:6px">{L.note} <a href="/methode/#insertion">{L.commentLire}</a></div>
               </>

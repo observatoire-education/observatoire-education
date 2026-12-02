@@ -16,7 +16,7 @@ const th = interactive ? "sort" : "";
 const aInsertion = liste.some((l) => l.insertion !== null);
 const cumuls = aInsertion ? noteCumuls(liste.map((l) => l.insertion)) : null;
 const publics = (p: LigneMfr["publics"]) =>
-  LIBELLES.mfrPublics([p.eleves && "élèves", p.apprentis && "apprentis", p.adultes && "adultes"].filter((x): x is string => !!x));
+  LIBELLES.mfrPublicsListe([p.eleves && "élèves", p.apprentis && "apprentis", p.adultes && "adultes"].filter((x): x is string => !!x));
 ---
 {interactive && (
   <div class="filters" data-filtres={id}>
