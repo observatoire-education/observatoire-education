@@ -719,7 +719,35 @@ describe("centres de formation d'apprentis sur les territoires", () => {
     expect(f.querySelector("a[href*='/academie/']")).not.toBeNull();
   });
 
-  test("aucune page commune pour un CFA sans commune", () => {
+  test("les liens « Liste par … » ne mènent qu'à des pages qui ont un onglet CFA", () => {
+    for (const chemin of ["france", "region/52", "region/94"]) {
+      const liens = [...doc(chemin).querySelectorAll("#o-cfa .mfr-enfants a")].map((a) => a.getAttribute("href")!);
+      for (const href of liens) {
+        const cible = href.replace(/#o-cfa$/, "").replace(/^\/|\/$/g, "");
+        expect(doc(cible).querySelector("#o-cfa"), `${chemin} -> ${href}`).not.toBeNull();
+      }
+    }
+    expect(doc("france").querySelector("#o-cfa a[href='/academie/01/#o-cfa']")).toBeNull(); // Paris : aucun CFA
+    expect(doc("france").querySelector("#o-cfa a[href='/academie/17/#o-cfa']")).not.toBeNull();
+  });
+
+  test("colonne Commune : présente si une ligne a une commune, absente sinon", () => {
+    const entetes = (chemin: string) => [...doc(chemin).querySelectorAll("#liste-cfa thead th")].map((th) => th.textContent!.trim());
+    expect(entetes("departement/44")).toContain("Commune");
+    const d2a = entetes("departement/2A");
+    expect(d2a).toContain("Établissement");
+    expect(d2a).not.toContain("Commune");
+    expect(doc("departement/2A").querySelector("#liste-cfa tbody tr")!.querySelectorAll("td").length).toBe(d2a.length);
+  });
+
+  test("aucune page commune pour un CFA, même avec une commune renseignée", () => {
+    // 0440403F (RefEA) a une commune (Nantes, 44109) : sa page commune existe pour les autres établissements, mais ne le cite pas.
+    expect(page("commune/44109")).not.toContain("0440403F");
+    expect(page("commune/44109")).not.toContain("/etablissement/0442000A/");
+    // les pages commune générées sont exactement celles des communes d'établissements non CFA
+    const communes = readdirSync(join(DIST_TEST, "commune")).sort();
+    expect(communes).toEqual(["35238", "35360", "44109", "44150", "44888", "44903", "75056"]);
+    for (const c of communes) expect(page(`commune/${c}`)).not.toMatch(/Centre de formation d'apprentis/);
     expect(texte("departement/44")).not.toMatch(/\bnull\b|\bundefined\b/);
   });
 });

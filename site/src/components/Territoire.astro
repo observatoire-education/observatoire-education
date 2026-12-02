@@ -342,9 +342,9 @@ const badges = [
         {cfa.liste.length > 0 ? <ListeCfa liste={cfa.liste} /> : (
           <>
             <p>{LIBELLES.cfaCompte(cfa.compte)}</p>
-            {d.enfants.length > 0 && (
+            {d.enfants.some((e) => (e.cfa ?? 0) > 0) && (
               <p class="mfr-enfants">{niveau === "france" ? LIBELLES.mfrParAcademie : LIBELLES.mfrParDepartement}{" "}
-                {[...d.enfants].sort((a, b) => a.ref.libelle.localeCompare(b.ref.libelle, "fr")).map((e, i) => (
+                {[...d.enfants].filter((e) => (e.cfa ?? 0) > 0).sort((a, b) => a.ref.libelle.localeCompare(b.ref.libelle, "fr")).map((e, i) => (
                   <>{i > 0 && ", "}<a href={`${cheminTerritoire(e.ref)}#o-cfa`}>{e.ref.libelle}</a></>
                 ))}
               </p>

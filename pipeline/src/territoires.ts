@@ -618,9 +618,13 @@ export async function exporterTerritoires(
   /** Écart privé − public des moyennes d'IPS des collèges publiées par la DEPP. */
   const ecartColleges = (m: IpsMoyen | undefined): number | null =>
     m && m.pub !== null && m.priv !== null ? arrondi1(m.priv - m.pub) : null;
-  const ligne = (ref: RefTerritoire, groupe: Fiche[], ipsColleges: IpsMoyen | undefined): LigneTerritoire => ({
-    ref, compte: compte(groupe), eleves: eleves(groupe), partPrive: partPrive(groupe), ecartIpsColleges: ecartColleges(ipsColleges),
-  });
+  const ligne = (ref: RefTerritoire, groupe: Fiche[], ipsColleges: IpsMoyen | undefined): LigneTerritoire => {
+    const nCfa = cfas.filter((f) => (ref.niveau === "departement" ? f.dep : f.aca) === ref.code).length;
+    return {
+      ref, compte: compte(groupe), eleves: eleves(groupe), partPrive: partPrive(groupe), ecartIpsColleges: ecartColleges(ipsColleges),
+      ...(nCfa > 0 ? { cfa: nCfa } : {}),
+    };
+  };
   const valeursCarte = (groupe: Fiche[]): CarteDonnees => ({
     genre: "departements",
     valeurs: [...Map.groupBy(groupe, (f) => f.dep)]

@@ -59,7 +59,8 @@ function sansInsertion(t: DonneesTerritoire): unknown {
   const familles = Object.fromEntries(Object.entries(reste.familles).map(([f, s]) => [
     f, { ...s, liste: s!.liste.map(({ insertion: _i, ...l }) => l) },
   ]));
-  return { ...reste, familles };
+  const enfants = reste.enfants.map(({ cfa: _c, ...e }) => e); // compte des CFA par enfant, propre au lot
+  return { ...reste, enfants, familles };
 }
 
 let avec: { db: Db; sortie: Sortie; mfr: string[] };

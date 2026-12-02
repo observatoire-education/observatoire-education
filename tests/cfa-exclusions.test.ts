@@ -60,7 +60,8 @@ function sansInsertion(t: DonneesTerritoire): unknown {
   ]));
   const mfr = t.mfr ? { ...t.mfr, liste: t.mfr.liste.map(({ insertion: _i, ...l }: { insertion?: unknown }) => l) } : undefined;
   const { cfa: _cfa, ...reste } = t; // le compte des CFA est propre au lot : comparé dans territoire.test.ts
-  return { ...reste, familles, mfr };
+  const enfants = t.enfants.map(({ cfa: _c, ...e }) => e); // idem : compte des CFA par enfant
+  return { ...reste, enfants, familles, mfr };
 }
 
 let avec: { db: Db; sortie: Sortie; cfa: string[] };

@@ -133,6 +133,8 @@ export interface LigneTerritoire {
   eleves: ParSecteur<number | null>;
   partPrive: number | null;
   ecartIpsColleges: number | null;
+  /** Centres de formation d'apprentis actifs du territoire ; absent s'il n'en a aucun. */
+  cfa?: number;
 }
 
 export interface PointCarte {

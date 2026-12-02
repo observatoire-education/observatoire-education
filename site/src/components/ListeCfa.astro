@@ -13,6 +13,7 @@ const id = "liste-cfa";
 /** Filtre et tri n'ont d'intérêt qu'à partir de quelques lignes : en dessous, tableau simple. */
 const interactive = liste.length > 8;
 const th = interactive ? "sort" : "";
+const aCommune = liste.some((l) => l.commune !== null);
 const aInsertion = liste.some((l) => l.insertion !== null);
 const cumuls = aInsertion ? noteCumuls(liste.map((l) => l.insertion)) : null;
 ---
@@ -29,7 +30,7 @@ const cumuls = aInsertion ? noteCumuls(liste.map((l) => l.insertion)) : null;
   <table id={id} data-liste={interactive ? "" : undefined}>
     <thead><tr>
       <th class:list={[th, { on: interactive }]} data-tri={interactive ? "texte" : undefined} aria-sort={interactive ? "ascending" : undefined}>Établissement</th>
-      <th class={th} data-tri={interactive ? "texte" : undefined}>Commune</th>
+      {aCommune && <th class={th} data-tri={interactive ? "texte" : undefined}>Commune</th>}
       {aInsertion && <>
         <th class:list={["n", th]} data-tri={interactive ? "nombre" : undefined}>{LIBELLES_INSERTION.listes.poursuite}</th>
         <th class:list={["n", th]} data-tri={interactive ? "nombre" : undefined}>{LIBELLES_INSERTION.listes.emploi6}</th>
@@ -40,7 +41,7 @@ const cumuls = aInsertion ? noteCumuls(liste.map((l) => l.insertion)) : null;
       {liste.map((l) => (
         <tr data-q={`${l.nom} ${l.commune ?? ""}`}>
           <td><a href={`/etablissement/${l.uai}/`}>{l.nom}</a></td>
-          <td>{l.commune ?? LIBELLES.nonRenseigne}</td>
+          {aCommune && <td>{l.commune ?? LIBELLES.nonRenseigne}</td>}
           {aInsertion && cellulesInsertion(l.insertion).map((c) => <td class="n" data-v={valeurTri(c.tri)}><Cellule texte={c.texte} absent={c.absent} /></td>)}
         </tr>
       ))}
