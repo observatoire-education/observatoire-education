@@ -18,7 +18,7 @@ describe("page département", () => {
     expect(noms).toEqual([...noms].sort((a, b) => a.localeCompare(b, "fr")));
     // familles du second degré (collèges, puis lycées et EREA), puis le bloc du premier degré, chacun dans son onglet
     expect([...d.querySelectorAll("nav.onglets a")].map((a) => a.getAttribute("href")).slice(1, 4)).toEqual(["#o-colleges", "#o-lycees", "#o-ecoles"]);
-    expect([...d.querySelectorAll("#o-colleges > section[id]:not([id^='heures-']), #o-lycees > section[id]:not([id^='heures-'])")].map((s) => `#${s.id}`)).toEqual(["#college", "#legt", "#lpo", "#erea"]);
+    expect([...d.querySelectorAll("#o-colleges > section[id]:not([id^='heures-']), #o-lycees > section[id]:not([id^='heures-'])")].map((s) => `#${s.id}`)).toEqual(["#college", "#legt", "#lpo", "#lp", "#erea"]);
     expect(d.querySelector("#o-ecoles #premier-degre")).not.toBeNull();
     expect(texte("departement/44")).toContain("non couvert par les statistiques publiques");
   });
@@ -51,7 +51,7 @@ describe("page département", () => {
     expect(lignes.find((l) => l.startsWith("0440002B"))!.split(";").slice(-11, -2)).toEqual(["2025", "60", "1", "", "", "", "", "", ""]);
     // rentrées des élèves et de l'IPS de chaque ligne, en dernières colonnes (écoles : 2025 et 2024)
     expect(lignes.find((l) => l.startsWith("0440202B"))!.split(";").slice(-2)).toEqual(["2025", "2024"]);
-    expect(lignes).toHaveLength(1 + 8 + 6); // 8 établissements actifs du second degré dans le 44, puis 6 écoles ouvertes
+    expect(lignes).toHaveLength(1 + 10 + 6); // 10 établissements actifs du second degré dans le 44 (dont 2 lycées agricoles), puis 6 écoles ouvertes
   });
 
   test("pas de page disparue dans les listes, Corse générée", () => {
@@ -133,7 +133,7 @@ describe("accueil et recherche", () => {
 
   test("recherche.json : clés courtes", () => {
     const idx = JSON.parse(page("recherche.json")) as EntreeIndex[];
-    expect(idx.length).toBe(43); // 24 actifs + 2 pages du registre + 5 fiches historiques, et 11 écoles (dont 4 fermées)
+    expect(idx.length).toBe(48); // 24 actifs + 2 lycées agricoles + 3 MFR + 2 pages du registre + 5 fiches historiques, et 11 écoles (dont 4 fermées)
     expect(Object.keys(idx.find((e) => e.u === "0440001A")!).sort()).toEqual(["c", "d", "f", "n", "s", "u"]);
     expect(idx.find((e) => e.u === "0440004D")).toBeUndefined();
   });
@@ -147,9 +147,9 @@ describe("accueil et recherche", () => {
   });
 
   test("accueil : le nombre d'établissements compte les écoles ouvertes", () => {
-    // Écoles + collèges + lycées + EREA de la rangée de chiffres : les 32 établissements ouverts des fixtures.
+    // Écoles + collèges + lycées + EREA de la rangée de chiffres : les 34 établissements ouverts des fixtures (dont 2 lycées agricoles).
     const v = [...doc("index.html").querySelectorAll(".kpis > div")].slice(0, 4).map((x) => Number(x.querySelector(".v")!.textContent!.replace(/\s/g, "")));
-    expect(v.reduce((a, b) => a + b, 0)).toBe(32);
+    expect(v.reduce((a, b) => a + b, 0)).toBe(34);
   });
 });
 

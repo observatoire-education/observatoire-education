@@ -140,7 +140,9 @@ order by uai;
 
 -- Établissements qui ont une fiche : actifs et disparus. Les statistiques sont calculées pour eux tous ;
 -- les moyennes, les références et le voisinage ne portent que sur les actifs (table etablissements).
+-- Tutelle des disparus : la table disparus ne porte ni la nature ni le contrat, la règle de 01 ne s'applique donc pas ;
+-- ils valent 'education'.
 create or replace view fiches_etab as
-select uai, famille, secteur, dep, aca, false as disparu from etablissements
+select uai, famille, secteur, dep, aca, tutelle, false as disparu from etablissements
 union all
-select uai, famille, secteur, dep, aca, true from disparus;
+select uai, famille, secteur, dep, aca, 'education', true from disparus;

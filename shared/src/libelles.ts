@@ -1,6 +1,6 @@
 // Libellés exacts affichés sur le site. Toute formulation passe par ce fichier :
 // ton neutre, vocabulaire des producteurs de données, aucun mot de palmarès.
-import type { CodeMoyens, Famille, FamilleEcole, FamilleSecondDegre, NiveauFormation, Secteur, Statut } from "./types.ts";
+import type { CodeMoyens, Famille, FamilleEcole, FamilleMfr, FamilleSecondDegre, NiveauFormation, Secteur, Statut } from "./types.ts";
 
 const jjmmaaaa = (isoDate: string): string => {
   const [a, m, j] = isoDate.slice(0, 10).split("-");
@@ -46,6 +46,7 @@ export const FAMILLES: Record<Famille, string> = {
   maternelle: "École maternelle",
   elementaire: "École élémentaire",
   primaire: "École primaire",
+  mfr: "Maison familiale rurale",
 };
 
 /** Libellés au pluriel, pour les onglets des pages de synthèse. */
@@ -58,6 +59,7 @@ export const FAMILLES_PLURIEL: Record<Famille, string> = {
   maternelle: "Écoles maternelles",
   elementaire: "Écoles élémentaires",
   primaire: "Écoles primaires",
+  mfr: "Maisons familiales rurales",
 };
 
 /** Familles du second degré (collèges, lycées, EREA), dans l'ordre d'affichage. */
@@ -73,6 +75,11 @@ export function estEcole(f: Famille): f is FamilleEcole {
 /** Vrai pour un collège, un lycée ou un EREA. */
 export function estSecondDegre(f: Famille): f is FamilleSecondDegre {
   return (FAMILLES_SECOND_DEGRE as readonly Famille[]).includes(f);
+}
+
+/** Vrai pour une maison familiale rurale (ou un IREO) : ni école, ni second degré. */
+export function estMfr(f: Famille): f is FamilleMfr {
+  return f === "mfr";
 }
 
 /** Libellés de la fiche école (lot 1). */

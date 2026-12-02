@@ -4,9 +4,9 @@ import { join } from "node:path";
 import type { DonneesSource, DonneesSourceFigee, EntreeIndex } from "@obs/shared/donnees";
 import type {
   Batiment, Classes, CodeIndicateur, EcoleVille, Famille, FamilleEcole, FamilleSecondDegre, Fiche, Identite, Indicateur, LigneEcole, Mesure, MoyensEnseignement, Rattachements,
-  Repartition, ResultatsVoie, Rpi, Secteur, Site, SourceFigee, SourceId, SourceRef, Voisin,
+  Repartition, ResultatsVoie, Rpi, Secteur, Site, SourceFigee, SourceId, SourceRef, Tutelle, Voisin,
 } from "@obs/shared/types";
-import { estEcole, FAMILLES_SECOND_DEGRE } from "@obs/shared/libelles";
+import { estEcole, estMfr, FAMILLES_SECOND_DEGRE } from "@obs/shared/libelles";
 import type { Manifest } from "./archive.ts";
 import type { Db } from "./db.ts";
 import { calculerBatiments } from "./batiments.ts";
@@ -131,7 +131,7 @@ export async function calculerVoisins(
 // --- Fiches ---
 
 interface LigneIdentite {
-  uai: string; nom: string; famille: Famille; secteur: Secteur; contrat: string | null; adresse: string;
+  uai: string; nom: string; famille: Famille; secteur: Secteur; contrat: string | null; tutelle: Tutelle; adresse: string;
   code_postal: string; commune: string; code_commune: string; dep: string; dep_libelle: string; aca: string;
   aca_libelle: string; ep: "REP+" | "REP" | null; segpa: boolean; ulis: boolean; internat: boolean;
   lat: number | null; lon: number | null;
@@ -145,19 +145,29 @@ async function identitesActives(db: Db): Promise<Map<string, Identite>> {
     ),
     (s) => s.uai,
   );
+  // Maisons familiales rurales : réseau et publics accueillis (RefEA)
+  const mfr = new Map(
+    (await db.sql<{ uai: string; reseau: string | null; eleves: boolean; apprentis: boolean; adultes: boolean }>(
+      "select * from mfr_details",
+    )).map((m) => [m.uai, { reseau: m.reseau, publics: { eleves: m.eleves, apprentis: m.apprentis, adultes: m.adultes } }]),
+  );
   return new Map(
-    lignes.map((l) => [
-      l.uai,
-      {
-        nom: l.nom, famille: l.famille, secteur: l.secteur, contrat: l.contrat, adresse: l.adresse,
-        codePostal: l.code_postal, commune: l.commune, codeCommune: l.code_commune, dep: l.dep, depLibelle: l.dep_libelle,
-        aca: l.aca, acaLibelle: l.aca_libelle, ep: l.ep, segpa: l.segpa, ulis: l.ulis, internat: l.internat,
-        lat: l.lat, lon: l.lon,
-        autresSites: (sites.get(l.uai) ?? []).map(
-          (s): Site => ({ nom: s.nom, adresse: s.adresse, codePostal: s.code_postal, commune: s.commune }),
-        ),
-      },
-    ]),
+    lignes.map((l) => {
+      const details = estMfr(l.famille) ? mfr.get(l.uai) : undefined;
+      return [
+        l.uai,
+        {
+          nom: l.nom, famille: l.famille, secteur: l.secteur, contrat: l.contrat, tutelle: l.tutelle, adresse: l.adresse,
+          codePostal: l.code_postal, commune: l.commune, codeCommune: l.code_commune, dep: l.dep, depLibelle: l.dep_libelle,
+          aca: l.aca, acaLibelle: l.aca_libelle, ep: l.ep, segpa: l.segpa, ulis: l.ulis, internat: l.internat,
+          lat: l.lat, lon: l.lon,
+          autresSites: (sites.get(l.uai) ?? []).map(
+            (s): Site => ({ nom: s.nom, adresse: s.adresse, codePostal: s.code_postal, commune: s.commune }),
+          ),
+          ...(details ? { mfr: details } : {}),
+        },
+      ];
+    }),
   );
 }
 
@@ -190,7 +200,8 @@ async function identitesHistoriques(db: Db): Promise<Map<string, { identite: Ide
       {
         fermeLe: l.ferme,
         identite: {
-          nom: l.nom, famille: l.famille, secteur: l.secteur, contrat: null, adresse: l.adresse,
+          // la liste des fermés ne porte pas de contrat : tutelle Éducation nationale, comme dans fiches_etab (05)
+          nom: l.nom, famille: l.famille, secteur: l.secteur, contrat: null, tutelle: "education", adresse: l.adresse,
           codePostal: l.code_postal, commune: l.commune, codeCommune: l.code_commune, dep: l.dep, depLibelle: l.dep_libelle,
           aca: l.aca, acaLibelle: l.aca_libelle, ep: null, segpa: false, ulis: false, internat: false,
           lat: l.lat, lon: l.lon, autresSites: [],
@@ -508,7 +519,9 @@ export async function assemblerFiches(db: Db, manifest: Manifest, registre: Regi
     }
     const entree = registre[uai];
     if (!entree) continue;
-    fiches.push(fiche(uai, completerIdentite(entree.identite, identitesFermes.get(uai)), fermetures.get(uai) ?? entree.disparuLe ?? aujourdhui));
+    // les entrées du registre antérieures à la tutelle n'en portent pas : Éducation nationale, comme dans fiches_etab (05)
+    const identite: Identite = { ...entree.identite, tutelle: entree.identite.tutelle ?? "education" };
+    fiches.push(fiche(uai, completerIdentite(identite, identitesFermes.get(uai)), fermetures.get(uai) ?? entree.disparuLe ?? aujourdhui));
   }
   // Successeurs : déduits, corrigés par le fichier manuel, sans cycle ; seuls les liens entre fiches sont gardés.
   const { liens: deduits, ambigus } = await deduireSuccesseurs(db);

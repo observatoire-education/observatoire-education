@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { SourceId } from "@obs/shared/types";
 import { empreinte, Manifest } from "../pipeline/src/archive.ts";
-import { aiguiller, assurerCache, collecter, type ClientSources, MOTIF_COLLECTE_LOCALE, sourcesSansVersion } from "../pipeline/src/collect.ts";
+import { aiguiller, assurerCache, collecter, type ClientSources, millesimePerime, MOTIF_COLLECTE_LOCALE, sourcesSansVersion } from "../pipeline/src/collect.ts";
 import { DepotGithub, DepotLocal, type Lanceur } from "../pipeline/src/depot.ts";
 import { connexion, executer, lignes, litteral } from "../pipeline/src/duck.ts";
 import { ErreurParquetInvalide } from "../pipeline/src/ods.ts";
@@ -164,7 +164,7 @@ describe("collecte", () => {
     const n = f.telechargements.length;
     await collecter(opts(f.client));
     expect(f.telechargements.filter((s) => s === "ips_colleges").length).toBe(2);
-    expect(f.telechargements.length).toBe(n + 6); // seuls les référentiels (annuaire, carte scolaire, deux fichiers du COG, bâtiments des lycées bretons, amiante marseillais) sont retéléchargés
+    expect(f.telechargements.length).toBe(n + 7); // seuls les référentiels (annuaire, carte scolaire, deux fichiers du COG, bâtiments des lycées bretons, amiante marseillais, RefEA) sont retéléchargés
   });
 
   test("retour à un contenu déjà archivé : il redevient la version actuelle", async () => {
@@ -264,7 +264,7 @@ describe("collecte", () => {
     await collecter(opts(fauxClient({}).client, { journal }));
     await collecter(opts(fauxClient({}).client, { journal }));
     const l = (await Bun.file(journal).text()).trim().split("\n").map((x) => JSON.parse(x));
-    expect(l).toHaveLength(96); // trente-six sources et six exercices du budget et du transport, deux fois
+    expect(l).toHaveLength(98); // trente-sept sources et six exercices du budget et du transport, deux fois
     expect(l[0]).toMatchObject({ date: "2026-11-23T02:17:00.000Z", source: "annuaire" });
   });
 
@@ -370,7 +370,7 @@ describe("budget : exercices et découverte", () => {
   test("aucun jeu : aucune ligne de journal pour l'exercice", async () => {
     const j = await collecter(opts(fauxClient({}).client));
     expect(j.filter((l) => l.source === "budget_2026")).toEqual([]);
-    expect(j).toHaveLength(48);
+    expect(j).toHaveLength(49);
   });
 
   test("un extrait budget sans la colonne fonction est rejeté", async () => {
@@ -392,6 +392,12 @@ describe("budget : exercices et découverte", () => {
     }
     expect(apres.filter((l) => l.action === "erreur")).toHaveLength(2);
     expect(ligne(apres, "annuaire").action).not.toBe("erreur");
+  });
+
+  test("RefEA périmé : rappel à partir du 1er octobre de l'année de fin du jeu épinglé", () => {
+    expect(millesimePerime(SOURCES.refea, new Date("2027-09-30T23:59:00Z"))).toBeNull();
+    expect(millesimePerime(SOURCES.refea, new Date("2027-10-01T00:00:00Z")))
+      .toBe("RefEA 2026-2027 périmé : passer au jeu de l'année suivante dans pipeline/src/sources.ts");
   });
 
   test("aiguillage : un fichier direct au client fichier, le reste au client Opendatasoft", async () => {
@@ -435,7 +441,7 @@ describe("cache local", () => {
     await collecter(opts(fauxClient({}).client));
     const cache = join(racine, "cache");
     const chemins = await assurerCache(manifest, depot, cache);
-    expect(Object.keys(chemins)).toHaveLength(48);
+    expect(Object.keys(chemins)).toHaveLength(49);
     await Bun.write(chemins.ips_lycees, "corrompu");
     const encore = await assurerCache(manifest, depot, cache);
     expect(await empreinte(encore.ips_lycees)).toBe(manifest.derniere("ips_lycees")!.sha256);

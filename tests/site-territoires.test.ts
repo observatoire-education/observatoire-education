@@ -262,9 +262,9 @@ describe("territoires en onglets", () => {
     expect(cas.querySelector(".k")!.textContent).toContain("Élèves en collège et lycée");
     expect(nombreDe(cas.querySelector(".v")!.textContent!)).toBe(somme);
     expect(cas.textContent).toContain("somme des familles d'établissements");
-    // l'EREA des fixtures n'a pas d'effectif publié : le total le dit
+    // l'EREA et le lycée professionnel agricole (0440301B) des fixtures n'ont pas d'effectif publié : le total le dit
     expect(eleves[familles.findIndex((s) => s.id === "erea")]).toBeNull();
-    expect(cas.textContent).toContain("hors EREA (effectif non publié)");
+    expect(cas.textContent).toContain("hors lycées professionnels, EREA (effectif non publié)");
     expect(d.querySelector("#o-synthese")!.textContent).toContain("Part du privé sous contrat");
   });
 

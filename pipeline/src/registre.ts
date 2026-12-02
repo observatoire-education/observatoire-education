@@ -33,12 +33,12 @@ export function ecrireRegistre(chemin: string, r: Registre): void {
 
 export function identiteDe(f: Fiche): Identite {
   const {
-    nom, famille, secteur, contrat, adresse, codePostal, commune, codeCommune, dep, depLibelle, aca, acaLibelle,
-    ep, segpa, ulis, internat, lat, lon, autresSites,
+    nom, famille, secteur, contrat, tutelle, adresse, codePostal, commune, codeCommune, dep, depLibelle, aca, acaLibelle,
+    ep, segpa, ulis, internat, lat, lon, autresSites, mfr,
   } = f;
   return {
-    nom, famille, secteur, contrat, adresse, codePostal, commune, codeCommune, dep, depLibelle, aca, acaLibelle,
-    ep, segpa, ulis, internat, lat, lon, autresSites,
+    nom, famille, secteur, contrat, tutelle, adresse, codePostal, commune, codeCommune, dep, depLibelle, aca, acaLibelle,
+    ep, segpa, ulis, internat, lat, lon, autresSites, ...(mfr ? { mfr } : {}),
   };
 }
 

@@ -8,7 +8,11 @@ export type { CodeIndicateur, CodeRepartition };
 export type Statut = "ok" | "non_publie_prive" | "non_disponible";
 export type FamilleSecondDegre = "college" | "legt" | "lpo" | "lp" | "erea";
 export type FamilleEcole = "maternelle" | "elementaire" | "primaire";
-export type Famille = FamilleSecondDegre | FamilleEcole;
+/** Maison familiale rurale ou IREO (RefEA) : ni école, ni famille du second degré, hors des calculs du second degré. */
+export type FamilleMfr = "mfr";
+export type Famille = FamilleSecondDegre | FamilleEcole | FamilleMfr;
+/** Ministère de tutelle : Éducation nationale, ou Agriculture (lycées agricoles, privé sous contrat agricole, MFR). */
+export type Tutelle = "education" | "agriculture";
 export type Secteur = "public" | "prive_sous_contrat";
 export type Niveau = "departement" | "academie" | "france";
 export type SourceId =
@@ -48,6 +52,7 @@ export type SourceId =
   | "moyens_prive"
   | "inserjeunes_pro"
   | "inserjeunes_agri"
+  | "refea"
   /** Données figées (donnees-figees/) : pas de collecte, la provenance tient lieu de version archivée. */
   | "figee_marseille_carte_ecoles"
   | "figee_marseille_audit_2019"
@@ -261,6 +266,7 @@ export interface Identite {
   famille: Famille;
   secteur: Secteur;
   contrat: string | null;
+  tutelle: Tutelle;
   adresse: string;
   codePostal: string;
   commune: string;
@@ -277,6 +283,8 @@ export interface Identite {
   lon: number | null;
   /** Autres sites de la même UAI (le site principal est décrit par l'identité elle-même). */
   autresSites: Site[];
+  /** Famille `mfr` seulement (RefEA) : réseau d'affiliation et publics accueillis. */
+  mfr?: { reseau: string | null; publics: { eleves: boolean; apprentis: boolean; adultes: boolean } };
 }
 
 /** Lien vers un établissement qui a une fiche (successeur ou prédécesseur). */

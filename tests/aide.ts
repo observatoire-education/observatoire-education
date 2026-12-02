@@ -96,7 +96,7 @@ export function manifestTest(dossier: string): Manifest {
 /** Identité minimale d'un collège public de Loire-Atlantique, pour peupler un registre de test. */
 export function identiteTest(nom: string, lat: number | null = 47.2, lon: number | null = -1.55): Identite {
   return {
-    nom, famille: "college", secteur: "public", contrat: null, adresse: "1 rue Disparue", codePostal: "44000",
+    nom, famille: "college", secteur: "public", contrat: null, tutelle: "education", adresse: "1 rue Disparue", codePostal: "44000",
     commune: "Nantes", codeCommune: "44109", dep: "44", depLibelle: "Loire-Atlantique", aca: "17", acaLibelle: "Nantes",
     ep: null, segpa: false, ulis: false, internat: false, lat, lon, autresSites: [],
   };

@@ -1,7 +1,7 @@
 // Établissement vitrine de l'accueil et de /sources/ : ses chiffres clés, chacun relié aux sources numérotées d'où il vient.
 import type { EntreeIndex } from "@obs/shared/donnees";
 import { entier } from "@obs/shared/format";
-import { estEcole, LIBELLES_RESULTATS as LRES, LIBELLES_SYNTHESE as LS, type CodeIndicateur } from "@obs/shared/libelles";
+import { estEcole, estMfr, LIBELLES_RESULTATS as LRES, LIBELLES_SYNTHESE as LS, type CodeIndicateur } from "@obs/shared/libelles";
 import type { Fiche, SourceId } from "@obs/shared/types";
 import { formater, reference } from "./affichage";
 import { niveauDe } from "./budget";
@@ -99,9 +99,10 @@ export function tuilesVitrine(f: Fiche, sources: SourceVitrine[]): TuileVitrine[
     });
   }
 
-  const niveau = estEcole(f.famille) ? "ecoles" : niveauDe(f.famille);
+  // Maison familiale rurale : pas de budget par élève, pas de tuile
+  const niveau = estEcole(f.famille) ? "ecoles" : estMfr(f.famille) ? null : niveauDe(f.famille);
   const budget = (niveau === "colleges" ? f.budget.colleges : niveau === "lycees" ? f.budget.lycees : f.budget.ecoles) ?? null;
-  const moyens = moyensSynthese(budget, f.budget.france.find((m) => m.niveau === niveau), f.secteur === "public" ? "public" : "prive", niveau);
+  const moyens = niveau === null ? null : moyensSynthese(budget, f.budget.france.find((m) => m.niveau === niveau), f.secteur === "public" ? "public" : "prive", niveau);
   if (moyens && !moyens.absent) {
     tuiles.push({
       libelle: `${f.secteur === "public" ? "Fonctionnement par élève" : "Contribution par élève"} · ${moyens.exercice}`, valeur: moyens.texte,
