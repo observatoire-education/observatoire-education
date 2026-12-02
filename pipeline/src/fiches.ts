@@ -6,7 +6,7 @@ import type {
   Batiment, Classes, CodeIndicateur, EcoleVille, Famille, FamilleEcole, FamilleSecondDegre, Fiche, Identite, Indicateur, LigneEcole, Mesure, MoyensEnseignement, Rattachements,
   InsertionEtab, Repartition, ResultatsVoie, Rpi, Secteur, Site, SourceFigee, SourceId, SourceRef, Tutelle, Voisin,
 } from "@obs/shared/types";
-import { estEcole, estMfr, FAMILLES_SECOND_DEGRE } from "@obs/shared/libelles";
+import { estCfa, estEcole, estMfr, FAMILLES_SECOND_DEGRE, localisee } from "@obs/shared/libelles";
 import type { Manifest } from "./archive.ts";
 import type { Db } from "./db.ts";
 import { calculerBatiments } from "./batiments.ts";
@@ -131,9 +131,19 @@ export async function calculerVoisins(
 
 // --- Fiches ---
 
+/**
+ * Source de l'identité d'un centre de formation d'apprentis : RefEA quand il y figure (tutelle « agriculture », seule
+ * valeur que RefEA lui donne), sinon Inserjeunes CFA ; undefined pour les autres familles.
+ */
+export function sourceIdentiteCfa(i: Pick<Identite, "famille" | "tutelle">): "refea" | "inserjeunes_cfa" | undefined {
+  if (!estCfa(i.famille)) return undefined;
+  return i.tutelle === "agriculture" ? "refea" : "inserjeunes_cfa";
+}
+
+// Secteur, tutelle, adresse, code postal, commune et code commune : null seulement pour un centre de formation d'apprentis.
 interface LigneIdentite {
-  uai: string; nom: string; famille: Famille; secteur: Secteur; contrat: string | null; tutelle: Tutelle; adresse: string;
-  code_postal: string; commune: string; code_commune: string; dep: string; dep_libelle: string; aca: string;
+  uai: string; nom: string; famille: Famille; secteur: Secteur | null; contrat: string | null; tutelle: Tutelle | null; adresse: string | null;
+  code_postal: string | null; commune: string | null; code_commune: string | null; dep: string; dep_libelle: string; aca: string;
   aca_libelle: string; ep: "REP+" | "REP" | null; segpa: boolean; ulis: boolean; internat: boolean;
   lat: number | null; lon: number | null;
 }
@@ -229,12 +239,14 @@ function millesimesClasses(c: Classes | null | undefined): [SourceId, number][] 
 export function sourcesUtilisees(
   manifest: Manifest, indicateurs: Indicateur[], repartitions: Repartition[], eleves: Fiche["eleves"], resultats: ResultatsVoie[],
   classes: Classes | null | undefined,
-  { insertion = [], historique = false, mfr = false, fermes = false, listes = [], batiment, ecoleVille, figees = {}, moyens }: {
-    insertion?: InsertionEtab[]; historique?: boolean; mfr?: boolean; fermes?: boolean; listes?: RentreeListe[]; batiment?: Batiment; moyens?: MoyensEnseignement | null;
+  { insertion = [], historique = false, mfr = false, cfa, fermes = false, listes = [], batiment, ecoleVille, figees = {}, moyens }: {
+    insertion?: InsertionEtab[]; historique?: boolean; mfr?: boolean;
+    /** Centre de formation d'apprentis : source de son identité (RefEA, sinon Inserjeunes CFA ; jamais l'Annuaire). */
+    cfa?: "refea" | "inserjeunes_cfa"; fermes?: boolean; listes?: RentreeListe[]; batiment?: Batiment; moyens?: MoyensEnseignement | null;
     ecoleVille?: EcoleVille; figees?: Partial<Record<SourceFigee, SourceRef>>;
   } = {},
 ): SourceRef[] {
-  const rentrees = new Map<SourceId, number | null>([[historique ? "fermes" : mfr ? "refea" : "annuaire", null]]);
+  const rentrees = new Map<SourceId, number | null>([[historique ? "fermes" : mfr ? "refea" : (cfa ?? "annuaire"), null]]);
   if (fermes) rentrees.set("fermes", null);
   const noter = (id: SourceId | null, rentree: number | null) => {
     if (!id) return;
@@ -250,7 +262,8 @@ export function sourcesUtilisees(
   if (moyens) noter(moyens.source, moyens.rentree);
   for (const r of resultats) noter(r.source, r.session); // la « rentrée » d'une source de résultats est sa session
   for (const [s, rentree] of millesimesClasses(classes)) noter(s, rentree);
-  for (const i of insertion) noter(i.source, i.millesime); // millésime = année de début du cumul
+  // millésime = année de début du cumul ; un bloc sans ligne (UAI absente du dernier cumul) ne montre aucune donnée : source non citée
+  for (const i of insertion) if (i.lignes.length > 0) noter(i.source, i.millesime);
   // Chiffres des écoles listées sur la fiche (écoles du secteur d'un collège)
   for (const l of listes) noter(l.source, l.rentree);
   // Bâtiment et travaux (jeux de la région, sans millésime)
@@ -410,7 +423,7 @@ export function rentreesEcoles(actives: Map<string, Identite>, indicateurs: Map<
 export function lignesEcoles(
   actives: Map<string, Identite>, indicateurs: Map<string, Indicateur[]>, rentrees = rentreesEcoles(actives, indicateurs),
 ): Map<string, LigneEcole> {
-  const ecoles = [...actives].filter(([, i]) => estEcole(i.famille));
+  const ecoles = [...actives].flatMap(([uai, i]) => (localisee(i) && estEcole(i.famille) ? [[uai, i] as const] : []));
   const mesure = (uai: string, code: CodeIndicateur) => indicateurs.get(uai)?.find((i) => i.code === code)?.mesure;
   const courant = (uai: string, code: CodeIndicateur, rentree: number | undefined) => {
     const m = mesure(uai, code);
@@ -509,7 +522,9 @@ export async function assemblerFiches(db: Db, manifest: Manifest, registre: Regi
       voisins: disparuLe === null ? (voisins.get(uai) ?? null) : null,
       resultats: res,
       insertion: insertions.get(uai) ?? [],
-      sources: sourcesUtilisees(manifest, ind, rep, el, res, cl, { insertion: insertions.get(uai) ?? [], mfr: estMfr(identite.famille), moyens: moyens.get(uai) ?? null }),
+      sources: sourcesUtilisees(manifest, ind, rep, el, res, cl, {
+        insertion: insertions.get(uai) ?? [], mfr: estMfr(identite.famille), cfa: sourceIdentiteCfa(identite), moyens: moyens.get(uai) ?? null,
+      }),
     };
   };
 
@@ -522,8 +537,9 @@ export async function assemblerFiches(db: Db, manifest: Manifest, registre: Regi
     }
     const entree = registre[uai];
     if (!entree) continue;
-    // les entrées du registre antérieures à la tutelle n'en portent pas : Éducation nationale, comme dans fiches_etab (05)
-    const identite: Identite = { ...entree.identite, tutelle: entree.identite.tutelle ?? "education" };
+    // les entrées du registre antérieures à la tutelle n'en portent pas : Éducation nationale, comme dans fiches_etab (05) ;
+    // une tutelle null (centre de formation d'apprentis absent de RefEA) reste null
+    const identite: Identite = { ...entree.identite, tutelle: entree.identite.tutelle === undefined ? "education" : entree.identite.tutelle };
     fiches.push(fiche(uai, completerIdentite(identite, identitesFermes.get(uai)), fermetures.get(uai) ?? entree.disparuLe ?? aujourdhui));
   }
   // Successeurs : déduits, corrigés par le fichier manuel, sans cycle ; seuls les liens entre fiches sont gardés.
@@ -539,6 +555,7 @@ export async function assemblerFiches(db: Db, manifest: Manifest, registre: Regi
     f.sources = sourcesUtilisees(manifest, f.indicateurs, f.repartitions, f.eleves, f.resultats, f.classes, {
       insertion: f.insertion,
       mfr: estMfr(f.famille),
+      cfa: sourceIdentiteCfa(f),
       historique: f.disparuLe !== null && historiques.has(f.uai),
       fermes: f.fermeLe !== null || f.predecesseurs.some((p) => p.fermeLe !== null),
       listes: [
@@ -568,8 +585,9 @@ export async function assemblerFiches(db: Db, manifest: Manifest, registre: Regi
 export async function exporter(
   fiches: Fiche[], db: Db, manifest: Manifest, sortie = "site/data", corrections: EntreeCorrection[] = [],
 ): Promise<void> {
-  // Titre, fil d'Ariane et recherche affichent nom et commune : une fiche sans l'un des deux est refusée.
-  const incompletes = fiches.filter((f) => !f.nom || !f.commune).map((f) => f.uai);
+  // Titre, fil d'Ariane et recherche affichent nom et commune : une fiche sans l'un des deux est refusée, sauf un centre
+  // de formation d'apprentis absent de RefEA, qu'Inserjeunes ne situe dans aucune commune (rien n'est deviné).
+  const incompletes = fiches.filter((f) => !f.nom || (!f.commune && !estCfa(f.famille))).map((f) => f.uai);
   if (incompletes.length > 0) {
     throw new Error(`${incompletes.length} fiche(s) sans nom ou sans commune : ${incompletes.slice(0, 10).join(", ")}`);
   }
@@ -586,7 +604,7 @@ export async function exporter(
   const { pagesCommune, table } = await exporterTerritoires(actives, db, sortie, rentree, await calculerBudgets(db, fiches), corrections, manifest);
   // Écoles, ouvertes ou fermées : page commune d'aujourd'hui, avec la même clé que les pages commune (fil d'Ariane).
   for (const f of fiches) {
-    if (estEcole(f.famille)) {
+    if (localisee(f) && estEcole(f.famille)) {
       const code = table.actuelle(f.codeCommune);
       f.communePage = pagesCommune.has(code) ? { code, libelle: pagesCommune.get(code)! } : null;
     }

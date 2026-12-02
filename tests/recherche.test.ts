@@ -121,6 +121,16 @@ describe("recherche de l'accueil", () => {
     expect([...res.querySelectorAll("a .s")].map((x) => x.textContent)).toEqual(["Privé s. c. · Maison familiale rurale · Nantes"]);
   });
 
+  test("centre de formation d'apprentis sans commune : famille et département, jamais « null »", async () => {
+    const res = await rechercher(
+      [{ u: "0442000A", n: "CFA Exemple de Loire-Atlantique", c: null, d: "44", f: "cfa", s: null }], "exemple",
+      [{ d: "44", l: "Loire-Atlantique", a: "Académie de Nantes" }],
+    );
+    const l = [...res.querySelectorAll("a[href^='/etablissement/'] .s")].map((x) => x.textContent);
+    expect(l).toEqual(["Secteur non renseigné · Centre de formation d'apprentis · Loire-Atlantique"]);
+    expect(res.textContent).not.toContain("null");
+  });
+
   test("écoles : libellé de la famille", async () => {
     const e = (u: string, n: string, f: string) => ({ u, n, c: "Nantes", d: "44", f, s: "public" });
     const res = await rechercher([

@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { type Db, ouvrir } from "../pipeline/src/db.ts";
 import { connexion, executer, litteral } from "../pipeline/src/duck.ts";
 import { assemblerFiches } from "../pipeline/src/fiches.ts";
-import { calculerInsertion, resumeInsertion } from "../pipeline/src/insertion.ts";
+import { calculerInsertion, type InsertionEtab, resumeInsertion } from "../pipeline/src/insertion.ts";
 import { cheminsFixtures, dbTest, FIGEES_TEST, manifestTest } from "./aide.ts";
 
 const un = async (q: string) => (await (await dbTest()).sql(q))[0] as Record<string, unknown>;
@@ -82,13 +82,35 @@ describe("bloc insertion", () => {
     }
   });
 
+  test("CFA : ligne apprentis dans insertion_lignes, jeu sans colonne dont_apprentis_eple", async () => {
+    expect(await un("select source, public, millesime, poursuite, emploi_6 from insertion_lignes where uai = '0440006F' and source = 'inserjeunes_cfa' and millesime = 2023")).toEqual({
+      source: "inserjeunes_cfa", public: "apprentis", millesime: 2023, poursuite: 12, emploi_6: 72,
+    });
+  });
+
+  test("lycée et CFA : deux blocs, pro puis apprentissage", async () => {
+    const i = (await insertionDe("0440006F"))!;
+    expect(i.map((b) => b.source)).toEqual(["inserjeunes_pro", "inserjeunes_cfa"]);
+    expect(i[1]!.lignes.map((l) => l.public)).toEqual(["apprentis"]);
+    expect(i[1]!.lignes[0]!.taux).toMatchObject({ emploi6: 72, vaEmploi6: 4 });
+  });
+
+  test("résumé d'un CFA seul : ligne apprentis ; avec pro : ligne ensemble de pro", () => {
+    const taux = { poursuite: 12, emploi6: 72, vaEmploi6: 4, emploi12: null, emploi18: null, emploi24: null, parts: { poursuite: null, emploi6: null, autres: null } };
+    const cfa: InsertionEtab = { source: "inserjeunes_cfa", cumul: "cumul 2023-2024", millesime: 2023, lignes: [{ public: "apprentis", taux }] };
+    expect(resumeInsertion([cfa])).toEqual({ source: "inserjeunes_cfa", cumul: "cumul 2023-2024", poursuite: 12, emploi6: 72, vaEmploi6: 4 });
+    const pro: InsertionEtab = { source: "inserjeunes_pro", cumul: "cumul 2023-2024", millesime: 2023, lignes: [{ public: "ensemble", taux: { ...taux, poursuite: 38 } }] };
+    expect(resumeInsertion([pro, cfa])).toMatchObject({ source: "inserjeunes_pro", poursuite: 38 });
+    expect(resumeInsertion([{ ...cfa, lignes: [] }])).toBeNull();
+  });
+
   test("sans donnée : tableau vide", async () => {
     expect(await insertionDe("0440001A")).toEqual([]);
   });
 
   test("UAI sans fiche : comptée comme ignorée", async () => {
     expect(await (await dbTest()).sql("select source, n from insertion_ignores order by source")).toEqual([
-      { source: "inserjeunes_agri", n: 1 }, { source: "inserjeunes_pro", n: 1 },
+      { source: "inserjeunes_agri", n: 1 }, { source: "inserjeunes_cfa", n: 1 }, { source: "inserjeunes_pro", n: 1 },
     ]);
     expect(await insertionDe("0449999Z")).toEqual([]);
   });
@@ -105,7 +127,7 @@ describe("bloc insertion", () => {
     const dossier = await mkdtemp(join(tmpdir(), "obs-insertion-src-"));
     const fiches = await assemblerFiches(await dbTest(), manifestTest(dossier), {}, new Date("2026-11-23T02:17:00Z"));
     const f = fiches.find((x) => x.uai === "0440006F")!;
-    expect(f.insertion.map((i) => i.source)).toEqual(["inserjeunes_pro"]);
+    expect(f.insertion.map((i) => i.source)).toEqual(["inserjeunes_pro", "inserjeunes_cfa"]);
     expect(f.sources.find((s) => s.id === "inserjeunes_pro")).toMatchObject({ id: "inserjeunes_pro", rentree: 2023 });
     expect(f.sources.some((s) => s.id === "inserjeunes_agri")).toBe(false);
     expect(fiches.find((x) => x.uai === "0440001A")!.insertion).toEqual([]);

@@ -5,7 +5,7 @@ import { collectiviteDe, libelleCollectivite, motifSansCollectivite, type IdColl
 import type {
   BudgetCollectivite, ExerciceBudget, MontantBudget, MoyenneBudget, MoyennesBudgetFrance, ParSecteur, StatutBudget,
 } from "@obs/shared/donnees";
-import { estEcole, estMfr, estSecondDegre } from "@obs/shared/libelles";
+import { estEcole, estSecondDegre, horsCalculs, localisee } from "@obs/shared/libelles";
 import { communeDeRattachement, LIBELLES_PLM } from "@obs/shared/territoires";
 import type { Fiche, FamilleSecondDegre } from "@obs/shared/types";
 import { AGRICOLE, CITES_SCOLAIRES, EXERCICE_MIN, SEUIL_PERSONNEL_PAR_ELEVE } from "./budget-constantes.ts";
@@ -63,6 +63,7 @@ export function elevesParCollectivite(
 ): Map<string, ParSecteur<number>> {
   const r = new Map<string, ParSecteur<number>>();
   for (const f of fiches) {
+    if (!localisee(f) || horsCalculs(f.famille)) continue; // MFR et CFA : hors du budget par élève
     if (estEcole(f.famille) && f.secteur !== "public") continue; // le budget des communes va à leurs écoles publiques
     const valeur = f.indicateurs.find((i) => i.code === "eleves")?.historique.find(([an]) => an === rentree)?.[1];
     if (valeur === undefined || valeur === null) continue;
@@ -161,7 +162,7 @@ function moyenne(exercices: ExerciceBudget[], p: Poste): MoyenneBudget {
 function nomsDesCommunes(fiches: Fiche[], communeDe: CommuneDe, t: TableCommunes | null): Map<IdCollectivite, string> {
   const r = new Map<IdCollectivite, string>();
   for (const f of fiches) {
-    if (!estEcole(f.famille)) continue;
+    if (!localisee(f) || !estEcole(f.famille)) continue;
     const code = communeDe(f.codeCommune);
     const nom = LIBELLES_PLM[code as keyof typeof LIBELLES_PLM] ?? t?.nom(code) ?? f.commune;
     if (!r.has(`com-${code}`) || f.disparuLe === null) r.set(`com-${code}`, nom);
@@ -266,14 +267,14 @@ export interface Budgets {
  * École publique : sa commune (null si elle est absente des balances) ; école privée : aucun bloc.
  */
 export function budgetDeFiche(f: Pick<Fiche, "famille" | "secteur" | "dep" | "codeCommune">, budgets: Budgets): Fiche["budget"] {
+  // Maison familiale rurale, centre de formation d'apprentis : pas de budget par élève (hors des niveaux du budget)
+  if (!localisee(f) || horsCalculs(f.famille)) return { france: [] };
   if (estEcole(f.famille)) {
     if (f.secteur !== "public") return { france: [] };
     const commune = budgets.collectivites.get(`ecoles|${communeDuBudget(f.codeCommune, budgets.communeDe)}`) ?? null;
     const france = budgets.france.filter((m) => m.niveau === "ecoles");
     return commune ? { ecoles: commune, france } : { ecoles: null, france, motif: "budget_communal_non_publie" };
   }
-  // Maison familiale rurale : pas de budget par élève (enseignement agricole, hors des niveaux du budget)
-  if (estMfr(f.famille)) return { france: [] };
   const niveau = niveauDe(f.famille);
   const id = collectiviteDe(niveau, f.dep, f.codeCommune);
   const france = budgets.france.filter((m) => m.niveau === niveau);

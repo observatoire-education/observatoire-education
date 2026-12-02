@@ -126,6 +126,11 @@ async function data(): Promise<void> {
   if (agriSansFiche > 40) {
     console.log(`  avertissement : ${agriSansFiche} UAI agricoles d'Inserjeunes sans fiche (attendu ≈ 24) : le périmètre RefEA a-t-il changé ?`);
   }
+  // CFA : toute UAI du dernier cumul a une fiche, sauf une UAI hors format ou du Pacifique (aucune au cumul 2023-2024)
+  const cfaSansFiche = insIgnores.find((l) => l.source === "inserjeunes_cfa")?.n ?? 0;
+  if (cfaSansFiche > 10) {
+    console.log(`  avertissement : ${cfaSansFiche} UAI d'Inserjeunes CFA sans fiche (attendu ≈ 0) : UAI hors format ou hors périmètre ?`);
+  }
   const ecartsMoyens = await controlerTotaux(db);
   console.log(`  contrôle des moyens (totaux DEPP) : ${ecartsMoyens.length ? `${ecartsMoyens.length} écart(s)` : "aucun écart"}`);
   for (const e of ecartsMoyens) console.log(`    ${e.secteur} ${e.rentree} ${e.departement} ${e.code} publié ${e.publie} calculé ${e.calcule}`);

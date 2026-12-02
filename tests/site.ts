@@ -9,7 +9,7 @@ import { assemblerFiches, attacherBudgets, exporter } from "../pipeline/src/fich
 import type { EntreeCorrection } from "../pipeline/src/corrections.ts";
 import type { Registre } from "../pipeline/src/registre.ts";
 import { sourceBudget } from "../pipeline/src/sources.ts";
-import { dbAvecRegistre, identiteTest, manifestTest, requeteTest } from "./aide.ts";
+import { dbAvecRegistre, identiteCfaTest, identiteTest, manifestTest, requeteTest } from "./aide.ts";
 
 const RACINE = resolve(import.meta.dir, "..");
 export const DIST_TEST = join(RACINE, ".cache", "dist-test");
@@ -24,6 +24,8 @@ export const UMAMI_TEST = JSON.parse(readFileSync(CONFIG_TEST, "utf8")).UMAMI as
 export const REGISTRE_TEST: Registre = {
   "0440099Z": { premiere: "2026-01-01", identite: identiteTest("Collège Disparu"), disparuLe: "2026-10-01" },
   "0440098Y": { premiere: "2026-01-01", identite: identiteTest("Collège Évanoui") },
+  // centre de formation d'apprentis absent du dernier cumul d'Inserjeunes CFA
+  "9740001A": { premiere: "2025-01-01", identite: identiteCfaTest() },
 };
 
 /** Élèves aux rentrées 2022 et 2023 (les fixtures n'ont que 2024 et 2025) : dénominateurs des exercices 2023 et 2024. */

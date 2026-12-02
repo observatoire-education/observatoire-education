@@ -35,8 +35,8 @@ afterAll(async () => {
 });
 
 describe("registre des sources", () => {
-  test("trente-sept sources ; RefEA, l'annuaire, la carte scolaire, le Code officiel géographique, les bâtiments bretons et l'amiante marseillais sont les référentiels", () => {
-    expect(Object.keys(SOURCES)).toHaveLength(37);
+  test("trente-huit sources ; RefEA, l'annuaire, la carte scolaire, le Code officiel géographique, les bâtiments bretons et l'amiante marseillais sont les référentiels", () => {
+    expect(Object.keys(SOURCES)).toHaveLength(38);
     expect(SOURCES.refea.referentiel).toBe(true);
     expect(SOURCES.annuaire.referentiel).toBe(true);
     expect(SOURCES.carte_scolaire.referentiel).toBe(true);

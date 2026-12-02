@@ -53,8 +53,8 @@ describe("page département", () => {
     expect(lignes.find((l) => l.startsWith("0440002B"))!.split(";").slice(-15, -6)).toEqual(["2025", "60", "1", "", "", "", "", "", ""]);
     // rentrées des élèves et de l'IPS de chaque ligne, avant les colonnes d'insertion (écoles : 2025 et 2024)
     expect(lignes.find((l) => l.startsWith("0440202B"))!.split(";").slice(-6, -4)).toEqual(["2025", "2024"]);
-    // 10 établissements actifs du second degré dans le 44 (dont 2 lycées agricoles), 3 maisons familiales rurales, puis 6 écoles ouvertes
-    expect(lignes).toHaveLength(1 + 10 + 3 + 6);
+    // 10 établissements actifs du second degré dans le 44 (dont 2 lycées agricoles), 3 maisons familiales rurales, 2 centres de formation d'apprentis, puis 6 écoles ouvertes
+    expect(lignes).toHaveLength(1 + 10 + 3 + 2 + 6);
   });
 
   test("pas de page disparue dans les listes, Corse générée", () => {
@@ -136,7 +136,7 @@ describe("accueil et recherche", () => {
 
   test("recherche.json : clés courtes", () => {
     const idx = JSON.parse(page("recherche.json")) as EntreeIndex[];
-    expect(idx.length).toBe(48); // 24 actifs + 2 lycées agricoles + 3 MFR + 2 pages du registre + 5 fiches historiques, et 11 écoles (dont 4 fermées)
+    expect(idx.length).toBe(52); // 24 actifs + 2 lycées agricoles + 3 MFR + 3 CFA + 3 pages du registre (dont 1 CFA) + 5 fiches historiques, et 11 écoles (dont 4 fermées)
     expect(Object.keys(idx.find((e) => e.u === "0440001A")!).sort()).toEqual(["c", "d", "f", "n", "s", "u"]);
     expect(idx.find((e) => e.u === "0440004D")).toBeUndefined();
   });
@@ -251,6 +251,21 @@ describe("sources, méthode, 404, sitemap", () => {
     expect(d.getElementById("successeurs-ecoles")).not.toBeNull();
     expect(t).toContain("IPS non publié pour cette école");
     expect(t).toContain("maternelle → maternelle ou primaire");
+  });
+
+  test("méthode : centres de formation d'apprentis", () => {
+    const d = doc("methode");
+    const perimetre = d.getElementById("perimetre")!.parentElement!.textContent!.replace(/\s+/g, " ");
+    const insertion = [...d.querySelectorAll("#insertion ~ *")].map((e) => e.textContent).join(" ").replace(/\s+/g, " ");
+    const t = texte("methode").replace(/\s+/g, " ");
+    expect(d.querySelector("a[href$='/fr-en-inserjeunes-cfa/information/']")).not.toBeNull();
+    expect(t).toContain("fr-en-inserjeunes-cfa");
+    expect(perimetre).toContain("centres de formation d'apprentis (CFA)");
+    expect(perimetre).toMatch(/viennent d'Inserjeunes/);
+    expect(perimetre).toMatch(/département est déduit de l'UAI/);
+    expect(perimetre).toMatch(/aucune adresse de CFA n'est publiée sous Licence Ouverte, hors RefEA/);
+    expect(perimetre).toMatch(/moyens, voisins, nuage/);
+    expect(insertion).toMatch(/taux d'un CFA portent sur les seuls apprentis/);
   });
 
   test("méthode : périmètre, moyennes, voisinage, absences, pages conservées", () => {
@@ -496,8 +511,8 @@ describe("insertion des sortants (Inserjeunes), lycées agricoles et fiches MFR"
     expect(t).not.toContain("Emploi à 24 mois");
     const bloc = doc(p).querySelector("#insertion")!;
     expect(bloc.textContent).toContain("donnée brute");
-    // taux, puis répartition : trois publics dans chaque tableau
-    expect(bloc.querySelectorAll("tbody tr").length).toBe(6);
+    // taux, puis répartition : trois publics dans chaque tableau, plus la ligne des apprentis de la section apprentissage
+    expect(bloc.querySelectorAll("tbody tr").length).toBe(8);
   });
 
   test("0440006F : répartition des sortants, pourcentages publiés par public", () => {
@@ -505,7 +520,7 @@ describe("insertion des sortants (Inserjeunes), lycées agricoles et fiches MFR"
     const t = bloc.textContent!.replace(/\s+/g, " ");
     expect(t).toContain("Répartition des sortants");
     for (const x of ["Autres situations", "38 %", "32 %", "30 %", "42 %", "27 %", "31 %", "20 %", "57 %", "23 %"]) expect(t.replace(/[\u202f\u00a0]/g, " ")).toContain(x);
-    expect(bloc.querySelectorAll("table").length).toBe(2);
+    expect(bloc.querySelectorAll("table").length).toBe(4);
   });
 
   test("0440103C : parts absentes dites non disponibles, jamais 0", () => {
@@ -522,7 +537,8 @@ describe("insertion des sortants (Inserjeunes), lycées agricoles et fiches MFR"
 
   test("0440103C : emploi à 6 mois secret, dit, jamais 0", () => {
     const bloc = doc("etablissement/0440103C").querySelector("#insertion")!;
-    expect(bloc.textContent).toContain("non publiée pour ce cumul");
+    expect(bloc.textContent).toContain("non disponible"); // ligne présente, taux vide
+    expect(bloc.textContent).not.toContain("non publiée pour ce cumul"); // réservé à une UAI absente du cumul
     const cellules = [...bloc.querySelectorAll("tbody td")].map((c) => c.textContent!.trim());
     expect(cellules.some((c) => /^45\s?%$/.test(c))).toBe(true);
     expect(cellules).not.toContain("0");
@@ -613,7 +629,7 @@ describe("méthode de l'insertion des sortants", () => {
 describe("insertion dans les listes et maisons familiales rurales sur les territoires", () => {
   const entetes = (id: string) => [...doc("departement/44").querySelectorAll(`#${id} thead th`)].map((th) => th.textContent!.trim());
   const COLONNES = ["Poursuite d'études", "Emploi à 6 mois", "VA emploi"];
-  const resume = (cumul: string, source: "inserjeunes_pro" | "inserjeunes_agri") => ({ source, cumul, poursuite: 50, emploi6: 40, vaEmploi6: 1 });
+  const resume = (cumul: string, source: "inserjeunes_pro" | "inserjeunes_agri" | "inserjeunes_cfa") => ({ source, cumul, poursuite: 50, emploi6: 40, vaEmploi6: 1 });
 
   test("département 44 : colonnes d'insertion là où une ligne en a une, pas dans les collèges", () => {
     for (const id of ["liste-lpo", "liste-legt"]) for (const c of COLONNES) expect(entetes(id)).toContain(c);
@@ -657,6 +673,10 @@ describe("insertion dans les listes et maisons familiales rurales sur les territ
     expect(noteCumuls([resume("2023-2024", "inserjeunes_pro"), null])).toBe("Inserjeunes, cumul 2023-2024");
     expect(noteCumuls([null])).toBeNull();
     expect(noteCumuls([])).toBeNull();
+    // liste de CFA seuls : le cumul daté ; mêlée à d'autres sources, la note les distingue
+    expect(noteCumuls([resume("2023-2024", "inserjeunes_cfa"), null, resume("2023-2024", "inserjeunes_cfa")])).toBe("Inserjeunes, cumul 2023-2024");
+    expect(noteCumuls([resume("2023-2024", "inserjeunes_cfa"), resume("2022-2023", "inserjeunes_pro")]))
+      .toBe("Cumuls différents selon la source : 2022-2023 (Éducation nationale), 2023-2024 (apprentissage).");
   });
 
   test("listes de territoire : le cumul est toujours affiché sous la liste", () => {
@@ -682,5 +702,67 @@ describe("insertion dans les listes et maisons familiales rurales sur les territ
     expect(p.textContent).toContain("Liste par département :");
     expect(p.querySelector("a[href='/departement/44/#o-mfr']")).not.toBeNull();
     expect(doc("france").querySelector("#o-mfr")?.textContent ?? "Liste par académie :").toContain("Liste par académie :");
+  });
+});
+
+describe("centres de formation d'apprentis sur les territoires", () => {
+  test("département 44 : onglet, compte, lignes avec taux, note du cumul, ni moyenne ni médiane", () => {
+    const d = doc("departement/44");
+    const onglet = [...d.querySelectorAll("a[href='#o-cfa']")].map((a) => a.textContent!.trim());
+    expect(onglet).toContain("Centres de formation d'apprentis");
+    const s = d.querySelector("#cfa")!;
+    expect(s.textContent).toContain("2 centres de formation d'apprentis");
+    const hrefs = [...s.querySelectorAll("tbody a")].map((a) => a.getAttribute("href"));
+    expect(hrefs).toContain("/etablissement/0442000A/");
+    expect(hrefs).toContain("/etablissement/0440403F/");
+    const th = [...s.querySelectorAll("thead th")].map((x) => x.textContent!.trim());
+    expect(th).toEqual(expect.arrayContaining(["Établissement", "Poursuite d'études", "Emploi à 6 mois", "VA emploi"]));
+    const ligne = [...s.querySelectorAll("tbody tr")].find((tr) => tr.querySelector("a[href='/etablissement/0442000A/']"))!;
+    expect(ligne.textContent).not.toMatch(/\bnull\b|\bundefined\b/);
+    expect(s.querySelector(".src")!.textContent!.trim()).toBe("Inserjeunes, cumul 2023-2024");
+    expect(s.textContent).not.toMatch(/moyenne|médiane/i);
+  });
+
+  test("région Pays de la Loire et France : compte et liens vers les départements / académies", () => {
+    const p = doc("region/52").querySelector("#o-cfa")!;
+    expect(p.textContent).toMatch(/\d+ centres? de formation d'apprentis/);
+    expect(p.textContent).toContain("Liste par département :");
+    expect(p.querySelector("a[href='/departement/44/#o-cfa']")).not.toBeNull();
+    expect(p.querySelector("table")).toBeNull();
+    const f = doc("france").querySelector("#o-cfa")!;
+    expect(f.textContent).toContain("Liste par académie :");
+    expect(f.querySelector("a[href*='/academie/']")).not.toBeNull();
+  });
+
+  test("les liens « Liste par … » ne mènent qu'à des pages qui ont un onglet CFA", () => {
+    for (const chemin of ["france", "region/52", "region/94"]) {
+      const liens = [...doc(chemin).querySelectorAll("#o-cfa .mfr-enfants a")].map((a) => a.getAttribute("href")!);
+      for (const href of liens) {
+        const cible = href.replace(/#o-cfa$/, "").replace(/^\/|\/$/g, "");
+        expect(doc(cible).querySelector("#o-cfa"), `${chemin} -> ${href}`).not.toBeNull();
+      }
+    }
+    expect(doc("france").querySelector("#o-cfa a[href='/academie/01/#o-cfa']")).toBeNull(); // Paris : aucun CFA
+    expect(doc("france").querySelector("#o-cfa a[href='/academie/17/#o-cfa']")).not.toBeNull();
+  });
+
+  test("colonne Commune : présente si une ligne a une commune, absente sinon", () => {
+    const entetes = (chemin: string) => [...doc(chemin).querySelectorAll("#liste-cfa thead th")].map((th) => th.textContent!.trim());
+    expect(entetes("departement/44")).toContain("Commune");
+    const d2a = entetes("departement/2A");
+    expect(d2a).toContain("Établissement");
+    expect(d2a).not.toContain("Commune");
+    expect(doc("departement/2A").querySelector("#liste-cfa tbody tr")!.querySelectorAll("td").length).toBe(d2a.length);
+  });
+
+  test("aucune page commune pour un CFA, même avec une commune renseignée", () => {
+    // 0440403F (RefEA) a une commune (Nantes, 44109) : sa page commune existe pour les autres établissements, mais ne le cite pas.
+    expect(page("commune/44109")).not.toContain("0440403F");
+    expect(page("commune/44109")).not.toContain("/etablissement/0442000A/");
+    // les pages commune générées sont exactement celles des communes d'établissements non CFA
+    const communes = readdirSync(join(DIST_TEST, "commune")).sort();
+    expect(communes).toEqual(["35238", "35360", "44109", "44150", "44888", "44903", "75056"]);
+    for (const c of communes) expect(page(`commune/${c}`)).not.toMatch(/Centre de formation d'apprentis/);
+    expect(texte("departement/44")).not.toMatch(/\bnull\b|\bundefined\b/);
   });
 });

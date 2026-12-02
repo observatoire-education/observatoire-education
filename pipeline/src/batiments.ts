@@ -1,6 +1,7 @@
 // Bâtiment et travaux des lycées, par UAI, à partir des tables de 09_batiments_lycees.sql (Région Île-de-France).
 import type { LigneTravaux, SurfaceDecennie } from "@obs/shared/donnees";
-import type { Batiment, BatimentDetail, Fiche, OperationPpi, OperationVotee } from "@obs/shared/types";
+import { localisee } from "@obs/shared/libelles";
+import type { Batiment, BatimentDetail, Fiche, Localisee, OperationPpi, OperationVotee } from "@obs/shared/types";
 import type { Db } from "./db.ts";
 
 const somme = (v: (number | null)[]): number | null => {
@@ -14,7 +15,7 @@ const somme = (v: (number | null)[]): number | null => {
  */
 export function lignesTravaux(fiches: Fiche[]): LigneTravaux[] | undefined {
   const lignes = fiches
-    .filter((f): f is Fiche & { batiment: Batiment } => f.batiment !== undefined)
+    .filter((f): f is Localisee<Fiche> & { batiment: Batiment } => localisee(f) && f.batiment !== undefined)
     .map((f): LigneTravaux => {
       const b = f.batiment;
       const annees = [

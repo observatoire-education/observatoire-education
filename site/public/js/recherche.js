@@ -3,7 +3,7 @@
 // /recherche-territoires.json), un squelette s'affiche pendant le chargement. Insensible aux accents et à la casse, sur
 // le nom, la commune, l'UAI et le département. Régions, départements, communes (au plus 20), puis établissements (au plus 20).
 (function () {
-  var familles = { college: "Collège", legt: "Lycée GT", lpo: "Lycée polyvalent", lp: "Lycée pro", mfr: "Maison familiale rurale", erea: "EREA", maternelle: "École maternelle", elementaire: "École élémentaire", primaire: "École primaire" };
+  var familles = { college: "Collège", legt: "Lycée GT", lpo: "Lycée polyvalent", lp: "Lycée pro", mfr: "Maison familiale rurale", cfa: "Centre de formation d'apprentis", erea: "EREA", maternelle: "École maternelle", elementaire: "École élémentaire", primaire: "École primaire" };
   var norm = function (s) { return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); };
   // Toute donnée insérée dans le HTML est échappée ; les chemins sont encodés.
   var echap = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
@@ -16,7 +16,7 @@
     chargement = chargement || Promise.all([json("/recherche.json"), json("/recherche-communes.json"), json("/recherche-territoires.json")]).then(function (x) {
       var t = x[2], nomDep = {}, taille = {};
       t.departements.forEach(function (d) { nomDep[d.d] = d.l; });
-      // Garde-fou : le pipeline garantit nom et commune (refus à l'export) ; un index ancien pourrait en manquer.
+      // Garde-fou : le pipeline garantit le nom (refus à l'export) ; la commune peut manquer pour un CFA (le département est alors affiché), et un index ancien pourrait manquer de l'un ou l'autre.
       // Établissements par commune (nom et département) : départage les communes homonymes, la plus grande d'abord.
       var index = x[0].map(function (e) { e.n = e.n || e.u; e.c = e.c || ""; taille[norm(e.c) + "|" + e.d] = (taille[norm(e.c) + "|" + e.d] || 0) + 1; e.k = norm(e.n + " " + e.c + " " + e.u + " " + e.d + " " + (nomDep[e.d] || "")); return e; });
       donnees = { index: index, communes: x[1], regions: t.regions, deps: t.departements, nomDep: nomDep, taille: taille };
@@ -91,8 +91,9 @@
       etab += '<div class="grp">Établissements' + (etabs.length > 20 ? " (20 premiers sur " + etabs.length + ", précisez la recherche)" : "") + "</div>";
       etab += etabs.slice(0, 20).map(function (e) {
         return lien("/etablissement/" + chemin(e.u) + "/", "<span>" + surligner(e.n, termes) + '</span><span class="u">' + echap(e.u) +
-          '</span><span class="s"><span class="sect ' + (e.s === "public" ? "pub" : "pri") + '">' + (e.s === "public" ? "Public" : "Privé s. c.") +
-          "</span> · " + echap(familles[e.f] || "") + (e.c ? " · " + surligner(e.c, termes) : "") + (e.x ? " · page conservée" : "") + "</span>");
+          // secteur absent (centre de formation d'apprentis) : « non renseigné », jamais deviné
+          '</span><span class="s"><span class="sect ' + (e.s === "public" ? "pub" : e.s ? "pri" : "") + '">' + (e.s === "public" ? "Public" : e.s ? "Privé s. c." : "Secteur non renseigné") +
+          "</span> · " + echap(familles[e.f] || "") + (e.c ? " · " + surligner(e.c, termes) : d.nomDep[e.d] ? " · " + surligner(d.nomDep[e.d], termes) : "") + (e.x ? " · page conservée" : "") + "</span>");
       }).join("");
     }
     if (!terr && !etab) return '<div class="grp">Aucun résultat</div><div class="vide">Vérifiez l’orthographe, ou cherchez par commune ou par UAI. Les établissements privés hors contrat ne figurent pas : ils ne sont pas couverts par les statistiques publiques.</div>';

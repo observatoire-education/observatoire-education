@@ -37,10 +37,10 @@ export interface SurfaceDecennie {
 export interface EntreeIndex {
   /** UAI */ u: string;
   /** nom */ n: string;
-  /** commune */ c: string;
+  /** commune (null : page conservée sans commune connue, centre de formation d'apprentis absent de RefEA) */ c: string | null;
   /** département */ d: string;
   /** famille */ f: Famille;
-  /** secteur */ s: Secteur;
+  /** secteur (null : centre de formation d'apprentis) */ s: Secteur | null;
   /** 1 si la page est conservée après disparition */ x?: 1;
 }
 
@@ -73,6 +73,14 @@ export interface LigneMfr {
   commune: string;
   codeCommune: string;
   publics: { eleves: boolean; apprentis: boolean; adultes: boolean };
+  insertion: ResumeInsertion | null;
+}
+
+/** Un centre de formation d'apprentis d'une page département : sans commune ni secteur garantis (null si non publiés). */
+export interface LigneCfa {
+  uai: string;
+  nom: string;
+  commune: string | null;
   insertion: ResumeInsertion | null;
 }
 
@@ -125,6 +133,8 @@ export interface LigneTerritoire {
   eleves: ParSecteur<number | null>;
   partPrive: number | null;
   ecartIpsColleges: number | null;
+  /** Centres de formation d'apprentis actifs du territoire ; absent s'il n'en a aucun. */
+  cfa?: number;
 }
 
 export interface PointCarte {
@@ -305,6 +315,8 @@ export interface DonneesTerritoire {
    * sur les pages département et commune, vide ailleurs.
    */
   mfr?: { compte: number; liste: LigneMfr[] };
+  /** Centres de formation d'apprentis actifs : liste au département seulement, compte seul ailleurs ; jamais sur une commune. */
+  cfa?: { compte: number; liste: LigneCfa[] };
   horsContrat: number;
   /** France : académies ; académie : départements ; sinon []. */
   enfants: LigneTerritoire[];

@@ -1,0 +1,13 @@
+---
+// Corps de la fiche d'un centre de formation d'apprentis, sous l'en-tête commun : l'insertion des apprentis
+// (Inserjeunes) et les sources. Ni onglets, ni indicateurs, ni fiche A4, ni voisins : Inserjeunes ne publie que des taux,
+// et un centre de formation d'apprentis n'entre dans aucune moyenne ni aucun total.
+import type { Fiche } from "@obs/shared/types";
+import BlocInsertion from "./BlocInsertion.astro";
+import Sources from "./Sources.astro";
+
+interface Props { f: Fiche }
+const { f } = Astro.props;
+---
+<BlocInsertion f={f} />
+<Sources f={f} />

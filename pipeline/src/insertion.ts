@@ -5,7 +5,7 @@ import type { Db } from "./db.ts";
 
 export type { InsertionEtab, LigneInsertion, ResumeInsertion };
 
-const SOURCES: InsertionEtab["source"][] = ["inserjeunes_pro", "inserjeunes_agri"];
+const SOURCES: InsertionEtab["source"][] = ["inserjeunes_pro", "inserjeunes_agri", "inserjeunes_cfa"];
 const PUBLICS: PublicInsertion[] = ["ensemble", "scolaires", "apprentis"];
 
 interface Ligne {
@@ -16,7 +16,7 @@ interface Ligne {
 }
 
 /**
- * Par UAI : un élément par source où elle figure dans au moins un cumul (ordre pro puis agricole). Les lignes sont
+ * Par UAI : un élément par source où elle figure dans au moins un cumul (ordre pro, agricole puis apprentissage). Les lignes sont
  * celles du dernier cumul de la source seulement ; absente de ce cumul, l'UAI garde un bloc sans ligne.
  */
 export async function calculerInsertion(db: Db): Promise<Map<string, InsertionEtab[]>> {
@@ -53,11 +53,18 @@ export async function calculerInsertion(db: Db): Promise<Map<string, InsertionEt
   return resultat;
 }
 
-/** Résumé des listes : la ligne « ensemble » du premier bloc qui en a une ; null sinon. */
+/**
+ * Résumé des listes : la ligne « ensemble » du premier bloc qui en a une ; à défaut, la ligne « apprentis » du bloc
+ * des centres de formation d'apprentis (seule ligne de cette source) ; null sinon.
+ */
 export function resumeInsertion(i: InsertionEtab[]): ResumeInsertion | null {
+  const resume = (b: InsertionEtab, e: LigneInsertion): ResumeInsertion =>
+    ({ source: b.source, cumul: b.cumul, poursuite: e.taux.poursuite, emploi6: e.taux.emploi6, vaEmploi6: e.taux.vaEmploi6 });
   for (const b of i) {
     const e = b.lignes.find((l) => l.public === "ensemble");
-    if (e) return { source: b.source, cumul: b.cumul, poursuite: e.taux.poursuite, emploi6: e.taux.emploi6, vaEmploi6: e.taux.vaEmploi6 };
+    if (e) return resume(b, e);
   }
-  return null;
+  const cfa = i.find((b) => b.source === "inserjeunes_cfa");
+  const a = cfa?.lignes.find((l) => l.public === "apprentis");
+  return cfa && a ? resume(cfa, a) : null;
 }

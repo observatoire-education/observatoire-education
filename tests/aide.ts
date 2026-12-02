@@ -102,6 +102,15 @@ export function identiteTest(nom: string, lat: number | null = 47.2, lon: number
   };
 }
 
+/** Identité d'un centre de formation d'apprentis de La Réunion connu par Inserjeunes seul (fixture : 9740001A, absent du dernier cumul). */
+export function identiteCfaTest(): Identite {
+  return {
+    nom: "CFA disparu de La Réunion", famille: "cfa", secteur: null, contrat: null, tutelle: null, adresse: null, codePostal: null,
+    commune: null, codeCommune: null, dep: "974", depLibelle: "La Réunion", aca: "28", acaLibelle: "La Réunion",
+    ep: null, segpa: false, ulis: false, internat: false, lat: null, lon: null, autresSites: [],
+  };
+}
+
 /** Base distincte de dbTest(), ouverte avec un registre. */
 export async function dbAvecRegistre(registre: Registre): Promise<Db> {
   return ouvrir(await cheminsFixtures(await mkdtemp(join(tmpdir(), "obs-registre-"))), { registre, figees: FIGEES_TEST });

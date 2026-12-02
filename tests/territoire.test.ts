@@ -1,10 +1,10 @@
 import { beforeAll, describe, expect, test } from "bun:test";
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdtemp, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { DonneesTerritoire } from "@obs/shared/donnees";
 import { assemblerFiches } from "../pipeline/src/fiches.ts";
-import { exporterTerritoires } from "../pipeline/src/territoires.ts";
+import { communesRetenues, exporterTerritoires } from "../pipeline/src/territoires.ts";
 import { csvTerritoire, noteAnneeEnCours, nomFamille } from "../site/src/lib/territoire.ts";
 import { dbTest, FIXTURES, manifestTest } from "./aide.ts";
 
@@ -183,5 +183,77 @@ describe("insertion et maisons familiales rurales sur les territoires", () => {
     const mfr = lignes.find((l) => l.startsWith("0440400C;"))!;
     expect(cellule(mfr, "famille")).toBe("mfr");
     expect(cellule(mfr, "secteur")).toBe("prive_sous_contrat");
+  });
+});
+
+describe("centres de formation d'apprentis sur les territoires", () => {
+  let dep: DonneesTerritoire;
+  let aca: DonneesTerritoire;
+  let region: DonneesTerritoire;
+  let france: DonneesTerritoire;
+  let communes: DonneesTerritoire[];
+  let retenuesAvecCfa: string[];
+  let retenuesSansCfa: string[];
+  beforeAll(async () => {
+    const db = await dbTest();
+    const dossier = await mkdtemp(join(tmpdir(), "obs-territoire-cfa-"));
+    const avant = process.env.OBS_CONTOURS;
+    process.env.OBS_CONTOURS = join(FIXTURES, "contours");
+    try {
+      const fiches = await assemblerFiches(db, manifestTest(dossier), {}, new Date("2026-11-23T02:17:00Z"));
+      const modele = fiches.find((f) => f.uai === "0442000A")!;
+      // CFA disparu du dernier cumul : page conservée, mais absent des comptes et des listes
+      const disparu = { ...modele, uai: "0442999Z", nom: "CFA disparu de Loire-Atlantique", disparuLe: "2026-11-01" };
+      const sortie = join(dossier, "data");
+      const toutes = [...fiches.filter((f) => f.disparuLe === null), disparu];
+      await exporterTerritoires(toutes, db, sortie, 2025);
+      const lire = (chemin: string): Promise<DonneesTerritoire> => Bun.file(join(sortie, chemin)).json();
+      [dep, aca, region, france] = await Promise.all([
+        lire("departements/44.json"), lire("academies/17.json"), lire("regions/52.json"), lire("france.json"),
+      ]);
+      communes = await Promise.all((await readdir(join(sortie, "communes"))).map((n) => lire(`communes/${n}`)));
+      retenuesAvecCfa = [...communesRetenues(toutes).keys()].sort();
+      retenuesSansCfa = [...communesRetenues(toutes.filter((f) => f.famille !== "cfa")).keys()].sort();
+    } finally {
+      if (avant === undefined) delete process.env.OBS_CONTOURS;
+      else process.env.OBS_CONTOURS = avant;
+      await rm(dossier, { recursive: true, force: true });
+    }
+  }, 120_000);
+
+  test("département : compte et liste triée par nom ; commune absente conservée à null, résumé d'insertion rempli", () => {
+    expect(dep.cfa!.compte).toBe(2);
+    expect(dep.cfa!.liste.map((l) => l.uai)).toEqual(["0440403F", "0442000A"]); // « CFA agricole » avant « CFA Exemple… »
+    expect(dep.cfa!.liste.find((l) => l.uai === "0442000A")).toEqual({
+      uai: "0442000A", nom: "CFA Exemple de Loire-Atlantique", commune: null,
+      insertion: { source: "inserjeunes_cfa", cumul: "2023-2024", poursuite: 15, emploi6: 66, vaEmploi6: 3 },
+    });
+    expect(dep.cfa!.liste.find((l) => l.uai === "0440403F")!.commune).toBe("Nantes");
+    expect("cfa" in dep.familles).toBe(false);
+  });
+
+  test("académie, région et France : compte seul, liste vide ; un CFA disparu n'est pas compté", () => {
+    expect(aca.cfa).toEqual({ compte: 2, liste: [] });
+    expect(region.cfa).toEqual({ compte: 2, liste: [] });
+    expect(france.cfa).toEqual({ compte: 3, liste: [] }); // 0440403F, 0442000A et 6200001A (Corse)
+    expect(dep.cfa!.liste.map((l) => l.uai)).not.toContain("0442999Z");
+  });
+
+  test("communes : aucune clé cfa, aucune page ni seuil ajoutés par un CFA", () => {
+    expect(communes.length).toBeGreaterThan(0);
+    for (const c of communes) expect("cfa" in c).toBe(false);
+    expect(retenuesAvecCfa).toEqual(retenuesSansCfa);
+  });
+
+  test("CSV du département : une ligne par CFA, famille cfa, secteur vide, commune vide si null, insertion remplie", () => {
+    const [entete, ...lignes] = csvTerritoire(dep).trim().split("\n");
+    const cols = entete!.split(";");
+    const cellule = (ligne: string, col: string) => ligne.split(";")[cols.indexOf(col)];
+    expect(lignes.filter((l) => cellule(l, "famille") === "cfa").map((l) => l.split(";")[0])).toEqual(["0440403F", "0442000A"]);
+    const sans = lignes.find((l) => l.startsWith("0442000A;"))!;
+    expect(["famille", "secteur", "commune"].map((c) => cellule(sans, c))).toEqual(["cfa", "", ""]);
+    expect(["poursuite_etudes", "emploi_6_mois", "va_emploi_6_mois", "cumul_insertion"].map((c) => cellule(sans, c))).toEqual(["15", "66", "3", "2023-2024"]);
+    expect(cellule(lignes.find((l) => l.startsWith("0440403F;"))!, "commune")).toBe("Nantes");
+    expect(csvTerritoire(dep)).not.toMatch(/undefined|null/);
   });
 });

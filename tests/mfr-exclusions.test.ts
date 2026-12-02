@@ -53,13 +53,14 @@ async function exporter(db: Db): Promise<Sortie> {
   }
 }
 
-/** Territoire sans ce qui est propre au lot insertion : le bloc `mfr` et le résumé `insertion` des listes. */
+/** Territoire sans ce qui est propre au lot insertion : les blocs `mfr` et `cfa` et le résumé `insertion` des listes. */
 function sansInsertion(t: DonneesTerritoire): unknown {
-  const { mfr: _mfr, ...reste } = t;
+  const { mfr: _mfr, cfa: _cfa, ...reste } = t;
   const familles = Object.fromEntries(Object.entries(reste.familles).map(([f, s]) => [
     f, { ...s, liste: s!.liste.map(({ insertion: _i, ...l }) => l) },
   ]));
-  return { ...reste, familles };
+  const enfants = reste.enfants.map(({ cfa: _c, ...e }) => e); // compte des CFA par enfant, propre au lot
+  return { ...reste, enfants, familles };
 }
 
 let avec: { db: Db; sortie: Sortie; mfr: string[] };

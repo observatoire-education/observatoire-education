@@ -2,7 +2,7 @@
 // En-tête de fiche : fil d'Ariane (France › région › académie › département › commune ; seuls les maillons dont la page existe sont des liens),
 // nom, pastilles, mention de disparition, sites multiples, actions.
 import type { RefTerritoire } from "@obs/shared/donnees";
-import { CONTRATS, estMfr, FAMILLES, LIBELLES, LIBELLES_ONGLETS, LIBELLES_RPI, SECTEURS } from "@obs/shared/libelles";
+import { CONTRATS, estCfa, estMfr, FAMILLES, LIBELLES, LIBELLES_ONGLETS, LIBELLES_RPI, SECTEURS } from "@obs/shared/libelles";
 import { regionDe, REGIONS } from "@obs/shared/collectivites";
 import { communeDeRattachement, LIBELLES_PLM } from "@obs/shared/territoires";
 import type { Fiche } from "@obs/shared/types";
@@ -16,8 +16,10 @@ interface Props { f: Fiche }
 const { f } = Astro.props;
 const prive = f.secteur === "prive_sous_contrat";
 const mfr = estMfr(f.famille);
+const cfa = estCfa(f.famille);
 // Une MFR a le secteur et le contrat agricoles dans une seule pastille ; ni fiche A4 (pas de chiffres à imprimer).
-const contrat = mfr ? null : f.contrat ? (CONTRATS[f.contrat] ?? f.contrat) : null;
+// Un centre de formation d'apprentis non plus ; son secteur n'est pas publié, sa commune et son adresse peuvent manquer.
+const contrat = mfr || cfa ? null : f.contrat ? (CONTRATS[f.contrat] ?? f.contrat) : null;
 const lyceeAgricole = f.tutelle === "agriculture" && ["legt", "lpo", "lp"].includes(f.famille);
 const familleLibelle = lyceeAgricole ? LIBELLES.lyceeAgricole : FAMILLES[f.famille];
 const publics = f.mfr
@@ -26,10 +28,10 @@ const publics = f.mfr
 const url = lienPermanent(`/etablissement/${f.uai}/`);
 // Maillon commune d'une école : la page commune d'aujourd'hui calculée par le pipeline (commune nouvelle d'une
 // ancienne commune, par exemple). Second degré : la ville pour un arrondissement de Paris, Lyon ou Marseille qui a sa page.
-const codeCommune = f.communePage ? f.communePage.code : communeDeRattachement(f.codeCommune);
+const codeCommune = f.communePage ? f.communePage.code : f.codeCommune === null ? null : communeDeRattachement(f.codeCommune);
 const plm = f.communePage
   ? f.communePage.libelle
-  : communesDisponibles().has(codeCommune) ? LIBELLES_PLM[codeCommune as keyof typeof LIBELLES_PLM] : undefined;
+  : codeCommune !== null && communesDisponibles().has(codeCommune) ? LIBELLES_PLM[codeCommune as keyof typeof LIBELLES_PLM] : undefined;
 // Maillon région : seulement si la région a sa page (le 975 n'a pas de région).
 const codeRegion = regionDe(f.dep);
 const region = codeRegion && regionsDisponibles().includes(codeRegion)
@@ -40,14 +42,18 @@ const parents: RefTerritoire[] = [
   ...region,
   { niveau: "academie", code: f.aca, libelle: f.acaLibelle },
   { niveau: "departement", code: f.dep, libelle: f.depLibelle },
-  { niveau: "commune", code: codeCommune, libelle: plm ?? f.commune },
+  // maillon commune : absent pour un centre de formation d'apprentis qu'aucune source ne situe dans une commune
+  ...(codeCommune !== null && f.commune !== null ? [{ niveau: "commune", code: codeCommune, libelle: plm ?? f.commune } as RefTerritoire] : []),
 ];
+const secteurLibelle = mfr ? LIBELLES.mfrContrat : f.secteur ? SECTEURS[f.secteur] : `Secteur ${LIBELLES.nonRenseigne}`;
+const adresse = [f.adresse, [f.codePostal, f.commune].filter((x) => x).join(" ")].filter((x) => x).join(", ");
 ---
 <Ariane parents={parents} />
 <h1>{f.nom}</h1>
 <div class="badges">
-  <span class={`badge ${prive ? "pri" : "pub"}`}>{mfr ? LIBELLES.mfrContrat : SECTEURS[f.secteur]}</span>
+  <span class:list={["badge", prive ? "pri" : f.secteur ? "pub" : ""]}>{secteurLibelle}</span>
   {contrat && <span class="badge">{contrat}</span>}
+  {cfa && f.tutelle === "agriculture" && <span class="badge">{LIBELLES.tutelleAgriculture}</span>}
   <span class="badge">{familleLibelle}</span>
   {publics.length > 0 && <span class="badge">{LIBELLES.mfrPublics(publics)}</span>}
   {f.mfr?.reseau && <span class="badge">{LIBELLES.mfrReseau(f.mfr.reseau)}</span>}
@@ -57,7 +63,7 @@ const parents: RefTerritoire[] = [
   {f.internat && <span class="badge">Internat</span>}
   {f.rpi && <a class="badge" href="/methode/#rpi">{LIBELLES_RPI[f.rpi]}</a>}
   <span class="badge num">UAI {f.uai}</span>
-  <span class="badge">{f.adresse}, {f.codePostal} {f.commune}</span>
+  {adresse && <span class="badge">{adresse}</span>}
 </div>
 {f.fermeLe === null && f.disparuLe && <p class="disparu">{LIBELLES.disparu(f.disparuLe, f.famille)}</p>}
 <Fermeture f={f} />
@@ -71,8 +77,8 @@ const parents: RefTerritoire[] = [
   </details>
 )}
 <div class="actions">
-  {!mfr && <button class="btn primary" type="button" id="imprimer">{LIBELLES_ONGLETS.ficheA4}</button>}
-  {!mfr && <button class="btn" type="button" id="imprimer-tout">{LIBELLES_ONGLETS.toutImprimer}</button>}
+  {!mfr && !cfa && <button class="btn primary" type="button" id="imprimer">{LIBELLES_ONGLETS.ficheA4}</button>}
+  {!mfr && !cfa && <button class="btn" type="button" id="imprimer-tout">{LIBELLES_ONGLETS.toutImprimer}</button>}
   {f.lat !== null && f.lon !== null && (
     <button class="btn" type="button" id="afficher-carte" data-lat={f.lat} data-lon={f.lon} aria-controls="carte">◎ Afficher la carte</button>
   )}

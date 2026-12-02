@@ -1,7 +1,7 @@
 // Résultats aux examens d'une fiche : brevet (IVAC) et baccalauréat (IVAL), à partir des tables `resultats`
 // et `moyennes_resultats`. Une valeur absente n'est jamais un zéro : elle porte le statut « non_publie ».
 import type { Nuage, ParSecteur, PointNuage } from "@obs/shared/donnees";
-import { estSecondDegre } from "@obs/shared/libelles";
+import { estSecondDegre, localisee } from "@obs/shared/libelles";
 import type { Famille, FamilleSecondDegre, Fiche, Niveau, ResultatsVoie, ResumeResultat, SourceId, ValeurResultat, VoieResultat } from "@obs/shared/types";
 import type { CodeResultat, StatutResultat } from "@obs/shared/types";
 import type { Db } from "./db.ts";
@@ -163,6 +163,7 @@ export function nuages(groupe: Fiche[], ipsParVoie: Map<string, IpsRentree>, ren
     const sourcesIps = new Set<SourceId>();
     let sourceResultats: SourceId = voie === "brevet_general" ? "ivac" : voie === "bac_gt" ? "ival_gt" : "ival_pro";
     for (const f of groupe) {
+      if (!localisee(f)) continue; // centre de formation d'apprentis : aucun résultat aux examens, hors des nuages
       if (!voiesResume(f.famille).includes(voie)) continue; // même règle que les listes : un chiffre par famille
       const r = f.resultats.find((x) => x.voie === voie);
       if (!r || r.session !== dernieres[r.source] || r.session - 1 !== rentreeIps) continue;

@@ -1,11 +1,14 @@
--- 11 : insertion des sortants (Inserjeunes, lycées professionnels et agricoles), une ligne par UAI, cumul de deux années
+-- 11 : insertion des sortants (Inserjeunes, lycées professionnels et agricoles, centres de formation d'apprentis), une ligne par UAI, cumul de deux années
 -- et public. Les taux sont lus en texte puis convertis par `nombre` : vide donne null (valeur secrète), jamais 0.
 -- Aucune moyenne n'est calculée : Inserjeunes ne publie que des taux.
 
 create or replace table insertion_brut as
 select 'inserjeunes_pro' as source, * from src_inserjeunes_pro
 union all by name
-select 'inserjeunes_agri' as source, * from src_inserjeunes_agri;
+select 'inserjeunes_agri' as source, * from src_inserjeunes_agri
+union all by name
+-- CFA : toutes les lignes portent sur des apprentis (pas de colonne dont_apprentis_eple dans le jeu).
+select 'inserjeunes_cfa' as source, *, 'dont apprentis' as dont_apprentis_eple from src_inserjeunes_cfa;
 
 create or replace table insertion_lignes as
 with l as (

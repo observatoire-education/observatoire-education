@@ -103,6 +103,21 @@ describe("fiche établissement", () => {
     expect(octets("etablissement/0440001A")).toBeLessThanOrEqual(75_350);
   });
 
+  test("lycée avec apprentis : sections Éducation nationale et apprentissage", () => {
+    const t = texte("etablissement/0440006F");
+    expect(t).toContain("Inserjeunes (Éducation nationale), cumul 2023-2024");
+    expect(t).toContain("Inserjeunes (apprentissage), cumul 2023-2024");
+  });
+
+  test("CFA, avec ou sans RefEA : ni « null » ni « undefined »", () => {
+    for (const uai of ["0442000A", "0440403F", "6200001A"]) {
+      const t = texte(`etablissement/${uai}`);
+      expect(t).toContain("Centre de formation d'apprentis");
+      expect(t).not.toMatch(/\bnull\b|\bundefined\b|NaN/);
+    }
+    expect(texte("etablissement/0442000A")).toContain("CFA Exemple de Loire-Atlantique");
+  });
+
   test("part de filles partielle : couverture dite", () => {
     expect(texte("etablissement/0440003C")).toContain("sur 67 % des élèves");
     expect(texte("etablissement/0440006F")).toContain("filles et garçons publiés pour 10 % des élèves seulement");
