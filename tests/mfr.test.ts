@@ -54,6 +54,12 @@ describe("famille mfr et tutelle", () => {
     // aucun indicateur ni répartition pour une MFR
     expect(fiche("0440400C").indicateurs).toEqual([]);
     expect(fiche("0440400C").repartitions).toEqual([]);
+    // l'identité d'une MFR vient de RefEA, pas de l'Annuaire
+    const ids = fiche("0440400C").sources.map((x) => x.id);
+    expect(ids).toContain("refea");
+    expect(ids).not.toContain("annuaire");
+    expect(fiche("0440006F").sources.map((x) => x.id)).toContain("annuaire");
+    expect(fiche("0440006F").sources.map((x) => x.id)).not.toContain("refea");
     expect(fiche("0440006F").tutelle).toBe("education");
     expect("mfr" in fiche("0440006F")).toBe(false);
   }, 60_000);

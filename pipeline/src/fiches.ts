@@ -224,18 +224,18 @@ function millesimesClasses(c: Classes | null | undefined): [SourceId, number][] 
 
 /**
  * Les sources effectivement utilisées par la fiche, dans l'ordre du registre, avec le millésime le plus récent.
- * L'identité vient de l'Annuaire, ou du jeu des fermés pour une fiche historique (`historique`) ; le jeu des fermés
+ * L'identité vient de l'Annuaire (de RefEA pour une maison familiale rurale, `mfr`), ou du jeu des fermés pour une fiche historique (`historique`) ; le jeu des fermés
  * date aussi la fermeture affichée (`fermes` : la fiche ou l'un de ses prédécesseurs a une date de fermeture).
  */
 function sourcesUtilisees(
   manifest: Manifest, indicateurs: Indicateur[], repartitions: Repartition[], eleves: Fiche["eleves"], resultats: ResultatsVoie[],
   classes: Classes | null | undefined,
-  { insertion = [], historique = false, fermes = false, listes = [], batiment, ecoleVille, figees = {}, moyens }: {
-    insertion?: InsertionEtab[]; historique?: boolean; fermes?: boolean; listes?: RentreeListe[]; batiment?: Batiment; moyens?: MoyensEnseignement | null;
+  { insertion = [], historique = false, mfr = false, fermes = false, listes = [], batiment, ecoleVille, figees = {}, moyens }: {
+    insertion?: InsertionEtab[]; historique?: boolean; mfr?: boolean; fermes?: boolean; listes?: RentreeListe[]; batiment?: Batiment; moyens?: MoyensEnseignement | null;
     ecoleVille?: EcoleVille; figees?: Partial<Record<SourceFigee, SourceRef>>;
   } = {},
 ): SourceRef[] {
-  const rentrees = new Map<SourceId, number | null>([[historique ? "fermes" : "annuaire", null]]);
+  const rentrees = new Map<SourceId, number | null>([[historique ? "fermes" : mfr ? "refea" : "annuaire", null]]);
   if (fermes) rentrees.set("fermes", null);
   const noter = (id: SourceId | null, rentree: number | null) => {
     if (!id) return;
@@ -510,7 +510,7 @@ export async function assemblerFiches(db: Db, manifest: Manifest, registre: Regi
       voisins: disparuLe === null ? (voisins.get(uai) ?? null) : null,
       resultats: res,
       insertion: insertions.get(uai) ?? [],
-      sources: sourcesUtilisees(manifest, ind, rep, el, res, cl, { insertion: insertions.get(uai) ?? [], moyens: moyens.get(uai) ?? null }),
+      sources: sourcesUtilisees(manifest, ind, rep, el, res, cl, { insertion: insertions.get(uai) ?? [], mfr: estMfr(identite.famille), moyens: moyens.get(uai) ?? null }),
     };
   };
 
@@ -539,6 +539,7 @@ export async function assemblerFiches(db: Db, manifest: Manifest, registre: Regi
   for (const f of fiches) {
     f.sources = sourcesUtilisees(manifest, f.indicateurs, f.repartitions, f.eleves, f.resultats, f.classes, {
       insertion: f.insertion,
+      mfr: estMfr(f.famille),
       historique: f.disparuLe !== null && historiques.has(f.uai),
       fermes: f.fermeLe !== null || f.predecesseurs.some((p) => p.fermeLe !== null),
       listes: [

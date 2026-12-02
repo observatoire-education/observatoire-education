@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { absence, date, ecart, entier, ligneSource, nombre, part } from "@obs/shared/format";
+import { absence, date, ecart, entier, estCumul, ligneSource, nombre, part } from "@obs/shared/format";
 import { CODES_INDICATEURS, CODES_REPARTITIONS, LIBELLES } from "@obs/shared/libelles";
 
 const FINE = " "; // espace fine insécable
@@ -47,6 +47,17 @@ describe("dates et sources", () => {
         pageUrl: "", rentree: 2025, collecteLe: "2026-11-22T02:17:00Z", brutUrl: "",
       }),
     ).toBe("Source : MEN-DEPP, Indices de position sociale des collèges · rentrée 2025-2026 · collecté le 22/11/2026");
+  });
+
+  test("ligne de source : un cumul Inserjeunes n'est pas une rentrée", () => {
+    const ligne = ligneSource({
+      id: "inserjeunes_agri", producteur: "MEN-DEPP", titre: "Inserjeunes, lycées agricoles",
+      pageUrl: "", rentree: 2023, collecteLe: "2026-11-22T02:17:00Z", brutUrl: "",
+    });
+    expect(ligne).toContain("cumul 2023-2024");
+    expect(ligne).not.toContain("rentrée");
+    expect(estCumul("inserjeunes_pro")).toBe(true);
+    expect(estCumul("ips_colleges")).toBe(false);
   });
 
   test("ligne de source sans millésime (annuaire)", () => {
