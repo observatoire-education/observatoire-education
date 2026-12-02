@@ -1,6 +1,12 @@
-import { describe, expect, test } from "bun:test";
+import { beforeAll, describe, expect, test } from "bun:test";
+import { mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import type { DonneesTerritoire } from "@obs/shared/donnees";
+import { assemblerFiches } from "../pipeline/src/fiches.ts";
+import { exporterTerritoires } from "../pipeline/src/territoires.ts";
 import { csvTerritoire, noteAnneeEnCours, nomFamille } from "../site/src/lib/territoire.ts";
+import { dbTest, FIXTURES, manifestTest } from "./aide.ts";
 
 const dep = (nom: string, commune = "Nantes"): DonneesTerritoire => ({
   ref: { niveau: "departement", code: "44", libelle: "Loire-Atlantique" },
@@ -12,7 +18,7 @@ const dep = (nom: string, commune = "Nantes"): DonneesTerritoire => ({
       ipsHistorique: [], distributionIps: { public: [], prive: [], bornes: [] }, moyennes: [],
       liste: [{ uai: "0440001A", nom, secteur: "public", commune, codeCommune: "44109", ep: null, eleves: 10, elevesParEtpEns: -1.5,
         elevesParEtpVs: null, statutVs: "non_disponible", partEnseignantes: null, ips: 100, reussite: [],
-        rentreeEleves: 2025, rentreeIps: 2024 }],
+        rentreeEleves: 2025, rentreeIps: 2024, insertion: null }],
     },
   },
 });
@@ -41,31 +47,31 @@ describe("CSV des territoires", () => {
     ];
     const [entete, ligne] = csvTerritoire(d).trim().split("\n");
     const cols = entete!.split(";");
-    expect(cols.slice(-11, -2)).toEqual([
+    expect(cols.slice(-15, -6)).toEqual([
       "session_brevet", "reussite_brevet", "va_brevet", "session_bac_gt", "reussite_bac_gt", "va_bac_gt",
       "session_bac_pro", "reussite_bac_pro", "va_bac_pro",
     ]);
-    expect(ligne!.split(";").slice(-11, -2)).toEqual(["", "", "", "2025", "92", "-2", "2025", "", ""]);
+    expect(ligne!.split(";").slice(-15, -6)).toEqual(["", "", "", "2025", "92", "-2", "2025", "", ""]);
     const brevet = dep("Collège");
     brevet.familles.college!.liste[0]!.reussite = [{ voie: "brevet_general", session: 2025, taux: 80, va: 0 }];
-    expect(csvTerritoire(brevet).trim().split("\n")[1]!.split(";").slice(-11, -2)).toEqual(["2025", "80", "0", "", "", "", "", "", ""]);
+    expect(csvTerritoire(brevet).trim().split("\n")[1]!.split(";").slice(-15, -6)).toEqual(["2025", "80", "0", "", "", "", "", "", ""]);
   });
 
-  test("rentrées des élèves et de l'IPS, en dernières colonnes : celles de chaque ligne, vides sans valeur", () => {
+  test("rentrées des élèves et de l'IPS, juste avant les colonnes d'insertion : celles de chaque ligne, vides sans valeur", () => {
     const d = dep("Collège");
     const [entete, ligne] = csvTerritoire(d).trim().split("\n");
-    expect(entete!.split(";").slice(-2)).toEqual(["rentree_eleves", "rentree_ips"]);
-    expect(ligne!.split(";").slice(-2)).toEqual(["2025", "2024"]);
+    expect(entete!.split(";").slice(-6, -4)).toEqual(["rentree_eleves", "rentree_ips"]);
+    expect(ligne!.split(";").slice(-6, -4)).toEqual(["2025", "2024"]);
     const sans = dep("Collège");
     Object.assign(sans.familles.college!.liste[0]!, { eleves: null, rentreeEleves: null, ips: null, rentreeIps: null });
-    expect(csvTerritoire(sans).trim().split("\n")[1]!.split(";").slice(-2)).toEqual(["", ""]);
+    expect(csvTerritoire(sans).trim().split("\n")[1]!.split(";").slice(-6, -4)).toEqual(["", ""]);
     // écoles d'un département : rentrées de la synthèse du premier degré (celles des listes d'écoles)
     const ecole = { uai: "0440202B", nom: "École", famille: "elementaire" as const, secteur: "public" as const, commune: "Nantes", ep: null };
     const avecEcoles = { ...dep("Collège"), premierDegre: { rentrees: { eleves: 2025, ips: 2024 } } } as unknown as DonneesTerritoire;
     avecEcoles.listeEcoles = [{ ...ecole, eleves: 196, ips: 90.1 }, { ...ecole, uai: "0440201A", eleves: null, ips: null }];
     const lignes = csvTerritoire(avecEcoles).trim().split("\n");
-    expect(lignes[2]!.split(";").slice(-2)).toEqual(["2025", "2024"]);
-    expect(lignes[3]!.split(";").slice(-2)).toEqual(["", ""]);
+    expect(lignes[2]!.split(";").slice(-6, -4)).toEqual(["2025", "2024"]);
+    expect(lignes[3]!.split(";").slice(-6, -4)).toEqual(["", ""]);
   });
 
   test("académie : une ligne par département, point décimal, écart vide si absent", () => {
@@ -107,5 +113,75 @@ describe("nom des familles dans les phrases", () => {
     expect(nomFamille("lp", 3)).toBe("lycées professionnels");
     expect(nomFamille("erea", 1)).toBe("EREA");
     expect(nomFamille("erea", 2)).toBe("EREA");
+  });
+});
+
+describe("insertion et maisons familiales rurales sur les territoires", () => {
+  let dep: DonneesTerritoire;
+  let aca: DonneesTerritoire;
+  let region: DonneesTerritoire;
+  let france: DonneesTerritoire;
+  let commune: DonneesTerritoire;
+  beforeAll(async () => {
+    const db = await dbTest();
+    const dossier = await mkdtemp(join(tmpdir(), "obs-territoire-mfr-"));
+    const avant = process.env.OBS_CONTOURS;
+    process.env.OBS_CONTOURS = join(FIXTURES, "contours");
+    try {
+      const fiches = await assemblerFiches(db, manifestTest(dossier), {}, new Date("2026-11-23T02:17:00Z"));
+      const sortie = join(dossier, "data");
+      await exporterTerritoires(fiches.filter((f) => f.disparuLe === null), db, sortie, 2025);
+      const lire = (chemin: string): Promise<DonneesTerritoire> => Bun.file(join(sortie, chemin)).json();
+      [dep, aca, region, france, commune] = await Promise.all([
+        lire("departements/44.json"), lire("academies/17.json"), lire("regions/52.json"), lire("france.json"), lire("communes/44150.json"),
+      ]);
+    } finally {
+      if (avant === undefined) delete process.env.OBS_CONTOURS;
+      else process.env.OBS_CONTOURS = avant;
+      await rm(dossier, { recursive: true, force: true });
+    }
+  }, 120_000);
+
+  test("département : compte et liste des MFR, triée par nom ; aucune synthèse de famille mfr", () => {
+    expect(dep.mfr!.compte).toBe(3);
+    expect(dep.mfr!.liste.map((l) => l.uai).sort()).toEqual(["0440400C", "0440401D", "0440404G"]);
+    const noms = dep.mfr!.liste.map((l) => l.nom);
+    expect(noms).toEqual([...noms].sort((a, b) => a.localeCompare(b, "fr")));
+    expect(dep.mfr!.liste.find((l) => l.uai === "0440400C")).toMatchObject({
+      nom: "Maison Familiale Rurale de Saint-Aubin", commune: "Saint-Aubin", codeCommune: "44150",
+      publics: { eleves: true, apprentis: true, adultes: false },
+    });
+    expect("mfr" in dep.familles).toBe(false);
+  });
+
+  test("listes : résumé d'insertion de chaque ligne", () => {
+    // 0440006F est rangé dans la famille lpo par les fixtures
+    expect(dep.familles.lpo!.liste.find((l) => l.uai === "0440006F")!.insertion).toEqual({
+      source: "inserjeunes_pro", cumul: "2023-2024", poursuite: 38, emploi6: 52, vaEmploi6: 3,
+    });
+    expect(dep.familles.legt!.liste.find((l) => l.uai === "0440003C")!.insertion).not.toBeNull();
+  });
+
+  test("académie, région et France : compte seulement, liste vide", () => {
+    for (const t of [aca, region, france]) {
+      expect(t.mfr).toEqual({ compte: 3, liste: [] });
+      expect("mfr" in t.familles).toBe(false);
+    }
+  });
+
+  test("commune : liste des MFR de la commune", () => {
+    expect(commune.mfr!.liste.map((l) => l.uai)).toContain("0440400C");
+  });
+
+  test("CSV du département : colonnes d'insertion, lignes des MFR avec la famille mfr", () => {
+    const [entete, ...lignes] = csvTerritoire(dep).trim().split("\n");
+    const cols = entete!.split(";");
+    for (const c of ["poursuite_etudes", "emploi_6_mois", "va_emploi_6_mois", "cumul_insertion"]) expect(cols).toContain(c);
+    const cellule = (ligne: string, col: string) => ligne.split(";")[cols.indexOf(col)];
+    const lp = lignes.find((l) => l.startsWith("0440006F;"))!;
+    expect(["poursuite_etudes", "emploi_6_mois", "va_emploi_6_mois", "cumul_insertion"].map((c) => cellule(lp, c))).toEqual(["38", "52", "3", "2023-2024"]);
+    const mfr = lignes.find((l) => l.startsWith("0440400C;"))!;
+    expect(cellule(mfr, "famille")).toBe("mfr");
+    expect(cellule(mfr, "secteur")).toBe("prive_sous_contrat");
   });
 });

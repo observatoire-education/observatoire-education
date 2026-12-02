@@ -4,9 +4,9 @@ import { join } from "node:path";
 import type { DonneesSource, DonneesSourceFigee, EntreeIndex } from "@obs/shared/donnees";
 import type {
   Batiment, Classes, CodeIndicateur, EcoleVille, Famille, FamilleEcole, FamilleSecondDegre, Fiche, Identite, Indicateur, LigneEcole, Mesure, MoyensEnseignement, Rattachements,
-  Repartition, ResultatsVoie, Rpi, Secteur, Site, SourceFigee, SourceId, SourceRef, Voisin,
+  InsertionEtab, Repartition, ResultatsVoie, Rpi, Secteur, Site, SourceFigee, SourceId, SourceRef, Tutelle, Voisin,
 } from "@obs/shared/types";
-import { estEcole, FAMILLES_SECOND_DEGRE } from "@obs/shared/libelles";
+import { estEcole, estMfr, FAMILLES_SECOND_DEGRE } from "@obs/shared/libelles";
 import type { Manifest } from "./archive.ts";
 import type { Db } from "./db.ts";
 import { calculerBatiments } from "./batiments.ts";
@@ -18,6 +18,7 @@ import { calculerEleves } from "./eleves.ts";
 import { NOM_NON_PUBLIE } from "./noms-cites.ts";
 import { calculerPial, type RapportPial } from "./pial.ts";
 import { calculerMoyens } from "./moyens.ts";
+import { calculerInsertion } from "./insertion.ts";
 import { calculerResultats, dernieresSessions, resume } from "./resultats.ts";
 import { calculerSecteurs, ecolesDesSecteurs, type RapportSecteurs } from "./secteurs.ts";
 import { calculerIndicateurs, calculerRepartitions } from "./indicateurs.ts";
@@ -131,7 +132,7 @@ export async function calculerVoisins(
 // --- Fiches ---
 
 interface LigneIdentite {
-  uai: string; nom: string; famille: Famille; secteur: Secteur; contrat: string | null; adresse: string;
+  uai: string; nom: string; famille: Famille; secteur: Secteur; contrat: string | null; tutelle: Tutelle; adresse: string;
   code_postal: string; commune: string; code_commune: string; dep: string; dep_libelle: string; aca: string;
   aca_libelle: string; ep: "REP+" | "REP" | null; segpa: boolean; ulis: boolean; internat: boolean;
   lat: number | null; lon: number | null;
@@ -145,19 +146,29 @@ async function identitesActives(db: Db): Promise<Map<string, Identite>> {
     ),
     (s) => s.uai,
   );
+  // Maisons familiales rurales : réseau et publics accueillis (RefEA)
+  const mfr = new Map(
+    (await db.sql<{ uai: string; reseau: string | null; eleves: boolean; apprentis: boolean; adultes: boolean }>(
+      "select * from mfr_details",
+    )).map((m) => [m.uai, { reseau: m.reseau, publics: { eleves: m.eleves, apprentis: m.apprentis, adultes: m.adultes } }]),
+  );
   return new Map(
-    lignes.map((l) => [
-      l.uai,
-      {
-        nom: l.nom, famille: l.famille, secteur: l.secteur, contrat: l.contrat, adresse: l.adresse,
-        codePostal: l.code_postal, commune: l.commune, codeCommune: l.code_commune, dep: l.dep, depLibelle: l.dep_libelle,
-        aca: l.aca, acaLibelle: l.aca_libelle, ep: l.ep, segpa: l.segpa, ulis: l.ulis, internat: l.internat,
-        lat: l.lat, lon: l.lon,
-        autresSites: (sites.get(l.uai) ?? []).map(
-          (s): Site => ({ nom: s.nom, adresse: s.adresse, codePostal: s.code_postal, commune: s.commune }),
-        ),
-      },
-    ]),
+    lignes.map((l) => {
+      const details = estMfr(l.famille) ? mfr.get(l.uai) : undefined;
+      return [
+        l.uai,
+        {
+          nom: l.nom, famille: l.famille, secteur: l.secteur, contrat: l.contrat, tutelle: l.tutelle, adresse: l.adresse,
+          codePostal: l.code_postal, commune: l.commune, codeCommune: l.code_commune, dep: l.dep, depLibelle: l.dep_libelle,
+          aca: l.aca, acaLibelle: l.aca_libelle, ep: l.ep, segpa: l.segpa, ulis: l.ulis, internat: l.internat,
+          lat: l.lat, lon: l.lon,
+          autresSites: (sites.get(l.uai) ?? []).map(
+            (s): Site => ({ nom: s.nom, adresse: s.adresse, codePostal: s.code_postal, commune: s.commune }),
+          ),
+          ...(details ? { mfr: details } : {}),
+        },
+      ];
+    }),
   );
 }
 
@@ -190,7 +201,8 @@ async function identitesHistoriques(db: Db): Promise<Map<string, { identite: Ide
       {
         fermeLe: l.ferme,
         identite: {
-          nom: l.nom, famille: l.famille, secteur: l.secteur, contrat: null, adresse: l.adresse,
+          // la liste des fermés ne porte pas de contrat : tutelle Éducation nationale, comme dans fiches_etab (05)
+          nom: l.nom, famille: l.famille, secteur: l.secteur, contrat: null, tutelle: "education", adresse: l.adresse,
           codePostal: l.code_postal, commune: l.commune, codeCommune: l.code_commune, dep: l.dep, depLibelle: l.dep_libelle,
           aca: l.aca, acaLibelle: l.aca_libelle, ep: null, segpa: false, ulis: false, internat: false,
           lat: l.lat, lon: l.lon, autresSites: [],
@@ -212,18 +224,17 @@ function millesimesClasses(c: Classes | null | undefined): [SourceId, number][] 
 
 /**
  * Les sources effectivement utilisées par la fiche, dans l'ordre du registre, avec le millésime le plus récent.
- * L'identité vient de l'Annuaire, ou du jeu des fermés pour une fiche historique (`historique`) ; le jeu des fermés
- * date aussi la fermeture affichée (`fermes` : la fiche ou l'un de ses prédécesseurs a une date de fermeture).
+ * Identité : Annuaire, RefEA (`mfr`) ou jeu des fermés (`historique`, prioritaire) ; `fermes` date aussi la fermeture affichée.
  */
-function sourcesUtilisees(
+export function sourcesUtilisees(
   manifest: Manifest, indicateurs: Indicateur[], repartitions: Repartition[], eleves: Fiche["eleves"], resultats: ResultatsVoie[],
   classes: Classes | null | undefined,
-  { historique = false, fermes = false, listes = [], batiment, ecoleVille, figees = {}, moyens }: {
-    historique?: boolean; fermes?: boolean; listes?: RentreeListe[]; batiment?: Batiment; moyens?: MoyensEnseignement | null;
+  { insertion = [], historique = false, mfr = false, fermes = false, listes = [], batiment, ecoleVille, figees = {}, moyens }: {
+    insertion?: InsertionEtab[]; historique?: boolean; mfr?: boolean; fermes?: boolean; listes?: RentreeListe[]; batiment?: Batiment; moyens?: MoyensEnseignement | null;
     ecoleVille?: EcoleVille; figees?: Partial<Record<SourceFigee, SourceRef>>;
   } = {},
 ): SourceRef[] {
-  const rentrees = new Map<SourceId, number | null>([[historique ? "fermes" : "annuaire", null]]);
+  const rentrees = new Map<SourceId, number | null>([[historique ? "fermes" : mfr ? "refea" : "annuaire", null]]);
   if (fermes) rentrees.set("fermes", null);
   const noter = (id: SourceId | null, rentree: number | null) => {
     if (!id) return;
@@ -239,6 +250,7 @@ function sourcesUtilisees(
   if (moyens) noter(moyens.source, moyens.rentree);
   for (const r of resultats) noter(r.source, r.session); // la « rentrée » d'une source de résultats est sa session
   for (const [s, rentree] of millesimesClasses(classes)) noter(s, rentree);
+  for (const i of insertion) noter(i.source, i.millesime); // millésime = année de début du cumul
   // Chiffres des écoles listées sur la fiche (écoles du secteur d'un collège)
   for (const l of listes) noter(l.source, l.rentree);
   // Bâtiment et travaux (jeux de la région, sans millésime)
@@ -427,6 +439,7 @@ export async function assemblerFiches(db: Db, manifest: Manifest, registre: Regi
   const eleves = await calculerEleves(db);
   const classes = await calculerClasses(db);
   const resultats = await calculerResultats(db);
+  const insertions = await calculerInsertion(db);
   const moyens = await calculerMoyens(db);
   const voisins = await calculerVoisins(db, 6, 30, indicateurs, resultats);
   const actives = await identitesActives(db);
@@ -495,7 +508,8 @@ export async function assemblerFiches(db: Db, manifest: Manifest, registre: Regi
       budget: { france: [] }, // remplacé plus bas, quand toutes les fiches (disparues comprises) sont connues
       voisins: disparuLe === null ? (voisins.get(uai) ?? null) : null,
       resultats: res,
-      sources: sourcesUtilisees(manifest, ind, rep, el, res, cl, { moyens: moyens.get(uai) ?? null }),
+      insertion: insertions.get(uai) ?? [],
+      sources: sourcesUtilisees(manifest, ind, rep, el, res, cl, { insertion: insertions.get(uai) ?? [], mfr: estMfr(identite.famille), moyens: moyens.get(uai) ?? null }),
     };
   };
 
@@ -508,7 +522,9 @@ export async function assemblerFiches(db: Db, manifest: Manifest, registre: Regi
     }
     const entree = registre[uai];
     if (!entree) continue;
-    fiches.push(fiche(uai, completerIdentite(entree.identite, identitesFermes.get(uai)), fermetures.get(uai) ?? entree.disparuLe ?? aujourdhui));
+    // les entrées du registre antérieures à la tutelle n'en portent pas : Éducation nationale, comme dans fiches_etab (05)
+    const identite: Identite = { ...entree.identite, tutelle: entree.identite.tutelle ?? "education" };
+    fiches.push(fiche(uai, completerIdentite(identite, identitesFermes.get(uai)), fermetures.get(uai) ?? entree.disparuLe ?? aujourdhui));
   }
   // Successeurs : déduits, corrigés par le fichier manuel, sans cycle ; seuls les liens entre fiches sont gardés.
   const { liens: deduits, ambigus } = await deduireSuccesseurs(db);
@@ -521,6 +537,8 @@ export async function assemblerFiches(db: Db, manifest: Manifest, registre: Regi
   // Sources connues seulement maintenant : la date de fermeture affichée (fiche ou prédécesseur) vient du jeu des fermés.
   for (const f of fiches) {
     f.sources = sourcesUtilisees(manifest, f.indicateurs, f.repartitions, f.eleves, f.resultats, f.classes, {
+      insertion: f.insertion,
+      mfr: estMfr(f.famille),
       historique: f.disparuLe !== null && historiques.has(f.uai),
       fermes: f.fermeLe !== null || f.predecesseurs.some((p) => p.fermeLe !== null),
       listes: [

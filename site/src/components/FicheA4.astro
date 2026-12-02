@@ -4,7 +4,7 @@
 // Une école : fiche titrée pour le conseil d'école, avec ses classes, sans vie scolaire, budget ni voisins.
 import QRCode from "qrcode";
 import Fermeture from "./Fermeture.astro";
-import { date, entier, estSession, nombre } from "@obs/shared/format";
+import { date, entier, libelleRentreeSource, nombre } from "@obs/shared/format";
 import { academie, type CodeIndicateur, CONTRATS, estEcole, FAMILLES, FAMILLES_PLURIEL, INDICATEURS, LIBELLES, LIBELLES_BUDGET, LIBELLES_ECOLES, LIBELLES_RESULTATS as LR, libelleTypeClasse, SECTEURS } from "@obs/shared/libelles";
 import type { Fiche, Mesure, Niveau, ResultatsVoie, Secteur, SourceId, ValeurResultat } from "@obs/shared/types";
 import { anneeScolaire, formater, indicateur, mentionMoyennesA4, reference } from "../lib/affichage";
@@ -323,7 +323,7 @@ const nd = (v: number | null) => (v === null ? "n. d." : entier(v));
     <div><b>Sources</b> (Licence Ouverte 2.0 ; versions archivées et téléchargeables sur la page « Sources ») :</div>
     <ol>
       {sources.map((s) => (
-        <li>{s.producteur}, {s.titre}{s.rentree !== null && (estSession(s.id) ? ` · session ${s.rentree}` : ` · rentrée ${anneeScolaire(s.rentree)}`)} · collecté le {date(s.collecteLe)}{mentionMoyennesA4(s.id, ipsCalculee)}.</li>
+        <li>{s.producteur}, {s.titre}{s.rentree !== null && ` · ${libelleRentreeSource(s.id, s.rentree)}`} · collecté le {date(s.collecteLe)}{mentionMoyennesA4(s.id, ipsCalculee)}.</li>
       ))}
     </ol>
     <div>

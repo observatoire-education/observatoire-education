@@ -93,7 +93,7 @@ describe("indicateurs situés", () => {
 
   test("chaque établissement a les indicateurs de sa famille, dans l'ordre", async () => {
     const tous = await calculerIndicateurs(await dbTest());
-    expect(tous.size).toBe(42); // 25 actifs + 5 historiques sans registre, + 7 écoles, + 4 écoles fermées
+    expect(tous.size).toBe(44); // 25 actifs + 2 lycées agricoles + 5 historiques sans registre, + 7 écoles, + 4 écoles fermées
     const secondDegre = CODES_INDICATEURS.filter((c) => c !== "eleves_par_classe");
     expect(secondDegre).toHaveLength(16);
     for (const [uai, liste] of tous) {

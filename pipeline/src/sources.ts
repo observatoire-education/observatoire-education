@@ -47,6 +47,29 @@ function sourceIdf(id: SourceId, datasetId: string, titre: string, colonnesRequi
     api: API_IDF, colonnesRequises, referentiel: false,
   };
 }
+export const PORTAIL_AGRI = "https://enseignement-agricole.opendatasoft.com";
+export const API_AGRI = `${PORTAIL_AGRI}/api/explore/v2.1/catalog/datasets`;
+
+/**
+ * Jeu RefEA de l'année scolaire : identifiant épinglé, sans découverte au catalogue (comme le COG). La collecte rappelle
+ * au journal de passer au jeu suivant à partir du 1er octobre de l'année de fin (collect.ts, millesimePerime).
+ */
+export const JEU_REFEA = {
+  annee: "2026-2027",
+  datasetId: "refea-liste-des-etablissements-proposant-des-formations-agricoles-2026-2027",
+} as const;
+
+/** Référentiel des établissements de l'enseignement agricole (RefEA), retéléchargé chaque nuit. */
+function sourceRefea(): Source {
+  return {
+    id: "refea", datasetId: JEU_REFEA.datasetId,
+    titre: `Établissements proposant des formations agricoles (RefEA ${JEU_REFEA.annee})`,
+    producteur: "Ministère de l'Agriculture (DGER)",
+    pageUrl: `${PORTAIL_AGRI}/explore/dataset/${JEU_REFEA.datasetId}/information/`,
+    api: API_AGRI, filtre: "uai_code_educnationale is not null", colonnesRequises: COLONNES_REFEA, referentiel: true,
+  };
+}
+
 /** Pseudo-API des sources publiées comme un simple fichier CSV (Insee). */
 export const API_FICHIER = "fichier";
 
@@ -117,6 +140,21 @@ const COLONNES_MOYENS = noms(
   "numerateur_e_s_nb_eleves_structure_pondere_nb_heures_enseignement_structure,denominateur_e_s_nb_heures_enseignement_hebdo_devant_eleves",
 );
 const MILLESIME_MOYENS: Source["millesime"] = { colonne: "annee", cles: ["uai", "niveau"] };
+
+// Inserjeunes : taux d'insertion des sortants, une ligne par UAI, cumul de deux années et public (ensemble, scolaires, apprentis).
+const COLONNES_INSERJEUNES = noms(
+  "annee,uai,libelle,dont_apprentis_eple,part_en_poursuite_d_etudes,part_en_emploi_6_mois_apres_la_sortie,part_des_autres_situations",
+  "taux_poursuite_etudes,taux_emploi_6_mois,taux_emploi_6_mois_attendu,va_emploi_6_mois",
+  "taux_emploi_12_mois,taux_emploi_18_mois,taux_emploi_24_mois",
+);
+const MILLESIME_INSERJEUNES: Source["millesime"] = { colonne: "annee", cles: ["uai", "dont_apprentis_eple"] };
+
+/** Colonnes de RefEA lues par la normalisation (maisons familiales rurales). */
+const COLONNES_REFEA = noms(
+  "annee_scolaire,uai_code_educnationale,uai_libelle_communication,uai_libelle_administratif,uai_nature,uai_secteur",
+  "uaiprive_orgaffiliation,uai_fin_validite,uai_eleve,uai_apprenti,uai_adulte,uai_code_commune,uai_commune",
+  "uai_code_departement,adressegeographique_ligne4,adressegeographique_ligne6,internat,coordonnees_geo_",
+);
 
 export const SOURCES: Record<SourceCollectee, Source> = {
   annuaire: source(
@@ -243,6 +281,24 @@ export const SOURCES: Record<SourceCollectee, Source> = {
     false,
     MILLESIME_MOYENS,
   ),
+  inserjeunes_pro: source(
+    "inserjeunes_pro",
+    "fr-en-inserjeunes-lycee_pro",
+    "Insertion des sortants des lycées professionnels (Inserjeunes)",
+    COLONNES_INSERJEUNES,
+    false,
+    MILLESIME_INSERJEUNES,
+  ),
+  inserjeunes_agri: source(
+    "inserjeunes_agri",
+    "fr-en-inserjeunes-lycee_pro_agri",
+    "Insertion des sortants des lycées professionnels agricoles (Inserjeunes)",
+    COLONNES_INSERJEUNES,
+    false,
+    MILLESIME_INSERJEUNES,
+  ),
+  // Maisons familiales rurales et IREO (enseignement agricole privé sous contrat) : identité et publics accueillis.
+  refea: sourceRefea(),
   // --- Phase 4 : résultats, IPS des anciennes séries, ségrégation, établissements fermés (champs vérifiés le 2026-11-24) ---
   fermes: {
     ...source(

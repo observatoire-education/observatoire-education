@@ -8,7 +8,11 @@ export type { CodeIndicateur, CodeRepartition };
 export type Statut = "ok" | "non_publie_prive" | "non_disponible";
 export type FamilleSecondDegre = "college" | "legt" | "lpo" | "lp" | "erea";
 export type FamilleEcole = "maternelle" | "elementaire" | "primaire";
-export type Famille = FamilleSecondDegre | FamilleEcole;
+/** Maison familiale rurale ou IREO (RefEA) : ni école, ni famille du second degré, hors des calculs du second degré. */
+export type FamilleMfr = "mfr";
+export type Famille = FamilleSecondDegre | FamilleEcole | FamilleMfr;
+/** Ministère de tutelle : Éducation nationale, ou Agriculture (lycées agricoles, privé sous contrat agricole, MFR). */
+export type Tutelle = "education" | "agriculture";
 export type Secteur = "public" | "prive_sous_contrat";
 export type Niveau = "departement" | "academie" | "france";
 export type SourceId =
@@ -46,6 +50,9 @@ export type SourceId =
   | "marseille_dta"
   | "moyens_public"
   | "moyens_prive"
+  | "inserjeunes_pro"
+  | "inserjeunes_agri"
+  | "refea"
   /** Données figées (donnees-figees/) : pas de collecte, la provenance tient lieu de version archivée. */
   | "figee_marseille_carte_ecoles"
   | "figee_marseille_audit_2019"
@@ -231,6 +238,18 @@ export interface ResumeResultat {
   va: number | null;
 }
 
+export type PublicInsertion = "ensemble" | "scolaires" | "apprentis";
+export interface TauxInsertion {
+  poursuite: number | null; emploi6: number | null; vaEmploi6: number | null;
+  emploi12: number | null; emploi18: number | null; emploi24: number | null;
+  parts: { poursuite: number | null; emploi6: number | null; autres: number | null };
+}
+export interface LigneInsertion { public: PublicInsertion; taux: TauxInsertion }
+/** Insertion d'un établissement au dernier cumul de sa source ; `lignes` vide si l'UAI n'y figure pas. */
+export interface InsertionEtab { source: "inserjeunes_pro" | "inserjeunes_agri"; cumul: string; millesime: number; lignes: LigneInsertion[] }
+/** Résumé pour les listes : la ligne « ensemble » du dernier cumul. */
+export interface ResumeInsertion { source: InsertionEtab["source"]; cumul: string; poursuite: number | null; emploi6: number | null; vaEmploi6: number | null }
+
 /** Correction d'un millésime par le producteur : URL des deux versions archivées. */
 export interface Correction {
   millesime: number;
@@ -259,6 +278,7 @@ export interface Identite {
   famille: Famille;
   secteur: Secteur;
   contrat: string | null;
+  tutelle: Tutelle;
   adresse: string;
   codePostal: string;
   commune: string;
@@ -275,6 +295,8 @@ export interface Identite {
   lon: number | null;
   /** Autres sites de la même UAI (le site principal est décrit par l'identité elle-même). */
   autresSites: Site[];
+  /** Famille `mfr` seulement (RefEA) : réseau d'affiliation et publics accueillis. */
+  mfr?: { reseau: string | null; publics: { eleves: boolean; apprentis: boolean; adultes: boolean } };
 }
 
 /** Lien vers un établissement qui a une fiche (successeur ou prédécesseur). */
@@ -478,6 +500,8 @@ export interface Fiche extends Identite {
   voisins: Voisin[] | null;
   /** Résultats aux examens, dans l'ordre brevet général, brevet pro, bac GT, bac pro ; [] si aucun. */
   resultats: ResultatsVoie[];
+  /** Insertion des sortants (Inserjeunes), une entrée par source où l'UAI figure ; [] sinon. */
+  insertion: InsertionEtab[];
   /** Second degré : heures d'enseignement financées et élèves par groupe (H/E, E/S) ; null si non publié. Absent sur une école. */
   moyensEnseignement?: MoyensEnseignement | null;
   sources: SourceRef[];

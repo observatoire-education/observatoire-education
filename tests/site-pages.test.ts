@@ -4,6 +4,8 @@ import { estEcole, LIBELLES_ABSENCES, LIBELLES_BUDGET, LIBELLES_ONGLETS, LIBELLE
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { compterFabrique } from "../site/src/lib/fabrique.ts";
+import { noteCumuls } from "../site/src/lib/resultats.ts";
+import { valeurTri } from "../site/src/lib/territoire.ts";
 import { DIST_TEST, DONNEES_TEST, doc, fichiersDuPlan, page, planDuSite, siteTest, texte } from "./site.ts";
 
 beforeAll(async () => {
@@ -18,7 +20,7 @@ describe("page département", () => {
     expect(noms).toEqual([...noms].sort((a, b) => a.localeCompare(b, "fr")));
     // familles du second degré (collèges, puis lycées et EREA), puis le bloc du premier degré, chacun dans son onglet
     expect([...d.querySelectorAll("nav.onglets a")].map((a) => a.getAttribute("href")).slice(1, 4)).toEqual(["#o-colleges", "#o-lycees", "#o-ecoles"]);
-    expect([...d.querySelectorAll("#o-colleges > section[id]:not([id^='heures-']), #o-lycees > section[id]:not([id^='heures-'])")].map((s) => `#${s.id}`)).toEqual(["#college", "#legt", "#lpo", "#erea"]);
+    expect([...d.querySelectorAll("#o-colleges > section[id]:not([id^='heures-']), #o-lycees > section[id]:not([id^='heures-'])")].map((s) => `#${s.id}`)).toEqual(["#college", "#legt", "#lpo", "#lp", "#erea"]);
     expect(d.querySelector("#o-ecoles #premier-degre")).not.toBeNull();
     expect(texte("departement/44")).toContain("non couvert par les statistiques publiques");
   });
@@ -45,13 +47,14 @@ describe("page département", () => {
   test("CSV de la liste, généré au build", () => {
     const csv = page("departement/44/etablissements.csv");
     const lignes = csv.trim().split("\n");
-    expect(lignes[0]).toBe("uai;nom;famille;secteur;commune;ep;eleves;eleves_par_etp_ens;eleves_par_etp_vs;part_enseignantes;ips;session_brevet;reussite_brevet;va_brevet;session_bac_gt;reussite_bac_gt;va_bac_gt;session_bac_pro;reussite_bac_pro;va_bac_pro;rentree_eleves;rentree_ips");
+    expect(lignes[0]).toBe("uai;nom;famille;secteur;commune;ep;eleves;eleves_par_etp_ens;eleves_par_etp_vs;part_enseignantes;ips;session_brevet;reussite_brevet;va_brevet;session_bac_gt;reussite_bac_gt;va_bac_gt;session_bac_pro;reussite_bac_pro;va_bac_pro;rentree_eleves;rentree_ips;poursuite_etudes;emploi_6_mois;va_emploi_6_mois;cumul_insertion");
     expect(lignes.find((l) => l.startsWith("0440002B"))).toContain(";non_publie_prive;");
     // Résultats du collège Saint-Exemple : brevet, session 2025, 60 % et +1 ; colonnes du bac vides.
-    expect(lignes.find((l) => l.startsWith("0440002B"))!.split(";").slice(-11, -2)).toEqual(["2025", "60", "1", "", "", "", "", "", ""]);
-    // rentrées des élèves et de l'IPS de chaque ligne, en dernières colonnes (écoles : 2025 et 2024)
-    expect(lignes.find((l) => l.startsWith("0440202B"))!.split(";").slice(-2)).toEqual(["2025", "2024"]);
-    expect(lignes).toHaveLength(1 + 8 + 6); // 8 établissements actifs du second degré dans le 44, puis 6 écoles ouvertes
+    expect(lignes.find((l) => l.startsWith("0440002B"))!.split(";").slice(-15, -6)).toEqual(["2025", "60", "1", "", "", "", "", "", ""]);
+    // rentrées des élèves et de l'IPS de chaque ligne, avant les colonnes d'insertion (écoles : 2025 et 2024)
+    expect(lignes.find((l) => l.startsWith("0440202B"))!.split(";").slice(-6, -4)).toEqual(["2025", "2024"]);
+    // 10 établissements actifs du second degré dans le 44 (dont 2 lycées agricoles), 3 maisons familiales rurales, puis 6 écoles ouvertes
+    expect(lignes).toHaveLength(1 + 10 + 3 + 6);
   });
 
   test("pas de page disparue dans les listes, Corse générée", () => {
@@ -133,7 +136,7 @@ describe("accueil et recherche", () => {
 
   test("recherche.json : clés courtes", () => {
     const idx = JSON.parse(page("recherche.json")) as EntreeIndex[];
-    expect(idx.length).toBe(43); // 24 actifs + 2 pages du registre + 5 fiches historiques, et 11 écoles (dont 4 fermées)
+    expect(idx.length).toBe(48); // 24 actifs + 2 lycées agricoles + 3 MFR + 2 pages du registre + 5 fiches historiques, et 11 écoles (dont 4 fermées)
     expect(Object.keys(idx.find((e) => e.u === "0440001A")!).sort()).toEqual(["c", "d", "f", "n", "s", "u"]);
     expect(idx.find((e) => e.u === "0440004D")).toBeUndefined();
   });
@@ -147,9 +150,9 @@ describe("accueil et recherche", () => {
   });
 
   test("accueil : le nombre d'établissements compte les écoles ouvertes", () => {
-    // Écoles + collèges + lycées + EREA de la rangée de chiffres : les 32 établissements ouverts des fixtures.
+    // Écoles + collèges + lycées + EREA de la rangée de chiffres : les 34 établissements ouverts des fixtures (dont 2 lycées agricoles).
     const v = [...doc("index.html").querySelectorAll(".kpis > div")].slice(0, 4).map((x) => Number(x.querySelector(".v")!.textContent!.replace(/\s/g, "")));
-    expect(v.reduce((a, b) => a + b, 0)).toBe(32);
+    expect(v.reduce((a, b) => a + b, 0)).toBe(34);
   });
 });
 
@@ -475,5 +478,209 @@ describe("cases de la Synthèse cliquables", () => {
     const css = readFileSync(join(import.meta.dir, "../site/src/styles/obs.css"), "utf8");
     expect(css).toMatch(/a\.vers::after\s*\{[^}]*position:\s*absolute[^}]*inset:\s*0/);
     expect(css).toMatch(/:has\(a\.vers\)[^{]*\{[^}]*position:\s*relative/);
+  });
+});
+
+describe("insertion des sortants (Inserjeunes), lycées agricoles et fiches MFR", () => {
+  const NOTE = "Les taux portent sur tous les sortants de l'établissement, du CAP au BTS, cumulés sur deux années. Ils ne se comparent pas d'un établissement à l'autre sans tenir compte des formations proposées.";
+  const PHRASE_AGRI = "Les effectifs, l'origine sociale des élèves, les enseignants et les moyens ne sont pas publiés pour l'enseignement agricole.";
+  const occurrences = (t: string, x: string) => t.split(x).length - 1;
+  const onglets = (p: string) => [...doc(p).querySelectorAll("nav.onglets a")].map((a) => a.textContent!.trim());
+
+  test("0440006F : trois publics, valeur ajoutée signée, colonnes sans valeur masquées, note exacte", () => {
+    const p = "etablissement/0440006F";
+    const t = texte(p);
+    for (const x of ["Insertion des sortants", "Inserjeunes (Éducation nationale), cumul 2023-2024", "Ensemble", "Élèves (voie scolaire)", "Apprentis", "+6", NOTE,
+      "Valeur ajoutée : écart entre le taux d'emploi observé et le taux attendu compte tenu du profil des sortants et du territoire.",
+      "Poursuite d'études", "Emploi à 6 mois", "Emploi à 12 mois", "Emploi à 18 mois"]) expect(t).toContain(x);
+    expect(t).not.toContain("Emploi à 24 mois");
+    const bloc = doc(p).querySelector("#insertion")!;
+    expect(bloc.textContent).toContain("donnée brute");
+    // taux, puis répartition : trois publics dans chaque tableau
+    expect(bloc.querySelectorAll("tbody tr").length).toBe(6);
+  });
+
+  test("0440006F : répartition des sortants, pourcentages publiés par public", () => {
+    const bloc = doc("etablissement/0440006F").querySelector("#insertion")!;
+    const t = bloc.textContent!.replace(/\s+/g, " ");
+    expect(t).toContain("Répartition des sortants");
+    for (const x of ["Autres situations", "38 %", "32 %", "30 %", "42 %", "27 %", "31 %", "20 %", "57 %", "23 %"]) expect(t.replace(/[\u202f\u00a0]/g, " ")).toContain(x);
+    expect(bloc.querySelectorAll("table").length).toBe(2);
+  });
+
+  test("0440103C : parts absentes dites non disponibles, jamais 0", () => {
+    const bloc = doc("etablissement/0440103C").querySelector("#insertion")!;
+    const lignes = [...bloc.querySelectorAll("table")].pop()!.textContent!;
+    expect(lignes).toContain("non disponible");
+    expect(lignes).not.toMatch(/\b0\s?%/);
+  });
+
+  test("en-tête de la source avec le ministère", () => {
+    expect(doc("etablissement/0440006F").querySelector("#insertion .lab")!.textContent).toContain("Inserjeunes (Éducation nationale), cumul 2023-2024");
+    expect(doc("etablissement/0440300A").querySelector("#insertion .lab")!.textContent).toContain("Inserjeunes (Agriculture), cumul 2023-2024");
+  });
+
+  test("0440103C : emploi à 6 mois secret, dit, jamais 0", () => {
+    const bloc = doc("etablissement/0440103C").querySelector("#insertion")!;
+    expect(bloc.textContent).toContain("non publiée pour ce cumul");
+    const cellules = [...bloc.querySelectorAll("tbody td")].map((c) => c.textContent!.trim());
+    expect(cellules.some((c) => /^45\s?%$/.test(c))).toBe(true);
+    expect(cellules).not.toContain("0");
+  });
+
+  test("0440401D : UAI absente du dernier cumul, un seul message, aucun tableau", () => {
+    const d = doc("etablissement/0440401D");
+    expect(occurrences(texte("etablissement/0440401D"), "non publiée pour ce cumul")).toBe(1);
+    expect(d.querySelector("#insertion table")).toBeNull();
+  });
+
+  test("0440300A : lycée agricole nommé, phrase agricole une seule fois", () => {
+    const p = "etablissement/0440300A";
+    const d = doc(p);
+    expect(d.querySelector(".badges")!.textContent).toContain("Lycée agricole");
+    expect(d.querySelector(".badges")!.textContent).not.toContain("Lycée polyvalent");
+    expect(occurrences(texte(p), PHRASE_AGRI)).toBe(1);
+    expect(d.querySelector("#insertion")).not.toBeNull();
+    // un lycée de l'Éducation nationale n'a pas la phrase
+    expect(texte("etablissement/0440006F")).not.toContain(PHRASE_AGRI);
+  });
+
+  test("0440400C : fiche réduite d'une MFR, sans onglets ni fiche A4", () => {
+    const p = "etablissement/0440400C";
+    const t = texte(p);
+    for (const x of ["Maison familiale rurale", "privé sous contrat (Agriculture)", "Accueille : élèves, apprentis", "Réseau UNMFREO", "Insertion des sortants"]) expect(t).toContain(x);
+    const d = doc(p);
+    expect(d.querySelector("#insertion")).not.toBeNull();
+    expect(d.querySelector("#sources li")).not.toBeNull();
+    for (const o of ["Composition sociale", "Enseignants", "Moyens"]) expect(onglets(p)).not.toContain(o);
+    expect(d.querySelector("nav.onglets")).toBeNull();
+    expect(d.querySelector(".a4")).toBeNull();
+    expect(d.querySelector("#imprimer")).toBeNull();
+    expect(d.querySelector("#imprimer-tout")).toBeNull();
+    expect(t).not.toContain("Fiche A4");
+  });
+
+  test("MFR : publics adultes et réseau absent ; pas de donnée d'insertion", () => {
+    const t = texte("etablissement/0440401D");
+    expect(t).toContain("Accueille : élèves, adultes");
+    const t2 = texte("etablissement/0440404G");
+    expect(t2).toContain("pas de données d'insertion publiées pour cet établissement");
+  });
+
+  test("0440404G : page présente, sans bouton de carte", () => {
+    const d = doc("etablissement/0440404G");
+    expect(d.querySelector("#afficher-carte")).toBeNull();
+    expect(texte("etablissement/0440404G")).not.toContain("Afficher la carte");
+  });
+
+  test("0440400C : dans la recherche et dans le plan du site", () => {
+    const idx = JSON.parse(page("recherche.json")) as EntreeIndex[];
+    expect(idx.some((e) => e.u === "0440400C")).toBe(true);
+    expect(planDuSite()).toContain("/etablissement/0440400C/");
+  });
+
+  test("description d'une MFR : accord au féminin et tutelle", () => {
+    const m = page("etablissement/0440400C").match(/<meta name="description" content="([^"]*)"/)![1]!;
+    expect(m).toContain("Maison familiale rurale privée sous contrat (Agriculture) à");
+    expect(m).not.toMatch(/rurale privé /);
+  });
+});
+
+describe("méthode de l'insertion des sortants", () => {
+  test("méthode : ancre insertion, trois liens vers les jeux, périmètre des MFR, pas de moyenne", () => {
+    const d = doc("methode");
+    expect(d.getElementById("insertion")).not.toBeNull();
+    // la méthode suit la convention des autres sections : l'ancre est sur le <h2>, la section va jusqu'au <h2> suivant
+    const section: Element[] = [];
+    for (let e = d.getElementById("insertion")!.nextElementSibling; e && e.tagName !== "H2"; e = e.nextElementSibling) section.push(e);
+    const liens = section.flatMap((e) => [...e.querySelectorAll("a")]).map((a) => a.getAttribute("href") ?? "");
+    expect(liens.some((h) => h.includes("fr-en-inserjeunes-lycee_pro/"))).toBe(true);
+    expect(liens.some((h) => h.includes("fr-en-inserjeunes-lycee_pro_agri"))).toBe(true);
+    expect(liens.some((h) => h.includes("enseignement-agricole.opendatasoft.com"))).toBe(true);
+    const t = section.map((e) => e.textContent).join(" ").replace(/\s+/g, " ");
+    expect(t).toContain("aucune moyenne");
+    expect(t).toContain("2022-2023");
+    expect(t).toContain("CAP au BTS");
+    expect(texte("methode")).toContain("maisons familiales rurales");
+  });
+
+  test("fiche : le bloc d'insertion renvoie vers la méthode", () => {
+    const a = doc("etablissement/0440103C").querySelector("#insertion a[href='/methode/#insertion']");
+    expect(a).not.toBeNull();
+  });
+});
+
+describe("insertion dans les listes et maisons familiales rurales sur les territoires", () => {
+  const entetes = (id: string) => [...doc("departement/44").querySelectorAll(`#${id} thead th`)].map((th) => th.textContent!.trim());
+  const COLONNES = ["Poursuite d'études", "Emploi à 6 mois", "VA emploi"];
+  const resume = (cumul: string, source: "inserjeunes_pro" | "inserjeunes_agri") => ({ source, cumul, poursuite: 50, emploi6: 40, vaEmploi6: 1 });
+
+  test("département 44 : colonnes d'insertion là où une ligne en a une, pas dans les collèges", () => {
+    for (const id of ["liste-lpo", "liste-legt"]) for (const c of COLONNES) expect(entetes(id)).toContain(c);
+    for (const c of COLONNES) expect(entetes("liste-college")).not.toContain(c);
+  });
+
+  test("lycée sans résumé : case dite non disponible, tri en dernier (data-v vide)", () => {
+    expect(valeurTri(null)).toBe("");
+    const d = doc("departement/44");
+    const ligne = [...d.querySelectorAll("#liste-lpo tbody tr")].find((tr) => tr.querySelector("a[href='/etablissement/0440006F/']"))!;
+    const i = entetes("liste-lpo").indexOf("Poursuite d'études");
+    expect(ligne.querySelectorAll("td")[i]!.getAttribute("data-v")).not.toBe("");
+    // 0440103C publie la poursuite mais pas l'emploi à 6 mois : la colonne « Emploi à 6 mois » a une case vide
+    const e6 = entetes("liste-lpo").indexOf("Emploi à 6 mois");
+    const vides = [...d.querySelectorAll("#liste-lpo tbody tr")].filter((tr) => tr.querySelectorAll("td")[e6]!.getAttribute("data-v") === "");
+    expect(vides.length).toBeGreaterThan(0);
+    for (const tr of vides) expect(tr.querySelectorAll("td")[e6]!.textContent).toContain("non disponible");
+  });
+
+  test("département 44 : section des maisons familiales rurales, sans élèves ni IPS", () => {
+    const d = doc("departement/44");
+    const s = d.querySelector("#mfr")!;
+    expect(s.querySelector("h2")!.textContent).toContain("Maisons familiales rurales");
+    const uai = [...s.querySelectorAll("tbody a")].map((a) => a.getAttribute("href"));
+    expect(uai.sort()).toEqual(["/etablissement/0440400C/", "/etablissement/0440401D/", "/etablissement/0440404G/"]);
+    const th = [...s.querySelectorAll("thead th")].map((x) => x.textContent!.trim());
+    expect(th).not.toContain("Élèves");
+    expect(th).not.toContain("IPS");
+    expect(texte("departement/44")).toContain("3 maisons familiales rurales");
+  });
+
+  test("région Pays de la Loire : compte seul, sans tableau de MFR", () => {
+    expect(texte("region/52")).toContain("3 maisons familiales rurales");
+    expect(doc("region/52").querySelector("#mfr table")).toBeNull();
+  });
+
+  test("noteCumuls : cumul toujours daté, une seule source ou des sources mêlées", () => {
+    expect(noteCumuls([resume("2023-2024", "inserjeunes_pro"), null, resume("2022-2023", "inserjeunes_agri")]))
+      .toBe("Cumuls différents selon la source : 2023-2024 (Éducation nationale), 2022-2023 (Agriculture).");
+    expect(noteCumuls([resume("2023-2024", "inserjeunes_pro"), resume("2023-2024", "inserjeunes_agri")])).toBe("Inserjeunes, cumul 2023-2024");
+    expect(noteCumuls([resume("2023-2024", "inserjeunes_pro"), null])).toBe("Inserjeunes, cumul 2023-2024");
+    expect(noteCumuls([null])).toBeNull();
+    expect(noteCumuls([])).toBeNull();
+  });
+
+  test("listes de territoire : le cumul est toujours affiché sous la liste", () => {
+    const d = doc("departement/44");
+    for (const id of ["liste-lpo", "liste-legt", "liste-mfr"]) {
+      const notes = [...d.getElementById(id)!.closest("section")!.querySelectorAll(".src")].map((n) => n.textContent!.trim());
+      expect(notes.some((n) => /^Inserjeunes, cumul 20\d\d-20\d\d$|^Cumuls différents/.test(n))).toBe(true);
+    }
+  });
+
+  test("liste des MFR : public absent dit « non renseigné », sans préfixe « Accueille : »", () => {
+    const d = doc("departement/44");
+    const cellules = [...d.querySelectorAll("#liste-mfr tbody tr")].map((tr) => tr.querySelectorAll("td")[2]!.textContent!.trim());
+    expect(cellules.length).toBe(3);
+    for (const c of cellules) {
+      expect(c).not.toContain("Accueille");
+      expect(c.length).toBeGreaterThan(0);
+    }
+  });
+
+  test("panneau des MFR d'une région : liste par département avec liens", () => {
+    const p = doc("region/52").querySelector("#o-mfr")!;
+    expect(p.textContent).toContain("Liste par département :");
+    expect(p.querySelector("a[href='/departement/44/#o-mfr']")).not.toBeNull();
+    expect(doc("france").querySelector("#o-mfr")?.textContent ?? "Liste par académie :").toContain("Liste par académie :");
   });
 });

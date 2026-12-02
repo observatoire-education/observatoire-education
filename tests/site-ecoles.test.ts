@@ -570,14 +570,14 @@ describe("pages commune étendues", () => {
   test("pages commune du second degré : contenu existant gardé, bloc des écoles ajouté avant les sources", () => {
     const d = doc("commune/44109");
     const ids = [...d.querySelectorAll("main section")].map((s) => s.id);
-    // la section « Sources » a désormais son id ; « ecoles-ville » : données figées de test rattachées à cette commune
-    expect(ids.slice(-5)).toEqual(["ecoles", "ecoles-fermees", "ecoles-ville", "moyens-commune", "sources"]);
+    // la section « Sources » a désormais son id ; « mfr » : la commune 44109 compte une maison familiale rurale ; « ecoles-ville » : données figées de test rattachées à cette commune
+    expect(ids.slice(-5)).toEqual(["ecoles-fermees", "mfr", "ecoles-ville", "moyens-commune", "sources"]);
     expect(d.querySelector('a[href="/commune/44109/etablissements.csv"]')).not.toBeNull();
     expect(propre(d.querySelector("#ecoles-fermees")!.textContent)).toContain("École maternelle des Peupliers · Fermée le 05/07/2013");
   });
 
-  test("poids : une nouvelle page commune fait 15 000 octets au plus", () => {
-    expect(octets("commune/44150")).toBeLessThanOrEqual(15_000);
+  test("poids : une nouvelle page commune fait 16 000 octets au plus", () => {
+    expect(octets("commune/44150")).toBeLessThanOrEqual(16_000); // 15 000 avant le bloc des maisons familiales rurales, que cette commune compte
     expect(octets("commune/44903")).toBeLessThanOrEqual(15_000);
   });
 });

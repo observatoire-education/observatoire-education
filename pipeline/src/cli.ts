@@ -120,6 +120,12 @@ async function data(): Promise<void> {
   console.log(`  successeurs : ${successeurs.regle1} règle 1, ${successeurs.regle2} règle 2, ${successeurs.manuels} manuels, ${successeurs.ambigus} ambigus, ${successeurs.sansFiche} sans fiche`);
   const ignores = await db.sql<{ source: string; n: number }>("select source, n from resultats_ignores order by source");
   console.log(`  résultats ignorés (UAI sans fiche) : ${ignores.map((l) => `${l.source} ${l.n}`).join(", ") || "aucun"}`);
+  const insIgnores = await db.sql<{ source: string; n: number }>("select source, n from insertion_ignores order by source");
+  console.log(`  insertion ignorée (UAI sans fiche) : ${insIgnores.map((l) => `${l.source} ${l.n}`).join(", ") || "aucune"}`);
+  const agriSansFiche = insIgnores.find((l) => l.source === "inserjeunes_agri")?.n ?? 0;
+  if (agriSansFiche > 40) {
+    console.log(`  avertissement : ${agriSansFiche} UAI agricoles d'Inserjeunes sans fiche (attendu ≈ 24) : le périmètre RefEA a-t-il changé ?`);
+  }
   const ecartsMoyens = await controlerTotaux(db);
   console.log(`  contrôle des moyens (totaux DEPP) : ${ecartsMoyens.length ? `${ecartsMoyens.length} écart(s)` : "aucun écart"}`);
   for (const e of ecartsMoyens) console.log(`    ${e.secteur} ${e.rentree} ${e.departement} ${e.code} publié ${e.publie} calculé ${e.calcule}`);

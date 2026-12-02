@@ -78,9 +78,11 @@ describe("page commune", () => {
 
   test("CSV des établissements de la commune", () => {
     const lignes = page("commune/44109/etablissements.csv").trim().split("\n");
-    expect(lignes[0]).toBe("uai;nom;famille;secteur;commune;ep;eleves;eleves_par_etp_ens;eleves_par_etp_vs;part_enseignantes;ips;session_brevet;reussite_brevet;va_brevet;session_bac_gt;reussite_bac_gt;va_bac_gt;session_bac_pro;reussite_bac_pro;va_bac_pro;rentree_eleves;rentree_ips");
+    expect(lignes[0]).toBe("uai;nom;famille;secteur;commune;ep;eleves;eleves_par_etp_ens;eleves_par_etp_vs;part_enseignantes;ips;session_brevet;reussite_brevet;va_brevet;session_bac_gt;reussite_bac_gt;va_bac_gt;session_bac_pro;reussite_bac_pro;va_bac_pro;rentree_eleves;rentree_ips;poursuite_etudes;emploi_6_mois;va_emploi_6_mois;cumul_insertion");
     expect(lignes.some((l) => l.startsWith("0440001A;"))).toBe(true);
-    expect(lignes.find((l) => l.startsWith("0440201A;"))!.split(";").slice(-2)).toEqual(["2025", ""]); // maternelle : IPS non publié
+    expect(lignes.find((l) => l.startsWith("0440201A;"))!.split(";").slice(-6, -4)).toEqual(["2025", ""]); // maternelle : IPS non publié
+    // maison familiale rurale de Nantes : famille mfr, après le second degré
+    expect(lignes.find((l) => l.startsWith("0440401D;"))!.split(";")[2]).toBe("mfr");
   });
 
   test("commune sous le seuil : pas de page, nom sans lien dans la fiche", () => {
@@ -231,7 +233,7 @@ describe("territoires en onglets", () => {
   const nombreDe = (t: string) => (/\d/.test(t) ? Number(t.replace(/[^\d]/g, "")) : null);
 
   test("département : onglets des blocs présents (fixtures : ni Résultats ni Moyens de la commune)", () => {
-    expect(hrefs("departement/44")).toEqual(["#o-synthese", "#o-colleges", "#o-lycees", "#o-ecoles", "#o-transport", "#o-travaux", "#o-territoires", "#o-sources"]);
+    expect(hrefs("departement/44")).toEqual(["#o-synthese", "#o-colleges", "#o-lycees", "#o-ecoles", "#o-mfr", "#o-transport", "#o-travaux", "#o-territoires", "#o-sources"]);
     const d = doc("departement/44");
     // chaque onglet a son panneau, la Synthèse est le panneau par défaut
     for (const h of hrefs("departement/44")) expect(d.querySelector(`${h}[data-onglet][role=tabpanel]`)).not.toBeNull();
@@ -262,9 +264,9 @@ describe("territoires en onglets", () => {
     expect(cas.querySelector(".k")!.textContent).toContain("Élèves en collège et lycée");
     expect(nombreDe(cas.querySelector(".v")!.textContent!)).toBe(somme);
     expect(cas.textContent).toContain("somme des familles d'établissements");
-    // l'EREA des fixtures n'a pas d'effectif publié : le total le dit
+    // l'EREA et le lycée professionnel agricole (0440301B) des fixtures n'ont pas d'effectif publié : le total le dit
     expect(eleves[familles.findIndex((s) => s.id === "erea")]).toBeNull();
-    expect(cas.textContent).toContain("hors EREA (effectif non publié)");
+    expect(cas.textContent).toContain("hors lycées professionnels, EREA (effectif non publié)");
     expect(d.querySelector("#o-synthese")!.textContent).toContain("Part du privé sous contrat");
   });
 

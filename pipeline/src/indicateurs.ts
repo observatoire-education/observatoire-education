@@ -228,8 +228,9 @@ const absente = (statut: Mesure["statut"] = "non_disponible", rentree: number | 
   valeur: null, statut, source: null, rentree,
 });
 
+/** Établissements qui ont une fiche, hors maisons familiales rurales : aucun indicateur ni répartition pour elles. */
 async function etablissements(db: Db): Promise<Etab[]> {
-  return db.sql<Etab>("select uai, famille, secteur, dep, aca from fiches_etab order by uai");
+  return db.sql<Etab>("select uai, famille, secteur, dep, aca from fiches_etab where famille <> 'mfr' order by uai");
 }
 
 /** Dernière rentrée disponible par code (pour situer un établissement sans donnée). */

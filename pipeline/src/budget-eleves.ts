@@ -5,7 +5,7 @@ import { collectiviteDe, libelleCollectivite, motifSansCollectivite, type IdColl
 import type {
   BudgetCollectivite, ExerciceBudget, MontantBudget, MoyenneBudget, MoyennesBudgetFrance, ParSecteur, StatutBudget,
 } from "@obs/shared/donnees";
-import { estEcole, estSecondDegre } from "@obs/shared/libelles";
+import { estEcole, estMfr, estSecondDegre } from "@obs/shared/libelles";
 import { communeDeRattachement, LIBELLES_PLM } from "@obs/shared/territoires";
 import type { Fiche, FamilleSecondDegre } from "@obs/shared/types";
 import { AGRICOLE, CITES_SCOLAIRES, EXERCICE_MIN, SEUIL_PERSONNEL_PAR_ELEVE } from "./budget-constantes.ts";
@@ -272,6 +272,8 @@ export function budgetDeFiche(f: Pick<Fiche, "famille" | "secteur" | "dep" | "co
     const france = budgets.france.filter((m) => m.niveau === "ecoles");
     return commune ? { ecoles: commune, france } : { ecoles: null, france, motif: "budget_communal_non_publie" };
   }
+  // Maison familiale rurale : pas de budget par élève (enseignement agricole, hors des niveaux du budget)
+  if (estMfr(f.famille)) return { france: [] };
   const niveau = niveauDe(f.famille);
   const id = collectiviteDe(niveau, f.dep, f.codeCommune);
   const france = budgets.france.filter((m) => m.niveau === niveau);

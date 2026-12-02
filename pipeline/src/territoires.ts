@@ -2,11 +2,11 @@
 import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import type {
-  BudgetCollectivite, BudgetTerritoire, CarteDonnees, DonneesFrance, DonneesTerritoire, EcoleFermee, EcolesCommune, IpsMoyens, LigneListe,
+  BudgetCollectivite, BudgetTerritoire, CarteDonnees, DonneesFrance, DonneesTerritoire, EcoleFermee, EcolesCommune, IpsMoyens, LigneListe, LigneMfr,
   LigneTerritoire, MoyenneTerritoire, ParSecteur, RefTerritoire, SyntheseFamille, SynthesePremierDegre, ValeurCarte,
 } from "@obs/shared/donnees";
 import { collectiviteDe, type NiveauBudget, REGIONS, regionDe } from "@obs/shared/collectivites";
-import { CODES_INDICATEURS, estEcole, estSecondDegre, FAMILLES_ECOLES, INDICATEURS } from "@obs/shared/libelles";
+import { CODES_INDICATEURS, estEcole, estMfr, estSecondDegre, FAMILLES_ECOLES, INDICATEURS } from "@obs/shared/libelles";
 import { communeDeRattachement, LIBELLES_PLM, SEUIL_COMMUNE } from "@obs/shared/territoires";
 import type { Famille, Fiche, Identite, Indicateur, Mesure, Niveau, Secteur, SourceId } from "@obs/shared/types";
 import type { Manifest } from "./archive.ts";
@@ -20,6 +20,7 @@ import { lignesEcoles, rentreesEcoles } from "./fiches.ts";
 import { collectivitesCorrigees, correctionEnVigueur, type EntreeCorrection, resoudreCorrection } from "./corrections.ts";
 import type { Db } from "./db.ts";
 import { depCanonique } from "./normalise.ts";
+import { resumeInsertion } from "./insertion.ts";
 import { moyensTerritoire } from "./moyens.ts";
 import { dernieresSessions, type DernieresSessions, type IpsRentree, nuages, resume, VOIES_NUAGE } from "./resultats.ts";
 import { calculerSegregation } from "./segregation.ts";
@@ -68,6 +69,17 @@ export function ligneListe(f: Fiche, rentreeIps: number | null, sessions: Dernie
     reussite: resume(f, sessions),
     rentreeEleves: ok(eleves) === null ? null : (eleves?.rentree ?? null),
     rentreeIps: ips === null ? null : rentreeIps,
+    insertion: resumeInsertion(f.insertion),
+  };
+}
+
+/** Ligne d'une maison familiale rurale : identité, publics accueillis (RefEA) et résumé d'insertion. */
+export function ligneMfr(f: Fiche): LigneMfr {
+  const p = f.mfr?.publics;
+  return {
+    uai: f.uai, nom: f.nom, commune: libelleListe(f), codeCommune: f.codeCommune,
+    publics: { eleves: p?.eleves ?? false, apprentis: p?.apprentis ?? false, adultes: p?.adultes ?? false },
+    insertion: resumeInsertion(f.insertion),
   };
 }
 
@@ -529,7 +541,15 @@ export async function exporterTerritoires(
   );
   const communesEcoles = (dep: string): RefTerritoire[] =>
     (communesEcolesParDep.get(dep) ?? []).map(([, r]) => r).sort((a, b) => parLibelle(a, b) || a.code.localeCompare(b.code));
-  actives = secondDegre(actives); // aucune école dans les synthèses du second degré
+  // Maisons familiales rurales : hors des synthèses du second degré (conception du lot insertion : la famille mfr
+  // n'entre dans aucun calcul par famille, total ou moyenne) ; un compte, et leur liste sur les pages département et commune.
+  const mfrs = actives.filter((f) => estMfr(f.famille) && f.disparuLe === null);
+  const mfrDe = (filtre: (f: Fiche) => boolean, liste: boolean): Pick<DonneesTerritoire, "mfr"> => {
+    const g = mfrs.filter(filtre);
+    return g.length ? { mfr: { compte: g.length, liste: liste ? g.map(ligneMfr).sort((a, b) => parNom(a, b) || a.uai.localeCompare(b.uai)) : [] } } : {};
+  };
+  const mfrCommune = (code: string) => mfrDe((f) => communeDeRattachement(f.codeCommune) === code, true);
+  actives = secondDegre(actives); // ni école ni MFR dans les synthèses du second degré
   for (const d of ["regions", "departements", "academies", "communes"]) await mkdir(join(sortie, d), { recursive: true });
   const ipsHistorique = await calculerIpsHistorique(db);
   const premierDegre = await synthesesPremierDegre(db, toutes, ipsHistorique);
@@ -702,6 +722,7 @@ export async function exporterTerritoires(
       familles: familles(groupe, (_, g) => calculee(g), { liste: true, niveaux: null, territoire: ["commune", code] }),
       horsContrat: horsContrat((l) => communeDeRattachement(l.code_commune) === code),
       enfants: [], communes: [], carte: points(groupe),
+      ...mfrCommune(code),
       ...(ecolesCommunes.has(code) ? { ecoles: ecolesCommunes.get(code)!.ecoles } : {}),
       ...ecolesVilleDe(code),
     };
@@ -722,6 +743,7 @@ export async function exporterTerritoires(
         { niveau: "departement", code: c.dep.code, libelle: c.dep.libelle },
       ],
       rentree, familles: {}, horsContrat: 0, enfants: [], communes: [], carte: { genre: "points", points: [] },
+      ...mfrCommune(code),
       ecoles: c.ecoles,
       ...ecolesVilleDe(code),
     };
@@ -740,6 +762,7 @@ export async function exporterTerritoires(
         liste: true, niveaux: ["departement", "academie", "france"], territoire: ["departement", dep],
       }),
       horsContrat: horsContrat((l) => l.dep === dep),
+      ...mfrDe((f) => f.dep === dep, true),
       enfants: [], communes: (communesParDep.get(dep) ?? []).sort(parLibelle), carte: points(groupe),
       ...nuagesDe(groupe),
       ...(segregation.has(dep) ? { segregation: segregation.get(dep)! } : {}),
@@ -762,6 +785,7 @@ export async function exporterTerritoires(
       ref: refAcademie(groupe[0]!), parents: [FRANCE, ...regionParent(groupe)], rentree,
       familles: familles(groupe, (famille) => depp(ips.aca.get(`${famille}|${aca}`)), { liste: false, niveaux: ["academie", "france"], territoire: ["academie", aca] }),
       horsContrat: horsContrat((l) => l.aca === aca),
+      ...mfrDe((f) => f.aca === aca, false),
       enfants: [...Map.groupBy(groupe, (f) => f.dep)]
         .map(([dep, g]) => ligne(refDepartement(g[0]!), g, ips.dep.get(`college|${dep}`)))
         .sort((a, b) => parLibelle(a.ref, b.ref)),
@@ -786,6 +810,7 @@ export async function exporterTerritoires(
       ref, parents: [FRANCE], rentree,
       familles: familles(groupe, (_, g) => calculee(g), { liste: false, niveaux: ["france"], territoire: ["region", region.code] }),
       horsContrat: horsContrat((l) => region.deps.includes(l.dep)),
+      ...mfrDe((f) => region.deps.includes(f.dep), false),
       enfants: [...Map.groupBy(groupe, (f) => f.dep)]
         .map(([dep, g]) => ligne(refDepartement(g[0]!), g, ips.dep.get(`college|${dep}`)))
         .sort((a, b) => parLibelle(a.ref, b.ref)),
@@ -829,6 +854,7 @@ export async function exporterTerritoires(
     ref: FRANCE, parents: [], rentree,
     familles: familles(actives, (famille) => depp(ips.nat.get(`${famille}|FR`)), { liste: false, niveaux: ["france"], territoire: ["france", "FR"] }),
     horsContrat: horsContratLignes.length,
+    ...mfrDe(() => true, false),
     enfants: [...parAcademie]
       .map(([aca, g]) => ligne(refAcademie(g[0]!), g, ips.aca.get(`college|${aca}`)))
       .sort((a, b) => parLibelle(a.ref, b.ref)),

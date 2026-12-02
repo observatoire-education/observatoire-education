@@ -1,9 +1,9 @@
 // Aides des pages de territoire (France, académie, département, commune) : synthèses, lignes de liste, CSV.
 import { comparerCollectivites, type NiveauBudget } from "@obs/shared/collectivites";
-import type { BudgetCollectivite, CollectiviteTransport, DonneesTerritoire, LigneListe, LigneTerritoire, SyntheseFamille } from "@obs/shared/donnees";
+import type { BudgetCollectivite, CollectiviteTransport, DonneesTerritoire, LigneListe, LigneMfr, LigneTerritoire, SyntheseFamille } from "@obs/shared/donnees";
 import { date, entier } from "@obs/shared/format";
 import { FAMILLES, FAMILLES_ECOLES, FAMILLES_SECOND_DEGRE, LIBELLES_PREMIER_DEGRE } from "@obs/shared/libelles";
-import type { Famille, FamilleSecondDegre, LigneEcole, ResumeResultat } from "@obs/shared/types";
+import type { Famille, FamilleSecondDegre, LigneEcole, ResumeInsertion, ResumeResultat } from "@obs/shared/types";
 
 /** Familles des pages de territoire : second degré seulement (les écoles n'y figurent pas). */
 export const ORDRE_FAMILLES: FamilleSecondDegre[] = [...FAMILLES_SECOND_DEGRE];
@@ -21,6 +21,7 @@ const PLURIEL: Record<Famille, string> = {
   maternelle: "écoles maternelles",
   elementaire: "écoles élémentaires",
   primaire: "écoles primaires",
+  mfr: "maisons familiales rurales",
 };
 
 /** Nom d'une famille dans une phrase : en minuscules, au singulier ou au pluriel selon n ; EREA reste un sigle. */
@@ -37,6 +38,8 @@ const COLONNES_CSV = [
   "session_bac_pro", "reussite_bac_pro", "va_bac_pro",
   // ajoutées à la fin, pour ne pas décaler les colonnes existantes
   "rentree_eleves", "rentree_ips",
+  // insertion des sortants (Inserjeunes, ligne « ensemble » du dernier cumul), ajoutées à la fin elles aussi
+  "poursuite_etudes", "emploi_6_mois", "va_emploi_6_mois", "cumul_insertion",
 ] as const;
 
 /** Résumés d'une ligne : brevet (série générale, sinon professionnelle), bac GT, bac pro ; vide si absent, jamais 0. */
@@ -46,6 +49,10 @@ const colonnesReussite = (r: ResumeResultat[]): (number | null)[] =>
     r.find((x) => x.voie === "bac_gt"),
     r.find((x) => x.voie === "bac_pro"),
   ].flatMap((x) => [x?.session ?? null, x?.taux ?? null, x?.va ?? null]);
+
+/** Résumé d'insertion d'une ligne : vide si non publié, jamais 0. */
+const colonnesInsertion = (i: ResumeInsertion | null): (string | number | null)[] =>
+  [i?.poursuite ?? null, i?.emploi6 ?? null, i?.vaEmploi6 ?? null, i?.cumul ?? null];
 
 /**
  * Champ CSV. Un texte qui commence par =, +, -, @, tabulation ou retour chariot est préfixé d'une
@@ -81,9 +88,14 @@ export function csvTerritoire(d: DonneesTerritoire): string {
     s.liste.map((l: LigneListe) => [
       l.uai, l.nom, famille, l.secteur, l.commune, l.ep, l.eleves, l.elevesParEtpEns,
       l.elevesParEtpVs ?? (l.statutVs === "non_publie_prive" ? "non_publie_prive" : null),
-      l.partEnseignantes, l.ips, ...colonnesReussite(l.reussite), l.rentreeEleves, l.rentreeIps,
+      l.partEnseignantes, l.ips, ...colonnesReussite(l.reussite), l.rentreeEleves, l.rentreeIps, ...colonnesInsertion(l.insertion),
     ]),
   );
+  // Maisons familiales rurales, après le second degré : famille « mfr », privé sous contrat, sans effectifs ni indicateurs.
+  const mfr = (d.mfr?.liste ?? []).map((m: LigneMfr) => [
+    m.uai, m.nom, "mfr", "prive_sous_contrat", m.commune, null, null, null, null, null, null, ...colonnesReussite([]), null, null,
+    ...colonnesInsertion(m.insertion),
+  ]);
   // Écoles ouvertes (commune : celles de sa page ; département : toutes), après le second degré, par famille puis par
   // nom ; les colonnes sans objet pour une école restent vides.
   const ecoles: (LigneEcole & { ep: string | null })[] = d.ref.niveau === "commune" ? (d.ecoles?.ecoles ?? []) : (d.listeEcoles ?? []);
@@ -92,9 +104,9 @@ export function csvTerritoire(d: DonneesTerritoire): string {
   const lignesEcoles = FAMILLES_ECOLES.flatMap((famille) =>
     ecoles.filter((e) => e.famille === famille).map((e) => [
       e.uai, e.nom, famille, e.secteur, e.commune, e.ep, e.eleves, null, null, null, e.ips, ...colonnesReussite([]),
-      e.eleves === null ? null : rentrees.eleves, e.ips === null ? null : rentrees.ips,
+      e.eleves === null ? null : rentrees.eleves, e.ips === null ? null : rentrees.ips, ...colonnesInsertion(null),
     ]));
-  return csv(COLONNES_CSV, [...secondDegre, ...lignesEcoles]);
+  return csv(COLONNES_CSV, [...secondDegre, ...mfr, ...lignesEcoles]);
 }
 
 /**

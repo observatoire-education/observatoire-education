@@ -10,7 +10,7 @@ import { ajouterCorrections, comparerVersions } from "./corrections.ts";
 import type { Depot } from "./depot.ts";
 import { connexion, executer, ident, litteral } from "./duck.ts";
 import { ErreurParquetInvalide, type OdsClient, urlExport } from "./ods.ts";
-import { API_ECO, API_FICHIER, type Source, sourceBudget, sourceTransport, toutesSources } from "./sources.ts";
+import { API_ECO, API_FICHIER, JEU_REFEA, type Source, sourceBudget, sourceTransport, toutesSources } from "./sources.ts";
 
 /** Ce que la collecte attend d'un client par source : satisfait par OdsClient et par FichierClient. */
 export interface ClientSource {
@@ -138,6 +138,12 @@ const GRACE_MILLESIME = { mois: 1, jour: 15 };
  * bretons) ne sont pas millésimées : leur URL ne change pas d'une année à l'autre.
  */
 export function millesimePerime(s: Source, maintenant: Date): string | null {
+  // RefEA : jeu épinglé sur une année scolaire, à remplacer à partir du 1er octobre de l'année de fin
+  if (s.id === "refea") {
+    const fin = Number(JEU_REFEA.annee.slice(5, 9));
+    if (maintenant < new Date(Date.UTC(fin, 9, 1))) return null;
+    return `RefEA ${JEU_REFEA.annee} périmé : passer au jeu de l'année suivante dans pipeline/src/sources.ts`;
+  }
   if (s.api !== API_FICHIER || !s.millesimeLe || !s.id.startsWith("cog_")) return null;
   const annee = Number(s.millesimeLe.slice(0, 4));
   if (maintenant < new Date(Date.UTC(annee + 1, GRACE_MILLESIME.mois, GRACE_MILLESIME.jour))) return null;

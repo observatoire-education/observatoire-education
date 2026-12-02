@@ -1,6 +1,6 @@
 // Libellés exacts affichés sur le site. Toute formulation passe par ce fichier :
 // ton neutre, vocabulaire des producteurs de données, aucun mot de palmarès.
-import type { CodeMoyens, Famille, FamilleEcole, FamilleSecondDegre, NiveauFormation, Secteur, Statut } from "./types.ts";
+import type { CodeMoyens, Famille, FamilleEcole, FamilleMfr, FamilleSecondDegre, NiveauFormation, Secteur, Statut } from "./types.ts";
 
 const jjmmaaaa = (isoDate: string): string => {
   const [a, m, j] = isoDate.slice(0, 10).split("-");
@@ -16,10 +16,26 @@ export const LIBELLES = {
   aucunCommentaire: "Ce document ne contient aucun commentaire : il reproduit des données publiques.",
   piedDePage: "Données : Licence Ouverte 2.0. Code : AGPL-3.0. Ce site ne commente pas les chiffres.",
   multiSites: (n: number): string => `Établissement réparti sur ${n} sites`,
-  disparu: (isoDate: string): string => {
+  disparu: (isoDate: string, famille?: string): string => {
     const [a, m, j] = isoDate.slice(0, 10).split("-");
-    return `Cet établissement n'apparaît plus dans l'Annuaire de l'éducation depuis le ${j}/${m}/${a}.`;
+    const registre = famille === "mfr" ? "le répertoire RefEA" : "l'Annuaire de l'éducation";
+    return `Cet établissement n'apparaît plus dans ${registre} depuis le ${j}/${m}/${a}.`;
   },
+  /** Phrase en tête d'une fiche de lycée agricole : ce que l'enseignement agricole ne publie pas. */
+  agricole: "Les effectifs, l'origine sociale des élèves, les enseignants et les moyens ne sont pas publiés pour l'enseignement agricole.",
+  /** Maison familiale rurale : secteur et contrat, publics accueillis, réseau. */
+  mfrContrat: "privé sous contrat (Agriculture)",
+  mfrPublics: (publics: string[]): string => `Accueille : ${publics.join(", ")}`,
+  /** Cellule « Publics accueillis » d'une liste : l'en-tête porte déjà le mot. */
+  mfrPublicsListe: (publics: string[]): string => (publics.length > 0 ? publics.join(", ") : "non renseigné"),
+  /** Liste des départements sous un compte de MFR. */
+  mfrParDepartement: "Liste par département :",
+  mfrParAcademie: "Liste par académie :",
+  mfrReseau: (reseau: string): string => `Réseau ${reseau}`,
+  /** Compte territorial des maisons familiales rurales. */
+  mfrCompte: (n: number): string => (n === 1 ? "1 maison familiale rurale" : `${n} maisons familiales rurales`),
+  /** Lycée de l'enseignement agricole : remplace le libellé de famille dans l'en-tête. */
+  lyceeAgricole: "Lycée agricole",
   ferme: (isoDate: string): string => `Fermé le ${jjmmaaaa(isoDate)}`,
   /** Fermeture d'une école (accord au féminin). */
   fermee: (isoDate: string): string => `Fermée le ${jjmmaaaa(isoDate)}`,
@@ -46,6 +62,7 @@ export const FAMILLES: Record<Famille, string> = {
   maternelle: "École maternelle",
   elementaire: "École élémentaire",
   primaire: "École primaire",
+  mfr: "Maison familiale rurale",
 };
 
 /** Libellés au pluriel, pour les onglets des pages de synthèse. */
@@ -58,6 +75,7 @@ export const FAMILLES_PLURIEL: Record<Famille, string> = {
   maternelle: "Écoles maternelles",
   elementaire: "Écoles élémentaires",
   primaire: "Écoles primaires",
+  mfr: "Maisons familiales rurales",
 };
 
 /** Familles du second degré (collèges, lycées, EREA), dans l'ordre d'affichage. */
@@ -73,6 +91,11 @@ export function estEcole(f: Famille): f is FamilleEcole {
 /** Vrai pour un collège, un lycée ou un EREA. */
 export function estSecondDegre(f: Famille): f is FamilleSecondDegre {
   return (FAMILLES_SECOND_DEGRE as readonly Famille[]).includes(f);
+}
+
+/** Vrai pour une maison familiale rurale (ou un IREO) : ni école, ni second degré. */
+export function estMfr(f: Famille): f is FamilleMfr {
+  return f === "mfr";
 }
 
 /** Libellés de la fiche école (lot 1). */
@@ -560,6 +583,32 @@ export const LIBELLES_BUDGET = {
     `${montant} dépensés par la collectivité pour des cités scolaires (collège et lycée réunis) ne sont pas comptés ici : les comptes ne les répartissent pas entre collèges et lycées.`,
   mentionCitesScolaires: (pourcent: string, exercice: number) =>
     `Les comptes de la collectivité incluent des reversements entre collectivités pour des cités scolaires (environ ${pourcent} % des dépenses retenues, mesurée sur l'exercice ${exercice}).`,
+} as const;
+
+/** Libellés du bloc « Insertion des sortants » (Inserjeunes) et de ses résumés dans les listes. */
+export const LIBELLES_INSERTION = {
+  titre: "Insertion des sortants",
+  commentLire: "Comment lire ces taux",
+  entete: (cumul: string, ministere?: string): string => `Inserjeunes${ministere ? ` (${ministere})` : ""}, cumul ${cumul}`,
+  ministere: { inserjeunes_pro: "Éducation nationale", inserjeunes_agri: "Agriculture" },
+  repartition: "Répartition des sortants",
+  parts: { poursuite: "Poursuite d'études", emploi6: "Emploi à 6 mois", autres: "Autres situations" },
+  colonnes: {
+    poursuite: "Poursuite d'études",
+    emploi6: "Emploi à 6 mois",
+    va: "Valeur ajoutée",
+    emploi12: "Emploi à 12 mois",
+    emploi18: "Emploi à 18 mois",
+    emploi24: "Emploi à 24 mois",
+  },
+  lignes: { ensemble: "Ensemble", scolaires: "Élèves (voie scolaire)", apprentis: "Apprentis" },
+  phraseVa: "Valeur ajoutée : écart entre le taux d'emploi observé et le taux attendu compte tenu du profil des sortants et du territoire.",
+  note: "Les taux portent sur tous les sortants de l'établissement, du CAP au BTS, cumulés sur deux années. Ils ne se comparent pas d'un établissement à l'autre sans tenir compte des formations proposées.",
+  nonPublie: "non publiée pour ce cumul",
+  aucune: "pas de données d'insertion publiées pour cet établissement",
+  /** Colonnes des listes. */
+  listes: { poursuite: "Poursuite d'études", emploi6: "Emploi à 6 mois", va: "VA emploi" },
+  cumulsMeles: (pro: string, agri: string): string => `Cumuls différents selon la source : ${pro} (Éducation nationale), ${agri} (Agriculture).`,
 } as const;
 
 /** Libellés de la section « Résultats » (brevet et baccalauréat). */

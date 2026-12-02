@@ -1,0 +1,13 @@
+---
+// Corps de la fiche d'une maison familiale rurale (ou d'un IREO), sous l'en-tête commun : l'insertion des sortants
+// (Inserjeunes, Agriculture) et les sources. Ni onglets, ni indicateurs, ni fiche A4, ni voisins : le ministère de
+// l'Agriculture ne publie ni effectifs ni moyens, et les MFR n'entrent dans aucune moyenne.
+import type { Fiche } from "@obs/shared/types";
+import BlocInsertion from "./BlocInsertion.astro";
+import Sources from "./Sources.astro";
+
+interface Props { f: Fiche }
+const { f } = Astro.props;
+---
+<BlocInsertion f={f} />
+<Sources f={f} />

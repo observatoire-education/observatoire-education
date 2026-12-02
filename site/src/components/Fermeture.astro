@@ -1,14 +1,15 @@
 ---
 // Fermeture officielle, successeurs et prédécesseurs d'un établissement (en-tête de fiche et A4).
 // Une école ferme au féminin (« Fermée le … ») ; ses successeurs et prédécesseurs sont des écoles.
-import { estEcole, LIBELLES } from "@obs/shared/libelles";
+import { estEcole, estMfr, LIBELLES } from "@obs/shared/libelles";
 import type { Fiche } from "@obs/shared/types";
 
 interface Props { f: Fiche; gras?: boolean }
 const { f, gras = false } = Astro.props;
 const lien = (uai: string) => `/etablissement/${uai}/`;
 const visible = f.fermeLe !== null || f.successeurs.length > 0 || f.predecesseurs.length > 0;
-const ecole = estEcole(f.famille);
+// Une école et une maison familiale rurale s'accordent au féminin.
+const ecole = estEcole(f.famille) || estMfr(f.famille);
 const ferme = f.fermeLe === null ? "" : ecole ? LIBELLES.fermee(f.fermeLe) : LIBELLES.ferme(f.fermeLe);
 ---
 {visible && (

@@ -2,7 +2,8 @@
 import type { IdCollectivite, NiveauBudget } from "./collectivites.ts";
 import type { CodeIndicateur } from "./libelles.ts";
 import type {
-  CodeMoyens, Comparaison, Correction, EcolesProches, Famille, LienEtab, LigneEcole, NiveauFormation, PointIps, ResumeResultat, Secteur, SourceId, Statut,
+  CodeMoyens, Comparaison, Correction, EcolesProches, Famille, LienEtab, LigneEcole, NiveauFormation, PointIps, ResumeInsertion, ResumeResultat, Secteur,
+  SourceId, Statut,
 } from "./types.ts";
 
 /** Bâtiment et travaux d'un lycée, résumés pour la liste d'une page région ou département. */
@@ -61,6 +62,18 @@ export interface LigneListe {
   /** Rentrées de `eleves` et de `ips` (CSV) ; null sans valeur. */
   rentreeEleves: number | null;
   rentreeIps: number | null;
+  /** Insertion des sortants (Inserjeunes) : ligne « ensemble » du dernier cumul ; null si non publiée. */
+  insertion: ResumeInsertion | null;
+}
+
+/** Une maison familiale rurale d'une page département ou commune (hors des synthèses par famille). */
+export interface LigneMfr {
+  uai: string;
+  nom: string;
+  commune: string;
+  codeCommune: string;
+  publics: { eleves: boolean; apprentis: boolean; adultes: boolean };
+  insertion: ResumeInsertion | null;
 }
 
 export interface ParSecteur<T> {
@@ -285,7 +298,13 @@ export interface DonneesTerritoire {
   /** Du plus large au plus proche ; [] pour la France. */
   parents: RefTerritoire[];
   rentree: number | null;
+  /** Synthèses du second degré par famille ; jamais de clé `mfr` (les MFR sont dans `mfr`). */
   familles: Partial<Record<Famille, SyntheseFamille>>;
+  /**
+   * Maisons familiales rurales actives du territoire ; absent s'il n'en a aucune. `liste` (triée par nom) est remplie
+   * sur les pages département et commune, vide ailleurs.
+   */
+  mfr?: { compte: number; liste: LigneMfr[] };
   horsContrat: number;
   /** France : académies ; académie : départements ; sinon []. */
   enfants: LigneTerritoire[];
