@@ -1,5 +1,9 @@
 import { beforeAll, describe, expect, test } from "bun:test";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { doc, page, siteTest, texte } from "./site.ts";
+
+const RACINE = join(import.meta.dir, "..");
 
 beforeAll(async () => {
   await siteTest();
@@ -15,7 +19,7 @@ describe("fiche d'un centre de formation d'apprentis", () => {
     expect(d.querySelector("h1")!.textContent).toBe("CFA Exemple de Loire-Atlantique");
     const pastilles = [...d.querySelectorAll(".badges .badge")].map((b) => (b.textContent ?? "").trim());
     expect(pastilles).toContain("Centre de formation d'apprentis");
-    expect(pastilles).toContain("secteur non renseigné");
+    expect(pastilles).toContain("Secteur non renseigné");
     expect(pastilles).toContain("UAI 0442000A");
     expect(pastilles).toHaveLength(3); // ni adresse, ni contrat, ni tutelle
     expect(texte(c)).not.toMatch(/\bnull\b|\bundefined\b|NaN/);
@@ -45,8 +49,19 @@ describe("fiche d'un centre de formation d'apprentis", () => {
 
   test("meta description : ni secteur ni commune inventés", () => {
     const m = description("etablissement/0442000A");
-    expect(m).toContain("Centre de formation d'apprentis");
+    expect(m).toContain("Centre de formation d'apprentis, Loire-Atlantique (UAI 0442000A)");
     expect(m).not.toMatch(/\bnull\b|\bundefined\b| à |\bpublic\b|\bprivé\b/);
+  });
+
+  test("pastille de secteur : majuscule, sans espace superflu dans class", () => {
+    const b = [...doc("etablissement/0442000A").querySelectorAll(".badges .badge")].find((x) => (x.textContent ?? "").includes("Secteur"))!;
+    expect(b.getAttribute("class")).toBe("badge");
+  });
+
+  test("filtre de la liste : « ou commune » seulement avec la colonne Commune", () => {
+    const src = readFileSync(join(RACINE, "site/src/components/ListeCfa.astro"), "utf8");
+    expect(src).toMatch(/aCommune \? "Filtrer par nom ou commune" : "Filtrer par nom"/);
+    expect(src).not.toMatch(/>Filtrer par nom ou commune</);
   });
 
   test("avec identité RefEA (0440403F) : adresse, commune et tutelle Agriculture", () => {
@@ -54,7 +69,7 @@ describe("fiche d'un centre de formation d'apprentis", () => {
     const pastilles = [...doc(c).querySelectorAll(".badges .badge")].map((b) => (b.textContent ?? "").trim());
     expect(pastilles.some((p) => p.includes("Nantes"))).toBe(true); // adresse avec la commune
     expect(pastilles).toContain("Tutelle : Agriculture");
-    expect(pastilles).toContain("secteur non renseigné"); // RefEA ne publie pas le secteur
+    expect(pastilles).toContain("Secteur non renseigné"); // RefEA ne publie pas le secteur
     expect(description(c)).toContain("Nantes");
     expect(texte(c)).not.toMatch(/\bnull\b|\bundefined\b/);
   });
@@ -63,7 +78,7 @@ describe("fiche d'un centre de formation d'apprentis", () => {
     for (const uai of ["0442000A", "6200001A"]) {
       const c = `etablissement/${uai}`;
       expect(texte(c)).toContain("Centre de formation d'apprentis");
-      expect(texte(c)).toContain("secteur non renseigné");
+      expect(texte(c)).toContain("Secteur non renseigné");
       expect(texte(c)).not.toMatch(/\bnull\b|\bundefined\b|NaN/);
       expect(doc(c).querySelectorAll(".badges .badge")).toHaveLength(3);
     }

@@ -263,7 +263,8 @@ describe("sources, méthode, 404, sitemap", () => {
     expect(perimetre).toContain("centres de formation d'apprentis (CFA)");
     expect(perimetre).toMatch(/viennent d'Inserjeunes/);
     expect(perimetre).toMatch(/département est déduit de l'UAI/);
-    expect(perimetre).toMatch(/aucune adresse n'est publiée sous Licence Ouverte/);
+    expect(perimetre).toMatch(/aucune adresse de CFA n'est publiée sous Licence Ouverte, hors RefEA/);
+    expect(perimetre).toMatch(/moyens, voisins, nuage/);
     expect(insertion).toMatch(/taux d'un CFA portent sur les seuls apprentis/);
   });
 

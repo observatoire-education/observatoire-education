@@ -69,7 +69,8 @@ export const triVa = (r: ResumeResultat[]): string => {
  */
 export function noteCumuls(lignes: (ResumeInsertion | null)[]): string | null {
   const sources = [
-    ["inserjeunes_pro", "Éducation nationale"], ["inserjeunes_agri", "Agriculture"], ["inserjeunes_cfa", "apprentissage"],
+    ["inserjeunes_pro", LIBELLES_INSERTION.ministere.inserjeunes_pro], ["inserjeunes_agri", LIBELLES_INSERTION.ministere.inserjeunes_agri],
+    ["inserjeunes_cfa", LIBELLES_INSERTION.ministere.inserjeunes_cfa],
   ] as const;
   const parties = sources.flatMap(([id, source]) => {
     const cumul = lignes.find((l) => l?.source === id)?.cumul;

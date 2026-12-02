@@ -27,7 +27,7 @@ const secteur = mfr ? "privée sous contrat (Agriculture)"
 ---
 <Base titre={`${f.nom} · ${lieu}`} chemin={`/etablissement/${f.uai}/`}
   description={cfa
-    ? `${FAMILLES[f.famille]} ${f.commune ? `à ${f.commune}` : `(${f.depLibelle})`} (UAI ${f.uai}) : chiffres publics sourcés et datés.`
+    ? `${FAMILLES[f.famille]}${f.commune ? ` à ${f.commune}` : `, ${f.depLibelle}`} (UAI ${f.uai}) : chiffres publics sourcés et datés.`
     : `${FAMILLES[f.famille]} ${secteur} à ${f.commune} (UAI ${f.uai}) : chiffres publics sourcés et datés.`}>
   <Entete f={f} />
   {cfa ? <FicheCfa f={f} /> : mfr ? <FicheMfr f={f} /> : ecole ? <FicheEcole f={f} /> : <FicheSecondDegre f={f} />}

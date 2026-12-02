@@ -45,13 +45,13 @@ const parents: RefTerritoire[] = [
   // maillon commune : absent pour un centre de formation d'apprentis qu'aucune source ne situe dans une commune
   ...(codeCommune !== null && f.commune !== null ? [{ niveau: "commune", code: codeCommune, libelle: plm ?? f.commune } as RefTerritoire] : []),
 ];
-const secteurLibelle = mfr ? LIBELLES.mfrContrat : f.secteur ? SECTEURS[f.secteur] : `secteur ${LIBELLES.nonRenseigne}`;
+const secteurLibelle = mfr ? LIBELLES.mfrContrat : f.secteur ? SECTEURS[f.secteur] : `Secteur ${LIBELLES.nonRenseigne}`;
 const adresse = [f.adresse, [f.codePostal, f.commune].filter((x) => x).join(" ")].filter((x) => x).join(", ");
 ---
 <Ariane parents={parents} />
 <h1>{f.nom}</h1>
 <div class="badges">
-  <span class={`badge ${prive ? "pri" : f.secteur ? "pub" : ""}`}>{secteurLibelle}</span>
+  <span class:list={["badge", prive ? "pri" : f.secteur ? "pub" : ""]}>{secteurLibelle}</span>
   {contrat && <span class="badge">{contrat}</span>}
   {cfa && f.tutelle === "agriculture" && <span class="badge">{LIBELLES.tutelleAgriculture}</span>}
   <span class="badge">{familleLibelle}</span>

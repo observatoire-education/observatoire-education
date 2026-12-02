@@ -16,7 +16,7 @@
     chargement = chargement || Promise.all([json("/recherche.json"), json("/recherche-communes.json"), json("/recherche-territoires.json")]).then(function (x) {
       var t = x[2], nomDep = {}, taille = {};
       t.departements.forEach(function (d) { nomDep[d.d] = d.l; });
-      // Garde-fou : le pipeline garantit nom et commune (refus à l'export) ; un index ancien pourrait en manquer.
+      // Garde-fou : le pipeline garantit le nom (refus à l'export) ; la commune peut manquer pour un CFA (le département est alors affiché), et un index ancien pourrait manquer de l'un ou l'autre.
       // Établissements par commune (nom et département) : départage les communes homonymes, la plus grande d'abord.
       var index = x[0].map(function (e) { e.n = e.n || e.u; e.c = e.c || ""; taille[norm(e.c) + "|" + e.d] = (taille[norm(e.c) + "|" + e.d] || 0) + 1; e.k = norm(e.n + " " + e.c + " " + e.u + " " + e.d + " " + (nomDep[e.d] || "")); return e; });
       donnees = { index: index, communes: x[1], regions: t.regions, deps: t.departements, nomDep: nomDep, taille: taille };

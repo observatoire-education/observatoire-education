@@ -14,14 +14,15 @@ const id = "liste-cfa";
 const interactive = liste.length > 8;
 const th = interactive ? "sort" : "";
 const aCommune = liste.some((l) => l.commune !== null);
+const libelleFiltre = aCommune ? "Filtrer par nom ou commune" : "Filtrer par nom";
 const aInsertion = liste.some((l) => l.insertion !== null);
 const cumuls = aInsertion ? noteCumuls(liste.map((l) => l.insertion)) : null;
 ---
 {interactive && (
   <div class="filters" data-filtres={id}>
     <div class="g" style="flex:1;min-width:200px">
-      <label class="visuel-masque" for={`${id}-q`}>Filtrer par nom ou commune</label>
-      <input class="search" id={`${id}-q`} data-filtre="q" placeholder="Filtrer par nom ou commune" autocomplete="off" />
+      <label class="visuel-masque" for={`${id}-q`}>{libelleFiltre}</label>
+      <input class="search" id={`${id}-q`} data-filtre="q" placeholder={libelleFiltre} autocomplete="off" />
     </div>
   </div>
 )}
