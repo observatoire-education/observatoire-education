@@ -51,6 +51,9 @@ describe("famille mfr et tutelle", () => {
       famille: "mfr", tutelle: "agriculture",
       mfr: { reseau: "UNMFREO", publics: { eleves: true, apprentis: true, adultes: false } },
     });
+    // aucun indicateur ni répartition pour une MFR
+    expect(fiche("0440400C").indicateurs).toEqual([]);
+    expect(fiche("0440400C").repartitions).toEqual([]);
     expect(fiche("0440006F").tutelle).toBe("education");
     expect("mfr" in fiche("0440006F")).toBe(false);
   }, 60_000);

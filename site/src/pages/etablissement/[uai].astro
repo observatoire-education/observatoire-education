@@ -1,7 +1,7 @@
 ---
 // Fiche établissement : en-tête commun, puis le corps de la fiche d'une école (maternelle, élémentaire,
 // primaire) ou d'un collège, lycée, EREA. Graphiques rendus en SVG au build.
-import { estEcole, FAMILLES } from "@obs/shared/libelles";
+import { estEcole, estMfr, FAMILLES } from "@obs/shared/libelles";
 import Entete from "../../components/Entete.astro";
 import FicheEcole from "../../components/FicheEcole.astro";
 import FicheSecondDegre from "../../components/FicheSecondDegre.astro";
@@ -21,7 +21,8 @@ const secteur = ecole ? (prive ? "privée sous contrat" : "publique") : prive ? 
 <Base titre={`${f.nom} · ${f.commune}`} chemin={`/etablissement/${f.uai}/`}
   description={`${FAMILLES[f.famille]} ${secteur} à ${f.commune} (UAI ${f.uai}) : chiffres publics sourcés et datés.`}>
   <Entete f={f} />
-  {ecole ? <FicheEcole f={f} /> : <FicheSecondDegre f={f} />}
+  {/* Maison familiale rurale : en-tête seul ; le gabarit réduit (FicheMfr) vient dans une tâche ultérieure */}
+  {estMfr(f.famille) ? null : ecole ? <FicheEcole f={f} /> : <FicheSecondDegre f={f} />}
   <script is:inline src="/js/onglets.js" defer></script>
   <script is:inline src="/js/fiche.js" defer></script>
 </Base>

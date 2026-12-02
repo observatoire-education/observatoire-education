@@ -143,7 +143,7 @@ const MILLESIME_MOYENS: Source["millesime"] = { colonne: "annee", cles: ["uai", 
 
 // Inserjeunes : taux d'insertion des sortants, une ligne par UAI, cumul de deux années et public (ensemble, scolaires, apprentis).
 const COLONNES_INSERJEUNES = noms(
-  "annee,uai,dont_apprentis_eple,part_en_poursuite_d_etudes,part_en_emploi_6_mois_apres_la_sortie,part_des_autres_situations",
+  "annee,uai,libelle,dont_apprentis_eple,part_en_poursuite_d_etudes,part_en_emploi_6_mois_apres_la_sortie,part_des_autres_situations",
   "taux_poursuite_etudes,taux_emploi_6_mois,taux_emploi_6_mois_attendu,va_emploi_6_mois",
   "taux_emploi_12_mois,taux_emploi_18_mois,taux_emploi_24_mois",
 );
