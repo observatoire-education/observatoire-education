@@ -225,6 +225,29 @@ export interface EcolesCommune {
   points: PointCarte[];
 }
 
+/** Classes élémentaires (tous types sauf `Preel`) et classes multiniveaux (deux niveaux ou plus) ; part en %. */
+export interface CompteMultiniveaux { classes: number; multiniveaux: number; part: number | null }
+
+/** Taille d'une école : nombre de ses classes élémentaires. */
+export type TrancheTaille = "1-3" | "4-6" | "7-10" | "11+";
+
+/**
+ * Classes multiniveaux d'un territoire, d'après la typologie des classes de sa dernière rentrée (spec
+ * 2026-12-02) : Σ multiniveaux ÷ Σ classes élémentaires des écoles ouvertes ; la maternelle, publiée d'un bloc, est exclue.
+ */
+export interface SyntheseMultiniveaux {
+  rentree: number;
+  ensemble: CompteMultiniveaux;
+  public: CompteMultiniveaux;
+  prive: CompteMultiniveaux;
+  /** Écoles ayant des classes élémentaires, dont celles qui ont au moins une classe multiniveaux ; écoles sans typologie à cette rentrée. */
+  ecoles: { elementaires: number; avecMultiniveaux: number; sansTypologie: number };
+  /** Les quatre tranches, dans l'ordre ; part null si la tranche n'a aucune classe. */
+  tailles: { tranche: TrancheTaille; classes: number; part: number | null }[];
+  /** Part du territoire parent le plus proche ; null pour la France. */
+  comparaison: { ref: RefTerritoire; part: number | null } | null;
+}
+
 /**
  * Premier degré d'un département, d'une académie, d'une région ou de la France (spec, section 6.8) : écoles ouvertes
  * (publiques et privées sous contrat), élèves et classes de la dernière rentrée des effectifs des écoles, IPS de la
