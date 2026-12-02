@@ -45,13 +45,14 @@ describe("page département", () => {
   test("CSV de la liste, généré au build", () => {
     const csv = page("departement/44/etablissements.csv");
     const lignes = csv.trim().split("\n");
-    expect(lignes[0]).toBe("uai;nom;famille;secteur;commune;ep;eleves;eleves_par_etp_ens;eleves_par_etp_vs;part_enseignantes;ips;session_brevet;reussite_brevet;va_brevet;session_bac_gt;reussite_bac_gt;va_bac_gt;session_bac_pro;reussite_bac_pro;va_bac_pro;rentree_eleves;rentree_ips");
+    expect(lignes[0]).toBe("uai;nom;famille;secteur;commune;ep;eleves;eleves_par_etp_ens;eleves_par_etp_vs;part_enseignantes;ips;session_brevet;reussite_brevet;va_brevet;session_bac_gt;reussite_bac_gt;va_bac_gt;session_bac_pro;reussite_bac_pro;va_bac_pro;rentree_eleves;rentree_ips;poursuite_etudes;emploi_6_mois;va_emploi_6_mois;cumul_insertion");
     expect(lignes.find((l) => l.startsWith("0440002B"))).toContain(";non_publie_prive;");
     // Résultats du collège Saint-Exemple : brevet, session 2025, 60 % et +1 ; colonnes du bac vides.
-    expect(lignes.find((l) => l.startsWith("0440002B"))!.split(";").slice(-11, -2)).toEqual(["2025", "60", "1", "", "", "", "", "", ""]);
-    // rentrées des élèves et de l'IPS de chaque ligne, en dernières colonnes (écoles : 2025 et 2024)
-    expect(lignes.find((l) => l.startsWith("0440202B"))!.split(";").slice(-2)).toEqual(["2025", "2024"]);
-    expect(lignes).toHaveLength(1 + 10 + 6); // 10 établissements actifs du second degré dans le 44 (dont 2 lycées agricoles), puis 6 écoles ouvertes
+    expect(lignes.find((l) => l.startsWith("0440002B"))!.split(";").slice(-15, -6)).toEqual(["2025", "60", "1", "", "", "", "", "", ""]);
+    // rentrées des élèves et de l'IPS de chaque ligne, avant les colonnes d'insertion (écoles : 2025 et 2024)
+    expect(lignes.find((l) => l.startsWith("0440202B"))!.split(";").slice(-6, -4)).toEqual(["2025", "2024"]);
+    // 10 établissements actifs du second degré dans le 44 (dont 2 lycées agricoles), 3 maisons familiales rurales, puis 6 écoles ouvertes
+    expect(lignes).toHaveLength(1 + 10 + 3 + 6);
   });
 
   test("pas de page disparue dans les listes, Corse générée", () => {
