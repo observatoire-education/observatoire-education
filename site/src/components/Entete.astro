@@ -53,6 +53,7 @@ const adresse = [f.adresse, [f.codePostal, f.commune].filter((x) => x).join(" ")
 <div class="badges">
   <span class={`badge ${prive ? "pri" : f.secteur ? "pub" : ""}`}>{secteurLibelle}</span>
   {contrat && <span class="badge">{contrat}</span>}
+  {cfa && f.tutelle === "agriculture" && <span class="badge">{LIBELLES.tutelleAgriculture}</span>}
   <span class="badge">{familleLibelle}</span>
   {publics.length > 0 && <span class="badge">{LIBELLES.mfrPublics(publics)}</span>}
   {f.mfr?.reseau && <span class="badge">{LIBELLES.mfrReseau(f.mfr.reseau)}</span>}

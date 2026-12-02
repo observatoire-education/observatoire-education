@@ -109,7 +109,7 @@ describe("fiche établissement", () => {
     expect(t).toContain("Inserjeunes (apprentissage), cumul 2023-2024");
   });
 
-  test("CFA sans RefEA : page minimale (en-tête), ni « null » ni « undefined »", () => {
+  test("CFA, avec ou sans RefEA : ni « null » ni « undefined »", () => {
     for (const uai of ["0442000A", "0440403F", "6200001A"]) {
       const t = texte(`etablissement/${uai}`);
       expect(t).toContain("Centre de formation d'apprentis");

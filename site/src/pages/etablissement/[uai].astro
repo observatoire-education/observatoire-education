@@ -3,10 +3,10 @@
 // primaire) ou d'un collège, lycée, EREA. Graphiques rendus en SVG au build.
 import { estCfa, estEcole, estMfr, FAMILLES } from "@obs/shared/libelles";
 import Entete from "../../components/Entete.astro";
+import FicheCfa from "../../components/FicheCfa.astro";
 import FicheEcole from "../../components/FicheEcole.astro";
 import FicheMfr from "../../components/FicheMfr.astro";
 import FicheSecondDegre from "../../components/FicheSecondDegre.astro";
-import Sources from "../../components/Sources.astro";
 import Base from "../../layouts/Base.astro";
 import { lireFiche, lireIndex } from "../../lib/donnees";
 
@@ -18,7 +18,7 @@ const f = lireFiche(Astro.params.uai!);
 const prive = f.secteur === "prive_sous_contrat";
 const ecole = estEcole(f.famille);
 const mfr = estMfr(f.famille);
-// Centre de formation d'apprentis : en-tête et sources en attendant sa fiche (secteur non publié, commune parfois absente).
+// Centre de formation d'apprentis : secteur non publié, commune parfois absente.
 const cfa = estCfa(f.famille);
 const lieu = f.commune ?? f.depLibelle;
 // Une école et une maison familiale rurale s'accordent au féminin ; le contrat d'une MFR est celui de l'Agriculture.
@@ -30,7 +30,7 @@ const secteur = mfr ? "privée sous contrat (Agriculture)"
     ? `${FAMILLES[f.famille]} ${f.commune ? `à ${f.commune}` : `(${f.depLibelle})`} (UAI ${f.uai}) : chiffres publics sourcés et datés.`
     : `${FAMILLES[f.famille]} ${secteur} à ${f.commune} (UAI ${f.uai}) : chiffres publics sourcés et datés.`}>
   <Entete f={f} />
-  {cfa ? <Sources f={f} /> : mfr ? <FicheMfr f={f} /> : ecole ? <FicheEcole f={f} /> : <FicheSecondDegre f={f} />}
+  {cfa ? <FicheCfa f={f} /> : mfr ? <FicheMfr f={f} /> : ecole ? <FicheEcole f={f} /> : <FicheSecondDegre f={f} />}
   {!mfr && !cfa && <script is:inline src="/js/onglets.js" defer></script>}
   <script is:inline src="/js/fiche.js" defer></script>
 </Base>

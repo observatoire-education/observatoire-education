@@ -262,7 +262,8 @@ export function sourcesUtilisees(
   if (moyens) noter(moyens.source, moyens.rentree);
   for (const r of resultats) noter(r.source, r.session); // la « rentrée » d'une source de résultats est sa session
   for (const [s, rentree] of millesimesClasses(classes)) noter(s, rentree);
-  for (const i of insertion) noter(i.source, i.millesime); // millésime = année de début du cumul
+  // millésime = année de début du cumul ; un bloc sans ligne (UAI absente du dernier cumul) ne montre aucune donnée : source non citée
+  for (const i of insertion) if (i.lignes.length > 0) noter(i.source, i.millesime);
   // Chiffres des écoles listées sur la fiche (écoles du secteur d'un collège)
   for (const l of listes) noter(l.source, l.rentree);
   // Bâtiment et travaux (jeux de la région, sans millésime)

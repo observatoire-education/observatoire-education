@@ -5,7 +5,7 @@ import { mkdtemp, rename } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { estCfa, estMfr, estSecondDegre, FAMILLES, FAMILLES_PLURIEL, horsCalculs, LIBELLES } from "@obs/shared/libelles";
-import type { Fiche } from "@obs/shared/types";
+import type { Fiche, InsertionEtab } from "@obs/shared/types";
 import { assemblerFiches, sourcesUtilisees } from "../pipeline/src/fiches.ts";
 import type { Registre } from "../pipeline/src/registre.ts";
 import { ouvrir } from "../pipeline/src/db.ts";
@@ -100,6 +100,14 @@ describe("famille cfa", () => {
     expect(sans).toEqual(["inserjeunes_cfa"]);
     const avec = sourcesUtilisees(manifest, [], [], null, [], null, { cfa: "refea" }).map((s) => s.id);
     expect(avec).toEqual(["refea"]);
+  });
+
+  test("bloc d'insertion sans ligne : la source n'est pas citée avec un cumul qu'il ne montre pas", async () => {
+    const manifest = manifestTest(await mkdtemp(join(tmpdir(), "obs-cfa-")));
+    const vide: InsertionEtab = { source: "inserjeunes_cfa", cumul: "cumul 2023-2024", millesime: 2023, lignes: [] };
+    const [s] = sourcesUtilisees(manifest, [], [], null, [], null, { cfa: "inserjeunes_cfa", insertion: [vide] });
+    expect(s!.id).toBe("inserjeunes_cfa");
+    expect(s!.rentree).toBeNull();
   });
 
   test("CFA du registre absent du dernier cumul : page conservée, identité Inserjeunes", async () => {

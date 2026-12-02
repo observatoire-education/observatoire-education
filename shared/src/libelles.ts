@@ -27,6 +27,8 @@ export const LIBELLES = {
   agricole: "Les effectifs, l'origine sociale des élèves, les enseignants et les moyens ne sont pas publiés pour l'enseignement agricole.",
   /** Maison familiale rurale : secteur et contrat, publics accueillis, réseau. */
   mfrContrat: "privé sous contrat (Agriculture)",
+  /** Pastille d'un centre de formation d'apprentis que RefEA place sous la tutelle de l'Agriculture. */
+  tutelleAgriculture: "Tutelle : Agriculture",
   mfrPublics: (publics: string[]): string => `Accueille : ${publics.join(", ")}`,
   /** Cellule « Publics accueillis » d'une liste : l'en-tête porte déjà le mot. */
   mfrPublicsListe: (publics: string[]): string => (publics.length > 0 ? publics.join(", ") : "non renseigné"),
