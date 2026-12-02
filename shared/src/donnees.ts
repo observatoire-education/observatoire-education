@@ -133,6 +133,8 @@ export interface LigneTerritoire {
   eleves: ParSecteur<number | null>;
   partPrive: number | null;
   ecartIpsColleges: number | null;
+  /** Part des classes élémentaires multiniveaux des écoles ouvertes. */
+  partMultiniveaux: number | null;
   /** Centres de formation d'apprentis actifs du territoire ; absent s'il n'en a aucun. */
   cfa?: number;
 }
@@ -223,6 +225,8 @@ export interface EcolesCommune {
   plusProches: EcolesProches | null;
   /** Écoles ouvertes qui ont des coordonnées (carte). */
   points: PointCarte[];
+  /** Classes multiniveaux des écoles ouvertes ; null sans classe élémentaire. */
+  multiniveaux: SyntheseMultiniveaux | null;
 }
 
 /** Classes élémentaires (tous types sauf `Preel`) et classes multiniveaux (deux niveaux ou plus) ; part en %. */
@@ -276,6 +280,8 @@ export interface SynthesePremierDegre {
   fermetures: [number, number][];
   /** Écoles privées hors contrat ouvertes (Annuaire) : nombre seulement. */
   horsContrat: number;
+  /** Classes multiniveaux des écoles ouvertes ; null sans classe élémentaire. */
+  multiniveaux: SyntheseMultiniveaux | null;
 }
 
 /** Page commune de Marseille : travaux des écoles, Plan Écoles et couverture de l'audit 2019 (données de la Ville). */
