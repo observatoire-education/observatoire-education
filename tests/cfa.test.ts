@@ -1,14 +1,16 @@
 // Famille cfa : centres de formation d'apprentis du dernier cumul d'Inserjeunes CFA sans fiche Annuaire ni fiche mfr.
 // Identité RefEA si l'UAI y figure, sinon Inserjeunes seul (département et académie déduits de l'UAI).
 import { beforeAll, describe, expect, test } from "bun:test";
-import { mkdtemp } from "node:fs/promises";
+import { mkdtemp, rename } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { estCfa, estMfr, estSecondDegre, FAMILLES, FAMILLES_PLURIEL, horsCalculs, LIBELLES } from "@obs/shared/libelles";
 import type { Fiche } from "@obs/shared/types";
 import { assemblerFiches, sourcesUtilisees } from "../pipeline/src/fiches.ts";
 import type { Registre } from "../pipeline/src/registre.ts";
-import { dbAvecRegistre, dbTest, identiteCfaTest, manifestTest } from "./aide.ts";
+import { ouvrir } from "../pipeline/src/db.ts";
+import { connexion, executer, litteral } from "../pipeline/src/duck.ts";
+import { cheminsFixtures, dbAvecRegistre, dbTest, FIGEES_TEST, identiteCfaTest, manifestTest } from "./aide.ts";
 
 let fiches: Fiche[];
 const fiche = (uai: string) => fiches.find((f) => f.uai === uai);
@@ -108,5 +110,38 @@ describe("famille cfa", () => {
     expect(f.sources.map((s) => s.id)).not.toContain("annuaire");
     expect(f.sources.map((s) => s.id)).not.toContain("refea");
     expect(f.sources.map((s) => s.id)).toContain("inserjeunes_cfa");
+  }, 60_000);
+});
+
+describe("garde-fous des identités CFA", () => {
+  test("sans nom, sans département connu : pas de fiche ; nature RefEA nulle : le CFA reste", async () => {
+    const dossier = await mkdtemp(join(tmpdir(), "obs-cfa-garde-"));
+    const chemins = await cheminsFixtures(dossier);
+    const duck = await connexion();
+    const reecrire = async (id: "inserjeunes_cfa" | "refea", ajout: string) => {
+      const f = chemins[id];
+      await executer(duck, `copy (${ajout}) to ${litteral(`${f}.tmp`)} (format parquet)`);
+      await rename(`${f}.tmp`, f);
+    };
+    const ij = litteral(chemins.inserjeunes_cfa);
+    const base = `select * from read_parquet(${ij})`;
+    const modele = `select * from read_parquet(${ij}) where uai = '0442000A' and annee like 'cumul 2023%'`;
+    await reecrire(
+      "inserjeunes_cfa",
+      `${base} union all ${modele.replace("select *", "select * replace ('0442002C' as uai, '' as libelle)")}`
+        + ` union all ${modele.replace("select *", "select * replace ('9990001A' as uai, 'CFA sans département' as libelle)")}`
+        + ` union all ${modele.replace("select *", "select * replace ('0442003D' as uai, '' as libelle)")}`,
+    );
+    const rf = litteral(chemins.refea);
+    await reecrire(
+      "refea",
+      `select * from read_parquet(${rf}) union all select * replace ('0442003D' as uai_code_educnationale, null as uai_nature, 'CFA SANS NATURE' as uai_libelle_communication, '3 rue des Champs' as adressegeographique_ligne4) from read_parquet(${rf}) where uai_code_educnationale = '0440403F'`,
+    );
+    duck.closeSync();
+    const db = await ouvrir(chemins, { figees: FIGEES_TEST });
+    const cfa = await db.sql<{ uai: string; nom: string }>("select uai, nom from etablissements where famille = 'cfa' order by uai");
+    expect(cfa.map((c) => c.uai)).toEqual(["0440403F", "0442000A", "0442003D", "6200001A"]);
+    expect(cfa.find((c) => c.uai === "0442003D")!.nom).toBe("CFA SANS NATURE");
+    expect(cfa.every((c) => c.nom)).toBe(true);
   }, 60_000);
 });

@@ -196,7 +196,7 @@ with
   r as (
     select *, case when dep in ('977', '978') then '971' else dep end as dep_site
     from refea_n
-    where nature not in ('MFREO', 'IREO') and fin_validite is null
+    where coalesce(nature, '') not in ('MFREO', 'IREO') and fin_validite is null
   ),
   c as (
     select i.uai, i.libelle, r.uai is not null as refea, r.libelle_communication, r.libelle_administratif, r.adresse,
@@ -205,6 +205,8 @@ with
     where regexp_matches(i.uai, '^[0-9]{7}[A-Z]$')
       and i.uai not in (select uai from annuaire_n)
       and i.uai not in (select uai from mfr_n)
+      -- sans nom, la fiche n'a pas d'identité : pas de fiche (l'UAI reste comptée dans insertion_ignores)
+      and coalesce(i.libelle, r.libelle_communication, r.libelle_administratif) is not null
   )
 select
   c.uai, coalesce(c.libelle, c.libelle_communication, c.libelle_administratif) as nom,
@@ -217,7 +219,8 @@ select
 from c
 left join communes_cog cc on cc.code_commune = c.code_commune
 left join departements_annuaire d on d.dep = c.dep
-where c.dep not like '98%';
+where c.dep not like '98%'
+  and d.dep is not null; -- département inconnu de l'Annuaire : ni libellé ni académie, pas de fiche
 
 -- Tutelle : Agriculture pour un lycée agricole (nature de l'Annuaire), un établissement privé sous contrat agricole
 -- et une maison familiale rurale ; Éducation nationale sinon. Centre de formation d'apprentis : Agriculture s'il figure dans
