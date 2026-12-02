@@ -147,6 +147,7 @@ const COLONNES_INSERJEUNES = noms(
   "taux_poursuite_etudes,taux_emploi_6_mois,taux_emploi_6_mois_attendu,va_emploi_6_mois",
   "taux_emploi_12_mois,taux_emploi_18_mois,taux_emploi_24_mois",
 );
+const COLONNES_INSERJEUNES_CFA = COLONNES_INSERJEUNES.filter((c) => c !== "dont_apprentis_eple");
 const MILLESIME_INSERJEUNES: Source["millesime"] = { colonne: "annee", cles: ["uai", "dont_apprentis_eple"] };
 
 /** Colonnes de RefEA lues par la normalisation (maisons familiales rurales). */
@@ -296,6 +297,15 @@ export const SOURCES: Record<SourceCollectee, Source> = {
     COLONNES_INSERJEUNES,
     false,
     MILLESIME_INSERJEUNES,
+  ),
+  // Pas de colonne `dont_apprentis_eple` : toutes les lignes portent sur des apprentis ; une ligne par UAI et par cumul.
+  inserjeunes_cfa: source(
+    "inserjeunes_cfa",
+    "fr-en-inserjeunes-cfa",
+    "Insertion des apprentis par centre de formation d'apprentis (Inserjeunes)",
+    COLONNES_INSERJEUNES_CFA,
+    false,
+    { colonne: "annee", cles: ["uai"] },
   ),
   // Maisons familiales rurales et IREO (enseignement agricole privé sous contrat) : identité et publics accueillis.
   refea: sourceRefea(),

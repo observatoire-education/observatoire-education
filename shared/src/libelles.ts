@@ -590,7 +590,7 @@ export const LIBELLES_INSERTION = {
   titre: "Insertion des sortants",
   commentLire: "Comment lire ces taux",
   entete: (cumul: string, ministere?: string): string => `Inserjeunes${ministere ? ` (${ministere})` : ""}, cumul ${cumul}`,
-  ministere: { inserjeunes_pro: "Éducation nationale", inserjeunes_agri: "Agriculture" },
+  ministere: { inserjeunes_pro: "Éducation nationale", inserjeunes_agri: "Agriculture", inserjeunes_cfa: "apprentissage" },
   repartition: "Répartition des sortants",
   parts: { poursuite: "Poursuite d'études", emploi6: "Emploi à 6 mois", autres: "Autres situations" },
   colonnes: {

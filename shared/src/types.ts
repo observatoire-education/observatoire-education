@@ -52,6 +52,7 @@ export type SourceId =
   | "moyens_prive"
   | "inserjeunes_pro"
   | "inserjeunes_agri"
+  | "inserjeunes_cfa"
   | "refea"
   /** Données figées (donnees-figees/) : pas de collecte, la provenance tient lieu de version archivée. */
   | "figee_marseille_carte_ecoles"
@@ -246,7 +247,7 @@ export interface TauxInsertion {
 }
 export interface LigneInsertion { public: PublicInsertion; taux: TauxInsertion }
 /** Insertion d'un établissement au dernier cumul de sa source ; `lignes` vide si l'UAI n'y figure pas. */
-export interface InsertionEtab { source: "inserjeunes_pro" | "inserjeunes_agri"; cumul: string; millesime: number; lignes: LigneInsertion[] }
+export interface InsertionEtab { source: "inserjeunes_pro" | "inserjeunes_agri" | "inserjeunes_cfa"; cumul: string; millesime: number; lignes: LigneInsertion[] }
 /** Résumé pour les listes : la ligne « ensemble » du dernier cumul. */
 export interface ResumeInsertion { source: InsertionEtab["source"]; cumul: string; poursuite: number | null; emploi6: number | null; vaEmploi6: number | null }
 

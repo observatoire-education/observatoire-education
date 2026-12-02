@@ -496,8 +496,8 @@ describe("insertion des sortants (Inserjeunes), lycées agricoles et fiches MFR"
     expect(t).not.toContain("Emploi à 24 mois");
     const bloc = doc(p).querySelector("#insertion")!;
     expect(bloc.textContent).toContain("donnée brute");
-    // taux, puis répartition : trois publics dans chaque tableau
-    expect(bloc.querySelectorAll("tbody tr").length).toBe(6);
+    // taux, puis répartition : trois publics dans chaque tableau, plus la ligne des apprentis de la section apprentissage
+    expect(bloc.querySelectorAll("tbody tr").length).toBe(8);
   });
 
   test("0440006F : répartition des sortants, pourcentages publiés par public", () => {
@@ -505,7 +505,7 @@ describe("insertion des sortants (Inserjeunes), lycées agricoles et fiches MFR"
     const t = bloc.textContent!.replace(/\s+/g, " ");
     expect(t).toContain("Répartition des sortants");
     for (const x of ["Autres situations", "38 %", "32 %", "30 %", "42 %", "27 %", "31 %", "20 %", "57 %", "23 %"]) expect(t.replace(/[\u202f\u00a0]/g, " ")).toContain(x);
-    expect(bloc.querySelectorAll("table").length).toBe(2);
+    expect(bloc.querySelectorAll("table").length).toBe(4);
   });
 
   test("0440103C : parts absentes dites non disponibles, jamais 0", () => {
