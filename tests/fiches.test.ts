@@ -218,7 +218,7 @@ describe("fiches", () => {
 
   test("sources d'une fiche : seulement celles utilisées, avec millésime et lien brut", () => {
     const s = fiche("0440003C").sources;
-    expect(s.map((x) => x.id)).toEqual(["annuaire", "ips_lycees", "effectifs_lycees_gt", "personnels", "moyens_public", "ips_lycees_2016", "ips_lycees_2022", "idf_lycees", "idf_ppi", "idf_operations"]);
+    expect(s.map((x) => x.id)).toEqual(["annuaire", "ips_lycees", "effectifs_lycees_gt", "personnels", "moyens_public", "inserjeunes_pro", "ips_lycees_2016", "ips_lycees_2022", "idf_lycees", "idf_ppi", "idf_operations"]);
     expect(s.find((x) => x.id === "ips_lycees")).toMatchObject({
       producteur: "MEN-DEPP", rentree: 2025, collecteLe: "2026-11-22T02:17:00Z",
       brutUrl: "https://github.com/org/depot/releases/download/archives-ips_lycees-2026/ips_lycees.parquet",

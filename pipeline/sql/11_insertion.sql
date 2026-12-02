@@ -33,3 +33,16 @@ select source, uai, left(cumul, 4)::integer as millesime, cumul,
   case when public is null then error('public Inserjeunes inconnu : ' || libelle_public) else public end as public,
   part_poursuite, part_emploi_6, part_autres, poursuite, emploi_6, emploi_6_attendu, va_emploi_6, emploi_12, emploi_18, emploi_24
 from l;
+
+-- Seules les UAI qui ont une fiche entrent dans la table ; les autres sont comptées dans insertion_ignores.
+create or replace table insertion as
+select * from insertion_lignes where uai in (select uai from fiches_etab);
+
+-- UAI distinctes du dernier cumul de chaque source dont l'UAI n'a pas de fiche.
+create or replace table insertion_ignores as
+select source, count(distinct uai)::integer as n
+from insertion_lignes l
+where millesime = (select max(millesime) from insertion_lignes m where m.source = l.source)
+  and uai not in (select uai from fiches_etab)
+group by source
+order by source;

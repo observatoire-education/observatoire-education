@@ -12,7 +12,7 @@ const ind = (code: string, m: Mesure, extra: Partial<Indicateur> = {}): Indicate
 function ficheMinimale(partiel: Partial<Fiche>): Fiche {
   return {
     uai: "0440001A", nom: "Collège Essai", famille: "college", secteur: "public", commune: "Nantes", dep: "44",
-    disparuLe: null, fermeLe: null, indicateurs: [], repartitions: [], resultats: [], sources: [],
+    disparuLe: null, fermeLe: null, indicateurs: [], repartitions: [], resultats: [], insertion: [], sources: [],
     budget: { france: [] }, ...partiel,
   } as unknown as Fiche;
 }

@@ -4,7 +4,7 @@ import { join } from "node:path";
 import type { DonneesSource, DonneesSourceFigee, EntreeIndex } from "@obs/shared/donnees";
 import type {
   Batiment, Classes, CodeIndicateur, EcoleVille, Famille, FamilleEcole, FamilleSecondDegre, Fiche, Identite, Indicateur, LigneEcole, Mesure, MoyensEnseignement, Rattachements,
-  Repartition, ResultatsVoie, Rpi, Secteur, Site, SourceFigee, SourceId, SourceRef, Tutelle, Voisin,
+  InsertionEtab, Repartition, ResultatsVoie, Rpi, Secteur, Site, SourceFigee, SourceId, SourceRef, Tutelle, Voisin,
 } from "@obs/shared/types";
 import { estEcole, estMfr, FAMILLES_SECOND_DEGRE } from "@obs/shared/libelles";
 import type { Manifest } from "./archive.ts";
@@ -18,6 +18,7 @@ import { calculerEleves } from "./eleves.ts";
 import { NOM_NON_PUBLIE } from "./noms-cites.ts";
 import { calculerPial, type RapportPial } from "./pial.ts";
 import { calculerMoyens } from "./moyens.ts";
+import { calculerInsertion } from "./insertion.ts";
 import { calculerResultats, dernieresSessions, resume } from "./resultats.ts";
 import { calculerSecteurs, ecolesDesSecteurs, type RapportSecteurs } from "./secteurs.ts";
 import { calculerIndicateurs, calculerRepartitions } from "./indicateurs.ts";
@@ -229,8 +230,8 @@ function millesimesClasses(c: Classes | null | undefined): [SourceId, number][] 
 function sourcesUtilisees(
   manifest: Manifest, indicateurs: Indicateur[], repartitions: Repartition[], eleves: Fiche["eleves"], resultats: ResultatsVoie[],
   classes: Classes | null | undefined,
-  { historique = false, fermes = false, listes = [], batiment, ecoleVille, figees = {}, moyens }: {
-    historique?: boolean; fermes?: boolean; listes?: RentreeListe[]; batiment?: Batiment; moyens?: MoyensEnseignement | null;
+  { insertion = [], historique = false, fermes = false, listes = [], batiment, ecoleVille, figees = {}, moyens }: {
+    insertion?: InsertionEtab[]; historique?: boolean; fermes?: boolean; listes?: RentreeListe[]; batiment?: Batiment; moyens?: MoyensEnseignement | null;
     ecoleVille?: EcoleVille; figees?: Partial<Record<SourceFigee, SourceRef>>;
   } = {},
 ): SourceRef[] {
@@ -250,6 +251,7 @@ function sourcesUtilisees(
   if (moyens) noter(moyens.source, moyens.rentree);
   for (const r of resultats) noter(r.source, r.session); // la « rentrée » d'une source de résultats est sa session
   for (const [s, rentree] of millesimesClasses(classes)) noter(s, rentree);
+  for (const i of insertion) noter(i.source, i.millesime); // millésime = année de début du cumul
   // Chiffres des écoles listées sur la fiche (écoles du secteur d'un collège)
   for (const l of listes) noter(l.source, l.rentree);
   // Bâtiment et travaux (jeux de la région, sans millésime)
@@ -438,6 +440,7 @@ export async function assemblerFiches(db: Db, manifest: Manifest, registre: Regi
   const eleves = await calculerEleves(db);
   const classes = await calculerClasses(db);
   const resultats = await calculerResultats(db);
+  const insertions = await calculerInsertion(db);
   const moyens = await calculerMoyens(db);
   const voisins = await calculerVoisins(db, 6, 30, indicateurs, resultats);
   const actives = await identitesActives(db);
@@ -506,7 +509,8 @@ export async function assemblerFiches(db: Db, manifest: Manifest, registre: Regi
       budget: { france: [] }, // remplacé plus bas, quand toutes les fiches (disparues comprises) sont connues
       voisins: disparuLe === null ? (voisins.get(uai) ?? null) : null,
       resultats: res,
-      sources: sourcesUtilisees(manifest, ind, rep, el, res, cl, { moyens: moyens.get(uai) ?? null }),
+      insertion: insertions.get(uai) ?? [],
+      sources: sourcesUtilisees(manifest, ind, rep, el, res, cl, { insertion: insertions.get(uai) ?? [], moyens: moyens.get(uai) ?? null }),
     };
   };
 
@@ -534,6 +538,7 @@ export async function assemblerFiches(db: Db, manifest: Manifest, registre: Regi
   // Sources connues seulement maintenant : la date de fermeture affichée (fiche ou prédécesseur) vient du jeu des fermés.
   for (const f of fiches) {
     f.sources = sourcesUtilisees(manifest, f.indicateurs, f.repartitions, f.eleves, f.resultats, f.classes, {
+      insertion: f.insertion,
       historique: f.disparuLe !== null && historiques.has(f.uai),
       fermes: f.fermeLe !== null || f.predecesseurs.some((p) => p.fermeLe !== null),
       listes: [

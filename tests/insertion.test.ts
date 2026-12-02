@@ -4,7 +4,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { type Db, ouvrir } from "../pipeline/src/db.ts";
 import { connexion, executer, litteral } from "../pipeline/src/duck.ts";
-import { cheminsFixtures, dbTest, FIGEES_TEST } from "./aide.ts";
+import { assemblerFiches } from "../pipeline/src/fiches.ts";
+import { calculerInsertion, resumeInsertion } from "../pipeline/src/insertion.ts";
+import { cheminsFixtures, dbTest, FIGEES_TEST, manifestTest } from "./aide.ts";
 
 const un = async (q: string) => (await (await dbTest()).sql(q))[0] as Record<string, unknown>;
 
@@ -46,4 +48,62 @@ describe("normalisation de l'insertion", () => {
   test("libellé de public inconnu : échec qui le nomme", async () => {
     await expect(ouvrirAvecPublic("dont stagiaires")).rejects.toThrow(/public Inserjeunes inconnu : dont stagiaires/);
   }, 60_000);
+});
+
+let insertions: ReturnType<typeof calculerInsertion> | undefined;
+const insertionDe = async (uai: string) => ((await (insertions ??= dbTest().then(calculerInsertion))).get(uai) ?? []);
+
+describe("bloc insertion", () => {
+  test("lycée pro : trois publics, dernier cumul", async () => {
+    const [i] = (await insertionDe("0440006F"))!;
+    expect(i).toMatchObject({ source: "inserjeunes_pro", cumul: "2023-2024", millesime: 2023 });
+    expect(i!.lignes.map((l) => l.public)).toEqual(["ensemble", "scolaires", "apprentis"]);
+    expect(i!.lignes[2]!.taux).toMatchObject({ emploi6: 71, vaEmploi6: 6, emploi24: null });
+    expect(i!.lignes[0]!.taux.parts).toEqual({ poursuite: 38, emploi6: 32, autres: 30 });
+  });
+
+  test("valeur secrète : null", async () => {
+    expect((await insertionDe("0440103C"))![0]!.lignes[0]!.taux).toMatchObject({ poursuite: 45, emploi6: null, vaEmploi6: null });
+  });
+
+  test("absente du dernier cumul : bloc vide, pas l'ancienne valeur", async () => {
+    expect(await insertionDe("0440401D")).toEqual([{ source: "inserjeunes_agri", cumul: "2023-2024", millesime: 2023, lignes: [] }]);
+  });
+
+  test("MFR et lycée agricole : source agricole", async () => {
+    for (const [uai, emploi6] of [["0440400C", 58], ["0440300A", 62]] as const) {
+      const [i] = (await insertionDe(uai))!;
+      expect(i).toMatchObject({ source: "inserjeunes_agri", cumul: "2023-2024" });
+      expect(i!.lignes[0]!.taux.emploi6).toBe(emploi6);
+    }
+  });
+
+  test("sans donnée : tableau vide", async () => {
+    expect(await insertionDe("0440001A")).toEqual([]);
+  });
+
+  test("UAI sans fiche : comptée comme ignorée", async () => {
+    expect(await (await dbTest()).sql("select source, n from insertion_ignores order by source")).toEqual([
+      { source: "inserjeunes_agri", n: 1 }, { source: "inserjeunes_pro", n: 1 },
+    ]);
+    expect(await insertionDe("0449999Z")).toEqual([]);
+  });
+
+  test("résumé : ligne ensemble", async () => {
+    expect(resumeInsertion((await insertionDe("0440006F"))!)).toEqual({
+      source: "inserjeunes_pro", cumul: "2023-2024", poursuite: 38, emploi6: 52, vaEmploi6: 3,
+    });
+    expect(resumeInsertion([])).toBeNull();
+    expect(resumeInsertion((await insertionDe("0440401D"))!)).toBeNull();
+  });
+
+  test("sources citées par la fiche", async () => {
+    const dossier = await mkdtemp(join(tmpdir(), "obs-insertion-src-"));
+    const fiches = await assemblerFiches(await dbTest(), manifestTest(dossier), {}, new Date("2026-11-23T02:17:00Z"));
+    const f = fiches.find((x) => x.uai === "0440006F")!;
+    expect(f.insertion.map((i) => i.source)).toEqual(["inserjeunes_pro"]);
+    expect(f.sources.find((s) => s.id === "inserjeunes_pro")).toMatchObject({ id: "inserjeunes_pro", rentree: 2023 });
+    expect(f.sources.some((s) => s.id === "inserjeunes_agri")).toBe(false);
+    expect(fiches.find((x) => x.uai === "0440001A")!.insertion).toEqual([]);
+  });
 });

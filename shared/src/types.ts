@@ -238,6 +238,18 @@ export interface ResumeResultat {
   va: number | null;
 }
 
+export type PublicInsertion = "ensemble" | "scolaires" | "apprentis";
+export interface TauxInsertion {
+  poursuite: number | null; emploi6: number | null; vaEmploi6: number | null;
+  emploi12: number | null; emploi18: number | null; emploi24: number | null;
+  parts: { poursuite: number | null; emploi6: number | null; autres: number | null };
+}
+export interface LigneInsertion { public: PublicInsertion; taux: TauxInsertion }
+/** Insertion d'un établissement au dernier cumul de sa source ; `lignes` vide si l'UAI n'y figure pas. */
+export interface InsertionEtab { source: "inserjeunes_pro" | "inserjeunes_agri"; cumul: string; millesime: number; lignes: LigneInsertion[] }
+/** Résumé pour les listes : la ligne « ensemble » du dernier cumul. */
+export interface ResumeInsertion { source: InsertionEtab["source"]; cumul: string; poursuite: number | null; emploi6: number | null; vaEmploi6: number | null }
+
 /** Correction d'un millésime par le producteur : URL des deux versions archivées. */
 export interface Correction {
   millesime: number;
@@ -488,6 +500,8 @@ export interface Fiche extends Identite {
   voisins: Voisin[] | null;
   /** Résultats aux examens, dans l'ordre brevet général, brevet pro, bac GT, bac pro ; [] si aucun. */
   resultats: ResultatsVoie[];
+  /** Insertion des sortants (Inserjeunes), une entrée par source où l'UAI figure ; [] sinon. */
+  insertion: InsertionEtab[];
   /** Second degré : heures d'enseignement financées et élèves par groupe (H/E, E/S) ; null si non publié. Absent sur une école. */
   moyensEnseignement?: MoyensEnseignement | null;
   sources: SourceRef[];
