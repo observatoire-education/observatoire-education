@@ -1,0 +1,50 @@
+---
+// Liste des centres de formation d'apprentis d'un département : filtre par nom ou commune, tri par nom
+// (liste.js). Ni élèves ni IPS ; commune absente quand Inserjeunes ne la publie pas (jamais devinée).
+import { LIBELLES, LIBELLES_INSERTION } from "@obs/shared/libelles";
+import type { LigneCfa } from "@obs/shared/donnees";
+import { cellulesInsertion, noteCumuls } from "../lib/resultats";
+import { valeurTri } from "../lib/territoire";
+import Cellule from "./Cellule.astro";
+
+interface Props { liste: LigneCfa[] }
+const { liste } = Astro.props;
+const id = "liste-cfa";
+/** Filtre et tri n'ont d'intérêt qu'à partir de quelques lignes : en dessous, tableau simple. */
+const interactive = liste.length > 8;
+const th = interactive ? "sort" : "";
+const aInsertion = liste.some((l) => l.insertion !== null);
+const cumuls = aInsertion ? noteCumuls(liste.map((l) => l.insertion)) : null;
+---
+{interactive && (
+  <div class="filters" data-filtres={id}>
+    <div class="g" style="flex:1;min-width:200px">
+      <label class="visuel-masque" for={`${id}-q`}>Filtrer par nom ou commune</label>
+      <input class="search" id={`${id}-q`} data-filtre="q" placeholder="Filtrer par nom ou commune" autocomplete="off" />
+    </div>
+  </div>
+)}
+<div class="count" data-compte={id}>{LIBELLES.cfaCompte(liste.length)} · triés par nom</div>
+<div class="card" style="padding:4px 6px;margin-top:8px"><div class="table-wrap">
+  <table id={id} data-liste={interactive ? "" : undefined}>
+    <thead><tr>
+      <th class:list={[th, { on: interactive }]} data-tri={interactive ? "texte" : undefined} aria-sort={interactive ? "ascending" : undefined}>Établissement</th>
+      <th class={th} data-tri={interactive ? "texte" : undefined}>Commune</th>
+      {aInsertion && <>
+        <th class:list={["n", th]} data-tri={interactive ? "nombre" : undefined}>{LIBELLES_INSERTION.listes.poursuite}</th>
+        <th class:list={["n", th]} data-tri={interactive ? "nombre" : undefined}>{LIBELLES_INSERTION.listes.emploi6}</th>
+        <th class:list={["n", th]} data-tri={interactive ? "nombre" : undefined}>{LIBELLES_INSERTION.listes.va}</th>
+      </>}
+    </tr></thead>
+    <tbody>
+      {liste.map((l) => (
+        <tr data-q={`${l.nom} ${l.commune ?? ""}`}>
+          <td><a href={`/etablissement/${l.uai}/`}>{l.nom}</a></td>
+          <td>{l.commune ?? LIBELLES.nonRenseigne}</td>
+          {aInsertion && cellulesInsertion(l.insertion).map((c) => <td class="n" data-v={valeurTri(c.tri)}><Cellule texte={c.texte} absent={c.absent} /></td>)}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div></div>
+{cumuls && <div class="src" style="border:0">{cumuls}</div>}

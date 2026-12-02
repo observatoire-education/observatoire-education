@@ -93,7 +93,7 @@
         return lien("/etablissement/" + chemin(e.u) + "/", "<span>" + surligner(e.n, termes) + '</span><span class="u">' + echap(e.u) +
           // secteur absent (centre de formation d'apprentis) : « non renseigné », jamais deviné
           '</span><span class="s"><span class="sect ' + (e.s === "public" ? "pub" : e.s ? "pri" : "") + '">' + (e.s === "public" ? "Public" : e.s ? "Privé s. c." : "Secteur non renseigné") +
-          "</span> · " + echap(familles[e.f] || "") + (e.c ? " · " + surligner(e.c, termes) : "") + (e.x ? " · page conservée" : "") + "</span>");
+          "</span> · " + echap(familles[e.f] || "") + (e.c ? " · " + surligner(e.c, termes) : d.nomDep[e.d] ? " · " + surligner(d.nomDep[e.d], termes) : "") + (e.x ? " · page conservée" : "") + "</span>");
       }).join("");
     }
     if (!terr && !etab) return '<div class="grp">Aucun résultat</div><div class="vide">Vérifiez l’orthographe, ou cherchez par commune ou par UAI. Les établissements privés hors contrat ne figurent pas : ils ne sont pas couverts par les statistiques publiques.</div>';

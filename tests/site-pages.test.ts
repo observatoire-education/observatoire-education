@@ -689,3 +689,37 @@ describe("insertion dans les listes et maisons familiales rurales sur les territ
     expect(doc("france").querySelector("#o-mfr")?.textContent ?? "Liste par académie :").toContain("Liste par académie :");
   });
 });
+
+describe("centres de formation d'apprentis sur les territoires", () => {
+  test("département 44 : onglet, compte, lignes avec taux, note du cumul, ni moyenne ni médiane", () => {
+    const d = doc("departement/44");
+    const onglet = [...d.querySelectorAll("a[href='#o-cfa']")].map((a) => a.textContent!.trim());
+    expect(onglet).toContain("Centres de formation d'apprentis");
+    const s = d.querySelector("#cfa")!;
+    expect(s.textContent).toContain("2 centres de formation d'apprentis");
+    const hrefs = [...s.querySelectorAll("tbody a")].map((a) => a.getAttribute("href"));
+    expect(hrefs).toContain("/etablissement/0442000A/");
+    expect(hrefs).toContain("/etablissement/0440403F/");
+    const th = [...s.querySelectorAll("thead th")].map((x) => x.textContent!.trim());
+    expect(th).toEqual(expect.arrayContaining(["Établissement", "Poursuite d'études", "Emploi à 6 mois", "VA emploi"]));
+    const ligne = [...s.querySelectorAll("tbody tr")].find((tr) => tr.querySelector("a[href='/etablissement/0442000A/']"))!;
+    expect(ligne.textContent).not.toMatch(/\bnull\b|\bundefined\b/);
+    expect(s.querySelector(".src")!.textContent!.trim()).toBe("Inserjeunes, cumul 2023-2024");
+    expect(s.textContent).not.toMatch(/moyenne|médiane/i);
+  });
+
+  test("région Pays de la Loire et France : compte et liens vers les départements / académies", () => {
+    const p = doc("region/52").querySelector("#o-cfa")!;
+    expect(p.textContent).toMatch(/\d+ centres? de formation d'apprentis/);
+    expect(p.textContent).toContain("Liste par département :");
+    expect(p.querySelector("a[href='/departement/44/#o-cfa']")).not.toBeNull();
+    expect(p.querySelector("table")).toBeNull();
+    const f = doc("france").querySelector("#o-cfa")!;
+    expect(f.textContent).toContain("Liste par académie :");
+    expect(f.querySelector("a[href*='/academie/']")).not.toBeNull();
+  });
+
+  test("aucune page commune pour un CFA sans commune", () => {
+    expect(texte("departement/44")).not.toMatch(/\bnull\b|\bundefined\b/);
+  });
+});

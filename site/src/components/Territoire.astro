@@ -34,6 +34,7 @@ import Cellule from "./Cellule.astro";
 import CourbeIpsTerritoire from "./CourbeIpsTerritoire.astro";
 import ListeEtablissements from "./ListeEtablissements.astro";
 import ListeMfr from "./ListeMfr.astro";
+import ListeCfa from "./ListeCfa.astro";
 import ListeTerritoires from "./ListeTerritoires.astro";
 import Nuage from "./Nuage.astro";
 import Onglets from "./Onglets.astro";
@@ -136,6 +137,8 @@ const avecSynthese = !seulementEcoles || !!d.ecoles || avecBudgetCommune;
 const avecEcoles = avecPremierDegre || !!d.ecoles;
 /** Maisons familiales rurales : compte sur tous les niveaux, liste en département et en commune (hors des synthèses). */
 const mfr = d.mfr && d.mfr.compte > 0 ? d.mfr : null;
+/** Centres de formation d'apprentis : même principe (compte sur tous les niveaux sauf commune, liste en département). */
+const cfa = d.cfa && d.cfa.compte > 0 ? d.cfa : null;
 const transportRegions = niveau === "france" && (france.transportRegions ?? []).length > 0;
 const avecTransport = !!d.transport || transportRegions;
 const avecTravaux = (d.travauxLycees ?? []).length > 0;
@@ -150,6 +153,7 @@ const barre = onglets([
   ...groupesFamilles.map((g) => g.liste.length > 0 && { id: g.id, libelle: g.libelle }),
   avecEcoles && { id: "o-ecoles", libelle: LO.ecoles },
   mfr && { id: "o-mfr", libelle: FAMILLES_PLURIEL.mfr },
+  cfa && { id: "o-cfa", libelle: FAMILLES_PLURIEL.cfa },
   avecTransport && { id: "o-transport", libelle: LO.transport },
   avecTravaux && { id: "o-travaux", libelle: libelleTravaux },
   avecEcolesVille && { id: "o-ecoles-ville", libelle: LO.travauxEcoles },
@@ -322,6 +326,26 @@ const badges = [
               <p class="mfr-enfants">{niveau === "france" ? LIBELLES.mfrParAcademie : LIBELLES.mfrParDepartement}{" "}
                 {[...d.enfants].sort((a, b) => a.ref.libelle.localeCompare(b.ref.libelle, "fr")).map((e, i) => (
                   <>{i > 0 && ", "}<a href={`${cheminTerritoire(e.ref)}#o-mfr`}>{e.ref.libelle}</a></>
+                ))}
+              </p>
+            )}
+          </>
+        )}
+      </section>
+    </Panneau>
+  )}
+
+  {cfa && (
+    <Panneau id="o-cfa" libelle={FAMILLES_PLURIEL.cfa} actif={premier === "o-cfa"} avecOnglets={avec}>
+      <section id="cfa">
+        <h2>{FAMILLES_PLURIEL.cfa}</h2>
+        {cfa.liste.length > 0 ? <ListeCfa liste={cfa.liste} /> : (
+          <>
+            <p>{LIBELLES.cfaCompte(cfa.compte)}</p>
+            {d.enfants.length > 0 && (
+              <p class="mfr-enfants">{niveau === "france" ? LIBELLES.mfrParAcademie : LIBELLES.mfrParDepartement}{" "}
+                {[...d.enfants].sort((a, b) => a.ref.libelle.localeCompare(b.ref.libelle, "fr")).map((e, i) => (
+                  <>{i > 0 && ", "}<a href={`${cheminTerritoire(e.ref)}#o-cfa`}>{e.ref.libelle}</a></>
                 ))}
               </p>
             )}
