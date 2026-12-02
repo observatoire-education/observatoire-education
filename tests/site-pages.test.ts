@@ -4,6 +4,8 @@ import { estEcole, LIBELLES_ABSENCES, LIBELLES_BUDGET, LIBELLES_ONGLETS, LIBELLE
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { compterFabrique } from "../site/src/lib/fabrique.ts";
+import { noteCumuls } from "../site/src/lib/resultats.ts";
+import { valeurTri } from "../site/src/lib/territoire.ts";
 import { DIST_TEST, DONNEES_TEST, doc, fichiersDuPlan, page, planDuSite, siteTest, texte } from "./site.ts";
 
 beforeAll(async () => {
@@ -560,5 +562,51 @@ describe("insertion des sortants (Inserjeunes), lycées agricoles et fiches MFR"
     const m = page("etablissement/0440400C").match(/<meta name="description" content="([^"]*)"/)![1]!;
     expect(m).toContain("Maison familiale rurale privée sous contrat (Agriculture) à");
     expect(m).not.toMatch(/rurale privé /);
+  });
+});
+
+describe("insertion dans les listes et maisons familiales rurales sur les territoires", () => {
+  const entetes = (id: string) => [...doc("departement/44").querySelectorAll(`#${id} thead th`)].map((th) => th.textContent!.trim());
+  const COLONNES = ["Poursuite d'études", "Emploi à 6 mois", "VA emploi"];
+  const resume = (cumul: string, source: "inserjeunes_pro" | "inserjeunes_agri") => ({ source, cumul, poursuite: 50, emploi6: 40, vaEmploi6: 1 });
+
+  test("département 44 : colonnes d'insertion là où une ligne en a une, pas dans les collèges", () => {
+    for (const id of ["liste-lpo", "liste-legt"]) for (const c of COLONNES) expect(entetes(id)).toContain(c);
+    for (const c of COLONNES) expect(entetes("liste-college")).not.toContain(c);
+  });
+
+  test("lycée sans résumé : case dite non disponible, tri en dernier (data-v vide)", () => {
+    expect(valeurTri(null)).toBe("");
+    const d = doc("departement/44");
+    const ligne = [...d.querySelectorAll("#liste-lpo tbody tr")].find((tr) => tr.querySelector("a[href='/etablissement/0440006F/']"))!;
+    const i = entetes("liste-lpo").indexOf("Poursuite d'études");
+    expect(ligne.querySelectorAll("td")[i]!.getAttribute("data-v")).not.toBe("");
+    const vides = [...d.querySelectorAll("#liste-lpo tbody tr")].filter((tr) => tr.querySelectorAll("td")[i]!.getAttribute("data-v") === "");
+    for (const tr of vides) expect(tr.querySelectorAll("td")[i]!.textContent).toContain("non disponible");
+  });
+
+  test("département 44 : section des maisons familiales rurales, sans élèves ni IPS", () => {
+    const d = doc("departement/44");
+    const s = d.querySelector("#mfr")!;
+    expect(s.querySelector("h2")!.textContent).toContain("Maisons familiales rurales");
+    const uai = [...s.querySelectorAll("tbody a")].map((a) => a.getAttribute("href"));
+    expect(uai.sort()).toEqual(["/etablissement/0440400C/", "/etablissement/0440401D/", "/etablissement/0440404G/"]);
+    const th = [...s.querySelectorAll("thead th")].map((x) => x.textContent!.trim());
+    expect(th).not.toContain("Élèves");
+    expect(th).not.toContain("IPS");
+    expect(texte("departement/44")).toContain("3 maisons familiales rurales");
+  });
+
+  test("région Pays de la Loire : compte seul, sans tableau de MFR", () => {
+    expect(texte("region/52")).toContain("3 maisons familiales rurales");
+    expect(doc("region/52").querySelector("#mfr table")).toBeNull();
+  });
+
+  test("noteCumuls : note exacte si les cumuls diffèrent, sinon null", () => {
+    expect(noteCumuls([resume("2023-2024", "inserjeunes_pro"), null, resume("2022-2023", "inserjeunes_agri")]))
+      .toBe("Cumuls différents selon la source : 2023-2024 (Éducation nationale), 2022-2023 (Agriculture).");
+    expect(noteCumuls([resume("2023-2024", "inserjeunes_pro"), resume("2023-2024", "inserjeunes_agri")])).toBeNull();
+    expect(noteCumuls([resume("2023-2024", "inserjeunes_pro"), null])).toBeNull();
+    expect(noteCumuls([])).toBeNull();
   });
 });

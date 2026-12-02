@@ -33,6 +33,7 @@ import CaseIps from "./CaseIps.astro";
 import Cellule from "./Cellule.astro";
 import CourbeIpsTerritoire from "./CourbeIpsTerritoire.astro";
 import ListeEtablissements from "./ListeEtablissements.astro";
+import ListeMfr from "./ListeMfr.astro";
 import ListeTerritoires from "./ListeTerritoires.astro";
 import Nuage from "./Nuage.astro";
 import Onglets from "./Onglets.astro";
@@ -133,6 +134,8 @@ const sourcesMoyens = (["moyens_public", "moyens_prive"] as const).flatMap((id) 
 /** Commune sans second degré : la Synthèse n'a que ses écoles et la dépense de la commune, s'il y en a. */
 const avecSynthese = !seulementEcoles || !!d.ecoles || avecBudgetCommune;
 const avecEcoles = avecPremierDegre || !!d.ecoles;
+/** Maisons familiales rurales : compte sur tous les niveaux, liste en département et en commune (hors des synthèses). */
+const mfr = d.mfr && d.mfr.compte > 0 ? d.mfr : null;
 const transportRegions = niveau === "france" && (france.transportRegions ?? []).length > 0;
 const avecTransport = !!d.transport || transportRegions;
 const avecTravaux = (d.travauxLycees ?? []).length > 0;
@@ -146,6 +149,7 @@ const barre = onglets([
   avecSynthese && { id: "o-synthese", libelle: LO.synthese },
   ...groupesFamilles.map((g) => g.liste.length > 0 && { id: g.id, libelle: g.libelle }),
   avecEcoles && { id: "o-ecoles", libelle: LO.ecoles },
+  mfr && { id: "o-mfr", libelle: FAMILLES_PLURIEL.mfr },
   avecTransport && { id: "o-transport", libelle: LO.transport },
   avecTravaux && { id: "o-travaux", libelle: libelleTravaux },
   avecEcolesVille && { id: "o-ecoles-ville", libelle: LO.travauxEcoles },
@@ -304,6 +308,15 @@ const badges = [
     <Panneau id="o-ecoles" libelle={LO.ecoles} actif={premier === "o-ecoles"} avecOnglets={avec}>
       {avecPremierDegre && <BlocPremierDegre p={pd!} territoire={d.ref} communes={d.communesEcoles} />}
       {d.ecoles && <BlocEcolesCommune e={d.ecoles} commune={d.ref} />}
+    </Panneau>
+  )}
+
+  {mfr && (
+    <Panneau id="o-mfr" libelle={FAMILLES_PLURIEL.mfr} actif={premier === "o-mfr"} avecOnglets={avec}>
+      <section id="mfr">
+        <h2>{FAMILLES_PLURIEL.mfr}</h2>
+        {mfr.liste.length > 0 ? <ListeMfr liste={mfr.liste} /> : <p>{LIBELLES.mfrCompte(mfr.compte)}</p>}
+      </section>
     </Panneau>
   )}
 

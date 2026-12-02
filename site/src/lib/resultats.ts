@@ -1,7 +1,7 @@
 // Mise en forme des résultats (brevet, baccalauréat) : valeur ajoutée signée, un seul chiffre par établissement.
 import { FINE, nombre } from "@obs/shared/format";
-import { LIBELLES, LIBELLES_RESULTATS } from "@obs/shared/libelles";
-import type { Famille, ResumeResultat, VoieResultat } from "@obs/shared/types";
+import { LIBELLES, LIBELLES_INSERTION, LIBELLES_RESULTATS } from "@obs/shared/libelles";
+import type { Famille, ResumeInsertion, ResumeResultat, VoieResultat } from "@obs/shared/types";
 
 /** Valeur ajoutée telle que publiée : « +3 », « −2 », « 0 » ; une décimale seulement si la source en a une. */
 export function vaSignee(v: number): string {
@@ -62,3 +62,21 @@ export const triVa = (r: ResumeResultat[]): string => {
   const x = r.find((y) => y.va !== null)?.va;
   return x === null || x === undefined ? "" : String(x);
 };
+
+/**
+ * Note sous une liste dont les résumés d'insertion viennent de deux sources aux cumuls différents
+ * (Éducation nationale et Agriculture) ; null si une seule source, ou le même cumul.
+ */
+export function noteCumuls(lignes: (ResumeInsertion | null)[]): string | null {
+  const cumulDe = (source: ResumeInsertion["source"]) => lignes.find((l) => l?.source === source)?.cumul;
+  const pro = cumulDe("inserjeunes_pro");
+  const agri = cumulDe("inserjeunes_agri");
+  return pro !== undefined && agri !== undefined && pro !== agri ? LIBELLES_INSERTION.cumulsMeles(pro, agri) : null;
+}
+
+/** Cellules de liste d'un résumé d'insertion : texte, valeur de tri, absence. Jamais 0 pour une valeur vide. */
+export function cellulesInsertion(i: ResumeInsertion | null): { texte: string; tri: number | null; absent: boolean }[] {
+  const c = (v: number | null | undefined, f: (x: number) => string) =>
+    v === null || v === undefined ? { texte: LIBELLES.nonDisponible, tri: null, absent: true } : { texte: f(v), tri: v, absent: false };
+  return [c(i?.poursuite, tauxEntier), c(i?.emploi6, tauxEntier), c(i?.vaEmploi6, vaSignee)];
+}

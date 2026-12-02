@@ -233,7 +233,7 @@ describe("territoires en onglets", () => {
   const nombreDe = (t: string) => (/\d/.test(t) ? Number(t.replace(/[^\d]/g, "")) : null);
 
   test("département : onglets des blocs présents (fixtures : ni Résultats ni Moyens de la commune)", () => {
-    expect(hrefs("departement/44")).toEqual(["#o-synthese", "#o-colleges", "#o-lycees", "#o-ecoles", "#o-transport", "#o-travaux", "#o-territoires", "#o-sources"]);
+    expect(hrefs("departement/44")).toEqual(["#o-synthese", "#o-colleges", "#o-lycees", "#o-ecoles", "#o-mfr", "#o-transport", "#o-travaux", "#o-territoires", "#o-sources"]);
     const d = doc("departement/44");
     // chaque onglet a son panneau, la Synthèse est le panneau par défaut
     for (const h of hrefs("departement/44")) expect(d.querySelector(`${h}[data-onglet][role=tabpanel]`)).not.toBeNull();
