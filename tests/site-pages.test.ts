@@ -53,8 +53,8 @@ describe("page département", () => {
     expect(lignes.find((l) => l.startsWith("0440002B"))!.split(";").slice(-15, -6)).toEqual(["2025", "60", "1", "", "", "", "", "", ""]);
     // rentrées des élèves et de l'IPS de chaque ligne, avant les colonnes d'insertion (écoles : 2025 et 2024)
     expect(lignes.find((l) => l.startsWith("0440202B"))!.split(";").slice(-6, -4)).toEqual(["2025", "2024"]);
-    // 10 établissements actifs du second degré dans le 44 (dont 2 lycées agricoles), 3 maisons familiales rurales, puis 6 écoles ouvertes
-    expect(lignes).toHaveLength(1 + 10 + 3 + 6);
+    // 10 établissements actifs du second degré dans le 44 (dont 2 lycées agricoles), 3 maisons familiales rurales, 2 centres de formation d'apprentis, puis 6 écoles ouvertes
+    expect(lignes).toHaveLength(1 + 10 + 3 + 2 + 6);
   });
 
   test("pas de page disparue dans les listes, Corse générée", () => {
@@ -613,7 +613,7 @@ describe("méthode de l'insertion des sortants", () => {
 describe("insertion dans les listes et maisons familiales rurales sur les territoires", () => {
   const entetes = (id: string) => [...doc("departement/44").querySelectorAll(`#${id} thead th`)].map((th) => th.textContent!.trim());
   const COLONNES = ["Poursuite d'études", "Emploi à 6 mois", "VA emploi"];
-  const resume = (cumul: string, source: "inserjeunes_pro" | "inserjeunes_agri") => ({ source, cumul, poursuite: 50, emploi6: 40, vaEmploi6: 1 });
+  const resume = (cumul: string, source: "inserjeunes_pro" | "inserjeunes_agri" | "inserjeunes_cfa") => ({ source, cumul, poursuite: 50, emploi6: 40, vaEmploi6: 1 });
 
   test("département 44 : colonnes d'insertion là où une ligne en a une, pas dans les collèges", () => {
     for (const id of ["liste-lpo", "liste-legt"]) for (const c of COLONNES) expect(entetes(id)).toContain(c);
@@ -657,6 +657,10 @@ describe("insertion dans les listes et maisons familiales rurales sur les territ
     expect(noteCumuls([resume("2023-2024", "inserjeunes_pro"), null])).toBe("Inserjeunes, cumul 2023-2024");
     expect(noteCumuls([null])).toBeNull();
     expect(noteCumuls([])).toBeNull();
+    // liste de CFA seuls : le cumul daté ; mêlée à d'autres sources, la note les distingue
+    expect(noteCumuls([resume("2023-2024", "inserjeunes_cfa"), null, resume("2023-2024", "inserjeunes_cfa")])).toBe("Inserjeunes, cumul 2023-2024");
+    expect(noteCumuls([resume("2023-2024", "inserjeunes_cfa"), resume("2022-2023", "inserjeunes_pro")]))
+      .toBe("Cumuls différents selon la source : 2022-2023 (Éducation nationale), 2023-2024 (apprentissage).");
   });
 
   test("listes de territoire : le cumul est toujours affiché sous la liste", () => {

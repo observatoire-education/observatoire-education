@@ -1,6 +1,6 @@
 // Aides des pages de territoire (France, académie, département, commune) : synthèses, lignes de liste, CSV.
 import { comparerCollectivites, type NiveauBudget } from "@obs/shared/collectivites";
-import type { BudgetCollectivite, CollectiviteTransport, DonneesTerritoire, LigneListe, LigneMfr, LigneTerritoire, SyntheseFamille } from "@obs/shared/donnees";
+import type { BudgetCollectivite, CollectiviteTransport, DonneesTerritoire, LigneCfa, LigneListe, LigneMfr, LigneTerritoire, SyntheseFamille } from "@obs/shared/donnees";
 import { date, entier } from "@obs/shared/format";
 import { FAMILLES, FAMILLES_ECOLES, FAMILLES_SECOND_DEGRE, LIBELLES_PREMIER_DEGRE } from "@obs/shared/libelles";
 import type { Famille, FamilleSecondDegre, LigneEcole, ResumeInsertion, ResumeResultat } from "@obs/shared/types";
@@ -97,6 +97,11 @@ export function csvTerritoire(d: DonneesTerritoire): string {
     m.uai, m.nom, "mfr", "prive_sous_contrat", m.commune, null, null, null, null, null, null, ...colonnesReussite([]), null, null,
     ...colonnesInsertion(m.insertion),
   ]);
+  // Centres de formation d'apprentis : famille « cfa », secteur non publié (vide), commune vide si non publiée.
+  const cfa = (d.cfa?.liste ?? []).map((c: LigneCfa) => [
+    c.uai, c.nom, "cfa", null, c.commune, null, null, null, null, null, null, ...colonnesReussite([]), null, null,
+    ...colonnesInsertion(c.insertion),
+  ]);
   // Écoles ouvertes (commune : celles de sa page ; département : toutes), après le second degré, par famille puis par
   // nom ; les colonnes sans objet pour une école restent vides.
   const ecoles: (LigneEcole & { ep: string | null })[] = d.ref.niveau === "commune" ? (d.ecoles?.ecoles ?? []) : (d.listeEcoles ?? []);
@@ -107,7 +112,7 @@ export function csvTerritoire(d: DonneesTerritoire): string {
       e.uai, e.nom, famille, e.secteur, e.commune, e.ep, e.eleves, null, null, null, e.ips, ...colonnesReussite([]),
       e.eleves === null ? null : rentrees.eleves, e.ips === null ? null : rentrees.ips, ...colonnesInsertion(null),
     ]));
-  return csv(COLONNES_CSV, [...secondDegre, ...mfr, ...lignesEcoles]);
+  return csv(COLONNES_CSV, [...secondDegre, ...mfr, ...cfa, ...lignesEcoles]);
 }
 
 /**

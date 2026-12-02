@@ -76,6 +76,14 @@ export interface LigneMfr {
   insertion: ResumeInsertion | null;
 }
 
+/** Un centre de formation d'apprentis d'une page département : sans commune ni secteur garantis (null si non publiés). */
+export interface LigneCfa {
+  uai: string;
+  nom: string;
+  commune: string | null;
+  insertion: ResumeInsertion | null;
+}
+
 export interface ParSecteur<T> {
   public: T;
   prive: T;
@@ -305,6 +313,8 @@ export interface DonneesTerritoire {
    * sur les pages département et commune, vide ailleurs.
    */
   mfr?: { compte: number; liste: LigneMfr[] };
+  /** Centres de formation d'apprentis actifs : liste au département seulement, compte seul ailleurs ; jamais sur une commune. */
+  cfa?: { compte: number; liste: LigneCfa[] };
   horsContrat: number;
   /** France : académies ; académie : départements ; sinon []. */
   enfants: LigneTerritoire[];

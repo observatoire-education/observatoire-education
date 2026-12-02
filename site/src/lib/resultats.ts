@@ -64,16 +64,20 @@ export const triVa = (r: ResumeResultat[]): string => {
 };
 
 /**
- * Note sous une liste : le cumul d'insertion, toujours daté (chaque chiffre porte son millésime) ; si les deux sources
- * (Éducation nationale et Agriculture) ont des cumuls différents, la note les distingue ; null sans aucun résumé.
+ * Note sous une liste : le cumul d'insertion, toujours daté (chaque chiffre porte son millésime) ; si les sources
+ * (Éducation nationale, Agriculture, apprentissage) ont des cumuls différents, la note les distingue ; null sans aucun résumé.
  */
 export function noteCumuls(lignes: (ResumeInsertion | null)[]): string | null {
-  const cumulDe = (source: ResumeInsertion["source"]) => lignes.find((l) => l?.source === source)?.cumul;
-  const pro = cumulDe("inserjeunes_pro");
-  const agri = cumulDe("inserjeunes_agri");
-  if (pro !== undefined && agri !== undefined && pro !== agri) return LIBELLES_INSERTION.cumulsMeles(pro, agri);
-  const unique = pro ?? agri;
-  return unique === undefined ? null : LIBELLES_INSERTION.entete(unique);
+  const sources = [
+    ["inserjeunes_pro", "Éducation nationale"], ["inserjeunes_agri", "Agriculture"], ["inserjeunes_cfa", "apprentissage"],
+  ] as const;
+  const parties = sources.flatMap(([id, source]) => {
+    const cumul = lignes.find((l) => l?.source === id)?.cumul;
+    return cumul === undefined ? [] : [{ cumul, source }];
+  });
+  if (parties.length === 0) return null;
+  if (new Set(parties.map((p) => p.cumul)).size > 1) return LIBELLES_INSERTION.cumulsMeles(parties);
+  return LIBELLES_INSERTION.entete(parties[0]!.cumul);
 }
 
 /** Cellules de liste d'un résumé d'insertion : texte, valeur de tri, absence. Jamais 0 pour une valeur vide. */

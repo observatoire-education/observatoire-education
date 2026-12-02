@@ -635,7 +635,9 @@ export const LIBELLES_INSERTION = {
   aucune: "pas de données d'insertion publiées pour cet établissement",
   /** Colonnes des listes. */
   listes: { poursuite: "Poursuite d'études", emploi6: "Emploi à 6 mois", va: "VA emploi" },
-  cumulsMeles: (pro: string, agri: string): string => `Cumuls différents selon la source : ${pro} (Éducation nationale), ${agri} (Agriculture).`,
+  /** Note de cumuls différents : une partie « cumul (source) » par source présente. */
+  cumulsMeles: (parties: { cumul: string; source: string }[]): string =>
+    `Cumuls différents selon la source : ${parties.map((p) => `${p.cumul} (${p.source})`).join(", ")}.`,
 } as const;
 
 /** Libellés de la section « Résultats » (brevet et baccalauréat). */

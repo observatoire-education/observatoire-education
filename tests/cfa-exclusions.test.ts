@@ -59,7 +59,8 @@ function sansInsertion(t: DonneesTerritoire): unknown {
     f, { ...s, liste: s!.liste.map(({ insertion: _i, ...l }) => l) },
   ]));
   const mfr = t.mfr ? { ...t.mfr, liste: t.mfr.liste.map(({ insertion: _i, ...l }: { insertion?: unknown }) => l) } : undefined;
-  return { ...t, familles, mfr };
+  const { cfa: _cfa, ...reste } = t; // le compte des CFA est propre au lot : comparé dans territoire.test.ts
+  return { ...reste, familles, mfr };
 }
 
 let avec: { db: Db; sortie: Sortie; cfa: string[] };

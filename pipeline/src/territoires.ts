@@ -2,11 +2,11 @@
 import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import type {
-  BudgetCollectivite, BudgetTerritoire, CarteDonnees, DonneesFrance, DonneesTerritoire, EcoleFermee, EcolesCommune, IpsMoyens, LigneListe, LigneMfr,
+  BudgetCollectivite, BudgetTerritoire, CarteDonnees, DonneesFrance, DonneesTerritoire, EcoleFermee, EcolesCommune, IpsMoyens, LigneCfa, LigneListe, LigneMfr,
   LigneTerritoire, MoyenneTerritoire, ParSecteur, RefTerritoire, SyntheseFamille, SynthesePremierDegre, ValeurCarte,
 } from "@obs/shared/donnees";
 import { collectiviteDe, type NiveauBudget, REGIONS, regionDe } from "@obs/shared/collectivites";
-import { CODES_INDICATEURS, estEcole, estMfr, estSecondDegre, FAMILLES_ECOLES, INDICATEURS, localisee } from "@obs/shared/libelles";
+import { CODES_INDICATEURS, estCfa, estEcole, estMfr, estSecondDegre, FAMILLES_ECOLES, INDICATEURS, localisee } from "@obs/shared/libelles";
 import { communeDeRattachement, LIBELLES_PLM, SEUIL_COMMUNE } from "@obs/shared/territoires";
 import type { Famille, Fiche, Identite, Indicateur, Localisee, Mesure, Niveau, Secteur, SourceId } from "@obs/shared/types";
 import type { Manifest } from "./archive.ts";
@@ -81,6 +81,11 @@ export function ligneMfr(f: Localisee<Fiche>): LigneMfr {
     publics: { eleves: p?.eleves ?? false, apprentis: p?.apprentis ?? false, adultes: p?.adultes ?? false },
     insertion: resumeInsertion(f.insertion),
   };
+}
+
+/** Ligne d'un centre de formation d'apprentis : nom, commune (null si non publiée) et résumé d'insertion. */
+export function ligneCfa(f: Fiche): LigneCfa {
+  return { uai: f.uai, nom: f.nom, commune: f.commune ?? null, insertion: resumeInsertion(f.insertion) };
 }
 
 /** Moyennes du territoire : les comparaisons de la fiche du groupe dont la rentrée est la plus récente. */
@@ -528,6 +533,7 @@ export async function exporterTerritoires(
   // Centres de formation d'apprentis : hors de toute synthèse, liste et carte des territoires (seule famille sans commune ni
   // secteur garantis) ; les autres fiches ont secteur et commune.
   let actives = fiches.filter(localisee);
+  const cfas = fiches.filter((f) => estCfa(f.famille) && f.disparuLe === null);
   // Écoles des communes (pages commune) et des départements (CSV), avant de ne garder que le second degré.
   const table = await chargerCommunes(db);
   const transport = await lireTransport(db);
@@ -551,6 +557,10 @@ export async function exporterTerritoires(
   const mfrDe = (filtre: (f: Localisee<Fiche>) => boolean, liste: boolean): Pick<DonneesTerritoire, "mfr"> => {
     const g = mfrs.filter(filtre);
     return g.length ? { mfr: { compte: g.length, liste: liste ? g.map(ligneMfr).sort((a, b) => parNom(a, b) || a.uai.localeCompare(b.uai)) : [] } } : {};
+  };
+  const cfaDe = (filtre: (f: Fiche) => boolean, liste: boolean): Pick<DonneesTerritoire, "cfa"> => {
+    const g = cfas.filter(filtre);
+    return g.length ? { cfa: { compte: g.length, liste: liste ? g.map(ligneCfa).sort((a, b) => parNom(a, b) || a.uai.localeCompare(b.uai)) : [] } } : {};
   };
   const mfrCommune = (code: string) => mfrDe((f) => communeDeRattachement(f.codeCommune) === code, true);
   actives = secondDegre(actives); // ni école ni MFR dans les synthèses du second degré
@@ -767,6 +777,7 @@ export async function exporterTerritoires(
       }),
       horsContrat: horsContrat((l) => l.dep === dep),
       ...mfrDe((f) => f.dep === dep, true),
+      ...cfaDe((f) => f.dep === dep, true),
       enfants: [], communes: (communesParDep.get(dep) ?? []).sort(parLibelle), carte: points(groupe),
       ...nuagesDe(groupe),
       ...(segregation.has(dep) ? { segregation: segregation.get(dep)! } : {}),
@@ -790,6 +801,7 @@ export async function exporterTerritoires(
       familles: familles(groupe, (famille) => depp(ips.aca.get(`${famille}|${aca}`)), { liste: false, niveaux: ["academie", "france"], territoire: ["academie", aca] }),
       horsContrat: horsContrat((l) => l.aca === aca),
       ...mfrDe((f) => f.aca === aca, false),
+      ...cfaDe((f) => f.aca === aca, false),
       enfants: [...Map.groupBy(groupe, (f) => f.dep)]
         .map(([dep, g]) => ligne(refDepartement(g[0]!), g, ips.dep.get(`college|${dep}`)))
         .sort((a, b) => parLibelle(a.ref, b.ref)),
@@ -815,6 +827,7 @@ export async function exporterTerritoires(
       familles: familles(groupe, (_, g) => calculee(g), { liste: false, niveaux: ["france"], territoire: ["region", region.code] }),
       horsContrat: horsContrat((l) => region.deps.includes(l.dep)),
       ...mfrDe((f) => region.deps.includes(f.dep), false),
+      ...cfaDe((f) => region.deps.includes(f.dep), false),
       enfants: [...Map.groupBy(groupe, (f) => f.dep)]
         .map(([dep, g]) => ligne(refDepartement(g[0]!), g, ips.dep.get(`college|${dep}`)))
         .sort((a, b) => parLibelle(a.ref, b.ref)),
@@ -859,6 +872,7 @@ export async function exporterTerritoires(
     familles: familles(actives, (famille) => depp(ips.nat.get(`${famille}|FR`)), { liste: false, niveaux: ["france"], territoire: ["france", "FR"] }),
     horsContrat: horsContratLignes.length,
     ...mfrDe(() => true, false),
+    ...cfaDe(() => true, false),
     enfants: [...parAcademie]
       .map(([aca, g]) => ligne(refAcademie(g[0]!), g, ips.aca.get(`college|${aca}`)))
       .sort((a, b) => parLibelle(a.ref, b.ref)),
