@@ -43,10 +43,10 @@ const PLUS: Plus[] = ["emploi12", "emploi18", "emploi24"];
                     {e.lignes.map((l) => (
                       <tr>
                         <td>{L.lignes[l.public]}</td>
-                        <td class="n">{l.taux.poursuite === null ? <Cellule texte={L.nonPublie} absent /> : tauxEntier(l.taux.poursuite)}</td>
-                        <td class="n">{l.taux.emploi6 === null ? <Cellule texte={L.nonPublie} absent /> : tauxEntier(l.taux.emploi6)}</td>
-                        <td class="n">{l.taux.vaEmploi6 === null ? <Cellule texte={L.nonPublie} absent /> : vaSignee(l.taux.vaEmploi6)}</td>
-                        {colonnes.map((c) => <td class="n">{l.taux[c] === null ? <Cellule texte={L.nonPublie} absent /> : tauxEntier(l.taux[c]!)}</td>)}
+                        <td class="n">{l.taux.poursuite === null ? <Cellule texte={LIBELLES.nonDisponible} absent /> : tauxEntier(l.taux.poursuite)}</td>
+                        <td class="n">{l.taux.emploi6 === null ? <Cellule texte={LIBELLES.nonDisponible} absent /> : tauxEntier(l.taux.emploi6)}</td>
+                        <td class="n">{l.taux.vaEmploi6 === null ? <Cellule texte={LIBELLES.nonDisponible} absent /> : vaSignee(l.taux.vaEmploi6)}</td>
+                        {colonnes.map((c) => <td class="n">{l.taux[c] === null ? <Cellule texte={LIBELLES.nonDisponible} absent /> : tauxEntier(l.taux[c]!)}</td>)}
                       </tr>
                     ))}
                   </tbody>

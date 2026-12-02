@@ -69,12 +69,26 @@ describe("fiche d'un centre de formation d'apprentis", () => {
     }
   });
 
-  test("taux vides (6200001A) : « non publiée », jamais 0", () => {
+  test("taux vides (6200001A) : ligne « apprentis » présente, cellules « non disponible », jamais 0", () => {
     const c = "etablissement/6200001A";
     const bloc = doc(c).querySelector("#insertion")!;
-    expect(bloc.textContent).toContain("non publiée pour ce cumul");
+    const ligne = [...bloc.querySelectorAll("tbody tr")].find((tr) => (tr.querySelector("td")?.textContent ?? "").trim() === "Apprentis");
+    expect(ligne).toBeDefined();
+    const cellules = [...ligne!.querySelectorAll("td.n")].map((td) => (td.textContent ?? "").trim());
+    expect(cellules.length).toBeGreaterThanOrEqual(3);
+    for (const t of cellules) expect(t).toBe("non disponible");
     expect(bloc.textContent).not.toMatch(/\b0\s?%/);
+    expect(bloc.textContent).not.toContain("non publiée pour ce cumul");
     expect(texte(c)).toContain("Inserjeunes (apprentissage), cumul 2023-2024");
+  });
+
+  test("bloc sans ligne (9740001A) : « non publiée pour ce cumul », source sans cumul", () => {
+    const bloc = doc("etablissement/9740001A").querySelector("#insertion")!;
+    expect(bloc.textContent).toContain("non publiée pour ce cumul");
+    expect(bloc.querySelector("table")).toBeNull();
+    const src = (bloc.querySelector(".src")?.textContent ?? "");
+    expect(src).toContain("Inserjeunes");
+    expect(src).not.toMatch(/cumul \d{4}/);
   });
 
   test("page conservée (9740001A) : aucun cumul cité pour des données qu'elle ne montre pas", () => {

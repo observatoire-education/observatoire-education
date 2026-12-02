@@ -522,7 +522,8 @@ describe("insertion des sortants (Inserjeunes), lycées agricoles et fiches MFR"
 
   test("0440103C : emploi à 6 mois secret, dit, jamais 0", () => {
     const bloc = doc("etablissement/0440103C").querySelector("#insertion")!;
-    expect(bloc.textContent).toContain("non publiée pour ce cumul");
+    expect(bloc.textContent).toContain("non disponible"); // ligne présente, taux vide
+    expect(bloc.textContent).not.toContain("non publiée pour ce cumul"); // réservé à une UAI absente du cumul
     const cellules = [...bloc.querySelectorAll("tbody td")].map((c) => c.textContent!.trim());
     expect(cellules.some((c) => /^45\s?%$/.test(c))).toBe(true);
     expect(cellules).not.toContain("0");
