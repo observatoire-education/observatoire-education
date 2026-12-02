@@ -237,6 +237,30 @@ export const LIBELLES_COMMUNE_ECOLES = {
 } as const;
 
 /** Premier degré des pages département, académie, région et France (spec, section 6.8). */
+/** Classes multiniveaux des territoires (spec 2026-12-02). */
+export const LIBELLES_MULTINIVEAUX = {
+  titre: "Classes multiniveaux",
+  chiffre: "des classes élémentaires sont multiniveaux",
+  /** Devant la part du territoire parent : « Loire-Atlantique : 26,7 % ». */
+  comparaison: (libelle: string): string => `${libelle} : `,
+  /** « 2 écoles sur 3 ont au moins une classe multiniveaux » ; singulier pour 0 et 1. */
+  ecoles: (n: string, m: string, nb: number): string =>
+    `${n} ${nb > 1 ? "écoles" : "école"} sur ${m} ${nb > 1 ? "ont" : "a"} au moins une classe multiniveaux`,
+  /** Colonnes courtes : le tableau tient en largeur mobile. Taille = classes élémentaires de l'école. */
+  taille: "Taille de l'école",
+  classes: "Classes",
+  part: "Multiniveaux",
+  noteTaille: "Taille de l'école : nombre de ses classes élémentaires.",
+  tranches: { "1-3": "1 à 3", "4-6": "4 à 6", "7-10": "7 à 10", "11+": "11 et plus" },
+  secteurs: "public · privé s. c.",
+  /** « École ouverte sans typologie des classes publiée pour la rentrée, non comptée » ; `texte` : n formaté par l'appelant. */
+  sansTypologie: (n: number, texte: string): string =>
+    n > 1 ? `${texte} écoles sans typologie des classes publiée, non comptées` : `${texte} école sans typologie des classes publiée, non comptée`,
+  note: (rentree: number): string =>
+    `Classes élémentaires seulement : la maternelle n'est publiée que d'un bloc. Rentrée ${rentree}, seule rentrée publiée.`,
+  colonne: "Classes multiniveaux",
+} as const;
+
 export const LIBELLES_PREMIER_DEGRE = {
   titre: "Écoles",
   ecoles: "Écoles",

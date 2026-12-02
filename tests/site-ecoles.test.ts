@@ -492,8 +492,8 @@ describe("pages commune étendues", () => {
     const b = d.querySelector("#ecoles")!;
     expect(propre(b.querySelector("h2")?.textContent)).toBe("Écoles de la commune");
     expect(propre(b.textContent)).toContain("2 écoles publiques, 0 privée sous contrat");
-    expect([...b.querySelectorAll("thead th")].map((x) => propre(x.textContent))).toEqual(["École", "Nature", "Secteur", "Élèves 2025-2026", "Classes 2025-2026", "IPS 2024-2025"]);
-    const lignes = [...b.querySelectorAll("tbody tr")].map((r) => [...r.querySelectorAll("td")].map((x) => propre(x.textContent)));
+    expect([...b.querySelector("table")!.querySelectorAll("thead th")].map((x) => propre(x.textContent))).toEqual(["École", "Nature", "Secteur", "Élèves 2025-2026", "Classes 2025-2026", "IPS 2024-2025"]);
+    const lignes = [...b.querySelector("table")!.querySelectorAll("tbody tr")].map((r) => [...r.querySelectorAll("td")].map((x) => propre(x.textContent)));
     expect(lignes).toEqual([
       ["École élémentaire du Bourg", "École élémentaire", "Public", "10", "1", "non publié"],
       ["École maternelle des Prés", "École maternelle", "Public", "45", "non publié", "non publié"],
@@ -576,8 +576,9 @@ describe("pages commune étendues", () => {
     expect(propre(d.querySelector("#ecoles-fermees")!.textContent)).toContain("École maternelle des Peupliers · Fermée le 05/07/2013");
   });
 
-  test("poids : une nouvelle page commune fait 16 000 octets au plus", () => {
-    expect(octets("commune/44150")).toBeLessThanOrEqual(16_000); // 15 000 avant le bloc des maisons familiales rurales, que cette commune compte
+  test("poids : une nouvelle page commune fait 17 500 octets au plus", () => {
+    // 15 000 avant le bloc des maisons familiales rurales, 16 000 avant l'encart des classes multiniveaux (environ 1 200 octets)
+    expect(octets("commune/44150")).toBeLessThanOrEqual(17_500);
     expect(octets("commune/44903")).toBeLessThanOrEqual(15_000);
   });
 });

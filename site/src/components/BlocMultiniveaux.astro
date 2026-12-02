@@ -1,0 +1,36 @@
+---
+// Classes multiniveaux d'un territoire (spec 2026-12-02) : part des classes élémentaires multiniveaux, comparée au
+// territoire parent, écoles concernées, part selon la taille de l'école et le secteur. Descriptif : ni alerte ni rang.
+import type { SyntheseMultiniveaux } from "@obs/shared/donnees";
+import { entier, part } from "@obs/shared/format";
+import { LIBELLES, LIBELLES_MULTINIVEAUX as L } from "@obs/shared/libelles";
+import Cellule from "./Cellule.astro";
+
+interface Props { m: SyntheseMultiniveaux }
+const { m } = Astro.props;
+const nd = LIBELLES.nonDisponible;
+const val = (v: number | null) => (v === null ? nd : part(v));
+---
+<div id="multiniveaux" class="card" style="margin-top:14px">
+  <div class="lab"><span>{L.titre}</span><span class="yr">{m.rentree}</span></div>
+  <p><span class="v" style="font-size:20px">{val(m.ensemble.part)}</span> {L.chiffre}
+    {m.comparaison && <span class="c"> ({L.comparaison(m.comparaison.ref.libelle)}{val(m.comparaison.part)})</span>}</p>
+  <p>{L.ecoles(entier(m.ecoles.avecMultiniveaux), entier(m.ecoles.elementaires), m.ecoles.avecMultiniveaux)}.</p>
+  <p><span style="color:var(--pub-ink)">{val(m.public.part)}</span> · <span style="color:var(--pri-ink)">{val(m.prive.part)}</span> <span class="c">{L.secteurs}</span></p>
+  <div class="table-wrap">
+    <table class="mini-t">
+      <thead><tr><th>{L.taille}</th><th class="n">{L.classes}</th><th class="n">{L.part}</th></tr></thead>
+      <tbody>
+        {m.tailles.map((t) => (
+          <tr>
+            <td>{L.tranches[t.tranche]}</td>
+            <td class="n">{entier(t.classes)}</td>
+            <td class="n"><Cellule texte={val(t.part)} absent={t.part === null} /></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="src">{L.note(m.rentree)} {L.noteTaille}{m.ecoles.sansTypologie > 0 && ` ${L.sansTypologie(m.ecoles.sansTypologie, entier(m.ecoles.sansTypologie))}.`}{" "}
+    <a href="/methode/#classes-multiniveaux">Méthode</a></p>
+</div>

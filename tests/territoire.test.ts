@@ -89,9 +89,9 @@ describe("CSV des territoires", () => {
       ],
     };
     const lignes = csvTerritoire(aca).trim().split("\n");
-    expect(lignes[0]).toBe("code;libelle;etablissements_public;etablissements_prive;eleves_public;eleves_prive;part_prive;ecart_ips_colleges");
-    expect(lignes[1]).toBe("44;Loire-Atlantique;4;2;3090;600;16.3;");
-    expect(lignes[2]).toBe("49;'=Maine-et-Loire;1;0;;;;-2.5");
+    expect(lignes[0]).toBe("code;libelle;etablissements_public;etablissements_prive;eleves_public;eleves_prive;part_prive;ecart_ips_colleges;part_multiniveaux");
+    expect(lignes[1]).toBe("44;Loire-Atlantique;4;2;3090;600;16.3;;26.7");
+    expect(lignes[2]).toBe("49;'=Maine-et-Loire;1;0;;;;-2.5;");
     expect(lignes).toHaveLength(3);
   });
 });
