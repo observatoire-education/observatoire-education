@@ -133,6 +133,8 @@ export interface LigneTerritoire {
   eleves: ParSecteur<number | null>;
   partPrive: number | null;
   ecartIpsColleges: number | null;
+  /** Part des classes élémentaires multiniveaux des écoles ouvertes. */
+  partMultiniveaux: number | null;
   /** Centres de formation d'apprentis actifs du territoire ; absent s'il n'en a aucun. */
   cfa?: number;
 }
@@ -223,6 +225,31 @@ export interface EcolesCommune {
   plusProches: EcolesProches | null;
   /** Écoles ouvertes qui ont des coordonnées (carte). */
   points: PointCarte[];
+  /** Classes multiniveaux des écoles ouvertes ; null sans classe élémentaire. */
+  multiniveaux: SyntheseMultiniveaux | null;
+}
+
+/** Classes élémentaires (tous types sauf `Preel`) et classes multiniveaux (deux niveaux ou plus) ; part en %. */
+export interface CompteMultiniveaux { classes: number; multiniveaux: number; part: number | null }
+
+/** Taille d'une école : nombre de ses classes élémentaires. */
+export type TrancheTaille = "1-3" | "4-6" | "7-10" | "11+";
+
+/**
+ * Classes multiniveaux d'un territoire, d'après la typologie des classes de sa dernière rentrée (spec
+ * 2026-12-02) : Σ multiniveaux ÷ Σ classes élémentaires des écoles ouvertes ; la maternelle, publiée d'un bloc, est exclue.
+ */
+export interface SyntheseMultiniveaux {
+  rentree: number;
+  ensemble: CompteMultiniveaux;
+  public: CompteMultiniveaux;
+  prive: CompteMultiniveaux;
+  /** Écoles ayant des classes élémentaires, dont celles qui ont au moins une classe multiniveaux ; écoles sans typologie à cette rentrée. */
+  ecoles: { elementaires: number; avecMultiniveaux: number; sansTypologie: number };
+  /** Les quatre tranches, dans l'ordre ; part null si la tranche n'a aucune classe. */
+  tailles: { tranche: TrancheTaille; classes: number; part: number | null }[];
+  /** Part du territoire parent le plus proche ; null pour la France. */
+  comparaison: { ref: RefTerritoire; part: number | null } | null;
 }
 
 /**
@@ -253,6 +280,8 @@ export interface SynthesePremierDegre {
   fermetures: [number, number][];
   /** Écoles privées hors contrat ouvertes (Annuaire) : nombre seulement. */
   horsContrat: number;
+  /** Classes multiniveaux des écoles ouvertes ; null sans classe élémentaire. */
+  multiniveaux: SyntheseMultiniveaux | null;
 }
 
 /** Page commune de Marseille : travaux des écoles, Plan Écoles et couverture de l'audit 2019 (données de la Ville). */

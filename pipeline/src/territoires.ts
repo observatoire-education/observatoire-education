@@ -22,6 +22,7 @@ import type { Db } from "./db.ts";
 import { depCanonique } from "./normalise.ts";
 import { resumeInsertion } from "./insertion.ts";
 import { moyensTerritoire } from "./moyens.ts";
+import { rentreeTypologie, syntheseMultiniveaux } from "./multiniveaux.ts";
 import { dernieresSessions, type DernieresSessions, type IpsRentree, nuages, resume, VOIES_NUAGE } from "./resultats.ts";
 import { calculerSegregation } from "./segregation.ts";
 import {
@@ -250,6 +251,7 @@ export async function ecolesDesCommunes(db: Db, actives: Fiche[], table?: TableC
     group by all`);
 
   const ouvertesPar = Map.groupBy(ouvertes, (f) => t.actuelle(f.codeCommune));
+  const rentreeTypes = rentreeTypologie(ouvertes); // même rentrée de typologie pour toutes les communes
   const fermeesPar = Map.groupBy(fermes, (l) => t.actuelle(l.code));
   const historiques = new Map<string, Map<number, { eleves: number; classes: number; sansEleves: boolean; sansClasses: boolean }>>();
   for (const s of series) {
@@ -311,6 +313,7 @@ export async function ecolesDesCommunes(db: Db, actives: Fiche[], table?: TableC
         points: fo.flatMap((f) => f.lat !== null && f.lon !== null
           ? [{ uai: f.uai, nom: f.nom, lat: f.lat, lon: f.lon, secteur: f.secteur, eleves: lignes.get(f.uai)!.eleves }]
           : []),
+        multiniveaux: syntheseMultiniveaux(fo, rentreeTypes),
       },
     });
   }
@@ -441,6 +444,7 @@ export async function synthesesPremierDegre(
     }
     return classes > 0 ? arrondi1(eleves / classes) : null;
   };
+  const rentreeTypes = rentreeTypologie(ouvertes); // même rentrée de typologie pour tous les territoires
   const ipsDe = (g: Fiche[]) => g.map((f) => ipsCourant(valeur(f, "ips"), rentreeIps)).filter((v) => v !== null);
 
   return (t) => {
@@ -469,6 +473,7 @@ export async function synthesesPremierDegre(
       sansClasses: rentreesTriees.filter(([, x]) => x.sansClasses > 0).map(([r, x]): [number, number] => [r, x.sansClasses]),
       fermetures: [...parAnnee].sort((a, b) => a[0] - b[0]),
       horsContrat: horsContrat.filter((l) => t.contient(l)).length,
+      multiniveaux: syntheseMultiniveaux(g, rentreeTypes),
     };
   };
 }
@@ -618,10 +623,36 @@ export async function exporterTerritoires(
   /** Écart privé − public des moyennes d'IPS des collèges publiées par la DEPP. */
   const ecartColleges = (m: IpsMoyen | undefined): number | null =>
     m && m.pub !== null && m.priv !== null ? arrondi1(m.priv - m.pub) : null;
+  // Classes multiniveaux : part de chaque territoire (écoles ouvertes de `toutes`, `actives` ne gardant ici que le
+  // second degré), pour la colonne des sous-territoires et la comparaison au parent le plus proche.
+  const partsMultiniveaux = new Map<string, number | null>();
+  const ecolesOuvertes = toutes.filter((f) => estEcole(f.famille) && f.disparuLe === null);
+  const rentreeTypes = rentreeTypologie(ecolesOuvertes);
+  const partMultiniveaux = (r: RefTerritoire): number | null => {
+    const cle = `${r.niveau}|${r.code}`;
+    if (!partsMultiniveaux.has(cle)) {
+      const contient = (f: Fiche): boolean =>
+        r.niveau === "departement" ? f.dep === r.code
+          : r.niveau === "academie" ? f.aca === r.code
+            : r.niveau === "region" ? regionDe(f.dep) === r.code
+              : r.niveau === "france" ? true
+                : f.codeCommune !== null && communeDeRattachement(f.codeCommune) === r.code;
+      partsMultiniveaux.set(cle, syntheseMultiniveaux(ecolesOuvertes.filter(contient), rentreeTypes)?.ensemble.part ?? null);
+    }
+    return partsMultiniveaux.get(cle)!;
+  };
+  /** Remplit la comparaison des classes multiniveaux d'une page : part du dernier parent ; null pour la France. */
+  const comparerMultiniveaux = (d: DonneesTerritoire): DonneesTerritoire => {
+    const parent = d.parents.at(-1);
+    const comparaison = parent ? { ref: parent, part: partMultiniveaux(parent) } : null;
+    for (const m of [d.premierDegre?.multiniveaux, d.ecoles?.multiniveaux]) if (m) m.comparaison = comparaison;
+    return d;
+  };
   const ligne = (ref: RefTerritoire, groupe: Fiche[], ipsColleges: IpsMoyen | undefined): LigneTerritoire => {
     const nCfa = cfas.filter((f) => (ref.niveau === "departement" ? f.dep : f.aca) === ref.code).length;
     return {
       ref, compte: compte(groupe), eleves: eleves(groupe), partPrive: partPrive(groupe), ecartIpsColleges: ecartColleges(ipsColleges),
+      partMultiniveaux: partMultiniveaux(ref),
       ...(nCfa > 0 ? { cfa: nCfa } : {}),
     };
   };
@@ -744,7 +775,7 @@ export async function exporterTerritoires(
       ...(ecolesCommunes.has(code) ? { ecoles: ecolesCommunes.get(code)!.ecoles } : {}),
       ...ecolesVilleDe(code),
     };
-    await ecrireJson(fichierCommune(sortie, code), donnees);
+    await ecrireJson(fichierCommune(sortie, code), comparerMultiniveaux(donnees));
     pagesCommune.set(code, ref.libelle);
   }
   // Communes qui ont, ou ont eu depuis 2012, une école, sans page pour le second degré : page des écoles seulement.
@@ -765,7 +796,7 @@ export async function exporterTerritoires(
       ecoles: c.ecoles,
       ...ecolesVilleDe(code),
     };
-    await ecrireJson(fichierCommune(sortie, code), donnees);
+    await ecrireJson(fichierCommune(sortie, code), comparerMultiniveaux(donnees));
     pagesCommune.set(code, c.libelle);
   }
 
@@ -792,7 +823,7 @@ export async function exporterTerritoires(
       transport: transportDepartement(transport, dep),
       ...travaux(groupe),
     };
-    await ecrireJson(join(sortie, "departements", `${dep}.json`), donnees);
+    await ecrireJson(join(sortie, "departements", `${dep}.json`), comparerMultiniveaux(donnees));
   }
 
   // Académies
@@ -814,7 +845,7 @@ export async function exporterTerritoires(
       premierDegre: premierDegre({ niveau: "academie", code: aca, contient: (l) => l.aca === aca }),
       ...heures("academie", aca),
     };
-    await ecrireJson(join(sortie, "academies", `${aca}.json`), donnees);
+    await ecrireJson(join(sortie, "academies", `${aca}.json`), comparerMultiniveaux(donnees));
   }
 
   // Régions
@@ -842,7 +873,7 @@ export async function exporterTerritoires(
       ...heures("region", region.code),
       ...travaux(groupe),
     };
-    await ecrireJson(join(sortie, "regions", `${region.code}.json`), donnees);
+    await ecrireJson(join(sortie, "regions", `${region.code}.json`), comparerMultiniveaux(donnees));
   }
 
   // France
@@ -888,6 +919,6 @@ export async function exporterTerritoires(
     seriesDepuis: premiereRentreeDesSeries(toutes), // toutes : `actives` ne garde plus que le second degré ici
     ...heures("france", "FR"),
   };
-  await ecrireJson(join(sortie, "france.json"), france);
+  await ecrireJson(join(sortie, "france.json"), comparerMultiniveaux(france));
   return { pagesCommune, table };
 }

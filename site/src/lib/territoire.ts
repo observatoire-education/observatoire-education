@@ -68,7 +68,7 @@ const champ = (v: string | number | null): string => {
 
 const COLONNES_CSV_ENFANTS = [
   "code", "libelle", "etablissements_public", "etablissements_prive", "eleves_public", "eleves_prive", "part_prive",
-  "ecart_ips_colleges",
+  "ecart_ips_colleges", "part_multiniveaux",
 ] as const;
 
 const csv = (colonnes: readonly string[], lignes: (string | number | null)[][]): string =>
@@ -82,7 +82,7 @@ export function csvTerritoire(d: DonneesTerritoire): string {
   if (d.ref.niveau === "academie" || d.ref.niveau === "france" || d.ref.niveau === "region") {
     return csv(COLONNES_CSV_ENFANTS, d.enfants.map((e: LigneTerritoire) => [
       e.ref.code, e.ref.libelle, e.compte.public, e.compte.prive, e.eleves.public, e.eleves.prive, e.partPrive,
-      e.ecartIpsColleges,
+      e.ecartIpsColleges, e.partMultiniveaux,
     ]));
   }
   const secondDegre = famillesDe(d).flatMap(([famille, s]) =>

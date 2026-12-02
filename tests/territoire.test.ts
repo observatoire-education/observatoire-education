@@ -83,15 +83,15 @@ describe("CSV des territoires", () => {
       carte: { genre: "departements", valeurs: [] },
       enfants: [
         { ref: { niveau: "departement", code: "44", libelle: "Loire-Atlantique" }, compte: { public: 4, prive: 2 },
-          eleves: { public: 3090, prive: 600 }, partPrive: 16.3, ecartIpsColleges: null },
+          eleves: { public: 3090, prive: 600 }, partPrive: 16.3, ecartIpsColleges: null, partMultiniveaux: 26.7 },
         { ref: { niveau: "departement", code: "49", libelle: "=Maine-et-Loire" }, compte: { public: 1, prive: 0 },
-          eleves: { public: null, prive: null }, partPrive: null, ecartIpsColleges: -2.5 },
+          eleves: { public: null, prive: null }, partPrive: null, ecartIpsColleges: -2.5, partMultiniveaux: null },
       ],
     };
     const lignes = csvTerritoire(aca).trim().split("\n");
-    expect(lignes[0]).toBe("code;libelle;etablissements_public;etablissements_prive;eleves_public;eleves_prive;part_prive;ecart_ips_colleges");
-    expect(lignes[1]).toBe("44;Loire-Atlantique;4;2;3090;600;16.3;");
-    expect(lignes[2]).toBe("49;'=Maine-et-Loire;1;0;;;;-2.5");
+    expect(lignes[0]).toBe("code;libelle;etablissements_public;etablissements_prive;eleves_public;eleves_prive;part_prive;ecart_ips_colleges;part_multiniveaux");
+    expect(lignes[1]).toBe("44;Loire-Atlantique;4;2;3090;600;16.3;;26.7");
+    expect(lignes[2]).toBe("49;'=Maine-et-Loire;1;0;;;;-2.5;");
     expect(lignes).toHaveLength(3);
   });
 });

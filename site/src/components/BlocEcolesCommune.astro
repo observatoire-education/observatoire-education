@@ -13,6 +13,7 @@ import { anneeScolaire, valeur } from "../lib/affichage";
 import { svgElevesClasses } from "../lib/plot";
 import Absence from "./Absence.astro";
 import BlocEcolesProches from "./BlocEcolesProches.astro";
+import BlocMultiniveaux from "./BlocMultiniveaux.astro";
 import Cellule from "./Cellule.astro";
 
 interface Props { e: EcolesCommune; commune: RefTerritoire }
@@ -54,6 +55,7 @@ const fermeesCommune = e.fermees.filter((f) => !dansUnePartie.has(f.uai));
       </>
     )}
   </div>
+  {e.multiniveaux && <BlocMultiniveaux m={e.multiniveaux} />}
   {(courbe || carte) && (
     <div class="cols2" style="margin-top:14px">
       {courbe && (

@@ -31,7 +31,7 @@ describe("page France", () => {
 
   test("CSV des académies", () => {
     const lignes = page("france/academies.csv").trim().split("\n");
-    expect(lignes[0]).toBe("code;libelle;etablissements_public;etablissements_prive;eleves_public;eleves_prive;part_prive;ecart_ips_colleges");
+    expect(lignes[0]).toBe("code;libelle;etablissements_public;etablissements_prive;eleves_public;eleves_prive;part_prive;ecart_ips_colleges;part_multiniveaux");
     expect(lignes.some((l) => l.startsWith("17;Nantes;"))).toBe(true);
   });
 });
@@ -50,7 +50,7 @@ describe("page académie", () => {
 
   test("CSV des départements", () => {
     const lignes = page("academie/17/departements.csv").trim().split("\n");
-    expect(lignes[0]).toBe("code;libelle;etablissements_public;etablissements_prive;eleves_public;eleves_prive;part_prive;ecart_ips_colleges");
+    expect(lignes[0]).toBe("code;libelle;etablissements_public;etablissements_prive;eleves_public;eleves_prive;part_prive;ecart_ips_colleges;part_multiniveaux");
     expect(lignes.some((l) => l.startsWith("44;Loire-Atlantique;"))).toBe(true);
   });
 });
@@ -327,5 +327,48 @@ describe("territoires en onglets", () => {
       expect(d.querySelector("#o-synthese #carte-territoire")).toBeNull();
       expect(d.querySelector("#o-synthese .eleves-second-degre")).toBeNull();
     }
+  });
+});
+
+describe("classes multiniveaux", () => {
+  const encart = (chemin: string) => doc(chemin).querySelector("#multiniveaux");
+  const propre = (s: string | null | undefined) => (s ?? "").replace(/\s+/g, " ").trim();
+
+  test("département : part, écoles concernées, note", () => {
+    const t = propre(encart("departement/44")?.textContent);
+    expect(t).toContain("Classes multiniveaux");
+    expect(t).toContain("26,7");
+    expect(t).toContain("2 écoles sur 3");
+    expect(t).toContain("Classes élémentaires seulement : la maternelle n'est publiée que d'un bloc. Rentrée 2025, seule rentrée publiée.");
+  });
+
+  test("commune : part et comparaison au département", () => {
+    const t = propre(encart("commune/44109")?.textContent);
+    expect(t).toContain("21,4");
+    expect(t).toContain("Loire-Atlantique");
+    expect(t).toContain("26,7");
+  });
+
+  test("tranche sans classe : non disponible, jamais 0 %", () => {
+    const ligne = [...encart("departement/44")!.querySelectorAll("tr")].find((tr) => tr.textContent!.includes("11 et plus"))!;
+    expect(ligne).toBeDefined();
+    const cellules = [...ligne.querySelectorAll("td")].map((td) => propre(td.textContent));
+    expect(cellules.at(-1)).not.toContain("0");
+    expect(ligne.querySelector(".abs")).not.toBeNull();
+  });
+
+  test("commune sans classe élémentaire : pas d'encart", () => {
+    expect(existe("commune/44888/index.html")).toBe(true);
+    expect(encart("commune/44888")).toBeNull();
+  });
+
+  test("liste des académies : colonne et CSV", () => {
+    const entetes = [...doc("france").querySelectorAll("#liste-territoires th")].map((th) => propre(th.textContent));
+    expect(entetes.at(-1)).toBe("Classes multiniveaux");
+    expect(page("france/academies.csv").split("\n")[0]!.trim().endsWith("part_multiniveaux")).toBe(true);
+  });
+
+  test("méthode : section dédiée", () => {
+    expect(doc("methode").querySelector("#classes-multiniveaux")).not.toBeNull();
   });
 });

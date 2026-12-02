@@ -11,6 +11,7 @@ import { anneeScolaire } from "../lib/affichage";
 import { communesDisponibles, lireSources } from "../lib/donnees";
 import { svgBarres, svgDistribution, svgElevesClasses } from "../lib/plot";
 import { fermeturesParAnnee, noteAnneeEnCours, parInitiale } from "../lib/territoire";
+import BlocMultiniveaux from "./BlocMultiniveaux.astro";
 
 interface Props { p: SynthesePremierDegre; territoire: RefTerritoire; communes?: RefTerritoire[] }
 const { p, territoire, communes = [] } = Astro.props;
@@ -63,6 +64,8 @@ const sansClassesRentree = p.sansClasses.find(([r]) => r === p.rentrees.eleves);
       )}
     </div>
   )}
+
+  {p.multiniveaux && <BlocMultiniveaux m={p.multiniveaux} />}
 
   {fermetures.length > 0 && (
     <div class="cols2" style="margin-top:14px">

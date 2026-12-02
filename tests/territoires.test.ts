@@ -237,6 +237,8 @@ describe("premier degré sur les territoires (spec, section 6.8)", () => {
   let aca: DonneesTerritoire;
   let region: DonneesTerritoire;
   let france: DonneesTerritoire;
+  let nantes: DonneesTerritoire;
+  let saintAubin: DonneesTerritoire;
   let actives: Fiche[] = [];
   beforeAll(async () => {
     const db = await dbTest();
@@ -249,8 +251,9 @@ describe("premier degré sur les territoires (spec, section 6.8)", () => {
       actives = fiches.filter((f) => f.disparuLe === null);
       await exporterTerritoires(actives, db, sortie, 2025);
       const lire = (chemin: string): Promise<DonneesTerritoire> => Bun.file(join(sortie, chemin)).json();
-      [dep, aca, region, france] = await Promise.all([
+      [dep, aca, region, france, nantes, saintAubin] = await Promise.all([
         lire("departements/44.json"), lire("academies/17.json"), lire("regions/52.json"), lire("france.json"),
+        lire("communes/44109.json"), lire("communes/44150.json"),
       ]);
     } finally {
       if (avant === undefined) delete process.env.OBS_CONTOURS;
@@ -282,6 +285,32 @@ describe("premier degré sur les territoires (spec, section 6.8)", () => {
     // ouvertes : 0440201A, 0440202B, 0440104D, 0440105E, 0440108H (publiques) ; 0440203C (privée sous contrat)
     expect(p.compte).toEqual({ public: 5, prive: 1 });
     expect(p.eleves).toEqual({ public: 102 + 196 + 10 + 45 + 216, prive: 166 });
+  });
+
+  test("multiniveaux : Loire-Atlantique", () => {
+    const m = dep.premierDegre!.multiniveaux!;
+    expect(m.ensemble).toEqual({ classes: 15, multiniveaux: 4, part: 26.7 });
+    // 0440108H : ouverte, sans typologie ; 0440105E, maternelle sans typologie, n'est pas comptée
+    expect(m.ecoles).toEqual({ elementaires: 3, avecMultiniveaux: 2, sansTypologie: 1 });
+    expect(m.comparaison!.ref).toEqual(dep.parents.at(-1)!);
+  });
+
+  test("multiniveaux : communes", () => {
+    const n = nantes.ecoles!.multiniveaux!;
+    expect(n.ensemble).toEqual({ classes: 14, multiniveaux: 3, part: 21.4 });
+    expect(n.comparaison).toEqual({ ref: nantes.parents.at(-1)!, part: 26.7 });
+    expect(nantes.parents.at(-1)!.niveau).toBe("departement");
+    const s = saintAubin.ecoles!.multiniveaux!;
+    expect(s.ensemble.part).toBe(100);
+    expect(s.ecoles.sansTypologie).toBe(0); // 0440105E : maternelle
+  });
+
+  test("multiniveaux : France sans comparaison", () => {
+    expect(france.premierDegre!.multiniveaux!.comparaison).toBeNull();
+  });
+
+  test("multiniveaux : colonne des sous-territoires", () => {
+    expect(france.enfants.find((e) => e.ref.code === "17")!.partMultiniveaux).toBe(26.7);
   });
 
   test("élèves par classe : Σ élèves ÷ Σ classes, sans les écoles dont les classes ne sont pas publiées (0 classe)", () => {
