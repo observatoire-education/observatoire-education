@@ -582,6 +582,7 @@ export const LIBELLES_BUDGET = {
 /** Libellés du bloc « Insertion des sortants » (Inserjeunes) et de ses résumés dans les listes. */
 export const LIBELLES_INSERTION = {
   titre: "Insertion des sortants",
+  commentLire: "Comment lire ces taux",
   entete: (cumul: string): string => `Inserjeunes, cumul ${cumul}`,
   colonnes: {
     poursuite: "Poursuite d'études",

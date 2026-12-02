@@ -565,6 +565,27 @@ describe("insertion des sortants (Inserjeunes), lycées agricoles et fiches MFR"
   });
 });
 
+describe("méthode de l'insertion des sortants", () => {
+  test("méthode : ancre insertion, trois liens vers les jeux, périmètre des MFR, pas de moyenne", () => {
+    const d = doc("methode");
+    expect(d.getElementById("insertion")).not.toBeNull();
+    const liens = [...d.querySelectorAll("#insertion a")].map((a) => a.getAttribute("href") ?? "");
+    expect(liens.some((h) => h.includes("fr-en-inserjeunes-lycee_pro/"))).toBe(true);
+    expect(liens.some((h) => h.includes("fr-en-inserjeunes-lycee_pro_agri"))).toBe(true);
+    expect(liens.some((h) => h.includes("enseignement-agricole.opendatasoft.com"))).toBe(true);
+    const t = d.getElementById("insertion")!.textContent!.replace(/\s+/g, " ");
+    expect(t).toContain("aucune moyenne");
+    expect(t).toContain("2022-2023");
+    expect(t).toContain("CAP au BTS");
+    expect(texte("methode")).toContain("maisons familiales rurales");
+  });
+
+  test("fiche : le bloc d'insertion renvoie vers la méthode", () => {
+    const a = doc("etablissement/0440103C").querySelector("#insertion a[href='/methode/#insertion']");
+    expect(a).not.toBeNull();
+  });
+});
+
 describe("insertion dans les listes et maisons familiales rurales sur les territoires", () => {
   const entetes = (id: string) => [...doc("departement/44").querySelectorAll(`#${id} thead th`)].map((th) => th.textContent!.trim());
   const COLONNES = ["Poursuite d'études", "Emploi à 6 mois", "VA emploi"];
