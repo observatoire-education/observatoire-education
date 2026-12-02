@@ -136,7 +136,7 @@ describe("accueil et recherche", () => {
 
   test("recherche.json : clés courtes", () => {
     const idx = JSON.parse(page("recherche.json")) as EntreeIndex[];
-    expect(idx.length).toBe(48); // 24 actifs + 2 lycées agricoles + 3 MFR + 2 pages du registre + 5 fiches historiques, et 11 écoles (dont 4 fermées)
+    expect(idx.length).toBe(52); // 24 actifs + 2 lycées agricoles + 3 MFR + 3 CFA + 3 pages du registre (dont 1 CFA) + 5 fiches historiques, et 11 écoles (dont 4 fermées)
     expect(Object.keys(idx.find((e) => e.u === "0440001A")!).sort()).toEqual(["c", "d", "f", "n", "s", "u"]);
     expect(idx.find((e) => e.u === "0440004D")).toBeUndefined();
   });

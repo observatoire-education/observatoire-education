@@ -22,6 +22,7 @@ const PLURIEL: Record<Famille, string> = {
   elementaire: "écoles élémentaires",
   primaire: "écoles primaires",
   mfr: "maisons familiales rurales",
+  cfa: "centres de formation d'apprentis",
 };
 
 /** Nom d'une famille dans une phrase : en minuscules, au singulier ou au pluriel selon n ; EREA reste un sigle. */

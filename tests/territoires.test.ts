@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { cheminTerritoire, communeDeRattachement } from "@obs/shared/territoires";
 import type { DonneesFrance, DonneesTerritoire } from "@obs/shared/donnees";
-import type { Fiche, Identite, Indicateur } from "@obs/shared/types";
+import type { Fiche, Identite, Indicateur, Localisee } from "@obs/shared/types";
 import { assemblerFiches } from "../pipeline/src/fiches.ts";
 import {
   communesRetenues, ecolesDesCommunes, fichierCommune, type EcolesDUneCommune, exporterTerritoires, libelleListe, controlerPonderation, moyennePonderee,
@@ -15,7 +15,7 @@ import { dbAvecRegistre, dbTest, FIXTURES, identiteTest, manifestTest } from "./
 
 describe("libellé de commune", () => {
   const fiche = (codeCommune: string, commune: string) =>
-    ({ codeCommune, commune } as unknown as Fiche);
+    ({ codeCommune, commune } as unknown as Localisee<Fiche>);
   test("arrondissement dérivé du code, commune ordinaire inchangée", () => {
     expect(libelleListe(fiche("75115", "Paris"))).toBe("Paris 15e arrondissement");
     expect(libelleListe(fiche("69381", "Lyon"))).toBe("Lyon 1er arrondissement");

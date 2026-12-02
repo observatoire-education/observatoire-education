@@ -37,10 +37,10 @@ export interface SurfaceDecennie {
 export interface EntreeIndex {
   /** UAI */ u: string;
   /** nom */ n: string;
-  /** commune */ c: string;
+  /** commune (null : page conservée sans commune connue, centre de formation d'apprentis absent de RefEA) */ c: string | null;
   /** département */ d: string;
   /** famille */ f: Famille;
-  /** secteur */ s: Secteur;
+  /** secteur (null : centre de formation d'apprentis) */ s: Secteur | null;
   /** 1 si la page est conservée après disparition */ x?: 1;
 }
 

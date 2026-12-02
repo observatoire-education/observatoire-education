@@ -109,6 +109,15 @@ describe("fiche établissement", () => {
     expect(t).toContain("Inserjeunes (apprentissage), cumul 2023-2024");
   });
 
+  test("CFA sans RefEA : page minimale (en-tête), ni « null » ni « undefined »", () => {
+    for (const uai of ["0442000A", "0440403F", "6200001A"]) {
+      const t = texte(`etablissement/${uai}`);
+      expect(t).toContain("Centre de formation d'apprentis");
+      expect(t).not.toMatch(/\bnull\b|\bundefined\b|NaN/);
+    }
+    expect(texte("etablissement/0442000A")).toContain("CFA Exemple de Loire-Atlantique");
+  });
+
   test("part de filles partielle : couverture dite", () => {
     expect(texte("etablissement/0440003C")).toContain("sur 67 % des élèves");
     expect(texte("etablissement/0440006F")).toContain("filles et garçons publiés pour 10 % des élèves seulement");

@@ -49,6 +49,15 @@ describe("fermetures et successeurs", () => {
     expect(LIBELLES.disparu("2026-01-05")).toContain("Annuaire de l'éducation");
   });
 
+  test("CFA du registre absent du dernier cumul : page conservée, mention Inserjeunes", () => {
+    const t = (entete("9740001A").querySelector(".disparu")?.textContent ?? "").trim();
+    expect(t).toMatch(/^Cet établissement n'apparaît plus dans Inserjeunes depuis le \d\d\/\d\d\/\d{4}\.$/);
+    expect(LIBELLES.disparu("2026-01-05", "cfa")).toBe("Cet établissement n'apparaît plus dans Inserjeunes depuis le 05/01/2026.");
+    const texte = entete("9740001A").body.textContent ?? "";
+    expect(texte).toContain("CFA disparu de La Réunion");
+    expect(texte).not.toMatch(/\bnull\b|\bundefined\b/);
+  });
+
   test("fiche A4 fermée : « Fermé le … » dans l'en-tête imprimé", () => {
     expect(a4("0440101A")).toContain("Fermé le 31/08/2020");
     expect(a4("0440101A")).not.toContain("n'apparaît plus");

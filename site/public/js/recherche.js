@@ -3,7 +3,7 @@
 // /recherche-territoires.json), un squelette s'affiche pendant le chargement. Insensible aux accents et à la casse, sur
 // le nom, la commune, l'UAI et le département. Régions, départements, communes (au plus 20), puis établissements (au plus 20).
 (function () {
-  var familles = { college: "Collège", legt: "Lycée GT", lpo: "Lycée polyvalent", lp: "Lycée pro", mfr: "Maison familiale rurale", erea: "EREA", maternelle: "École maternelle", elementaire: "École élémentaire", primaire: "École primaire" };
+  var familles = { college: "Collège", legt: "Lycée GT", lpo: "Lycée polyvalent", lp: "Lycée pro", mfr: "Maison familiale rurale", cfa: "Centre de formation d'apprentis", erea: "EREA", maternelle: "École maternelle", elementaire: "École élémentaire", primaire: "École primaire" };
   var norm = function (s) { return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); };
   // Toute donnée insérée dans le HTML est échappée ; les chemins sont encodés.
   var echap = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
@@ -91,7 +91,8 @@
       etab += '<div class="grp">Établissements' + (etabs.length > 20 ? " (20 premiers sur " + etabs.length + ", précisez la recherche)" : "") + "</div>";
       etab += etabs.slice(0, 20).map(function (e) {
         return lien("/etablissement/" + chemin(e.u) + "/", "<span>" + surligner(e.n, termes) + '</span><span class="u">' + echap(e.u) +
-          '</span><span class="s"><span class="sect ' + (e.s === "public" ? "pub" : "pri") + '">' + (e.s === "public" ? "Public" : "Privé s. c.") +
+          // secteur absent (centre de formation d'apprentis) : « non renseigné », jamais deviné
+          '</span><span class="s"><span class="sect ' + (e.s === "public" ? "pub" : e.s ? "pri" : "") + '">' + (e.s === "public" ? "Public" : e.s ? "Privé s. c." : "Secteur non renseigné") +
           "</span> · " + echap(familles[e.f] || "") + (e.c ? " · " + surligner(e.c, termes) : "") + (e.x ? " · page conservée" : "") + "</span>");
       }).join("");
     }

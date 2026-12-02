@@ -1,6 +1,6 @@
 // Libellés exacts affichés sur le site. Toute formulation passe par ce fichier :
 // ton neutre, vocabulaire des producteurs de données, aucun mot de palmarès.
-import type { CodeMoyens, Famille, FamilleEcole, FamilleMfr, FamilleSecondDegre, NiveauFormation, Secteur, Statut } from "./types.ts";
+import type { CodeMoyens, Famille, FamilleCfa, Localisee, FamilleEcole, FamilleMfr, FamilleSecondDegre, NiveauFormation, Secteur, Statut } from "./types.ts";
 
 const jjmmaaaa = (isoDate: string): string => {
   const [a, m, j] = isoDate.slice(0, 10).split("-");
@@ -10,6 +10,8 @@ const jjmmaaaa = (isoDate: string): string => {
 export const LIBELLES = {
   nonPubliePrive: "non publié pour le privé",
   nonDisponible: "non disponible",
+  /** Champ que la source ne publie pas (secteur d'un centre de formation d'apprentis…). */
+  nonRenseigne: "non renseigné",
   nonCouvert: "non couvert par les statistiques publiques",
   pasDeSegpa: "pas de SEGPA",
   voisinsNonCalculables: "Voisins non calculables (coordonnées absentes)",
@@ -18,7 +20,7 @@ export const LIBELLES = {
   multiSites: (n: number): string => `Établissement réparti sur ${n} sites`,
   disparu: (isoDate: string, famille?: string): string => {
     const [a, m, j] = isoDate.slice(0, 10).split("-");
-    const registre = famille === "mfr" ? "le répertoire RefEA" : "l'Annuaire de l'éducation";
+    const registre = famille === "mfr" ? "le répertoire RefEA" : famille === "cfa" ? "Inserjeunes" : "l'Annuaire de l'éducation";
     return `Cet établissement n'apparaît plus dans ${registre} depuis le ${j}/${m}/${a}.`;
   },
   /** Phrase en tête d'une fiche de lycée agricole : ce que l'enseignement agricole ne publie pas. */
@@ -34,6 +36,8 @@ export const LIBELLES = {
   mfrReseau: (reseau: string): string => `Réseau ${reseau}`,
   /** Compte territorial des maisons familiales rurales. */
   mfrCompte: (n: number): string => (n === 1 ? "1 maison familiale rurale" : `${n} maisons familiales rurales`),
+  /** Compte territorial des centres de formation d'apprentis. */
+  cfaCompte: (n: number): string => (n === 1 ? "1 centre de formation d'apprentis" : `${n} centres de formation d'apprentis`),
   /** Lycée de l'enseignement agricole : remplace le libellé de famille dans l'en-tête. */
   lyceeAgricole: "Lycée agricole",
   ferme: (isoDate: string): string => `Fermé le ${jjmmaaaa(isoDate)}`,
@@ -63,6 +67,7 @@ export const FAMILLES: Record<Famille, string> = {
   elementaire: "École élémentaire",
   primaire: "École primaire",
   mfr: "Maison familiale rurale",
+  cfa: "Centre de formation d'apprentis",
 };
 
 /** Libellés au pluriel, pour les onglets des pages de synthèse. */
@@ -76,6 +81,7 @@ export const FAMILLES_PLURIEL: Record<Famille, string> = {
   elementaire: "Écoles élémentaires",
   primaire: "Écoles primaires",
   mfr: "Maisons familiales rurales",
+  cfa: "Centres de formation d'apprentis",
 };
 
 /** Familles du second degré (collèges, lycées, EREA), dans l'ordre d'affichage. */
@@ -96,6 +102,27 @@ export function estSecondDegre(f: Famille): f is FamilleSecondDegre {
 /** Vrai pour une maison familiale rurale (ou un IREO) : ni école, ni second degré. */
 export function estMfr(f: Famille): f is FamilleMfr {
   return f === "mfr";
+}
+
+/** Vrai pour un centre de formation d'apprentis : ni école, ni second degré, ni MFR. */
+export function estCfa(f: Famille): f is FamilleCfa {
+  return f === "cfa";
+}
+
+/**
+ * Rétrécit une fiche ou une identité qui n'est pas un centre de formation d'apprentis : secteur, tutelle, adresse et
+ * commune y sont renseignés (seul un CFA peut en manquer, voir `Localisation`).
+ */
+export function localisee<T extends { famille: Famille }>(f: T): f is Localisee<T> {
+  return !estCfa(f.famille);
+}
+
+/**
+ * Vrai pour une famille hors de tout calcul (maison familiale rurale, centre de formation d'apprentis) : aucun indicateur,
+ * synthèse par famille, total d'élèves, budget par élève, moyens ni voisins.
+ */
+export function horsCalculs(f: Famille): f is FamilleMfr | FamilleCfa {
+  return estMfr(f) || estCfa(f);
 }
 
 /** Libellés de la fiche école (lot 1). */

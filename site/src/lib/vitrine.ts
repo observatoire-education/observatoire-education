@@ -1,7 +1,7 @@
 // Établissement vitrine de l'accueil et de /sources/ : ses chiffres clés, chacun relié aux sources numérotées d'où il vient.
 import type { EntreeIndex } from "@obs/shared/donnees";
 import { entier } from "@obs/shared/format";
-import { estEcole, estMfr, LIBELLES_RESULTATS as LRES, LIBELLES_SYNTHESE as LS, type CodeIndicateur } from "@obs/shared/libelles";
+import { estEcole, horsCalculs, LIBELLES_RESULTATS as LRES, LIBELLES_SYNTHESE as LS, type CodeIndicateur } from "@obs/shared/libelles";
 import type { Fiche, SourceId } from "@obs/shared/types";
 import { formater, reference } from "./affichage";
 import { niveauDe } from "./budget";
@@ -99,8 +99,8 @@ export function tuilesVitrine(f: Fiche, sources: SourceVitrine[]): TuileVitrine[
     });
   }
 
-  // Maison familiale rurale : pas de budget par élève, pas de tuile
-  const niveau = estEcole(f.famille) ? "ecoles" : estMfr(f.famille) ? null : niveauDe(f.famille);
+  // Maison familiale rurale, centre de formation d'apprentis : pas de budget par élève, pas de tuile
+  const niveau = estEcole(f.famille) ? "ecoles" : horsCalculs(f.famille) ? null : niveauDe(f.famille);
   const budget = (niveau === "colleges" ? f.budget.colleges : niveau === "lycees" ? f.budget.lycees : f.budget.ecoles) ?? null;
   const moyens = niveau === null ? null : moyensSynthese(budget, f.budget.france.find((m) => m.niveau === niveau), f.secteur === "public" ? "public" : "prive", niveau);
   if (moyens && !moyens.absent) {
@@ -142,7 +142,8 @@ export function vitrineDe(uai: string, index: () => EntreeIndex[] = lireIndex, f
   const sources = sourcesVitrine(f);
   return {
     uai, nom: f.nom, lien: `/etablissement/${uai}/`,
-    sousTitre: `${f.secteur === "public" ? "Public" : "Privé sous contrat"} · ${f.commune} · UAI ${uai}`,
+    // secteur et commune absents (centre de formation d'apprentis) : omis, jamais devinés
+    sousTitre: [f.secteur === "public" ? "Public" : f.secteur ? "Privé sous contrat" : null, f.commune, `UAI ${uai}`].filter((x) => x).join(" · "),
     tuiles: tuilesVitrine(f, sources), sources,
     producteurs: [...new Set(sources.map((s) => s.producteur))],
     portails: new Set(sources.map((s) => s.portail)).size,

@@ -21,8 +21,9 @@ describe("famille mfr et tutelle", () => {
     expect(await un("select famille, nom from etablissements where uai = '0440401D'")).toEqual({ famille: "mfr", nom: "IREO des Marais" });
   });
 
-  test("fermée ou hors nature : pas de fiche", async () => {
-    expect(await (await dbTest()).sql("select uai from etablissements where uai in ('0440402E', '0440403F')")).toEqual([]);
+  test("fermée ou hors nature : pas de fiche mfr", async () => {
+    // 0440403F (nature CFA de RefEA) a une fiche cfa, car il figure dans Inserjeunes CFA (voir cfa.test.ts)
+    expect(await (await dbTest()).sql("select uai, famille from etablissements where uai in ('0440402E', '0440403F')")).toEqual([{ uai: "0440403F", famille: "cfa" }]);
   });
 
   test("commune hors COG, sans coordonnées : nom de RefEA, pas de carte", async () => {

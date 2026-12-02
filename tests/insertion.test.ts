@@ -110,7 +110,7 @@ describe("bloc insertion", () => {
 
   test("UAI sans fiche : comptée comme ignorée", async () => {
     expect(await (await dbTest()).sql("select source, n from insertion_ignores order by source")).toEqual([
-      { source: "inserjeunes_agri", n: 1 }, { source: "inserjeunes_cfa", n: 4 }, { source: "inserjeunes_pro", n: 1 },
+      { source: "inserjeunes_agri", n: 1 }, { source: "inserjeunes_cfa", n: 1 }, { source: "inserjeunes_pro", n: 1 },
     ]);
     expect(await insertionDe("0449999Z")).toEqual([]);
   });

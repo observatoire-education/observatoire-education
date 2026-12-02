@@ -10,7 +10,9 @@ export type FamilleSecondDegre = "college" | "legt" | "lpo" | "lp" | "erea";
 export type FamilleEcole = "maternelle" | "elementaire" | "primaire";
 /** Maison familiale rurale ou IREO (RefEA) : ni école, ni famille du second degré, hors des calculs du second degré. */
 export type FamilleMfr = "mfr";
-export type Famille = FamilleSecondDegre | FamilleEcole | FamilleMfr;
+/** Centre de formation d'apprentis (Inserjeunes CFA, identité RefEA ou Inserjeunes seul) : hors de tout calcul. */
+export type FamilleCfa = "cfa";
+export type Famille = FamilleSecondDegre | FamilleEcole | FamilleMfr | FamilleCfa;
 /** Ministère de tutelle : Éducation nationale, ou Agriculture (lycées agricoles, privé sous contrat agricole, MFR). */
 export type Tutelle = "education" | "agriculture";
 export type Secteur = "public" | "prive_sous_contrat";
@@ -277,13 +279,16 @@ export interface SourceRef {
 export interface Identite {
   nom: string;
   famille: Famille;
-  secteur: Secteur;
+  /** null seulement pour un centre de formation d'apprentis (non publié par Inserjeunes). */
+  secteur: Secteur | null;
   contrat: string | null;
-  tutelle: Tutelle;
-  adresse: string;
-  codePostal: string;
-  commune: string;
-  codeCommune: string;
+  /** null seulement pour un centre de formation d'apprentis absent de RefEA. */
+  tutelle: Tutelle | null;
+  /** Adresse, code postal, commune et code commune : null seulement pour un centre de formation d'apprentis absent de RefEA. */
+  adresse: string | null;
+  codePostal: string | null;
+  commune: string | null;
+  codeCommune: string | null;
   dep: string;
   depLibelle: string;
   aca: string;
@@ -299,6 +304,20 @@ export interface Identite {
   /** Famille `mfr` seulement (RefEA) : réseau d'affiliation et publics accueillis. */
   mfr?: { reseau: string | null; publics: { eleves: boolean; apprentis: boolean; adultes: boolean } };
 }
+
+/**
+ * Champs d'identité toujours renseignés hors des centres de formation d'apprentis (01_normaliser : l'Annuaire, RefEA pour
+ * les MFR). Les calculs et les listes ne portent que sur ces familles : `localisee` (libelles.ts) rétrécit une fiche.
+ */
+export interface Localisation {
+  secteur: Secteur;
+  tutelle: Tutelle;
+  adresse: string;
+  codePostal: string;
+  commune: string;
+  codeCommune: string;
+}
+export type Localisee<T> = T & Localisation;
 
 /** Lien vers un établissement qui a une fiche (successeur ou prédécesseur). */
 export interface LienEtab {
