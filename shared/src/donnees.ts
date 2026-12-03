@@ -509,9 +509,25 @@ export interface TransportTerritoire {
   exercices: number[];
 }
 
+export interface ExerciceContributions {
+  exercice: number;
+  /** publie : la commune a des lignes 21x ou 20x ; non_publie : aucune ; fusionnee : commune fusionnée après l'exercice. */
+  statut: "publie" | "non_publie" | "fusionnee";
+  verse: number | null; // null : aucune ligne 6558 (ou statut autre que publie)
+  recu: number | null;
+}
+
+export interface ContributionsCommune {
+  exercices: ExerciceContributions[]; // mêmes exercices que le budget, croissants
+  /** Aucune école privée sous contrat de la commune ouverte à un moment depuis le 1er janvier 2020. */
+  sansEcolePrivee: boolean;
+}
+
 export interface BudgetTerritoire {
   collectivites: BudgetCollectivite[];
   france: MoyennesBudgetFrance[];
+  /** Page commune : contributions aux écoles privées (versées) et aux autres communes (reçues). */
+  contributions?: ContributionsCommune;
   /** Page commune qui a une école publique ouverte, mais dont la commune est absente des balances par fonction. */
   motif?: "budget_communal_non_publie";
 }

@@ -1,9 +1,9 @@
 import { beforeAll, describe, expect, test } from "bun:test";
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdtemp, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { cheminTerritoire, communeDeRattachement } from "@obs/shared/territoires";
-import type { DonneesFrance, DonneesTerritoire } from "@obs/shared/donnees";
+import type { BudgetCollectivite, ContributionsCommune, DonneesFrance, DonneesTerritoire } from "@obs/shared/donnees";
 import type { Fiche, Identite, Indicateur, Localisee } from "@obs/shared/types";
 import { assemblerFiches } from "../pipeline/src/fiches.ts";
 import {
@@ -385,4 +385,39 @@ describe("pages commune : robustesse des données des fermés", () => {
 test("une école fermée hors du périmètre géographique (98x) ne crée aucune page commune", async () => {
   const ecoles = await ecolesDesCommunes(await dbTest(), []);
   expect(ecoles.has("98612")).toBe(false);
+});
+
+describe("contributions sur les pages commune", () => {
+  test("présentes dans les trois cas de budget ; absentes sans contributions", async () => {
+    const db = await dbTest();
+    const dossier = await mkdtemp(join(tmpdir(), "obs-contributions-"));
+    const avant = process.env.OBS_CONTOURS;
+    process.env.OBS_CONTOURS = join(FIXTURES, "contours");
+    try {
+      const fiches = await assemblerFiches(db, manifestTest(dossier), {}, new Date("2026-11-23T02:17:00Z"));
+      const sortie = join(dossier, "data");
+      const contributions: ContributionsCommune = {
+        exercices: [{ exercice: 2024, statut: "publie", verse: 320000, recu: 40000 }], sansEcolePrivee: false,
+      };
+      const nantes = { id: "com-44109", libelle: "Nantes", niveau: "ecoles", exercices: [], mentions: [] } as unknown as BudgetCollectivite;
+      const budgets = {
+        collectivites: new Map([["ecoles|com-44109", nantes]]), france: [], contributions: new Map([["44109", contributions], ["44150", contributions]]),
+      };
+      await exporterTerritoires(fiches.filter((f) => f.disparuLe === null), db, sortie, 2025, budgets);
+      const lire = (c: string): Promise<DonneesTerritoire> => Bun.file(join(sortie, c)).json();
+      const [n, sa] = await Promise.all([lire("communes/44109.json"), lire("communes/44150.json")]);
+      expect(n.budget.collectivites.map((c) => c.id)).toEqual(["com-44109"]);
+      expect(n.budget.contributions).toEqual(contributions);
+      expect(sa.budget.collectivites).toEqual([]);
+      expect(sa.budget.motif).toBe("budget_communal_non_publie");
+      expect(sa.budget.contributions).toEqual(contributions);
+      const autre = (await readdir(join(sortie, "communes"))).find((f) => f !== "44109.json" && f !== "44150.json");
+      expect(autre).toBeDefined();
+      expect("contributions" in (await lire(`communes/${autre}`)).budget).toBe(false);
+    } finally {
+      if (avant === undefined) delete process.env.OBS_CONTOURS;
+      else process.env.OBS_CONTOURS = avant;
+      await rm(dossier, { recursive: true, force: true });
+    }
+  });
 });
