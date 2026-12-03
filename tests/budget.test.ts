@@ -68,8 +68,9 @@ describe("fonctionNormalisee", () => {
 
   test("écoles : 21 et ses sous-fonctions (211, 212, 213, détails locaux), seules ou préfixées, deviennent « 21 »", () => {
     for (const f of ["21", "211", "212", "213", "2121", "21101", "90211", "93212", "93213", "9021"]) expect(fonctionNormalisee(f)).toBe("21");
-    // Services communs (20, 201), restauration (M14 251, M57 281), transport (252) : hors des écoles.
-    for (const f of ["2", "20", "201", "251", "252", "281", "93281", "2210"]) expect(fonctionNormalisee(f)).toBeNull();
+    // Services communs de l'enseignement (20, 201), seuls ou préfixés : « 20 ». Administration générale (020) : rien.
+    for (const f of ["20", "201", "9020", "93201"]) expect(fonctionNormalisee(f)).toBe("20");
+    for (const f of ["2", "020", "920", "251", "252", "281", "93281", "2210"]) expect(fonctionNormalisee(f)).toBeNull();
     expect(fonctionNormalisee("221")).toBe("221");
     expect(fonctionNormalisee("93221")).toBe("221");
   });
@@ -211,5 +212,27 @@ describe("balances normalisées", () => {
     const r = await db.sql<{ exercice: number; lbudg: string }>("select exercice::int as exercice, lbudg from budget_inconnus");
     expect(r).toEqual([{ exercice: 2024, lbudg: "CTU ILE INCONNUE" }]);
     expect(await db.sql("select 1 from budget_lignes where collectivite is null")).toEqual([]);
+  });
+});
+
+describe("budget_contributions", () => {
+  const ligne = async (collectivite: string, exercice: number) => {
+    const db = await dbTest();
+    return (await db.sql<{ verse: number | null; recu: number | null }>(
+      "select verse, recu from budget_contributions where collectivite = ? and exercice = ?", [collectivite, exercice]))[0];
+  };
+  test("Nantes 2024 : 6558 en 212 et 201, 74748 reçu ; 6558 en 020 ignoré", async () => {
+    expect(await ligne("com-44109", 2024)).toEqual({ verse: 320_000, recu: 40_000 });
+  });
+  test("Nantes 2023 : présente, sans ces comptes", async () => {
+    expect(await ligne("com-44109", 2023)).toEqual({ verse: null, recu: null });
+  });
+  test("Paris : 93213 rattaché à la commune 75056, collèges (93221) exclus", async () => {
+    expect(await ligne("com-75056", 2024)).toEqual({ verse: 500_000, recu: null });
+    expect(await ligne("paris", 2024)).toBeUndefined();
+  });
+  test("syndicats et départements : aucune ligne", async () => {
+    const db = await dbTest();
+    expect(await db.sql("select 1 from budget_contributions where collectivite not like 'com-%'")).toEqual([]);
   });
 });

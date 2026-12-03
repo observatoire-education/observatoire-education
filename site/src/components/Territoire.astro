@@ -22,6 +22,7 @@ import Absence from "./Absence.astro";
 import { absenceBudget, motifAbsenceTerritoire, niveauDe } from "../lib/budget";
 import Ariane from "./Ariane.astro";
 import BlocBudget from "./BlocBudget.astro";
+import BlocContributions from "./BlocContributions.astro";
 import BlocMoyensTerritoire from "./BlocMoyensTerritoire.astro";
 import BlocEcolesCommune from "./BlocEcolesCommune.astro";
 import BlocPremierDegre from "./BlocPremierDegre.astro";
@@ -56,7 +57,8 @@ const seulementEcoles = niveau === "commune" && familles.length === 0;
 const SOURCES_ECOLES = new Set<SourceId>(["annuaire", "fermes", "effectifs_ecoles", "ips_ecoles_2016", "ips_ecoles", "cog_communes", "cog_mouvements"]);
 /** Page commune : dépenses de la commune pour ses écoles, ou leur absence (commune qui a une école publique ouverte). */
 const budgetCommune = niveau === "commune" ? (d.budget.collectivites.find((c) => c.niveau === "ecoles") ?? null) : null;
-const avecBudgetCommune = budgetCommune !== null || d.budget.motif !== undefined;
+const contributionsCommune = niveau === "commune" ? d.budget.contributions : undefined;
+const avecBudgetCommune = budgetCommune !== null || d.budget.motif !== undefined || contributionsCommune !== undefined;
 const sources = Object.values(lireSources()).filter((s) => s.actuelle
   && (!seulementEcoles || SOURCES_ECOLES.has(s.id) || (avecBudgetCommune && s.id.startsWith("budget_"))));
 const total = familles.reduce((a, [, s]) => a + s.compte.public + s.compte.prive, 0);
@@ -420,11 +422,14 @@ const badges = [
 
   {avecBudgetCommune && (
     <Panneau id="o-moyens-commune" libelle={LO.moyensCommune} actif={premier === "o-moyens-commune"} avecOnglets={avec}>
-    <section id="moyens-commune">
-      <h2>{LIBELLES_BUDGET.titreCommune}</h2>
-      <BlocBudget budget={budgetCommune} france={d.budget.france.find((m) => m.niveau === "ecoles")} secteurEnPremier="public"
-        evolution={true} niveau="ecoles" motif={d.budget.motif} />
-    </section>
+    {(budgetCommune || d.budget.motif) && (
+      <section id="moyens-commune">
+        <h2>{LIBELLES_BUDGET.titreCommune}</h2>
+        <BlocBudget budget={budgetCommune} france={d.budget.france.find((m) => m.niveau === "ecoles")} secteurEnPremier="public"
+          evolution={true} niveau="ecoles" motif={d.budget.motif} />
+      </section>
+    )}
+    {contributionsCommune && <BlocContributions contributions={contributionsCommune} />}
     </Panneau>
   )}
 

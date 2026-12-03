@@ -582,9 +582,19 @@ const liste = (valeurs: string[]) => valeurs.map((v) => `"${v}"`).join(",");
  */
 const PREFIXES_ECOLES = ["", "90", "91", "92", "93", "94"].map((p) => `${p}21`);
 
+/**
+ * Services communs de l'enseignement (20, 201) des communes et de la Ville de Paris, seuls ou précédés d'un chapitre
+ * 90 à 94 : collectés pour les seuls comptes des contributions entre communes (6558 versé aux écoles privées et
+ * frais de scolarité, 74741 et 74748 reçus). `020` (administration générale) n'en fait pas partie.
+ */
+const PREFIXES_COMMUNS = ["", "90", "91", "92", "93", "94"].map((p) => `${p}20`);
+const COMPTES_CONTRIBUTIONS = ["6558", "74741", "74748"];
+
 export const FILTRE_BUDGET = `cbudg = "1" and (`
   + `(categ in (${liste(["DEPT", "REG", "CTU", "ML", "PARIS"])}) and fonction in (${liste(FONCTIONS_BUDGET)}))`
-  + ` or (categ in (${liste(["Commune", "SYND", "PARIS"])}) and (${PREFIXES_ECOLES.map((p) => `startswith(fonction, "${p}")`).join(" or ")})))`;
+  + ` or (categ in (${liste(["Commune", "SYND", "PARIS"])}) and (${PREFIXES_ECOLES.map((p) => `startswith(fonction, "${p}")`).join(" or ")}))`
+  + ` or (categ in (${liste(["Commune", "PARIS"])}) and compte in (${liste(COMPTES_CONTRIBUTIONS)})`
+  + ` and (${PREFIXES_COMMUNS.map((p) => `startswith(fonction, "${p}")`).join(" or ")})))`;
 
 export const COLONNES_BUDGET = [
   ...["exer", "ident", "siren", "lbudg", "categ", "ndept", "insee", "cregi", "cbudg", "nomen", "fonction", "compte"],

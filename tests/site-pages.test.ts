@@ -279,6 +279,16 @@ describe("sources, méthode, 404, sitemap", () => {
     expect(t).toContain("50 %");
   });
 
+  test("méthode : contributions scolaires des communes", () => {
+    const d = doc("methode");
+    const ancre = d.getElementById("contributions-scolaires");
+    expect(ancre).not.toBeNull();
+    // Texte de la section : du titre jusqu'au prochain titre de même niveau ou supérieur.
+    let t = ancre!.textContent ?? "";
+    for (let n = ancre!.nextElementSibling; n && !/^H[1-3]$/.test(n.tagName); n = n.nextElementSibling) t += ` ${n.textContent}`;
+    for (const c of ["6558", "74741", "74748", "020"]) expect(t).toContain(c);
+  });
+
   test("méthode : cartes, moyennes calculées, communes", () => {
     const d = doc("methode");
     const t = texte("methode");

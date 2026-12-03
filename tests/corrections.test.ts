@@ -115,6 +115,12 @@ describe("collectivitesCorrigees", () => {
     expect(ids("DEPT|044|052|DEP LOIRE-ATLANTIQUE||93221")).toEqual(["dep-44"]);
   });
 
+  test("fonctions 20 et 201 (services communs de l'enseignement) : attribuées comme la fonction 21", () => {
+    expect(ids("PARIS|075|011|VILLE DE PARIS|056|93201")).toEqual(["com-75056"]);
+    expect(ids("Commune|044|052|NANTES|109|201")).toEqual(["com-44109"]);
+    expect(ids("DEPT|044|052|DEP LOIRE-ATLANTIQUE||201")).toEqual([]);
+  });
+
   test("clés à quatre parties (archivées avant l'ajout d'insee et de fonction) : lues comme avant", () => {
     expect(ids("DEPT|044|052|DEP LOIRE-ATLANTIQUE")).toEqual(["dep-44"]);
     expect(ids("PARIS|075|011|VILLE DE PARIS")).toEqual(["paris"]);

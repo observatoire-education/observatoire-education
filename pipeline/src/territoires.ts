@@ -723,8 +723,12 @@ export async function exporterTerritoires(
   /** Page commune : le budget de la commune pour ses écoles ; à défaut, le motif si elle a une école publique ouverte. */
   const budgetCommune = (code: string): BudgetTerritoire => {
     const c = budgets.collectivites.get(`ecoles|com-${code}`);
-    if (c) return { collectivites: [c], france: franceEcoles };
-    return communesEcolesPubliques.has(code) ? { collectivites: [], france: [], motif: "budget_communal_non_publie" } : { collectivites: [], france: [] };
+    const contributions = budgets.contributions?.get(code);
+    const suite = contributions ? { contributions } : {};
+    if (c) return { collectivites: [c], france: franceEcoles, ...suite };
+    return communesEcolesPubliques.has(code)
+      ? { collectivites: [], france: [], motif: "budget_communal_non_publie", ...suite }
+      : { collectivites: [], france: [], ...suite };
   };
   const collectivitesTriees = (cles: Iterable<string>): BudgetCollectivite[] =>
     [...cles].sort((a, b) => (a.startsWith("colleges") === b.startsWith("colleges") ? a.localeCompare(b) : a.startsWith("colleges") ? -1 : 1))

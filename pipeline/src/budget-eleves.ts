@@ -3,7 +3,7 @@
 // Écoles : la commune, en € par élève de ses écoles publiques (fonctions 21x de ses comptes).
 import { collectiviteDe, libelleCollectivite, motifSansCollectivite, type IdCollectivite, type NiveauBudget } from "@obs/shared/collectivites";
 import type {
-  BudgetCollectivite, ExerciceBudget, MontantBudget, MoyenneBudget, MoyennesBudgetFrance, ParSecteur, StatutBudget,
+  BudgetCollectivite, ContributionsCommune, ExerciceBudget, ExerciceContributions, MontantBudget, MoyenneBudget, MoyennesBudgetFrance, ParSecteur, StatutBudget,
 } from "@obs/shared/donnees";
 import { estEcole, estSecondDegre, horsCalculs, localisee } from "@obs/shared/libelles";
 import { communeDeRattachement, LIBELLES_PLM } from "@obs/shared/territoires";
@@ -251,7 +251,48 @@ export async function calculerBudgets(db: Db, fiches: Fiche[]): Promise<Budgets>
       }),
     };
   });
-  return { collectivites, france, communeDe };
+  const contributions = await contributionsDesCommunes(db, fiches, exercices, fusions, communeDe);
+  return { collectivites, france, communeDe, contributions };
+}
+
+/**
+ * Contributions de chaque commune (clé = code d'aujourd'hui) pour les exercices du budget. Une commune sans ligne de
+ * `budget_contributions` pour aucun exercice n'a pas d'entrée. Table absente des bases de test du budget seul : aucune.
+ */
+async function contributionsDesCommunes(
+  db: Db, fiches: Fiche[], exercices: number[], fusions: Map<string, string>, communeDe: CommuneDe,
+): Promise<Map<string, ContributionsCommune>> {
+  const resultat = new Map<string, ContributionsCommune>();
+  if (!(await vuePresente(db, "budget_contributions"))) return resultat;
+  const lignes = await db.sql<{ exercice: number; collectivite: string; verse: number | null; recu: number | null }>(
+    `select exercice::int as exercice, collectivite, verse, recu from budget_contributions where exercice >= ${EXERCICE_MIN}`,
+  );
+  const parCommune = new Map<string, Map<number, { verse: number | null; recu: number | null }>>();
+  for (const l of lignes) {
+    // Code brut du budget : les balances des communes absorbées ne sont attribuées à aucune commune (comme budget_postes).
+    const code = l.collectivite.slice(4);
+    const m = parCommune.get(code) ?? new Map();
+    m.set(l.exercice, { verse: l.verse, recu: l.recu });
+    parCommune.set(code, m);
+  }
+  // Communes qui ont eu une école privée sous contrat ouverte à un moment depuis le 1er janvier 2020.
+  const avecEcolePrivee = new Set<string>();
+  for (const f of fiches) {
+    if (localisee(f) && estEcole(f.famille) && f.secteur === "prive_sous_contrat" && (f.fermeLe ?? f.disparuLe ?? "9999") >= "2020-01-01") {
+      avecEcolePrivee.add(communeDuBudget(f.codeCommune, communeDe).slice(4));
+    }
+  }
+  for (const [code, parExercice] of parCommune) {
+    resultat.set(code, {
+      exercices: exercices.map((e): ExerciceContributions => {
+        if ((fusions.get(code) ?? "") > `${e}-01-01`) return { exercice: e, statut: "fusionnee", verse: null, recu: null };
+        const l = parExercice.get(e);
+        return l ? { exercice: e, statut: "publie", verse: l.verse, recu: l.recu } : { exercice: e, statut: "non_publie", verse: null, recu: null };
+      }),
+      sansEcolePrivee: !avecEcolePrivee.has(code),
+    });
+  }
+  return resultat;
 }
 
 export interface Budgets {
@@ -259,6 +300,8 @@ export interface Budgets {
   france: MoyennesBudgetFrance[];
   /** Commune d'aujourd'hui d'un code commune (écoles) ; à défaut, arrondissements seulement. */
   communeDe?: CommuneDe;
+  /** Contributions de chaque commune (clé = code commune d'aujourd'hui) ; absent : aucune. */
+  contributions?: Map<string, ContributionsCommune>;
 }
 
 /**

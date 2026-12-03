@@ -2,7 +2,7 @@
 // Les fixtures de budget (Loire-Atlantique, région des Pays de la Loire, Paris) et les élèves aux rentrées
 // 2022 et 2023 ajoutés par tests/site.ts font le contenu des pages ; les montants attendus en découlent.
 import { beforeAll, describe, expect, test } from "bun:test";
-import { LIBELLES_BUDGET as L } from "../shared/src/libelles.ts";
+import { LIBELLES_BUDGET as L, LIBELLES_CONTRIBUTIONS as LC } from "../shared/src/libelles.ts";
 import { ecart, entier } from "../shared/src/format.ts";
 import { absenceBudget, comparaisonBudget, montantBudget, millions, motifAbsenceTerritoire } from "../site/src/lib/budget.ts";
 import { posteEvolutionAvecPersonnel, svgEvolutionBudget, svgEvolutionInvestissement } from "../site/src/lib/plot.ts";
@@ -494,4 +494,22 @@ describe("écoles : dépenses de la commune pour ses écoles", () => {
     expect(page("departement/44")).not.toContain('data-collectivite="com-');
     expect(page("france")).not.toContain('data-collectivite="com-');
   });
+});
+
+describe("page commune : contributions scolaires", () => {
+  const encart = (code: string) => doc(`commune/${code}`).querySelector("section#contributions")?.textContent?.replace(/\s+/g, " ") ?? "";
+  const montant = (v: number) => entier(v).replace(/\s/g, " ");
+  test("Nantes : versé 320 000, reçu 40 000, note, après le bloc des écoles publiques", () => {
+    const t = encart("44109");
+    expect(t).toContain(LC.titre);
+    expect(t).toContain(montant(320_000));
+    expect(t).toContain(montant(40_000));
+    expect(t).toContain(LC.note);
+    expect(t).not.toContain(montant(777_777));
+    // Nantes a des écoles privées sous contrat dans les fixtures : pas de précision « sans école privée »
+    expect(t).not.toContain(LC.sansPrive);
+    const ids = [...doc("commune/44109").querySelectorAll("#o-moyens-commune section[id]")].map((s) => s.id);
+    expect(ids.indexOf("contributions")).toBe(ids.length - 1);
+  });
+  test("Paris : versé 500 000", () => expect(encart("75056")).toContain(montant(500_000)));
 });

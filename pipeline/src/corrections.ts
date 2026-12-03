@@ -127,7 +127,9 @@ export function collectivitesCorrigees(e: EntreeCorrection): Set<string> {
       ids.add(id);
       continue;
     }
-    const ecoles = fonctionNormalisee(parts.at(-1)!) === "21";
+    const fonction = fonctionNormalisee(parts.at(-1)!);
+    // 20 et 201 (services communs de l'enseignement) sont attribuées comme les fonctions des écoles (21x).
+    const ecoles = fonction === "21" || fonction === "20";
     if (ecoles && id === "paris") ids.add("com-75056");
     else if (ecoles === id.startsWith("com-") && id !== "syndicats") ids.add(id);
   }

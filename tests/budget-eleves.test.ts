@@ -10,7 +10,10 @@ import { identiteTest } from "./aide.ts";
 type Poste = [exercice: number, collectivite: string, niveau: string, secteur: string, poste: string, montant: number];
 
 /** Base vide, avec les tables de budget remplies à la main. */
-async function dbBudget(postes: Poste[], nonDetaille: [number, string, string][] = [], cites: [number, string, number][] = []): Promise<Db> {
+async function dbBudget(
+  postes: Poste[], nonDetaille: [number, string, string][] = [], cites: [number, string, number][] = [],
+  contributions?: [exercice: number, collectivite: string, verse: number | null, recu: number | null][],
+): Promise<Db> {
   const c = await connexion(null);
   const db = {
     sql: async <T>(q: string, params?: unknown[]) => (await c.runAndReadAll(q, params as never)).getRowObjectsJS() as T[],
@@ -22,16 +25,20 @@ async function dbBudget(postes: Poste[], nonDetaille: [number, string, string][]
   for (const p of postes) await db.sql("insert into budget_postes values (?, ?, ?, ?, ?, ?)", p);
   for (const n of nonDetaille) await db.sql("insert into budget_non_detaille values (?, ?, ?)", n);
   for (const c of cites) await db.sql("insert into budget_cites values (?, ?, ?)", c);
+  if (contributions) {
+    await db.executer("create table budget_contributions (exercice integer, collectivite varchar, verse double, recu double)");
+    for (const c of contributions) await db.sql("insert into budget_contributions values (?, ?, ?, ?)", c);
+  }
   return db;
 }
 
 /** Fiche de test : élèves par rentrée dans l'historique de l'indicateur `eleves`. */
 function fiche(uai: string, o: {
-  dep?: string; codeCommune?: string; famille?: Famille; secteur?: Secteur; eleves: [number, number][]; disparuLe?: string | null;
+  dep?: string; codeCommune?: string; famille?: Famille; secteur?: Secteur; eleves: [number, number][]; disparuLe?: string | null; fermeLe?: string | null;
 }): Fiche {
   return {
     ...identiteTest(uai), uai, dep: o.dep ?? "44", codeCommune: o.codeCommune ?? "44109", famille: o.famille ?? "college",
-    secteur: o.secteur ?? "public", disparuLe: o.disparuLe ?? null, fermeLe: null, successeurs: [], predecesseurs: [],
+    secteur: o.secteur ?? "public", disparuLe: o.disparuLe ?? null, fermeLe: o.fermeLe ?? null, successeurs: [], predecesseurs: [],
     indicateurs: [{ code: "eleves", mesure: { valeur: null, statut: "ok", source: null, rentree: null }, comparaisons: [], historique: o.eleves }],
     repartitions: [], eleves: null, voisins: null, sources: [], budget: { france: [] },
   } as unknown as Fiche;
@@ -342,5 +349,77 @@ describe("communes : dépenses pour leurs écoles", () => {
     // La moyenne France ne compte pas l'exercice non calculé.
     expect(budgets.france.find((m) => m.niveau === "ecoles")!.exercices.find((x) => x.exercice === 2023)!.public.horsPersonnel)
       .toEqual({ valeur: null, n: 0 });
+  });
+});
+
+describe("contributions des communes", () => {
+  const poste = (e: number, c: string): Poste => [e, c, "ecoles", "public", "fonctionnement_hors_personnel", 1000];
+  const ecole = (codeCommune: string) => fiche("P1", { famille: "primaire", codeCommune, eleves: [[2023, 100], [2024, 100]] });
+
+  test("exercices du budget : publié avec ou sans montants, non publié ; commune sans ligne absente de la Map", async () => {
+    const db = await dbBudget(
+      [poste(2023, "com-44109"), poste(2024, "com-44109"), poste(2024, "com-44150")], [], [],
+      [[2023, "com-44109", null, null], [2024, "com-44109", 320000, 40000], [2024, "com-75056", 500000, null]],
+    );
+    const { contributions } = await calculerBudgets(db, [ecole("44109")]);
+    expect(contributions!.get("44109")!.exercices).toEqual([
+      { exercice: 2023, statut: "publie", verse: null, recu: null },
+      { exercice: 2024, statut: "publie", verse: 320000, recu: 40000 },
+    ]);
+    expect(contributions!.get("75056")!.exercices).toEqual([
+      { exercice: 2023, statut: "non_publie", verse: null, recu: null },
+      { exercice: 2024, statut: "publie", verse: 500000, recu: null },
+    ]);
+    expect(contributions!.has("44150")).toBe(false);
+  });
+
+  test("table absente : aucune contribution", async () => {
+    const { contributions } = await calculerBudgets(await dbBudget([poste(2024, "com-44109")]), [ecole("44109")]);
+    expect(contributions!.size).toBe(0);
+  });
+
+  test("commune fusionnée après le 1er janvier de l'exercice : fusionnee, sans montants", async () => {
+    const db = await dbBudget(
+      [poste(2023, "com-44400"), poste(2024, "com-44400")], [], [],
+      [[2023, "com-44400", 10, 5], [2024, "com-44400", 20, 6]],
+    );
+    await db.executer(`create table src_cog_communes (typecom varchar, com varchar, libelle varchar, comparent varchar);
+      insert into src_cog_communes values ('COM', '44400', 'Bourg-Nouveau', null);
+      create table src_cog_mouvements (mod varchar, date_eff varchar, typecom_av varchar, com_av varchar, libelle_av varchar,
+        typecom_ap varchar, com_ap varchar, libelle_ap varchar);
+      insert into src_cog_mouvements values ('32', '2024-03-01', 'COM', '44401', 'Hameau', 'COM', '44400', 'Bourg-Nouveau');`);
+    const { contributions } = await calculerBudgets(db, [ecole("44400")]);
+    expect(contributions!.get("44400")!.exercices).toEqual([
+      { exercice: 2023, statut: "fusionnee", verse: null, recu: null },
+      { exercice: 2024, statut: "fusionnee", verse: null, recu: null },
+    ]);
+  });
+
+  test("commune absorbée : ses lignes ne sont attribuées à aucune commune, celles de la commune actuelle restent intactes", async () => {
+    const db = await dbBudget(
+      [poste(2024, "com-44400")], [], [],
+      [[2024, "com-44400", 20, 6], [2024, "com-44401", 999, 888]],
+    );
+    await db.executer(`create table src_cog_communes (typecom varchar, com varchar, libelle varchar, comparent varchar);
+      insert into src_cog_communes values ('COM', '44400', 'Bourg-Nouveau', null);
+      create table src_cog_mouvements (mod varchar, date_eff varchar, typecom_av varchar, com_av varchar, libelle_av varchar,
+        typecom_ap varchar, com_ap varchar, libelle_ap varchar);
+      insert into src_cog_mouvements values ('32', '2019-03-01', 'COM', '44401', 'Hameau', 'COM', '44400', 'Bourg-Nouveau');`);
+    const { contributions } = await calculerBudgets(db, [ecole("44400")]);
+    expect(contributions!.get("44400")!.exercices).toEqual([{ exercice: 2024, statut: "publie", verse: 20, recu: 6 }]);
+  });
+
+  describe("sansEcolePrivee", () => {
+    const sans = async (privees: Fiche[]) => {
+      const db = await dbBudget([poste(2024, "com-44109")], [], [], [[2024, "com-44109", 1, null]]);
+      return (await calculerBudgets(db, [ecole("44109"), ...privees])).contributions!.get("44109")!.sansEcolePrivee;
+    };
+    const privee = (o: { fermeLe?: string | null; disparuLe?: string | null }) =>
+      fiche("PR", { famille: "primaire", secteur: "prive_sous_contrat", codeCommune: "44109", eleves: [[2023, 50]], ...o });
+    test("école privée ouverte : faux", async () => expect(await sans([privee({})])).toBe(false));
+    test("fermée en 2021 : faux", async () => expect(await sans([privee({ fermeLe: "2021-06-30" })])).toBe(false));
+    test("fermée en 2019 : vrai", async () => expect(await sans([privee({ fermeLe: "2019-07-05" })])).toBe(true));
+    test("disparue après le 1er janvier 2020 : faux", async () => expect(await sans([privee({ disparuLe: "2022-01-01" })])).toBe(false));
+    test("aucune école privée : vrai", async () => expect(await sans([])).toBe(true));
   });
 });

@@ -94,17 +94,21 @@ export function collectiviteDuBudget(l: LigneBudget): IdCollectivite | null {
  * deviennent « 21 » (écoles) ;
  * 22 seul ou précédé d'un chapitre 90 à 94 (`9322`) devient « 22 » (non détaillée) ;
  * 24 (cités scolaires), seul ou préfixé (`9324`), devient « 24 » ; `924` est ignoré.
- * `922`, `932`… (chapitre + fonction 2, tout l'enseignement) sont ignorés.
+ * 20 et 201 (services communs de l'enseignement), seuls ou préfixés (`9020`), deviennent « 20 » : collectés pour les
+ * seuls comptes des contributions entre communes, ils restent hors de `budget_postes` (qui ne retient que 21, 22x, 24).
+ * `020` (administration générale), `922`, `932`… (chapitre + fonction 2, tout l'enseignement) sont ignorés.
  */
 const RE_DETAILLEE = "^(9[0-4])?(221|222|223)$";
 const RE_NON_DETAILLEE = "^(9[0-4])?22$";
 const RE_CITES = "^(9[0-4])?24$";
 const RE_ECOLES = "^(9[0-4])?21[0-9]*$";
+const RE_COMMUNS = "^(9[0-4])?20[0-9]*$";
 
-export function fonctionNormalisee(code: string): "221" | "222" | "223" | "22" | "24" | "21" | null {
+export function fonctionNormalisee(code: string): "221" | "222" | "223" | "22" | "24" | "21" | "20" | null {
   if (new RegExp(RE_DETAILLEE).test(code)) return code.slice(-3) as "221" | "222" | "223";
   if (new RegExp(RE_CITES).test(code)) return "24";
   if (new RegExp(RE_ECOLES).test(code)) return "21";
+  if (new RegExp(RE_COMMUNS).test(code)) return "20";
   return new RegExp(RE_NON_DETAILLEE).test(code) ? "22" : null;
 }
 
@@ -117,7 +121,8 @@ const fonctionSql = (c: string) =>
   `case when regexp_matches(${c}, '${RE_DETAILLEE}') then right(${c}, 3)
         when regexp_matches(${c}, '${RE_NON_DETAILLEE}') then '22'
         when regexp_matches(${c}, '${RE_CITES}') then '24'
-        when regexp_matches(${c}, '${RE_ECOLES}') then '21' end`;
+        when regexp_matches(${c}, '${RE_ECOLES}') then '21'
+        when regexp_matches(${c}, '${RE_COMMUNS}') then '20' end`;
 
 const unionAll = (exercices: number[], select: (e: number) => string, vide: string, op = "union all") =>
   exercices.length ? exercices.map(select).join(`\n${op}\n`) : vide;
@@ -235,6 +240,16 @@ select exercice, collectivite, 'ecoles' as niveau, 'public' as secteur, poste, s
   where fonction = '21' and (collectivite like 'com-%' or collectivite = 'paris')
 ) where poste is not null
 group by exercice, collectivite, niveau, secteur, poste;
+
+-- Contributions entre communes (écoles et services communs) : 6558 versé, 74741 et 74748 reçus (crédit, donc montant négatif).
+-- Une ligne par commune et exercice ayant au moins une ligne en fonction 21 ou 20 ; null si aucun de ces comptes ; Paris sous la commune 75056.
+create or replace table budget_contributions as
+select exercice, case when collectivite = 'paris' then 'com-75056' else collectivite end as collectivite,
+  (sum(montant) filter (where compte = '6558'))::double as verse,
+  (-sum(montant) filter (where compte in ('74741', '74748')))::double as recu
+from budget_lignes
+where fonction in ('21', '20') and (collectivite like 'com-%' or collectivite = 'paris')
+group by 1, 2;
 
 create or replace table budget_non_detaille as
 select distinct l.exercice, l.collectivite, n.niveau
