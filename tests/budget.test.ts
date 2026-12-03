@@ -68,8 +68,9 @@ describe("fonctionNormalisee", () => {
 
   test("écoles : 21 et ses sous-fonctions (211, 212, 213, détails locaux), seules ou préfixées, deviennent « 21 »", () => {
     for (const f of ["21", "211", "212", "213", "2121", "21101", "90211", "93212", "93213", "9021"]) expect(fonctionNormalisee(f)).toBe("21");
-    // Services communs (20, 201), restauration (M14 251, M57 281), transport (252) : hors des écoles.
-    for (const f of ["2", "20", "201", "251", "252", "281", "93281", "2210"]) expect(fonctionNormalisee(f)).toBeNull();
+    // Services communs de l'enseignement (20, 201), seuls ou préfixés : « 20 ». Administration générale (020) : rien.
+    for (const f of ["20", "201", "9020", "93201"]) expect(fonctionNormalisee(f)).toBe("20");
+    for (const f of ["2", "020", "920", "251", "252", "281", "93281", "2210"]) expect(fonctionNormalisee(f)).toBeNull();
     expect(fonctionNormalisee("221")).toBe("221");
     expect(fonctionNormalisee("93221")).toBe("221");
   });

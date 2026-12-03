@@ -94,17 +94,21 @@ export function collectiviteDuBudget(l: LigneBudget): IdCollectivite | null {
  * deviennent « 21 » (écoles) ;
  * 22 seul ou précédé d'un chapitre 90 à 94 (`9322`) devient « 22 » (non détaillée) ;
  * 24 (cités scolaires), seul ou préfixé (`9324`), devient « 24 » ; `924` est ignoré.
- * `922`, `932`… (chapitre + fonction 2, tout l'enseignement) sont ignorés.
+ * 20 et 201 (services communs de l'enseignement), seuls ou préfixés (`9020`), deviennent « 20 » : collectés pour les
+ * seuls comptes des contributions entre communes, ils restent hors de `budget_postes` (qui ne retient que 21, 22x, 24).
+ * `020` (administration générale), `922`, `932`… (chapitre + fonction 2, tout l'enseignement) sont ignorés.
  */
 const RE_DETAILLEE = "^(9[0-4])?(221|222|223)$";
 const RE_NON_DETAILLEE = "^(9[0-4])?22$";
 const RE_CITES = "^(9[0-4])?24$";
 const RE_ECOLES = "^(9[0-4])?21[0-9]*$";
+const RE_COMMUNS = "^(9[0-4])?20[0-9]*$";
 
-export function fonctionNormalisee(code: string): "221" | "222" | "223" | "22" | "24" | "21" | null {
+export function fonctionNormalisee(code: string): "221" | "222" | "223" | "22" | "24" | "21" | "20" | null {
   if (new RegExp(RE_DETAILLEE).test(code)) return code.slice(-3) as "221" | "222" | "223";
   if (new RegExp(RE_CITES).test(code)) return "24";
   if (new RegExp(RE_ECOLES).test(code)) return "21";
+  if (new RegExp(RE_COMMUNS).test(code)) return "20";
   return new RegExp(RE_NON_DETAILLEE).test(code) ? "22" : null;
 }
 
@@ -117,7 +121,8 @@ const fonctionSql = (c: string) =>
   `case when regexp_matches(${c}, '${RE_DETAILLEE}') then right(${c}, 3)
         when regexp_matches(${c}, '${RE_NON_DETAILLEE}') then '22'
         when regexp_matches(${c}, '${RE_CITES}') then '24'
-        when regexp_matches(${c}, '${RE_ECOLES}') then '21' end`;
+        when regexp_matches(${c}, '${RE_ECOLES}') then '21'
+        when regexp_matches(${c}, '${RE_COMMUNS}') then '20' end`;
 
 const unionAll = (exercices: number[], select: (e: number) => string, vide: string, op = "union all") =>
   exercices.length ? exercices.map(select).join(`\n${op}\n`) : vide;

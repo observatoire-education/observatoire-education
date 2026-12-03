@@ -127,6 +127,12 @@ describe("client Opendatasoft", () => {
     expect(FILTRE_BUDGET).toContain('categ in ("DEPT","REG","CTU","ML","PARIS") and fonction in (');
   });
 
+  test("communes et Paris : fonctions 20x limitées aux comptes des contributions", () => {
+    expect(FILTRE_BUDGET).toContain('categ in ("Commune","PARIS") and compte in ("6558","74741","74748")');
+    for (const p of ["20", "9020", "9120", "9220", "9320", "9420"]) expect(FILTRE_BUDGET).toContain(`startswith(fonction, "${p}")`);
+    expect(FILTRE_BUDGET).not.toContain('startswith(fonction, "020")');
+  });
+
   test("téléchargement d'une source budget : filtre encodé, URL renvoyée", async () => {
     const { f, appels } = fauxFetch([parquet()]);
     const s = sourceBudget(2024, EXERCICES_BUDGET[2024]!);
