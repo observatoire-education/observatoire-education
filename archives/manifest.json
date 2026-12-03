@@ -723,6 +723,17 @@
         "lignes": 1403,
         "requete": "https://enseignement-agricole.opendatasoft.com/api/explore/v2.1/catalog/datasets/refea-liste-des-etablissements-proposant-des-formations-agricoles-2026-2027/exports/parquet?where=uai_code_educnationale%20is%20not%20null"
       }
+    ],
+    "inserjeunes_cfa": [
+      {
+        "sha256": "ff0bb6283bb0f98326206a7bd8c34e120941f3efe948592cecdb4fea69c23c98",
+        "tag": "archives-inserjeunes_cfa-2026",
+        "fichier": "ff0bb6283bb0f983.parquet",
+        "url": "https://github.com/observatoire-education/observatoire-education/releases/download/archives-inserjeunes_cfa-2026/ff0bb6283bb0f983.parquet",
+        "modified": "2026-07-20T07:36:20.370000+00:00",
+        "collecteLe": "2026-12-03T07:51:14.705Z",
+        "lignes": 11314
+      }
     ]
   },
   "vus": {
@@ -774,7 +785,8 @@
     "moyens_prive": "2026-11-03T14:39:48.163000+00:00",
     "inserjeunes_pro": "2026-07-20T08:29:09.764000+00:00",
     "inserjeunes_agri": "2026-07-20T08:39:04.960000+00:00",
-    "refea": "2026-11-30T12:10:21+00:00"
+    "refea": "2026-11-30T12:10:21+00:00",
+    "inserjeunes_cfa": "2026-07-20T07:36:20.370000+00:00"
   },
   "actuelles": {
     "annuaire": "6da6f033eb0c974e54d4dfdaa3dfa2d04f62b051797b291d733c9ba6e7d226d0",
@@ -825,7 +837,8 @@
     "moyens_prive": "d70802d4351a9fd95e83ec44aaa502475f1c16dea547c39242514bde991eb928",
     "inserjeunes_pro": "cd9aad04637045eb895ed6a8d328ad18129ee799b8d02c45b2cb263fe8782cae",
     "inserjeunes_agri": "5f34cf93b8cf91fa0f015a01f7680c4ccd5b6f1f5f5ac8d26afdc944f67b1d41",
-    "refea": "141bd2eb920f3232ee65132b1648e7aa27c28381973d02ee93a54f136d142015"
+    "refea": "141bd2eb920f3232ee65132b1648e7aa27c28381973d02ee93a54f136d142015",
+    "inserjeunes_cfa": "ff0bb6283bb0f98326206a7bd8c34e120941f3efe948592cecdb4fea69c23c98"
   },
   "jeux": {}
 }
