@@ -250,7 +250,7 @@ En 2024, 3 249 communes ont un budget principal dans le jeu ; 3 185 ont des lign
 
 ### Contributions scolaires (6558, 74741, 74748)
 
-Contrôles faits le 3 décembre 2026, après la recollecte des six exercices (filtre élargi aux comptes 6558, 74741 et 74748 des fonctions 20x des communes et de Paris), sur la table `budget_contributions` produite par `etapeBudget` (DuckDB, exercices 2020 à 2025). Méthode et recoupement : `/methode/#contributions-scolaires`.
+Contrôles faits le 3 décembre 2026, après la recollecte des six exercices (filtre élargi aux comptes 6558, 74741 et 74748 des fonctions 20x des communes et de Paris), sur la table `budget_contributions` produite par `etapeBudget` (DuckDB, exercices 2020 à 2025). Les contrôles viennent d'un script ciblé (ouverture de DuckDB avec les seules sources budget et l'étape `etapeBudget`) : `bun run data` complet n'a pas tourné en local, le manifeste référençant des sources absentes du poste. Méthode et recoupement : `/methode/#contributions-scolaires`.
 
 **Collecte.** Nouvelles versions de `budget_2020` à `budget_2025` : 186 283, 191 251, 208 105, 207 964, 218 623 et 219 095 lignes. Aucun rejet ; quelques délais dépassés (« The operation timed out. ») au journal, repris à l'essai suivant.
 
