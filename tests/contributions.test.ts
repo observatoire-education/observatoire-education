@@ -14,6 +14,12 @@ describe("formeContributions", () => {
       { exercice: 2024, statut: "non_publie", verse: null, recu: null },
     ]))).toBe("absence");
   });
+  test("table si aucun exercice n'est publié (fusionnée ou non publié) : chaque cellule porte son libellé", () => {
+    expect(formeContributions(commune([
+      { exercice: 2023, statut: "fusionnee", verse: null, recu: null },
+      { exercice: 2024, statut: "non_publie", verse: null, recu: null },
+    ]))).toBe("table");
+  });
   test("absence si les montants valent zéro", () => {
     expect(formeContributions(commune([{ exercice: 2024, statut: "publie", verse: 0, recu: 0 }]))).toBe("absence");
   });

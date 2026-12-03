@@ -269,7 +269,8 @@ async function contributionsDesCommunes(
   );
   const parCommune = new Map<string, Map<number, { verse: number | null; recu: number | null }>>();
   for (const l of lignes) {
-    const code = communeDuBudget(l.collectivite.slice(4), communeDe).slice(4);
+    // Code brut du budget : les balances des communes absorbées ne sont attribuées à aucune commune (comme budget_postes).
+    const code = l.collectivite.slice(4);
     const m = parCommune.get(code) ?? new Map();
     m.set(l.exercice, { verse: l.verse, recu: l.recu });
     parCommune.set(code, m);

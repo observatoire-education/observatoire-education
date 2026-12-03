@@ -395,6 +395,20 @@ describe("contributions des communes", () => {
     ]);
   });
 
+  test("commune absorbée : ses lignes ne sont attribuées à aucune commune, celles de la commune actuelle restent intactes", async () => {
+    const db = await dbBudget(
+      [poste(2024, "com-44400")], [], [],
+      [[2024, "com-44400", 20, 6], [2024, "com-44401", 999, 888]],
+    );
+    await db.executer(`create table src_cog_communes (typecom varchar, com varchar, libelle varchar, comparent varchar);
+      insert into src_cog_communes values ('COM', '44400', 'Bourg-Nouveau', null);
+      create table src_cog_mouvements (mod varchar, date_eff varchar, typecom_av varchar, com_av varchar, libelle_av varchar,
+        typecom_ap varchar, com_ap varchar, libelle_ap varchar);
+      insert into src_cog_mouvements values ('32', '2019-03-01', 'COM', '44401', 'Hameau', 'COM', '44400', 'Bourg-Nouveau');`);
+    const { contributions } = await calculerBudgets(db, [ecole("44400")]);
+    expect(contributions!.get("44400")!.exercices).toEqual([{ exercice: 2024, statut: "publie", verse: 20, recu: 6 }]);
+  });
+
   describe("sansEcolePrivee", () => {
     const sans = async (privees: Fiche[]) => {
       const db = await dbBudget([poste(2024, "com-44109")], [], [], [[2024, "com-44109", 1, null]]);

@@ -3,8 +3,12 @@ import type { ContributionsCommune, ExerciceContributions } from "@obs/shared/do
 import { absence, entier, FINE, nombre } from "@obs/shared/format";
 import { LIBELLES_CONTRIBUTIONS as L } from "@obs/shared/libelles";
 
-/** Table des montants dès qu'un exercice publié a un versé ou un reçu non nul ; sinon le seul paragraphe d'absence. */
+/**
+ * Paragraphe d'absence seulement si au moins un exercice est publié et qu'aucun n'a de montant non nul ; table sinon
+ * (dont le cas où aucun exercice n'est publié : chaque cellule porte alors son libellé de fusion ou d'absence).
+ */
 export function formeContributions(c: ContributionsCommune): "table" | "absence" {
+  if (!c.exercices.some((e) => e.statut === "publie")) return "table";
   return c.exercices.some((e) => e.statut === "publie" && ((e.verse ?? 0) !== 0 || (e.recu ?? 0) !== 0)) ? "table" : "absence";
 }
 
