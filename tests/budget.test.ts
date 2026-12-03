@@ -214,3 +214,25 @@ describe("balances normalisées", () => {
     expect(await db.sql("select 1 from budget_lignes where collectivite is null")).toEqual([]);
   });
 });
+
+describe("budget_contributions", () => {
+  const ligne = async (collectivite: string, exercice: number) => {
+    const db = await dbTest();
+    return (await db.sql<{ verse: number | null; recu: number | null }>(
+      "select verse, recu from budget_contributions where collectivite = ? and exercice = ?", [collectivite, exercice]))[0];
+  };
+  test("Nantes 2024 : 6558 en 212 et 201, 74748 reçu ; 6558 en 020 ignoré", async () => {
+    expect(await ligne("com-44109", 2024)).toEqual({ verse: 320_000, recu: 40_000 });
+  });
+  test("Nantes 2023 : présente, sans ces comptes", async () => {
+    expect(await ligne("com-44109", 2023)).toEqual({ verse: null, recu: null });
+  });
+  test("Paris : 93213 rattaché à la commune 75056, collèges (93221) exclus", async () => {
+    expect(await ligne("com-75056", 2024)).toEqual({ verse: 500_000, recu: null });
+    expect(await ligne("paris", 2024)).toBeUndefined();
+  });
+  test("syndicats et départements : aucune ligne", async () => {
+    const db = await dbTest();
+    expect(await db.sql("select 1 from budget_contributions where collectivite not like 'com-%'")).toEqual([]);
+  });
+});

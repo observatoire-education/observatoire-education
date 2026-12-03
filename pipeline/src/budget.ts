@@ -241,6 +241,16 @@ select exercice, collectivite, 'ecoles' as niveau, 'public' as secteur, poste, s
 ) where poste is not null
 group by exercice, collectivite, niveau, secteur, poste;
 
+-- Contributions entre communes (écoles et services communs) : 6558 versé, 74741 et 74748 reçus (crédit, donc montant négatif).
+-- Une ligne par commune et exercice ayant au moins une ligne en fonction 21 ou 20 ; null si aucun de ces comptes ; Paris sous la commune 75056.
+create or replace table budget_contributions as
+select exercice, case when collectivite = 'paris' then 'com-75056' else collectivite end as collectivite,
+  (sum(montant) filter (where compte = '6558'))::double as verse,
+  (-sum(montant) filter (where compte in ('74741', '74748')))::double as recu
+from budget_lignes
+where fonction in ('21', '20') and (collectivite like 'com-%' or collectivite = 'paris')
+group by 1, 2;
+
 create or replace table budget_non_detaille as
 select distinct l.exercice, l.collectivite, n.niveau
 from budget_lignes l
