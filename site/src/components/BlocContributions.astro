@@ -1,0 +1,38 @@
+---
+// Encart « Contributions scolaires entre collectivités » (page commune) : versé et reçu par exercice, ou l'absence.
+import type { ContributionsCommune } from "@obs/shared/donnees";
+import { LIBELLES_CONTRIBUTIONS as L } from "@obs/shared/libelles";
+import { formeContributions, montantContribution } from "../lib/contributions";
+import Absence from "./Absence.astro";
+import Cellule from "./Cellule.astro";
+
+interface Props { contributions: ContributionsCommune }
+const { contributions: c } = Astro.props;
+const table = formeContributions(c) === "table";
+const lignes = [{ libelle: L.verse, cle: "verse" }, { libelle: L.recu, cle: "recu" }] as const;
+---
+<section id="contributions">
+  <h2>{L.titre}</h2>
+  <div class="card wide">
+    {table ? (
+      <>
+        <div class="table-wrap"><table class="cmp mini-t">
+          <thead><tr><th></th>{c.exercices.map((e) => <th class="n">{e.exercice}</th>)}</tr></thead>
+          <tbody>
+            {lignes.map((l) => (
+              <tr>
+                <td>{l.libelle}</td>
+                {c.exercices.map((e) => <td class="n"><Cellule texte={montantContribution(e[l.cle], e.statut)} absent={e.statut !== "publie" || e[l.cle] === null} gras={e.statut === "publie" && e[l.cle] !== null} /></td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table></div>
+        <p class="mute" style="font-size:13px">{L.note}</p>
+        {c.sansEcolePrivee && <p class="mute" style="font-size:13px">{L.sansPrive}</p>}
+      </>
+    ) : (
+      <p><Absence texte={L.absence} /></p>
+    )}
+    <div class="src">{L.source} · <a href="/methode/#contributions-scolaires">{L.voirMethode}</a></div>
+  </div>
+</section>

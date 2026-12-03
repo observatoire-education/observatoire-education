@@ -569,6 +569,20 @@ export const LIBELLES_MOYENS = {
   rentreePrive: (rentree: string): string => `privé : ${rentree}`,
 } as const;
 
+/** Encart des contributions scolaires entre communes (page commune). */
+export const LIBELLES_CONTRIBUTIONS = {
+  titre: "Contributions scolaires entre collectivités",
+  verse: "Versé (compte 6558)",
+  recu: "Reçu d'autres communes",
+  note: "Versé : forfait des écoles privées sous contrat et frais de scolarité versés à d'autres communes pour des enfants de la commune ; les comptes ne séparent pas ces deux dépenses. Reçu : participations d'autres communes, en général pour des enfants scolarisés ici.",
+  sansPrive: "Aucune école privée sous contrat dans la commune depuis 2020 : le montant versé concerne des enfants scolarisés dans d'autres communes, dans le public ou le privé.",
+  absence: "Les comptes de la commune ne rattachent ni forfait des écoles privées sous contrat ni frais de scolarité à l'enseignement. Elle peut les classer dans une autre rubrique, comme l'administration générale, où ils ne se distinguent pas d'autres dépenses. Ces montants sont connus de la mairie : vous pouvez lui demander le détail (délibération fixant le forfait, compte administratif).",
+  /** Cellule d'un exercice antérieur à la fusion de la commune. */
+  fusionnee: "commune fusionnée après cet exercice",
+  source: "DGFiP, balances comptables",
+  voirMethode: "Méthode",
+} as const;
+
 export const LIBELLES_BUDGET = {
   titre: "Moyens de la collectivité",
   /** Écoles : fiche d'une école publique et page commune. */

@@ -570,8 +570,8 @@ describe("pages commune étendues", () => {
   test("pages commune du second degré : contenu existant gardé, bloc des écoles ajouté avant les sources", () => {
     const d = doc("commune/44109");
     const ids = [...d.querySelectorAll("main section")].map((s) => s.id);
-    // la section « Sources » a désormais son id ; « mfr » : la commune 44109 compte une maison familiale rurale ; « ecoles-ville » : données figées de test rattachées à cette commune
-    expect(ids.slice(-5)).toEqual(["ecoles-fermees", "mfr", "ecoles-ville", "moyens-commune", "sources"]);
+    // la section « Sources » a désormais son id ; « mfr » : la commune 44109 compte une maison familiale rurale ; « ecoles-ville » : données figées de test rattachées à cette commune ; « contributions » : encart des contributions scolaires, après les moyens de la commune
+    expect(ids.slice(-5)).toEqual(["mfr", "ecoles-ville", "moyens-commune", "contributions", "sources"]);
     expect(d.querySelector('a[href="/commune/44109/etablissements.csv"]')).not.toBeNull();
     expect(propre(d.querySelector("#ecoles-fermees")!.textContent)).toContain("École maternelle des Peupliers · Fermée le 05/07/2013");
   });
