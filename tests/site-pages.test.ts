@@ -279,6 +279,13 @@ describe("sources, méthode, 404, sitemap", () => {
     expect(t).toContain("50 %");
   });
 
+  test("méthode : contributions scolaires des communes", () => {
+    const d = doc("methode");
+    const t = texte("methode");
+    expect(d.getElementById("contributions-scolaires")).not.toBeNull();
+    for (const c of ["6558", "74741", "74748", "020"]) expect(t).toContain(c);
+  });
+
   test("méthode : cartes, moyennes calculées, communes", () => {
     const d = doc("methode");
     const t = texte("methode");

@@ -248,6 +248,35 @@ En 2024, 3 249 communes ont un budget principal dans le jeu ; 3 185 ont des lign
 - Les frais de scolarité reçus d'autres communes (recettes) ne sont pas déduits, comme pour les collèges ; ceux qu'une commune verserait à un autre compte que 6558 (par exemple 6287, remboursements de frais ; non vérifié) resteraient comptés.
 - Corrections de la DGFiP : la clé de comparaison des versions devient `categ|ndept|cregi|lbudg|insee|fonction`. `insee` rattache une correction à sa commune (fiches de ses écoles publiques et page de la commune) ; `fonction` sépare les écoles de la Ville de Paris (21x, commune 75056) de ses collèges (221) : une correction limitée aux unes ne marque pas les autres. Les clés à quatre parties restent lues comme avant (aucune correction archivée ne concernait une commune : les extraits antérieurs n'en contenaient pas).
 
+### Contributions scolaires (6558, 74741, 74748)
+
+Contrôles faits le 3 décembre 2026, après la recollecte des six exercices (filtre élargi aux comptes 6558, 74741 et 74748 des fonctions 20x des communes et de Paris), sur la table `budget_contributions` produite par `etapeBudget` (DuckDB, exercices 2020 à 2025). Méthode et recoupement : `/methode/#contributions-scolaires`.
+
+**Collecte.** Nouvelles versions de `budget_2020` à `budget_2025` : 186 283, 191 251, 208 105, 207 964, 218 623 et 219 095 lignes. Aucun rejet ; quelques délais dépassés (« The operation timed out. ») au journal, repris à l'essai suivant.
+
+**Table.** Une ligne par commune et par exercice qui a des lignes en fonction 21 ou 20 ; montants à `null` si la commune n'a aucun de ces comptes. Un 6558 ou un 7474x négatif existe (19 communes versé, 15 reçu sur six ans, jusqu'à -57 k€ et -133 k€) : ce sont des annulations d'écritures, reprises telles quelles.
+
+| Exercice | Communes (lignes) | Avec un versé (6558) | Total versé | Avec un reçu (7474x) | Total reçu | Sans aucun des deux |
+|---|---|---|---|---|---|---|
+| 2020 | 3 032 | 1 206 | 268,6 M€ | 960 | 23,0 M€ | 1 436 |
+| 2021 | 3 054 | 1 234 | 285,4 M€ | 980 | 23,5 M€ | 1 438 |
+| 2022 | 3 108 | 1 292 | 301,2 M€ | 995 | 24,1 M€ | 1 438 |
+| 2023 | 3 202 | 1 348 | 312,4 M€ | 1 020 | 25,6 M€ | 1 464 |
+| 2024 | 3 287 | 1 398 | 334,1 M€ | 1 054 | 26,4 M€ | 1 502 |
+| 2025 | 3 300 | 1 427 | 346,3 M€ | 1 073 | 26,5 M€ | 1 481 |
+
+Les totaux comprennent la Ville de Paris (33,99 M€ en 2025).
+
+**Paris (`com-75056`).** Le 6558 en fonction 21x (`93213`) retrouve les montants de la conception : 35,52 / 35,35 / 34,73 / 34,49 / 34,21 / 33,91 M€ de 2020 à 2025. La table y ajoute le 6558 des services communs (fonction 20 : 0,12 / 0,12 / 0,10 / 0,05 / 0,07 / 0,08 M€), d'où 35,64 / 35,47 / 34,84 / 34,54 / 34,27 / 33,99 M€ pour l'encart. Rien de reçu (aucun 7474x). Le forfait de 1 109 € (maternelle) et 954 € (élémentaire) appliqué aux élèves du privé de la rentrée 2020 donne environ 35,8 M€, contre 35,5 M€ au 6558 de 2020 en 21x.
+
+**Thouars (`com-79329`).** Présente, mais **pas à `null` partout**, contrairement à ce que disait la conception : du 6558 en fonction 20 en 2020 (78 589 €), 2021 (153 591 €) et 2022 (184 909 €), et en fonction 201 en 2024 (239 230 €, nomenclature M57). 2023 et 2025 sont à `null` (le 231 796 € de 2025 est en fonction 020, non reprise), et aucun 7474x. La phrase d'absence ne s'affiche donc pas pour Thouars : l'encart montre le versé de 2020 à 2022 et de 2024. Le relevé de la conception (« rien dans 20, 201 ou 21x de 2023 à 2025 ») ne tenait pas pour 2024.
+
+**Communes sans ligne 21x.** En 2025, 9 communes ont du 6558 ou du 7474x en 20 ou 201 sans aucune ligne en fonction 21 (1,67 M€), fonctions précédées d'un chapitre comprises : le décompte de la conception (9 communes, 1,6 M€) se retrouve. Leur page affiche l'encart des contributions et, pour les écoles publiques, le message d'absence.
+
+**Fonctions 20x.** En 2025, le 6558 de la fonction 201 est dans 279 communes (39,9 M€), celui de la fonction 20 dans 21 communes (1,3 M€) et celui de `93201` dans 2 communes (0,1 M€).
+
+**Non-régression de `budget_postes`.** Les totaux par exercice et par poste du niveau `ecoles` (dépense réelle, communes et Paris, public) sont identiques avant et après la recollecte, ainsi que le nombre de communes par poste ; la table entière (56 028 lignes, 114 784 171 108,80 € cumulés) est identique. Écoles, 2025 : fonctionnement hors personnel 1 575,9 M€ (3 271 communes), investissement 2 870,3 M€ (3 146), personnel 3 648,4 M€ (2 774) ; 2024 : 1 605,4 M€, 2 726,7 M€, 3 667,3 M€.
+
 ## Limites connues
 
 - **Établissements fermés.** Les élèves comptés sont ceux des établissements du périmètre actuel. Les élèves d'un établissement fermé depuis ne sont pas comptés dans les exercices anciens.
