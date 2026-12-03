@@ -17,11 +17,11 @@ const lignes = [{ libelle: L.verse, cle: "verse" }, { libelle: L.recu, cle: "rec
     {table ? (
       <>
         <div class="table-wrap"><table class="cmp mini-t">
-          <thead><tr><th></th>{c.exercices.map((e) => <th class="n">{e.exercice}</th>)}</tr></thead>
+          <thead><tr><th scope="col"><span class="visuel-masque">Contribution</span></th>{c.exercices.map((e) => <th scope="col" class="n">{e.exercice}</th>)}</tr></thead>
           <tbody>
             {lignes.map((l) => (
               <tr>
-                <td>{l.libelle}</td>
+                <th scope="row">{l.libelle}</th>
                 {c.exercices.map((e) => <td class="n"><Cellule texte={montantContribution(e[l.cle], e.statut)} absent={e.statut !== "publie" || e[l.cle] === null} gras={e.statut === "publie" && e[l.cle] !== null} /></td>)}
               </tr>
             ))}
