@@ -505,6 +505,8 @@ describe("page commune : contributions scolaires", () => {
     expect(t).toContain(montant(320_000));
     expect(t).toContain(montant(40_000));
     expect(t).toContain(LC.note);
+    expect(t).toContain("Écoles privées sous contrat (compte 6558)");
+    expect(t).not.toContain("Versé (compte 6558)");
     expect(t).not.toContain(montant(777_777));
     // Nantes a des écoles privées sous contrat dans les fixtures : pas de précision « sans école privée »
     expect(t).not.toContain(LC.sansPrive);
