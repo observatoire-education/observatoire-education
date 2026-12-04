@@ -136,6 +136,8 @@ i.mk.pri { border:2.5px solid var(--pri); border-radius:50%; width:5px; height:5
 .toc a { text-decoration:none; } .toc a:hover { color:var(--ink); }
 .cols2 { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr)); }
 .mini-t td, .mini-t th { padding:6px 6px; font-size:13px; }
+#resume-moyens-commune td, #resume-moyens-commune thead th { white-space:nowrap; }
+#resume-moyens-commune tbody th { min-width:14em; }
 
 /* --- Site (au-delà de la maquette) --- */
 .visuel-masque { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
