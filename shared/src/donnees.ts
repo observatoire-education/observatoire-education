@@ -523,11 +523,16 @@ export interface ContributionsCommune {
   sansEcolePrivee: boolean;
 }
 
+/** Élèves des écoles d'une commune à une rentrée, par secteur (null : aucune valeur pour ce secteur). */
+export interface ElevesEcolesRentree { rentree: number; public: number | null; prive: number | null }
+
 export interface BudgetTerritoire {
   collectivites: BudgetCollectivite[];
   france: MoyennesBudgetFrance[];
   /** Page commune : contributions aux écoles privées (versées) et aux autres communes (reçues). */
   contributions?: ContributionsCommune;
+  /** Page commune : élèves des écoles (publiques, privées sous contrat) par rentrée, croissants. */
+  elevesEcoles?: ElevesEcolesRentree[];
   /** Page commune qui a une école publique ouverte, mais dont la commune est absente des balances par fonction. */
   motif?: "budget_communal_non_publie";
 }

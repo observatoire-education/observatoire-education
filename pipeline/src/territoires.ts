@@ -724,7 +724,8 @@ export async function exporterTerritoires(
   const budgetCommune = (code: string): BudgetTerritoire => {
     const c = budgets.collectivites.get(`ecoles|com-${code}`);
     const contributions = budgets.contributions?.get(code);
-    const suite = contributions ? { contributions } : {};
+    const elevesEcoles = budgets.elevesEcoles?.get(code);
+    const suite = { ...(contributions ? { contributions } : {}), ...(elevesEcoles ? { elevesEcoles } : {}) };
     if (c) return { collectivites: [c], france: franceEcoles, ...suite };
     return communesEcolesPubliques.has(code)
       ? { collectivites: [], france: [], motif: "budget_communal_non_publie", ...suite }

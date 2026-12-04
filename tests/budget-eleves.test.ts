@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import type { BudgetCollectivite, MontantBudget } from "@obs/shared/donnees";
 import type { Famille, Fiche, Secteur } from "@obs/shared/types";
-import { budgetDeFiche, calculerBudgets, elevesParCollectivite } from "../pipeline/src/budget-eleves.ts";
+import { budgetDeFiche, calculerBudgets, elevesDesEcoles, elevesParCollectivite } from "../pipeline/src/budget-eleves.ts";
 import { absenceBudget } from "../site/src/lib/budget.ts";
 import type { Db } from "../pipeline/src/db.ts";
 import { connexion } from "../pipeline/src/duck.ts";
@@ -46,6 +46,30 @@ function fiche(uai: string, o: {
 
 const dep44 = (c: Map<string, BudgetCollectivite>) => c.get("colleges|dep-44")!;
 const exo = (c: BudgetCollectivite, e: number) => c.exercices.find((x) => x.exercice === e)!;
+
+describe("elevesDesEcoles", () => {
+  const ecole = (uai: string, eleves: [number, number][], secteur: Secteur = "public") =>
+    fiche(uai, { famille: "elementaire", secteur, eleves });
+
+  test("somme les écoles publiques et privées sous contrat de la commune", () => {
+    const m = elevesDesEcoles([
+      ecole("A", [[2024, 120]]), ecole("B", [[2024, 80]]), ecole("C", [[2024, 50]], "prive_sous_contrat"),
+    ], [2024]);
+    expect(m.get("44109")).toEqual([{ rentree: 2024, public: 200, prive: 50 }]);
+  });
+
+  test("ignore le hors contrat et les collèges", () => {
+    const m = elevesDesEcoles([
+      ecole("A", [[2024, 100]]), ecole("H", [[2024, 30]], "prive_hors_contrat" as Secteur), fiche("K", { eleves: [[2024, 500]] }),
+    ], [2024]);
+    expect(m.get("44109")).toEqual([{ rentree: 2024, public: 100, prive: null }]);
+  });
+
+  test("secteur ou rentrée sans valeur : null", () => {
+    const m = elevesDesEcoles([ecole("A", [[2023, 100]])], [2023, 2024]);
+    expect(m.get("44109")).toEqual([{ rentree: 2023, public: 100, prive: null }, { rentree: 2024, public: null, prive: null }]);
+  });
+});
 
 describe("elevesParCollectivite", () => {
   test("par niveau, secteur et rentrée ; erea compté aux lycées ; une fiche sans valeur ne compte pas", () => {

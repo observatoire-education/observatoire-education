@@ -421,3 +421,33 @@ describe("contributions sur les pages commune", () => {
     }
   });
 });
+
+describe("élèves des écoles sur les pages commune", () => {
+  test("présents quand la map a une entrée, absents sinon", async () => {
+    const db = await dbTest();
+    const dossier = await mkdtemp(join(tmpdir(), "obs-eleves-ecoles-"));
+    const avant = process.env.OBS_CONTOURS;
+    process.env.OBS_CONTOURS = join(FIXTURES, "contours");
+    try {
+      const fiches = await assemblerFiches(db, manifestTest(dossier), {}, new Date("2026-11-23T02:17:00Z"));
+      const sortie = join(dossier, "data");
+      const eleves = [{ rentree: 2024, public: 200, prive: null }];
+      const nantes = { id: "com-44109", libelle: "Nantes", niveau: "ecoles", exercices: [], mentions: [] } as unknown as BudgetCollectivite;
+      const budgets = {
+        collectivites: new Map([["ecoles|com-44109", nantes]]), france: [], elevesEcoles: new Map([["44109", eleves], ["44150", eleves]]),
+      };
+      await exporterTerritoires(fiches.filter((f) => f.disparuLe === null), db, sortie, 2025, budgets);
+      const lire = (c: string): Promise<DonneesTerritoire> => Bun.file(join(sortie, c)).json();
+      const [n, sa] = await Promise.all([lire("communes/44109.json"), lire("communes/44150.json")]);
+      expect(n.budget.elevesEcoles).toEqual(eleves);
+      expect(sa.budget.elevesEcoles).toEqual(eleves);
+      const autre = (await readdir(join(sortie, "communes"))).find((f) => f !== "44109.json" && f !== "44150.json");
+      expect(autre).toBeDefined();
+      expect("elevesEcoles" in (await lire(`communes/${autre}`)).budget).toBe(false);
+    } finally {
+      if (avant === undefined) delete process.env.OBS_CONTOURS;
+      else process.env.OBS_CONTOURS = avant;
+      await rm(dossier, { recursive: true, force: true });
+    }
+  });
+});

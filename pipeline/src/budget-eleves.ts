@@ -3,7 +3,7 @@
 // Écoles : la commune, en € par élève de ses écoles publiques (fonctions 21x de ses comptes).
 import { collectiviteDe, libelleCollectivite, motifSansCollectivite, type IdCollectivite, type NiveauBudget } from "@obs/shared/collectivites";
 import type {
-  BudgetCollectivite, ContributionsCommune, ExerciceBudget, ExerciceContributions, MontantBudget, MoyenneBudget, MoyennesBudgetFrance, ParSecteur, StatutBudget,
+  BudgetCollectivite, ContributionsCommune, ElevesEcolesRentree, ExerciceBudget, ExerciceContributions, MontantBudget, MoyenneBudget, MoyennesBudgetFrance, ParSecteur, StatutBudget,
 } from "@obs/shared/donnees";
 import { estEcole, estSecondDegre, horsCalculs, localisee } from "@obs/shared/libelles";
 import { communeDeRattachement, LIBELLES_PLM } from "@obs/shared/territoires";
@@ -74,6 +74,32 @@ export function elevesParCollectivite(
     const e = r.get(cle) ?? { public: 0, prive: 0 };
     e[f.secteur === "public" ? "public" : "prive"] += valeur;
     r.set(cle, e);
+  }
+  return r;
+}
+
+/**
+ * Élèves des écoles de chaque commune (clé = code d'aujourd'hui) pour les rentrées données, par secteur : public et
+ * privé sous contrat (le hors contrat n'est pas compté). Secteur sans aucune valeur pour la rentrée : null.
+ */
+export function elevesDesEcoles(
+  fiches: Fiche[], rentrees: number[], communeDe: CommuneDe = communeSansCog,
+): Map<string, ElevesEcolesRentree[]> {
+  const r = new Map<string, ElevesEcolesRentree[]>();
+  const rentreesTriees = [...rentrees].sort((a, b) => a - b);
+  for (const f of fiches) {
+    if (!estEcole(f.famille) || !localisee(f)) continue;
+    if (f.secteur !== "public" && f.secteur !== "prive_sous_contrat") continue;
+    const commune = communeDe(f.codeCommune); // code d'aujourd'hui (communeDuBudget y ajoute le préfixe « com- »)
+    const historique = f.indicateurs.find((i) => i.code === "eleves")?.historique ?? [];
+    const lignes = r.get(commune) ?? rentreesTriees.map((rentree) => ({ rentree, public: null, prive: null }) as ElevesEcolesRentree);
+    for (const l of lignes) {
+      const valeur = historique.find(([an]) => an === l.rentree)?.[1];
+      if (valeur === undefined || valeur === null) continue;
+      const secteur = f.secteur === "public" ? "public" : "prive";
+      l[secteur] = (l[secteur] ?? 0) + valeur;
+    }
+    r.set(commune, lignes);
   }
   return r;
 }
@@ -252,7 +278,8 @@ export async function calculerBudgets(db: Db, fiches: Fiche[]): Promise<Budgets>
     };
   });
   const contributions = await contributionsDesCommunes(db, fiches, exercices, fusions, communeDe);
-  return { collectivites, france, communeDe, contributions };
+  const elevesEcoles = elevesDesEcoles(fiches, exercices.map((e) => e - 1), communeDe);
+  return { collectivites, france, communeDe, contributions, elevesEcoles };
 }
 
 /**
@@ -302,6 +329,8 @@ export interface Budgets {
   communeDe?: CommuneDe;
   /** Contributions de chaque commune (clé = code commune d'aujourd'hui) ; absent : aucune. */
   contributions?: Map<string, ContributionsCommune>;
+  /** Élèves des écoles de chaque commune par rentrée (clé = code commune d'aujourd'hui) ; absent : aucun. */
+  elevesEcoles?: Map<string, ElevesEcolesRentree[]>;
 }
 
 /**
