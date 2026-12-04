@@ -333,7 +333,7 @@ describe("territoires en onglets", () => {
     expect(s.querySelector(".eleves-ecoles")).toBeNull();
     // aucun montant égal à la somme public + versé
     const r = [...d.querySelectorAll("#resume-moyens-commune tbody tr")];
-    const cellule = (debut: string) => r.find((x) => x.querySelector("th")?.textContent?.startsWith(debut))!.querySelector("td")!.textContent!;
+    const cellule = (debut: string) => r.find((x) => x.querySelector("th")?.textContent?.startsWith(debut))!.querySelector("td:last-child")!.firstChild!.textContent!;
     expect(cellule("Fonctionnement des écoles publiques")).toContain("M€");
     expect(t).toContain(cellule("Fonctionnement des écoles publiques").replace(/\s+/g, " ").trim());
     expect(t).toContain(euros(320_000).replace(/\s/g, " "));
@@ -349,7 +349,16 @@ describe("territoires en onglets", () => {
     const ligne = [...res.querySelectorAll("tbody tr")].find((x) => x.querySelector("th")?.textContent?.startsWith("Versé aux écoles privées sous contrat"));
     expect(ligne).toBeDefined();
     expect(ligne!.textContent).toContain(euros(320_000));
-    expect(res.querySelectorAll('th[scope="col"]').length).toBe(3);
+    // une colonne par exercice, du plus ancien au plus récent, avec la rentrée des élèves
+    const annees = [...res.querySelectorAll('thead th[scope="col"]')].slice(1).map((x) => x.textContent!.replace(/\s+/g, " ").trim());
+    expect(annees.length).toBeGreaterThan(1);
+    expect(annees.every((a) => /^\d{4} ?élèves \d{4}$/.test(a))).toBe(true);
+    const ns = annees.map((a) => Number(a.slice(0, 4)));
+    expect(ns).toEqual([...ns].sort((x, y) => x - y));
+    expect(res.querySelector("h2")!.textContent).toBe(`En détail · exercices ${ns[0]} à ${ns.at(-1)} (élèves des rentrées ${ns[0]! - 1} à ${ns.at(-1)! - 1})`);
+    for (const x of res.querySelectorAll("tbody tr")) expect(x.querySelectorAll("td").length).toBe(ns.length);
+    const fonct = [...res.querySelectorAll("tbody tr")].find((x) => x.querySelector("th")?.textContent?.startsWith("Fonctionnement des écoles publiques"))!;
+    expect(fonct.querySelector("td:last-child .mute")!.textContent).toMatch(/^\d[\d\s]*€ par élève$/);
   });
 
   test("commune au budget non publié : l'absence actuelle, ni élèves ni résumé", () => {

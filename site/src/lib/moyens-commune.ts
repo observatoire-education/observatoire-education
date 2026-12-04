@@ -23,9 +23,15 @@ export interface ResumeMoyensCommune {
   exerciceBudget: ExerciceBudget;
 }
 
+const exercicesEcoles = (b: BudgetTerritoire): ExerciceBudget[] =>
+  b.collectivites.find((c) => c.niveau === "ecoles")?.exercices ?? [];
+
 export function resumeMoyensCommune(b: BudgetTerritoire): ResumeMoyensCommune | null {
-  const e = b.collectivites.find((c) => c.niveau === "ecoles")?.exercices.at(-1);
-  if (!e) return null;
+  const e = exercicesEcoles(b).at(-1);
+  return e ? resumeExercice(b, e) : null;
+}
+
+function resumeExercice(b: BudgetTerritoire, e: ExerciceBudget): ResumeMoyensCommune {
   const rentree = e.exercice - 1;
 
   const avec = e.public.avecPersonnel;
@@ -95,4 +101,29 @@ export function lignesResumeMoyensCommune(r: ResumeMoyensCommune): LigneResume[]
     ligne(r.sansEcolePrivee ? L.lignes.verseAutresCommunes : L.lignes.versePrive, verse),
     ligne(L.lignes.recu, recu),
   ];
+}
+
+export interface CelluleTableau { texte: string; absent: boolean; parEleve: string | null }
+export interface TableauMoyensCommune {
+  /** Du plus ancien au plus récent ; rentrée des élèves : exercice − 1. */
+  exercices: { exercice: number; rentree: number }[];
+  lignes: { libelle: string; cellules: CelluleTableau[] }[];
+}
+
+/** Tableau détaillé : les lignes du récapitulatif, une colonne par exercice ; le montant par élève sous le total, quand il existe. */
+export function tableauMoyensCommune(b: BudgetTerritoire): TableauMoyensCommune | null {
+  const exs = exercicesEcoles(b);
+  if (exs.length === 0) return null;
+  const parExercice = exs.map((e) => lignesResumeMoyensCommune(resumeExercice(b, e)));
+  return {
+    exercices: exs.map((e) => ({ exercice: e.exercice, rentree: e.exercice - 1 })),
+    lignes: parExercice[0]!.map((l, i) => ({
+      libelle: l.libelle,
+      cellules: parExercice.map((ls) => {
+        const { total, parEleve } = ls[i]!;
+        const pe = !total.absent && !parEleve.absent && parEleve.texte !== TIRET.texte ? L.parEleve(parEleve.texte) : null;
+        return { texte: total.texte, absent: total.absent, parEleve: pe };
+      }),
+    })),
+  };
 }

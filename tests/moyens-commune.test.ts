@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
-import { lignesResumeMoyensCommune, resumeMoyensCommune } from "../site/src/lib/moyens-commune.ts";
+import { lignesResumeMoyensCommune, resumeMoyensCommune, tableauMoyensCommune } from "../site/src/lib/moyens-commune.ts";
 import { montantContribution } from "../site/src/lib/contributions.ts";
-import { euros } from "../shared/src/format.ts";
+import { entier, euros, FINE } from "../shared/src/format.ts";
 import { LIBELLES_MOYENS_COMMUNE } from "../shared/src/libelles.ts";
 import type { BudgetTerritoire, ExerciceBudget, MontantBudget, StatutBudget } from "../shared/src/donnees.ts";
 
@@ -131,5 +131,42 @@ describe("lignesResumeMoyensCommune", () => {
     const r = resumeMoyensCommune(budget({ statut: "fusionnee", sansEcolePrivee: true }))!;
     expect(r.statutContributions).toBe("fusionnee");
     expect(r.sansEcolePrivee).toBe(true);
+  });
+});
+
+describe("tableauMoyensCommune", () => {
+  const L = LIBELLES_MOYENS_COMMUNE;
+  test("une colonne par exercice, du plus ancien au plus récent, rentrée N − 1", () => {
+    const t = tableauMoyensCommune(budget({ verse: 6_800_000 }))!;
+    expect(t.exercices).toEqual([{ exercice: 2023, rentree: 2022 }, { exercice: 2024, rentree: 2023 }]);
+    expect(t.lignes.map((l) => l.libelle)).toEqual([
+      L.lignes.elevesPublic, L.lignes.elevesPrive, L.lignes.avecPersonnel, L.lignes.horsPersonnel,
+      L.lignes.investissement, L.lignes.versePrive, L.lignes.recu,
+    ]);
+    for (const l of t.lignes) expect(l.cellules).toHaveLength(2);
+  });
+  test("montants : total et montant par élève dans la même cellule", () => {
+    const t = tableauMoyensCommune(budget({ verse: 6_800_000 }))!;
+    expect(t.lignes[2]!.cellules[1]).toEqual({ texte: euros(61_000_000), absent: false, parEleve: L.parEleve(`${entier(61_000)}${FINE}€`) });
+    expect(t.lignes[2]!.cellules[0]).toEqual({ texte: euros(1), absent: false, parEleve: L.parEleve(`${entier(0.001)}${FINE}€`) });
+  });
+  test("élèves, versé et reçu : sans montant par élève ; élèves d'une rentrée absente : tiret", () => {
+    const t = tableauMoyensCommune(budget({ verse: 6_800_000 }))!;
+    expect(t.lignes[0]!.cellules).toEqual([{ texte: "—", absent: false, parEleve: null }, { texte: entier(19_800), absent: false, parEleve: null }]);
+    expect(t.lignes[5]!.cellules.map((c) => c.texte)).toEqual([euros(1), euros(6_800_000)]);
+    expect(t.lignes[5]!.cellules.every((c) => c.parEleve === null)).toBe(true);
+    expect(t.lignes[6]!.cellules.map((c) => c.texte)).toEqual([euros(1), euros(500)]);
+  });
+  test("montant absent : l'absence une seule fois, pas de montant par élève répété", () => {
+    const t = tableauMoyensCommune(budget({ avec: m(null, "personnel_non_rattache"), verse: 1 }))!;
+    const c = t.lignes[2]!.cellules[1]!;
+    expect(c.absent).toBe(true);
+    expect(c.parEleve).toBeNull();
+  });
+  test("sans école privée : libellé des autres communes", () => {
+    expect(tableauMoyensCommune(budget({ verse: 300_000, sansEcolePrivee: true }))!.lignes[5]!.libelle).toBe(L.lignes.verseAutresCommunes);
+  });
+  test("pas de budget écoles : null", () => {
+    expect(tableauMoyensCommune(budget({ ecoles: false }))).toBeNull();
   });
 });

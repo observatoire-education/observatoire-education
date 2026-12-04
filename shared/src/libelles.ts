@@ -810,8 +810,9 @@ export const LIBELLES_MOYENS_COMMUNE = {
   elevesInscrits: (n: string): string => `${n} élèves inscrits`,
   nonComparables: "Ces deux montants ne se comparent pas.",
   autresCommunesLigne: "Versé pour des élèves scolarisés dans d'autres communes",
-  resume: (n: number, r: number): string => `En résumé · exercice ${n} (élèves de la rentrée ${r})`,
-  colonnes: ["Total", "Par élève"],
+  detail: (premier: number, dernier: number): string => `En détail · exercices ${premier} à ${dernier} (élèves des rentrées ${premier - 1} à ${dernier - 1})`,
+  rentreeColonne: (r: number): string => `élèves ${r}`,
+  parEleve: (s: string): string => `${s} par élève`,
   lignes: {
     elevesPublic: "Élèves des écoles publiques",
     elevesPrive: "Élèves des écoles privées sous contrat",
