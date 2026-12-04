@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
-import { lignesResumeMoyensCommune, resumeMoyensCommune } from "../site/src/lib/moyens-commune.ts";
+import { lignesResumeMoyensCommune, resumeMoyensCommune, tableauMoyensCommune } from "../site/src/lib/moyens-commune.ts";
 import { montantContribution } from "../site/src/lib/contributions.ts";
-import { euros } from "../shared/src/format.ts";
+import { entier, euros, FINE } from "../shared/src/format.ts";
 import { LIBELLES_MOYENS_COMMUNE } from "../shared/src/libelles.ts";
 import type { BudgetTerritoire, ExerciceBudget, MontantBudget, StatutBudget } from "../shared/src/donnees.ts";
 
@@ -40,16 +40,15 @@ describe("resumeMoyensCommune", () => {
     expect(r.rentree).toBe(2023);
     expect(r.public).toEqual({ montant: 61_000_000, horsPersonnel: false });
     expect(r.verse).toEqual({ montant: 6_800_000, vers: "prive" });
-    expect(r.total).toBe(67_800_000);
+    expect("total" in r).toBe(false);
     expect(r.recu).toBe(500);
-    expect(r.eleves).toEqual({ public: 19_800, prive: 8_300, total: 28_100 });
+    expect(r.eleves).toEqual({ public: 19_800, prive: 8_300 });
     expect(r.priveNonRattache).toBe(false);
     expect(r.absencePublic).toBeNull();
   });
   test("personnel non rattaché : hors personnel", () => {
     const r = resumeMoyensCommune(budget({ avec: m(null, "personnel_non_rattache"), hors: m(4_000_000), verse: 1_000_000 }))!;
     expect(r.public).toEqual({ montant: 4_000_000, horsPersonnel: true });
-    expect(r.total).toBe(5_000_000);
   });
   test("sans école privée : autres communes", () => {
     expect(resumeMoyensCommune(budget({ verse: 300_000, sansEcolePrivee: true }))!.verse?.vers).toBe("autres_communes");
@@ -58,20 +57,18 @@ describe("resumeMoyensCommune", () => {
     const r = resumeMoyensCommune(budget({ eleves: { public: 100, prive: 273 } }))!;
     expect(r.verse).toBeNull();
     expect(r.priveNonRattache).toBe(true);
-    expect(r.total).toBe(61_000_000);
   });
   test("pas de versé, pas d'élèves du privé", () => {
     const r = resumeMoyensCommune(budget({ eleves: { public: 100, prive: null } }))!;
     expect(r.priveNonRattache).toBe(false);
-    expect(r.eleves?.total).toBe(100);
+    expect(r.eleves).toEqual({ public: 100, prive: null });
   });
   test("élèves absents : null", () => {
     expect(resumeMoyensCommune(budget({ eleves: null }))!.eleves).toBeNull();
   });
-  test("public absent : pas de total", () => {
+  test("public absent", () => {
     const r = resumeMoyensCommune(budget({ avec: m(null, "commune_fusionnee_apres_exercice"), hors: m(null, "commune_fusionnee_apres_exercice"), verse: 1 }))!;
     expect(r.public).toBeNull();
-    expect(r.total).toBeNull();
     expect(r.absencePublic).toBeTruthy();
   });
   test("pas de budget écoles : null", () => {
@@ -84,19 +81,17 @@ describe("lignesResumeMoyensCommune", () => {
   const L = LIBELLES_MOYENS_COMMUNE.lignes;
   const versee = (o: Parameters<typeof budget>[0]) => lignes(o)[5]!;
 
-  test("versé au privé : huit lignes, total « public et privé »", () => {
+  test("versé au privé : sept lignes, aucune ligne de total", () => {
     const l = lignes({ verse: 6_800_000 });
-    expect(l).toHaveLength(8);
+    expect(l).toHaveLength(7);
+    expect(l.some((x) => x.libelle.includes("Dépenses de fonctionnement pour les écoles"))).toBe(false);
     expect(l[5]!.libelle).toBe(L.versePrive);
     expect(l[5]!.total).toEqual({ texte: euros(6_800_000), absent: false });
     expect(l[5]!.parEleve).toEqual({ texte: "—", absent: false });
-    expect(l[7]!.libelle).toBe(L.total);
-    expect(l[7]!.total).toEqual({ texte: euros(67_800_000), absent: false });
   });
-  test("pas de versé avec élèves du privé : versé non rattaché, total public", () => {
+  test("pas de versé avec élèves du privé : versé non rattaché", () => {
     const l = lignes({ eleves: { public: 100, prive: 273 } });
     expect(l[5]!.total).toEqual({ texte: LIBELLES_MOYENS_COMMUNE.priveNonRattache, absent: true });
-    expect(l[7]!.libelle).toBe(L.totalPublic);
   });
   test("pas de versé, pas d'élèves du privé : tiret", () => {
     expect(versee({ eleves: { public: 100, prive: null } }).total).toEqual({ texte: "—", absent: false });
@@ -104,24 +99,17 @@ describe("lignesResumeMoyensCommune", () => {
   test("versé ≤ 0 : pas de versé", () => {
     const l = lignes({ verse: -100, eleves: { public: 100, prive: null } });
     expect(l[5]!.total).toEqual({ texte: "—", absent: false });
-    expect(l[7]!.libelle).toBe(L.totalPublic);
   });
   test("sansEcolePrivee : libellés autres communes", () => {
     const l = lignes({ verse: 300_000, sansEcolePrivee: true });
     expect(l[5]!.libelle).toBe(L.verseAutresCommunes);
-    expect(l[7]!.libelle).toBe(L.totalAutresCommunes);
     const sans = lignes({ sansEcolePrivee: true });
     expect(sans[5]!.libelle).toBe(L.verseAutresCommunes);
-    expect(sans[7]!.libelle).toBe(L.totalPublic);
   });
   test("reçu null : ligne présente, tiret", () => {
     const l = lignes({ recu: null });
     expect(l[6]!.libelle).toBe(L.recu);
     expect(l[6]!.total).toEqual({ texte: "—", absent: false });
-  });
-  test("public hors personnel : suffixe au libellé du total", () => {
-    const l = lignes({ avec: m(null, "personnel_non_rattache"), hors: m(4_000_000), verse: 1_000_000 });
-    expect(l[7]!.libelle).toBe(L.total + L.horsPersonnelSuffixe);
   });
   test("contributions non publiées : absence dans versé et reçu", () => {
     const l = lignes({ statut: "non_publie", recu: null, eleves: { public: 100, prive: 273 } });
@@ -132,14 +120,9 @@ describe("lignesResumeMoyensCommune", () => {
   test("commune fusionnée : mention de fusion", () => {
     expect(versee({ statut: "fusionnee" }).total).toEqual({ texte: montantContribution(null, "fusionnee"), absent: true });
   });
-  test("public absent : total absent avec son texte", () => {
-    const l = lignes({ avec: m(null, "commune_fusionnee_apres_exercice"), hors: m(null, "commune_fusionnee_apres_exercice"), verse: 1 });
-    expect(l[7]!.total.absent).toBe(true);
-    expect(l[7]!.total.texte).not.toBe("");
-  });
-  test("élèves des deux secteurs null : tirets, total null", () => {
+  test("élèves des deux secteurs null : tirets", () => {
     const r = resumeMoyensCommune(budget({ eleves: { public: null, prive: null } }))!;
-    expect(r.eleves?.total).toBeNull();
+    expect(r.eleves).toEqual({ public: null, prive: null });
     const l = lignesResumeMoyensCommune(r);
     expect(l[0]!.total.texte).toBe("—");
     expect(l[1]!.total.texte).toBe("—");
@@ -148,5 +131,42 @@ describe("lignesResumeMoyensCommune", () => {
     const r = resumeMoyensCommune(budget({ statut: "fusionnee", sansEcolePrivee: true }))!;
     expect(r.statutContributions).toBe("fusionnee");
     expect(r.sansEcolePrivee).toBe(true);
+  });
+});
+
+describe("tableauMoyensCommune", () => {
+  const L = LIBELLES_MOYENS_COMMUNE;
+  test("une colonne par exercice, du plus ancien au plus récent, rentrée N − 1", () => {
+    const t = tableauMoyensCommune(budget({ verse: 6_800_000 }))!;
+    expect(t.exercices).toEqual([{ exercice: 2023, rentree: 2022 }, { exercice: 2024, rentree: 2023 }]);
+    expect(t.lignes.map((l) => l.libelle)).toEqual([
+      L.lignes.elevesPublic, L.lignes.elevesPrive, L.lignes.avecPersonnel, L.lignes.horsPersonnel,
+      L.lignes.investissement, L.lignes.versePrive, L.lignes.recu,
+    ]);
+    for (const l of t.lignes) expect(l.cellules).toHaveLength(2);
+  });
+  test("montants : total et montant par élève dans la même cellule", () => {
+    const t = tableauMoyensCommune(budget({ verse: 6_800_000 }))!;
+    expect(t.lignes[2]!.cellules[1]).toEqual({ texte: euros(61_000_000), absent: false, parEleve: L.parEleve(`${entier(61_000)}${FINE}€`) });
+    expect(t.lignes[2]!.cellules[0]).toEqual({ texte: euros(1), absent: false, parEleve: L.parEleve(`${entier(0.001)}${FINE}€`) });
+  });
+  test("élèves, versé et reçu : sans montant par élève ; élèves d'une rentrée absente : tiret", () => {
+    const t = tableauMoyensCommune(budget({ verse: 6_800_000 }))!;
+    expect(t.lignes[0]!.cellules).toEqual([{ texte: "—", absent: false, parEleve: null }, { texte: entier(19_800), absent: false, parEleve: null }]);
+    expect(t.lignes[5]!.cellules.map((c) => c.texte)).toEqual([euros(1), euros(6_800_000)]);
+    expect(t.lignes[5]!.cellules.every((c) => c.parEleve === null)).toBe(true);
+    expect(t.lignes[6]!.cellules.map((c) => c.texte)).toEqual([euros(1), euros(500)]);
+  });
+  test("montant absent : l'absence une seule fois, pas de montant par élève répété", () => {
+    const t = tableauMoyensCommune(budget({ avec: m(null, "personnel_non_rattache"), verse: 1 }))!;
+    const c = t.lignes[2]!.cellules[1]!;
+    expect(c.absent).toBe(true);
+    expect(c.parEleve).toBeNull();
+  });
+  test("sans école privée : libellé des autres communes", () => {
+    expect(tableauMoyensCommune(budget({ verse: 300_000, sansEcolePrivee: true }))!.lignes[5]!.libelle).toBe(L.lignes.verseAutresCommunes);
+  });
+  test("pas de budget écoles : null", () => {
+    expect(tableauMoyensCommune(budget({ ecoles: false }))).toBeNull();
   });
 });

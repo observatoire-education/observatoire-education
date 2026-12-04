@@ -80,24 +80,27 @@ const publiques = e ? e.ecoles.filter((x) => x.secteur === "public").length : 0;
         : e.plusDEcoleDepuis !== null ? <Absence texte={LC.plusDEcoleDepuis(e.plusDEcoleDepuis)} /> : <Absence texte={LIBELLES.nonDisponible} />}
     </div>
   )}
-  {avecMoyens && resume?.public && resume.total !== null && (
+  {avecMoyens && resume?.public && (
     <div class="moyens-synthese">
-      <div class="k"><Libelle vers={versMoyens}>{LM.depenses}</Libelle> · {LIBELLES_BUDGET.interface.exercice(resume.exercice)}</div>
-      <div class="v">{euros(resume.total)}</div>
-      <div class="c" style="font-family:var(--sans)">{euros(resume.public.montant)} {resume.public.horsPersonnel ? LM.publicHorsPersonnel : LM.public}</div>
-      {resume.verse && <div class="c" style="font-family:var(--sans)">{euros(resume.verse.montant)} {resume.verse.vers === "prive" ? `${LM.prive}¹` : LM.autresCommunes}</div>}
-      {resume.verse?.vers === "prive" && <div class="c" style="font-family:var(--sans)">¹ {LM.notePrive}</div>}
-      {resume.priveNonRattache && <div class="c" style="font-family:var(--sans)">{LM.priveNonRattache}</div>}
+      <div class="k"><Libelle vers={versMoyens}>{LM.titreSynthese(resume.exercice, resume.rentree)}</Libelle></div>
+      <div class="c ligne-public" style="font-family:var(--sans)"><b>{LM.ecolesPubliques}</b> · <b>{euros(resume.public.montant)}</b>{resume.eleves?.public != null && ` · ${LM.elevesPublic(entier(resume.eleves.public))}`}</div>
+      <div class="c" style="font-family:var(--sans)">{resume.public.horsPersonnel ? LM.couvertPublicHorsPersonnel : LM.couvertPublic}</div>
+      {resume.verse?.vers === "prive" && <>
+        <div class="c ligne-prive" style="font-family:var(--sans)"><b>{LM.ecolesPrivees}¹</b> · <b>{euros(resume.verse.montant)}</b>{resume.eleves?.prive != null && ` · ${LM.elevesInscrits(entier(resume.eleves.prive))}`}</div>
+        <div class="c" style="font-family:var(--sans)">{LM.couvertPrive}</div>
+        <div class="c" style="font-family:var(--sans)">{LM.nonComparables}</div>
+        <div class="c" style="font-family:var(--sans)">¹ {LM.notePrive}</div>
+      </>}
+      {resume.verse?.vers === "autres_communes" && <>
+        <div class="c ligne-autres" style="font-family:var(--sans)"><b>{LM.autresCommunesLigne}</b> · <b>{euros(resume.verse.montant)}</b></div>
+        <div class="c" style="font-family:var(--sans)">{LM.nonComparables}</div>
+      </>}
+      {!resume.verse && resume.priveNonRattache && (
+        <div class="c ligne-prive" style="font-family:var(--sans)"><b>{LM.ecolesPrivees}</b> · <Absence texte={LM.priveNonRattache} />{resume.eleves?.prive != null && ` · ${LM.elevesInscrits(entier(resume.eleves.prive))}`}</div>
+      )}
     </div>
   )}
-  {resume?.eleves && resume.eleves.total !== null && (
-    <div class="eleves-ecoles">
-      <div class="k"><Libelle vers={versMoyens}>{LM.eleves}</Libelle> · {LM.rentree(resume.rentree)}</div>
-      <div class="v">{entier(resume.eleves.total)}</div>
-      <div class="c" style="font-family:var(--sans)">{LM.elevesDetail(resume.eleves.public === null ? "—" : entier(resume.eleves.public), resume.eleves.prive === null ? "—" : entier(resume.eleves.prive))}</div>
-    </div>
-  )}
-  {avecMoyens && !(resume?.public && resume.total !== null) && (
+  {avecMoyens && !resume?.public && (
     <div class="moyens-synthese">
       <div class="k"><Libelle vers={versMoyens}>{moyens?.libelle ?? LS.moyens}</Libelle>{moyens && ` · ${LIBELLES_BUDGET.interface.exercice(moyens.exercice)}`}</div>
       {moyens === null
