@@ -794,3 +794,30 @@ export const LIBELLES_SYNTHESE = {
   /** Voies abrégées pour la case Résultats de la Synthèse (le libellé complet reste dans l'onglet Résultats). */
   voies: { brevet_general: "Brevet", brevet_pro: "Brevet pro", bac_gt: "Bac général et techno", bac_pro: "Bac pro" },
 } as const;
+
+/** Synthèse « Moyens de la commune » en tête de la page commune : dépenses et élèves, public et privé. */
+export const LIBELLES_MOYENS_COMMUNE = {
+  depenses: "Dépenses de la commune pour ses écoles",
+  public: "écoles publiques",
+  publicHorsPersonnel: "écoles publiques, hors personnel",
+  prive: "écoles privées sous contrat",
+  notePrive: "dont une petite part de frais de scolarité versés à d'autres communes",
+  autresCommunes: "élèves scolarisés dans d'autres communes",
+  priveNonRattache: "forfait du privé non rattaché aux écoles dans ses comptes",
+  eleves: "Élèves des écoles",
+  rentree: (r: number): string => `rentrée ${r}`,
+  elevesDetail: (pub: string, priv: string): string => `${pub} public · ${priv} privé s. c.`,
+  resume: (n: number, r: number): string => `En résumé · exercice ${n} (élèves de la rentrée ${r})`,
+  colonnes: ["Total", "Par élève"],
+  lignes: {
+    elevesPublic: "Élèves des écoles publiques",
+    elevesPrive: "Élèves des écoles privées sous contrat",
+    avecPersonnel: "Fonctionnement des écoles publiques, personnel compris",
+    horsPersonnel: "dont hors personnel",
+    investissement: "Investissement des écoles publiques",
+    versePrive: "Versé aux écoles privées sous contrat (compte 6558)",
+    verseAutresCommunes: "Versé pour des élèves scolarisés dans d'autres communes (compte 6558)",
+    recu: "Reçu d'autres communes",
+    total: "Dépenses de fonctionnement pour les écoles, public et privé",
+  },
+} as const;
