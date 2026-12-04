@@ -1,4 +1,4 @@
-// Résumé des moyens de la commune pour ses écoles : dépenses (public + versé au privé) et élèves, au dernier exercice.
+// Résumé des moyens de la commune pour ses écoles : dépenses (public, versé au privé) et élèves, au dernier exercice.
 import type { BudgetTerritoire, ExerciceBudget, MontantBudget } from "@obs/shared/donnees";
 import { entier, euros, FINE } from "@obs/shared/format";
 import { LIBELLES_MOYENS_COMMUNE as L } from "@obs/shared/libelles";
@@ -19,9 +19,7 @@ export interface ResumeMoyensCommune {
   /** Statut des contributions de l'exercice affiché ; null sans entrée de contributions. */
   statutContributions: "publie" | "non_publie" | "fusionnee" | null;
   sansEcolePrivee: boolean;
-  /** Public + versé ; null si le public est absent (jamais un total partiel). */
-  total: number | null;
-  eleves: { public: number | null; prive: number | null; total: number | null } | null;
+  eleves: { public: number | null; prive: number | null } | null;
   exerciceBudget: ExerciceBudget;
 }
 
@@ -45,14 +43,14 @@ export function resumeMoyensCommune(b: BudgetTerritoire): ResumeMoyensCommune | 
 
   const r = b.elevesEcoles?.find((x) => x.rentree === rentree);
   const eleves = r
-    ? { public: r.public, prive: r.prive, total: r.public === null && r.prive === null ? null : (r.public ?? 0) + (r.prive ?? 0) }
+    ? { public: r.public, prive: r.prive }
     : null;
 
   return {
     exercice: e.exercice, rentree, public: pub, absencePublic, verse,
     priveNonRattache: !verse && (r?.prive ?? 0) > 0,
     recu, statutContributions: c?.statut ?? null, sansEcolePrivee: b.contributions?.sansEcolePrivee ?? false,
-    total: pub ? pub.montant + (verse?.montant ?? 0) : null, eleves, exerciceBudget: e,
+    eleves, exerciceBudget: e,
   };
 }
 
@@ -75,8 +73,8 @@ function cellulesMontant(m: MontantBudget): [CelluleResume, CelluleResume] {
 /** Lignes du tableau récapitulatif : toutes présentes, avec le texte d'absence ou « — » quand un chiffre manque. */
 export function lignesResumeMoyensCommune(r: ResumeMoyensCommune): LigneResume[] {
   const e = r.exerciceBudget;
-  const ligne = (libelle: string, total: CelluleResume, parEleve: CelluleResume = TIRET, gras?: boolean): LigneResume =>
-    ({ libelle, total, parEleve, gras });
+  const ligne = (libelle: string, total: CelluleResume, parEleve: CelluleResume = TIRET): LigneResume =>
+    ({ libelle, total, parEleve });
   const montant = (libelle: string, m: MontantBudget): LigneResume => {
     const [total, parEleve] = cellulesMontant(m);
     return ligne(libelle, total, parEleve);
@@ -87,9 +85,6 @@ export function lignesResumeMoyensCommune(r: ResumeMoyensCommune): LigneResume[]
   const verse = r.verse ? valeur(euros(r.verse.montant))
     : absenceStatut ?? (r.priveNonRattache ? absente(L.priveNonRattache) : TIRET);
   const recu = r.recu !== null ? valeur(euros(r.recu)) : absenceStatut ?? TIRET;
-  const base = r.verse ? (r.verse.vers === "prive" ? L.lignes.total : L.lignes.totalAutresCommunes) : L.lignes.totalPublic;
-  const libelleTotal = base + (r.public?.horsPersonnel ? L.lignes.horsPersonnelSuffixe : "");
-  const total = r.total !== null ? valeur(euros(r.total)) : absente(r.absencePublic ?? "");
 
   return [
     ligne(L.lignes.elevesPublic, nb(r.eleves?.public ?? null)),
@@ -99,6 +94,5 @@ export function lignesResumeMoyensCommune(r: ResumeMoyensCommune): LigneResume[]
     montant(L.lignes.investissement, e.public.investissement),
     ligne(r.sansEcolePrivee ? L.lignes.verseAutresCommunes : L.lignes.versePrive, verse),
     ligne(L.lignes.recu, recu),
-    ligne(libelleTotal, total, TIRET, true),
   ];
 }

@@ -19,7 +19,7 @@ const lignes = r ? lignesResumeMoyensCommune(r) : [];
           {lignes.map((l) => (
             <tr>
               <th scope="row">{l.libelle}</th>
-              {[l.total, l.parEleve].map((c) => <td class="n"><Cellule texte={c.texte} absent={c.absent} gras={l.gras && !c.absent && c.texte !== "—"} /></td>)}
+              {[l.total, l.parEleve].map((c) => <td class="n"><Cellule texte={c.texte} absent={c.absent} /></td>)}
             </tr>
           ))}
         </tbody>
