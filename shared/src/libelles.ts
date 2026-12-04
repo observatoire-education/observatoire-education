@@ -798,12 +798,7 @@ export const LIBELLES_SYNTHESE = {
 
 /** Synthèse « Moyens de la commune » en tête de la page commune : dépenses et élèves, public et privé. */
 export const LIBELLES_MOYENS_COMMUNE = {
-  depenses: "Dépenses de la commune pour ses écoles",
-  public: "écoles publiques",
-  publicHorsPersonnel: "écoles publiques, hors personnel",
-  prive: "écoles privées sous contrat",
   notePrive: "dont une petite part de frais de scolarité versés à d'autres communes",
-  autresCommunes: "élèves scolarisés dans d'autres communes",
   priveNonRattache: "forfait du privé non rattaché aux écoles dans ses comptes",
   titreSynthese: (n: number, r: number): string => `Moyens de la commune pour ses écoles · exercice ${n} (élèves de la rentrée ${r})`,
   ecolesPubliques: "Écoles publiques",

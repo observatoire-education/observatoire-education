@@ -323,9 +323,10 @@ describe("territoires en onglets", () => {
     const t = case_.textContent!.replace(/\s+/g, " ");
     expect(t).toContain("Moyens de la commune pour ses écoles · exercice");
     expect(t).toContain("Écoles publiques");
-    expect(t).toContain("élèves");
+    const publique = case_.querySelector(".ligne-public")!.textContent!.replace(/\s+/g, " ");
+    expect(publique).toMatch(/Écoles publiques · \d[\d ,]* (?:M€|€) · \d[\d ]* élèves$/);
     expect(t).toContain("Écoles privées sous contrat");
-    expect(t).toContain("élèves inscrits");
+    expect(case_.querySelector(".ligne-prive")!.textContent).toMatch(/\d+ élèves inscrits$/);
     expect(t).toContain("Ces deux montants ne se comparent pas.");
     expect(t).toContain("M€");
     expect(case_.querySelector("a[href='#o-moyens-commune']")).not.toBeNull();

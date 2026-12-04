@@ -55,7 +55,7 @@ export function resumeMoyensCommune(b: BudgetTerritoire): ResumeMoyensCommune | 
 }
 
 export interface CelluleResume { texte: string; absent: boolean }
-export interface LigneResume { libelle: string; total: CelluleResume; parEleve: CelluleResume; gras?: boolean }
+export interface LigneResume { libelle: string; total: CelluleResume; parEleve: CelluleResume }
 
 const TIRET: CelluleResume = { texte: "—", absent: false };
 const valeur = (texte: string): CelluleResume => ({ texte, absent: false });

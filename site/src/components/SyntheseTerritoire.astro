@@ -83,16 +83,16 @@ const publiques = e ? e.ecoles.filter((x) => x.secteur === "public").length : 0;
   {avecMoyens && resume?.public && (
     <div class="moyens-synthese">
       <div class="k"><Libelle vers={versMoyens}>{LM.titreSynthese(resume.exercice, resume.rentree)}</Libelle></div>
-      <div class="c ligne-public" style="font-family:var(--sans)"><b>{LM.ecolesPubliques}</b> · {euros(resume.public.montant)}{resume.eleves?.public != null && ` · ${LM.elevesPublic(entier(resume.eleves.public))}`}</div>
+      <div class="c ligne-public" style="font-family:var(--sans)"><b>{LM.ecolesPubliques}</b> · <b>{euros(resume.public.montant)}</b>{resume.eleves?.public != null && ` · ${LM.elevesPublic(entier(resume.eleves.public))}`}</div>
       <div class="c" style="font-family:var(--sans)">{resume.public.horsPersonnel ? LM.couvertPublicHorsPersonnel : LM.couvertPublic}</div>
       {resume.verse?.vers === "prive" && <>
-        <div class="c ligne-prive" style="font-family:var(--sans)"><b>{LM.ecolesPrivees}¹</b> · {euros(resume.verse.montant)}{resume.eleves?.prive != null && ` · ${LM.elevesInscrits(entier(resume.eleves.prive))}`}</div>
+        <div class="c ligne-prive" style="font-family:var(--sans)"><b>{LM.ecolesPrivees}¹</b> · <b>{euros(resume.verse.montant)}</b>{resume.eleves?.prive != null && ` · ${LM.elevesInscrits(entier(resume.eleves.prive))}`}</div>
         <div class="c" style="font-family:var(--sans)">{LM.couvertPrive}</div>
         <div class="c" style="font-family:var(--sans)">{LM.nonComparables}</div>
         <div class="c" style="font-family:var(--sans)">¹ {LM.notePrive}</div>
       </>}
       {resume.verse?.vers === "autres_communes" && <>
-        <div class="c ligne-autres" style="font-family:var(--sans)"><b>{LM.autresCommunesLigne}</b> · {euros(resume.verse.montant)}</div>
+        <div class="c ligne-autres" style="font-family:var(--sans)"><b>{LM.autresCommunesLigne}</b> · <b>{euros(resume.verse.montant)}</b></div>
         <div class="c" style="font-family:var(--sans)">{LM.nonComparables}</div>
       </>}
       {!resume.verse && resume.priveNonRattache && (
