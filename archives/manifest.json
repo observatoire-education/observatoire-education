@@ -81,6 +81,15 @@
         "modified": "2026-12-02T06:01:23.003000+00:00",
         "collecteLe": "2026-12-03T00:35:40.933Z",
         "lignes": 63235
+      },
+      {
+        "sha256": "92591fb52ce6c7eb5b4fbb09ee88505b8452030d84c2536668850795a7008985",
+        "tag": "archives-annuaire-2026",
+        "fichier": "92591fb52ce6c7eb.parquet",
+        "url": "https://github.com/observatoire-education/observatoire-education/releases/download/archives-annuaire-2026/92591fb52ce6c7eb.parquet",
+        "modified": "2026-12-03T06:01:21.685000+00:00",
+        "collecteLe": "2026-12-04T03:14:17.938Z",
+        "lignes": 63235
       }
     ],
     "ips_colleges": [
@@ -169,6 +178,16 @@
         "collecteLe": "2026-11-25T08:24:04.207Z",
         "lignes": 185793,
         "requete": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/balances-comptables-des-collectivites-et-des-etablissements-publics-locaux-avec7/exports/parquet?where=cbudg%20%3D%20%221%22%20and%20((categ%20in%20(%22DEPT%22%2C%22REG%22%2C%22CTU%22%2C%22ML%22%2C%22PARIS%22)%20and%20fonction%20in%20(%22221%22%2C%2290221%22%2C%2291221%22%2C%2292221%22%2C%2293221%22%2C%2294221%22%2C%22222%22%2C%2290222%22%2C%2291222%22%2C%2292222%22%2C%2293222%22%2C%2294222%22%2C%22223%22%2C%2290223%22%2C%2291223%22%2C%2292223%22%2C%2293223%22%2C%2294223%22%2C%2222%22%2C%229022%22%2C%229122%22%2C%229222%22%2C%229322%22%2C%229422%22%2C%2224%22%2C%229024%22%2C%229124%22%2C%229224%22%2C%229324%22%2C%229424%22))%20or%20(categ%20in%20(%22Commune%22%2C%22SYND%22%2C%22PARIS%22)%20and%20(startswith(fonction%2C%20%2221%22)%20or%20startswith(fonction%2C%20%229021%22)%20or%20startswith(fonction%2C%20%229121%22)%20or%20startswith(fonction%2C%20%229221%22)%20or%20startswith(fonction%2C%20%229321%22)%20or%20startswith(fonction%2C%20%229421%22))))"
+      },
+      {
+        "sha256": "3a558b7cd3026a3e05e4d3e4722108f0804c4f59cea6430b18e36861624b3472",
+        "tag": "archives-budget_2020-2026",
+        "fichier": "3a558b7cd3026a3e.parquet",
+        "url": "https://github.com/observatoire-education/observatoire-education/releases/download/archives-budget_2020-2026/3a558b7cd3026a3e.parquet",
+        "modified": "2021-12-17T08:18:43.488000+00:00",
+        "collecteLe": "2026-12-04T03:14:17.938Z",
+        "lignes": 186283,
+        "requete": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/balances-comptables-des-collectivites-et-des-etablissements-publics-locaux-avec7/exports/parquet?where=cbudg%20%3D%20%221%22%20and%20((categ%20in%20(%22DEPT%22%2C%22REG%22%2C%22CTU%22%2C%22ML%22%2C%22PARIS%22)%20and%20fonction%20in%20(%22221%22%2C%2290221%22%2C%2291221%22%2C%2292221%22%2C%2293221%22%2C%2294221%22%2C%22222%22%2C%2290222%22%2C%2291222%22%2C%2292222%22%2C%2293222%22%2C%2294222%22%2C%22223%22%2C%2290223%22%2C%2291223%22%2C%2292223%22%2C%2293223%22%2C%2294223%22%2C%2222%22%2C%229022%22%2C%229122%22%2C%229222%22%2C%229322%22%2C%229422%22%2C%2224%22%2C%229024%22%2C%229124%22%2C%229224%22%2C%229324%22%2C%229424%22))%20or%20(categ%20in%20(%22Commune%22%2C%22SYND%22%2C%22PARIS%22)%20and%20(startswith(fonction%2C%20%2221%22)%20or%20startswith(fonction%2C%20%229021%22)%20or%20startswith(fonction%2C%20%229121%22)%20or%20startswith(fonction%2C%20%229221%22)%20or%20startswith(fonction%2C%20%229321%22)%20or%20startswith(fonction%2C%20%229421%22)))%20or%20(categ%20in%20(%22Commune%22%2C%22PARIS%22)%20and%20compte%20in%20(%226558%22%2C%2274741%22%2C%2274748%22)%20and%20(startswith(fonction%2C%20%2220%22)%20or%20startswith(fonction%2C%20%229020%22)%20or%20startswith(fonction%2C%20%229120%22)%20or%20startswith(fonction%2C%20%229220%22)%20or%20startswith(fonction%2C%20%229320%22)%20or%20startswith(fonction%2C%20%229420%22))))"
       }
     ],
     "budget_2021": [
@@ -191,6 +210,16 @@
         "collecteLe": "2026-11-25T08:24:04.207Z",
         "lignes": 190766,
         "requete": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/balances-comptables-des-collectivites-et-des-etablissements-publics-locaux-avec8/exports/parquet?where=cbudg%20%3D%20%221%22%20and%20((categ%20in%20(%22DEPT%22%2C%22REG%22%2C%22CTU%22%2C%22ML%22%2C%22PARIS%22)%20and%20fonction%20in%20(%22221%22%2C%2290221%22%2C%2291221%22%2C%2292221%22%2C%2293221%22%2C%2294221%22%2C%22222%22%2C%2290222%22%2C%2291222%22%2C%2292222%22%2C%2293222%22%2C%2294222%22%2C%22223%22%2C%2290223%22%2C%2291223%22%2C%2292223%22%2C%2293223%22%2C%2294223%22%2C%2222%22%2C%229022%22%2C%229122%22%2C%229222%22%2C%229322%22%2C%229422%22%2C%2224%22%2C%229024%22%2C%229124%22%2C%229224%22%2C%229324%22%2C%229424%22))%20or%20(categ%20in%20(%22Commune%22%2C%22SYND%22%2C%22PARIS%22)%20and%20(startswith(fonction%2C%20%2221%22)%20or%20startswith(fonction%2C%20%229021%22)%20or%20startswith(fonction%2C%20%229121%22)%20or%20startswith(fonction%2C%20%229221%22)%20or%20startswith(fonction%2C%20%229321%22)%20or%20startswith(fonction%2C%20%229421%22))))"
+      },
+      {
+        "sha256": "c2d99d4cc3dd2246639b548562c677e7a460b470bec87d58123d3c910c0d2fce",
+        "tag": "archives-budget_2021-2026",
+        "fichier": "c2d99d4cc3dd2246.parquet",
+        "url": "https://github.com/observatoire-education/observatoire-education/releases/download/archives-budget_2021-2026/c2d99d4cc3dd2246.parquet",
+        "modified": "2022-12-22T16:43:32+00:00",
+        "collecteLe": "2026-12-04T03:14:17.938Z",
+        "lignes": 191251,
+        "requete": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/balances-comptables-des-collectivites-et-des-etablissements-publics-locaux-avec8/exports/parquet?where=cbudg%20%3D%20%221%22%20and%20((categ%20in%20(%22DEPT%22%2C%22REG%22%2C%22CTU%22%2C%22ML%22%2C%22PARIS%22)%20and%20fonction%20in%20(%22221%22%2C%2290221%22%2C%2291221%22%2C%2292221%22%2C%2293221%22%2C%2294221%22%2C%22222%22%2C%2290222%22%2C%2291222%22%2C%2292222%22%2C%2293222%22%2C%2294222%22%2C%22223%22%2C%2290223%22%2C%2291223%22%2C%2292223%22%2C%2293223%22%2C%2294223%22%2C%2222%22%2C%229022%22%2C%229122%22%2C%229222%22%2C%229322%22%2C%229422%22%2C%2224%22%2C%229024%22%2C%229124%22%2C%229224%22%2C%229324%22%2C%229424%22))%20or%20(categ%20in%20(%22Commune%22%2C%22SYND%22%2C%22PARIS%22)%20and%20(startswith(fonction%2C%20%2221%22)%20or%20startswith(fonction%2C%20%229021%22)%20or%20startswith(fonction%2C%20%229121%22)%20or%20startswith(fonction%2C%20%229221%22)%20or%20startswith(fonction%2C%20%229321%22)%20or%20startswith(fonction%2C%20%229421%22)))%20or%20(categ%20in%20(%22Commune%22%2C%22PARIS%22)%20and%20compte%20in%20(%226558%22%2C%2274741%22%2C%2274748%22)%20and%20(startswith(fonction%2C%20%2220%22)%20or%20startswith(fonction%2C%20%229020%22)%20or%20startswith(fonction%2C%20%229120%22)%20or%20startswith(fonction%2C%20%229220%22)%20or%20startswith(fonction%2C%20%229320%22)%20or%20startswith(fonction%2C%20%229420%22))))"
       }
     ],
     "budget_2022": [
@@ -213,6 +242,16 @@
         "collecteLe": "2026-11-25T08:24:04.207Z",
         "lignes": 207625,
         "requete": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/balances-comptables-des-collectivites-et-des-etablissements-publics-locaux-2022/exports/parquet?where=cbudg%20%3D%20%221%22%20and%20((categ%20in%20(%22DEPT%22%2C%22REG%22%2C%22CTU%22%2C%22ML%22%2C%22PARIS%22)%20and%20fonction%20in%20(%22221%22%2C%2290221%22%2C%2291221%22%2C%2292221%22%2C%2293221%22%2C%2294221%22%2C%22222%22%2C%2290222%22%2C%2291222%22%2C%2292222%22%2C%2293222%22%2C%2294222%22%2C%22223%22%2C%2290223%22%2C%2291223%22%2C%2292223%22%2C%2293223%22%2C%2294223%22%2C%2222%22%2C%229022%22%2C%229122%22%2C%229222%22%2C%229322%22%2C%229422%22%2C%2224%22%2C%229024%22%2C%229124%22%2C%229224%22%2C%229324%22%2C%229424%22))%20or%20(categ%20in%20(%22Commune%22%2C%22SYND%22%2C%22PARIS%22)%20and%20(startswith(fonction%2C%20%2221%22)%20or%20startswith(fonction%2C%20%229021%22)%20or%20startswith(fonction%2C%20%229121%22)%20or%20startswith(fonction%2C%20%229221%22)%20or%20startswith(fonction%2C%20%229321%22)%20or%20startswith(fonction%2C%20%229421%22))))"
+      },
+      {
+        "sha256": "668a831252cb38abf8cbfbe5a103771f328f86e2d1f9f036ac56c58ee91449ed",
+        "tag": "archives-budget_2022-2026",
+        "fichier": "668a831252cb38ab.parquet",
+        "url": "https://github.com/observatoire-education/observatoire-education/releases/download/archives-budget_2022-2026/668a831252cb38ab.parquet",
+        "modified": "2023-12-07T12:04:35+00:00",
+        "collecteLe": "2026-12-04T03:14:17.938Z",
+        "lignes": 208105,
+        "requete": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/balances-comptables-des-collectivites-et-des-etablissements-publics-locaux-2022/exports/parquet?where=cbudg%20%3D%20%221%22%20and%20((categ%20in%20(%22DEPT%22%2C%22REG%22%2C%22CTU%22%2C%22ML%22%2C%22PARIS%22)%20and%20fonction%20in%20(%22221%22%2C%2290221%22%2C%2291221%22%2C%2292221%22%2C%2293221%22%2C%2294221%22%2C%22222%22%2C%2290222%22%2C%2291222%22%2C%2292222%22%2C%2293222%22%2C%2294222%22%2C%22223%22%2C%2290223%22%2C%2291223%22%2C%2292223%22%2C%2293223%22%2C%2294223%22%2C%2222%22%2C%229022%22%2C%229122%22%2C%229222%22%2C%229322%22%2C%229422%22%2C%2224%22%2C%229024%22%2C%229124%22%2C%229224%22%2C%229324%22%2C%229424%22))%20or%20(categ%20in%20(%22Commune%22%2C%22SYND%22%2C%22PARIS%22)%20and%20(startswith(fonction%2C%20%2221%22)%20or%20startswith(fonction%2C%20%229021%22)%20or%20startswith(fonction%2C%20%229121%22)%20or%20startswith(fonction%2C%20%229221%22)%20or%20startswith(fonction%2C%20%229321%22)%20or%20startswith(fonction%2C%20%229421%22)))%20or%20(categ%20in%20(%22Commune%22%2C%22PARIS%22)%20and%20compte%20in%20(%226558%22%2C%2274741%22%2C%2274748%22)%20and%20(startswith(fonction%2C%20%2220%22)%20or%20startswith(fonction%2C%20%229020%22)%20or%20startswith(fonction%2C%20%229120%22)%20or%20startswith(fonction%2C%20%229220%22)%20or%20startswith(fonction%2C%20%229320%22)%20or%20startswith(fonction%2C%20%229420%22))))"
       }
     ],
     "budget_2023": [
@@ -235,6 +274,16 @@
         "collecteLe": "2026-11-25T08:24:04.207Z",
         "lignes": 207453,
         "requete": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/balances-comptables-des-collectivites-et-des-epl-avec-fonction-2023/exports/parquet?where=cbudg%20%3D%20%221%22%20and%20((categ%20in%20(%22DEPT%22%2C%22REG%22%2C%22CTU%22%2C%22ML%22%2C%22PARIS%22)%20and%20fonction%20in%20(%22221%22%2C%2290221%22%2C%2291221%22%2C%2292221%22%2C%2293221%22%2C%2294221%22%2C%22222%22%2C%2290222%22%2C%2291222%22%2C%2292222%22%2C%2293222%22%2C%2294222%22%2C%22223%22%2C%2290223%22%2C%2291223%22%2C%2292223%22%2C%2293223%22%2C%2294223%22%2C%2222%22%2C%229022%22%2C%229122%22%2C%229222%22%2C%229322%22%2C%229422%22%2C%2224%22%2C%229024%22%2C%229124%22%2C%229224%22%2C%229324%22%2C%229424%22))%20or%20(categ%20in%20(%22Commune%22%2C%22SYND%22%2C%22PARIS%22)%20and%20(startswith(fonction%2C%20%2221%22)%20or%20startswith(fonction%2C%20%229021%22)%20or%20startswith(fonction%2C%20%229121%22)%20or%20startswith(fonction%2C%20%229221%22)%20or%20startswith(fonction%2C%20%229321%22)%20or%20startswith(fonction%2C%20%229421%22))))"
+      },
+      {
+        "sha256": "720b6c90506d4990f4789a9cf5f0f36115aaddd1039f646e0d897ef98f1aaff4",
+        "tag": "archives-budget_2023-2026",
+        "fichier": "720b6c90506d4990.parquet",
+        "url": "https://github.com/observatoire-education/observatoire-education/releases/download/archives-budget_2023-2026/720b6c90506d4990.parquet",
+        "modified": "2024-12-06T13:57:17+00:00",
+        "collecteLe": "2026-12-04T03:14:17.938Z",
+        "lignes": 207964,
+        "requete": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/balances-comptables-des-collectivites-et-des-epl-avec-fonction-2023/exports/parquet?where=cbudg%20%3D%20%221%22%20and%20((categ%20in%20(%22DEPT%22%2C%22REG%22%2C%22CTU%22%2C%22ML%22%2C%22PARIS%22)%20and%20fonction%20in%20(%22221%22%2C%2290221%22%2C%2291221%22%2C%2292221%22%2C%2293221%22%2C%2294221%22%2C%22222%22%2C%2290222%22%2C%2291222%22%2C%2292222%22%2C%2293222%22%2C%2294222%22%2C%22223%22%2C%2290223%22%2C%2291223%22%2C%2292223%22%2C%2293223%22%2C%2294223%22%2C%2222%22%2C%229022%22%2C%229122%22%2C%229222%22%2C%229322%22%2C%229422%22%2C%2224%22%2C%229024%22%2C%229124%22%2C%229224%22%2C%229324%22%2C%229424%22))%20or%20(categ%20in%20(%22Commune%22%2C%22SYND%22%2C%22PARIS%22)%20and%20(startswith(fonction%2C%20%2221%22)%20or%20startswith(fonction%2C%20%229021%22)%20or%20startswith(fonction%2C%20%229121%22)%20or%20startswith(fonction%2C%20%229221%22)%20or%20startswith(fonction%2C%20%229321%22)%20or%20startswith(fonction%2C%20%229421%22)))%20or%20(categ%20in%20(%22Commune%22%2C%22PARIS%22)%20and%20compte%20in%20(%226558%22%2C%2274741%22%2C%2274748%22)%20and%20(startswith(fonction%2C%20%2220%22)%20or%20startswith(fonction%2C%20%229020%22)%20or%20startswith(fonction%2C%20%229120%22)%20or%20startswith(fonction%2C%20%229220%22)%20or%20startswith(fonction%2C%20%229320%22)%20or%20startswith(fonction%2C%20%229420%22))))"
       }
     ],
     "budget_2024": [
@@ -257,6 +306,16 @@
         "collecteLe": "2026-11-25T08:24:04.207Z",
         "lignes": 218078,
         "requete": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/balances-comptables-des-collectivites-et-des-etablissements-publics-locaux-avec-la-presentation-croisee-nature-fonction-2024/exports/parquet?where=cbudg%20%3D%20%221%22%20and%20((categ%20in%20(%22DEPT%22%2C%22REG%22%2C%22CTU%22%2C%22ML%22%2C%22PARIS%22)%20and%20fonction%20in%20(%22221%22%2C%2290221%22%2C%2291221%22%2C%2292221%22%2C%2293221%22%2C%2294221%22%2C%22222%22%2C%2290222%22%2C%2291222%22%2C%2292222%22%2C%2293222%22%2C%2294222%22%2C%22223%22%2C%2290223%22%2C%2291223%22%2C%2292223%22%2C%2293223%22%2C%2294223%22%2C%2222%22%2C%229022%22%2C%229122%22%2C%229222%22%2C%229322%22%2C%229422%22%2C%2224%22%2C%229024%22%2C%229124%22%2C%229224%22%2C%229324%22%2C%229424%22))%20or%20(categ%20in%20(%22Commune%22%2C%22SYND%22%2C%22PARIS%22)%20and%20(startswith(fonction%2C%20%2221%22)%20or%20startswith(fonction%2C%20%229021%22)%20or%20startswith(fonction%2C%20%229121%22)%20or%20startswith(fonction%2C%20%229221%22)%20or%20startswith(fonction%2C%20%229321%22)%20or%20startswith(fonction%2C%20%229421%22))))"
+      },
+      {
+        "sha256": "17aeff71dcedcd08cab81ede435b47a40b5330c5c56fee5fa3f293cc2f9ecc6d",
+        "tag": "archives-budget_2024-2026",
+        "fichier": "17aeff71dcedcd08.parquet",
+        "url": "https://github.com/observatoire-education/observatoire-education/releases/download/archives-budget_2024-2026/17aeff71dcedcd08.parquet",
+        "modified": "2025-12-09T16:38:00+00:00",
+        "collecteLe": "2026-12-04T03:14:17.938Z",
+        "lignes": 218623,
+        "requete": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/balances-comptables-des-collectivites-et-des-etablissements-publics-locaux-avec-la-presentation-croisee-nature-fonction-2024/exports/parquet?where=cbudg%20%3D%20%221%22%20and%20((categ%20in%20(%22DEPT%22%2C%22REG%22%2C%22CTU%22%2C%22ML%22%2C%22PARIS%22)%20and%20fonction%20in%20(%22221%22%2C%2290221%22%2C%2291221%22%2C%2292221%22%2C%2293221%22%2C%2294221%22%2C%22222%22%2C%2290222%22%2C%2291222%22%2C%2292222%22%2C%2293222%22%2C%2294222%22%2C%22223%22%2C%2290223%22%2C%2291223%22%2C%2292223%22%2C%2293223%22%2C%2294223%22%2C%2222%22%2C%229022%22%2C%229122%22%2C%229222%22%2C%229322%22%2C%229422%22%2C%2224%22%2C%229024%22%2C%229124%22%2C%229224%22%2C%229324%22%2C%229424%22))%20or%20(categ%20in%20(%22Commune%22%2C%22SYND%22%2C%22PARIS%22)%20and%20(startswith(fonction%2C%20%2221%22)%20or%20startswith(fonction%2C%20%229021%22)%20or%20startswith(fonction%2C%20%229121%22)%20or%20startswith(fonction%2C%20%229221%22)%20or%20startswith(fonction%2C%20%229321%22)%20or%20startswith(fonction%2C%20%229421%22)))%20or%20(categ%20in%20(%22Commune%22%2C%22PARIS%22)%20and%20compte%20in%20(%226558%22%2C%2274741%22%2C%2274748%22)%20and%20(startswith(fonction%2C%20%2220%22)%20or%20startswith(fonction%2C%20%229020%22)%20or%20startswith(fonction%2C%20%229120%22)%20or%20startswith(fonction%2C%20%229220%22)%20or%20startswith(fonction%2C%20%229320%22)%20or%20startswith(fonction%2C%20%229420%22))))"
       }
     ],
     "budget_2025": [
@@ -279,6 +338,16 @@
         "collecteLe": "2026-11-25T08:24:04.207Z",
         "lignes": 218561,
         "requete": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/balances-comptables-des-collectivites-et-des-etablissements-publics-locaux-avec-la-presentation-croisee-nature-fonction-2025/exports/parquet?where=cbudg%20%3D%20%221%22%20and%20((categ%20in%20(%22DEPT%22%2C%22REG%22%2C%22CTU%22%2C%22ML%22%2C%22PARIS%22)%20and%20fonction%20in%20(%22221%22%2C%2290221%22%2C%2291221%22%2C%2292221%22%2C%2293221%22%2C%2294221%22%2C%22222%22%2C%2290222%22%2C%2291222%22%2C%2292222%22%2C%2293222%22%2C%2294222%22%2C%22223%22%2C%2290223%22%2C%2291223%22%2C%2292223%22%2C%2293223%22%2C%2294223%22%2C%2222%22%2C%229022%22%2C%229122%22%2C%229222%22%2C%229322%22%2C%229422%22%2C%2224%22%2C%229024%22%2C%229124%22%2C%229224%22%2C%229324%22%2C%229424%22))%20or%20(categ%20in%20(%22Commune%22%2C%22SYND%22%2C%22PARIS%22)%20and%20(startswith(fonction%2C%20%2221%22)%20or%20startswith(fonction%2C%20%229021%22)%20or%20startswith(fonction%2C%20%229121%22)%20or%20startswith(fonction%2C%20%229221%22)%20or%20startswith(fonction%2C%20%229321%22)%20or%20startswith(fonction%2C%20%229421%22))))"
+      },
+      {
+        "sha256": "d8240591a13d44fcfda56c49b8cc8f6984d367c8fdb98643f657586e29f710d4",
+        "tag": "archives-budget_2025-2026",
+        "fichier": "d8240591a13d44fc.parquet",
+        "url": "https://github.com/observatoire-education/observatoire-education/releases/download/archives-budget_2025-2026/d8240591a13d44fc.parquet",
+        "modified": "2026-07-13T16:06:26+00:00",
+        "collecteLe": "2026-12-04T03:14:17.938Z",
+        "lignes": 219095,
+        "requete": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/balances-comptables-des-collectivites-et-des-etablissements-publics-locaux-avec-la-presentation-croisee-nature-fonction-2025/exports/parquet?where=cbudg%20%3D%20%221%22%20and%20((categ%20in%20(%22DEPT%22%2C%22REG%22%2C%22CTU%22%2C%22ML%22%2C%22PARIS%22)%20and%20fonction%20in%20(%22221%22%2C%2290221%22%2C%2291221%22%2C%2292221%22%2C%2293221%22%2C%2294221%22%2C%22222%22%2C%2290222%22%2C%2291222%22%2C%2292222%22%2C%2293222%22%2C%2294222%22%2C%22223%22%2C%2290223%22%2C%2291223%22%2C%2292223%22%2C%2293223%22%2C%2294223%22%2C%2222%22%2C%229022%22%2C%229122%22%2C%229222%22%2C%229322%22%2C%229422%22%2C%2224%22%2C%229024%22%2C%229124%22%2C%229224%22%2C%229324%22%2C%229424%22))%20or%20(categ%20in%20(%22Commune%22%2C%22SYND%22%2C%22PARIS%22)%20and%20(startswith(fonction%2C%20%2221%22)%20or%20startswith(fonction%2C%20%229021%22)%20or%20startswith(fonction%2C%20%229121%22)%20or%20startswith(fonction%2C%20%229221%22)%20or%20startswith(fonction%2C%20%229321%22)%20or%20startswith(fonction%2C%20%229421%22)))%20or%20(categ%20in%20(%22Commune%22%2C%22PARIS%22)%20and%20compte%20in%20(%226558%22%2C%2274741%22%2C%2274748%22)%20and%20(startswith(fonction%2C%20%2220%22)%20or%20startswith(fonction%2C%20%229020%22)%20or%20startswith(fonction%2C%20%229120%22)%20or%20startswith(fonction%2C%20%229220%22)%20or%20startswith(fonction%2C%20%229320%22)%20or%20startswith(fonction%2C%20%229420%22))))"
       }
     ],
     "fermes": [
@@ -737,7 +806,7 @@
     ]
   },
   "vus": {
-    "annuaire": "2026-12-02T06:01:23.003000+00:00",
+    "annuaire": "2026-12-03T06:01:21.685000+00:00",
     "ips_colleges": "2026-11-27T09:52:44.314000+00:00",
     "ips_lycees": "2026-11-27T09:36:19.220000+00:00",
     "effectifs_colleges": "2026-07-27T10:24:40.709000+00:00",
@@ -750,7 +819,7 @@
     "budget_2023": "2024-12-06T13:57:17+00:00",
     "budget_2024": "2025-12-09T16:38:00+00:00",
     "budget_2025": "2026-07-13T16:06:26+00:00",
-    "fermes": "2026-12-02T05:00:35.279000+00:00",
+    "fermes": "2026-12-03T05:00:31.169000+00:00",
     "ips_colleges_2016": "2026-07-24T15:01:11.134000+00:00",
     "ips_colleges_2022": "2024-05-24T12:13:00+00:00",
     "ips_lycees_2016": "2024-05-24T11:30:32+00:00",
@@ -789,19 +858,19 @@
     "inserjeunes_cfa": "2026-07-20T07:36:20.370000+00:00"
   },
   "actuelles": {
-    "annuaire": "6da6f033eb0c974e54d4dfdaa3dfa2d04f62b051797b291d733c9ba6e7d226d0",
+    "annuaire": "92591fb52ce6c7eb5b4fbb09ee88505b8452030d84c2536668850795a7008985",
     "ips_colleges": "7a4a1316bd2277c8a73ab77500a6e9f98dc2a1821ea27939badab7dfd8ef6e7c",
     "ips_lycees": "06dc158e506fefbb94f0655a5bb14ecf99a52f099b17f4e87cddbd2800490db8",
     "effectifs_colleges": "9071e44969f0046df5274895e4d13d8f2121fe6208fe3cfeaebb411e7c55f412",
     "effectifs_lycees_gt": "8a5870f31303333d8c7f981c5b3a4d8ebf7f88df3366a00c46fa960fc977ed95",
     "effectifs_lycees_pro": "85277a0c3b3f01bf70c31e9e6c0046c0992852b9b618797569b23b15fa9e3b8f",
     "personnels": "939f23f4cf35b1ac1731950a11fe788d927cb89de58976e8fc7a0d72dfd4b400",
-    "budget_2020": "945ad93c9912cefad22f9469f43b5c2b343fa2ef3f4e80700d8141a64d178956",
-    "budget_2021": "70f56718d041da3fe38f2eae1e37f0e9a9c69b4c6600ca60c4a56b24a62b565b",
-    "budget_2022": "67919f6a961a976075138606543bb6de6592805bf0fdf4e7335a9f4a976b3c45",
-    "budget_2023": "f091d79dc788fef3ebe54c5e4f8b256844b127558e83154809f4887d72e76dab",
-    "budget_2024": "d7a877f61931d57d1bf290beb4e4c7f1b840652b08f525817584d7b05f5f0090",
-    "budget_2025": "349d68801f70d54a3eeb41d3d52b0ddd3af2f186e30b387e04b0e40742867e34",
+    "budget_2020": "3a558b7cd3026a3e05e4d3e4722108f0804c4f59cea6430b18e36861624b3472",
+    "budget_2021": "c2d99d4cc3dd2246639b548562c677e7a460b470bec87d58123d3c910c0d2fce",
+    "budget_2022": "668a831252cb38abf8cbfbe5a103771f328f86e2d1f9f036ac56c58ee91449ed",
+    "budget_2023": "720b6c90506d4990f4789a9cf5f0f36115aaddd1039f646e0d897ef98f1aaff4",
+    "budget_2024": "17aeff71dcedcd08cab81ede435b47a40b5330c5c56fee5fa3f293cc2f9ecc6d",
+    "budget_2025": "d8240591a13d44fcfda56c49b8cc8f6984d367c8fdb98643f657586e29f710d4",
     "fermes": "31a945510c09e786b32dd589144a309cf9530c824c9ed50db3ca29dac2a86525",
     "ips_colleges_2016": "d419dc00a84a518873c98aff94072b8218464a3d84262f3aafd4265a3fc0168f",
     "ips_colleges_2022": "3ca63fec334f8ffa729b98e89eb70dcf98d51340f25c0db0305828953fca5421",
