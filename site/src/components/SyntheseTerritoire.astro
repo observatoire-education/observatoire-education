@@ -2,8 +2,8 @@
 // Synthèse d'une page de territoire (spec, 5.3 et 5.4) : la carte, les cases du territoire (établissements par famille,
 // privé hors contrat), les élèves en collège et lycée (somme des cases « Élèves » des familles), l'IPS moyen des
 // collèges (la case de l'onglet Collèges), une case Moyens, la courbe de l'IPS des collèges, puis la carte en dernier
-// (les chiffres forts passent avant, au-dessus de la ligne de flottaison). Commune : ses écoles
-// et la dépense de la commune par élève ; commune sans second degré : ces deux cases seulement. Pas de case Résultats.
+// (les chiffres forts passent avant, au-dessus de la ligne de flottaison). Commune : les dépenses de la commune
+// pour ses écoles et les élèves des écoles ; commune sans second degré : ces cases seulement. Pas de case Résultats.
 import type { DonneesTerritoire, NiveauTerritoire, SyntheseFamille } from "@obs/shared/donnees";
 import { entier, euros, part } from "@obs/shared/format";
 import {

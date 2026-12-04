@@ -18,3 +18,8 @@ export function montantContribution(v: number | null, statut: ExerciceContributi
   if (statut === "non_publie") return absence("non_disponible");
   return v === null ? nombre(null) : `${entier(v)}${FINE}€`;
 }
+
+/** Libellé de la ligne versée : sans école privée sous contrat dans la commune, le versé concerne d'autres communes. */
+export function libelleVerseContributions(c: ContributionsCommune): string {
+  return c.sansEcolePrivee ? L.verseAutresCommunes : L.verse;
+}

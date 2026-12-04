@@ -573,6 +573,7 @@ export const LIBELLES_MOYENS = {
 export const LIBELLES_CONTRIBUTIONS = {
   titre: "Contributions scolaires entre collectivités",
   verse: "Écoles privées sous contrat (compte 6558)",
+  verseAutresCommunes: "Versé pour des élèves scolarisés dans d'autres communes (compte 6558)",
   recu: "Reçu d'autres communes",
   note: "Versé : surtout le forfait des écoles privées sous contrat ; une petite part correspond aux frais de scolarité versés à d'autres communes pour des enfants de la commune (de l'ordre de 8 % au niveau national en 2025), que les comptes ne séparent pas. Reçu : participations d'autres communes, en général pour des enfants scolarisés ici.",
   sansPrive: "Aucune école privée sous contrat dans la commune depuis 2020 : le montant versé concerne des enfants scolarisés dans d'autres communes, dans le public ou le privé.",
@@ -819,5 +820,8 @@ export const LIBELLES_MOYENS_COMMUNE = {
     verseAutresCommunes: "Versé pour des élèves scolarisés dans d'autres communes (compte 6558)",
     recu: "Reçu d'autres communes",
     total: "Dépenses de fonctionnement pour les écoles, public et privé",
+    totalPublic: "Dépenses de fonctionnement pour les écoles publiques",
+    totalAutresCommunes: "Dépenses de fonctionnement pour les écoles publiques et versé à d'autres communes",
+    horsPersonnelSuffixe: ", hors personnel",
   },
 } as const;

@@ -3,7 +3,7 @@ import { describe, expect, test } from "bun:test";
 import type { ContributionsCommune } from "../shared/src/donnees.ts";
 import { absence, entier, FINE } from "../shared/src/format.ts";
 import { LIBELLES_CONTRIBUTIONS as LC } from "../shared/src/libelles.ts";
-import { formeContributions, montantContribution } from "../site/src/lib/contributions.ts";
+import { formeContributions, libelleVerseContributions, montantContribution } from "../site/src/lib/contributions.ts";
 
 const commune = (exercices: ContributionsCommune["exercices"]): ContributionsCommune => ({ exercices, sansEcolePrivee: false });
 
@@ -33,4 +33,16 @@ describe("montantContribution", () => {
   test("publié : montant à l'euro", () => expect(montantContribution(320_000, "publie")).toBe(`${entier(320_000)}${FINE}€`));
   test("non publié : absence habituelle", () => expect(montantContribution(null, "non_publie")).toBe(absence("non_disponible")));
   test("fusionnée : libellé de fusion", () => expect(montantContribution(null, "fusionnee")).toBe(LC.fusionnee));
+});
+
+describe("libelleVerseContributions", () => {
+  const ex: ContributionsCommune["exercices"] = [{ exercice: 2024, statut: "publie", verse: 1, recu: null }];
+  test("commune avec école privée : écoles privées sous contrat", () => {
+    expect(libelleVerseContributions({ exercices: ex, sansEcolePrivee: false })).toBe(LC.verse);
+  });
+  test("commune sans école privée : élèves scolarisés dans d'autres communes", () => {
+    const l = libelleVerseContributions({ exercices: ex, sansEcolePrivee: true });
+    expect(l).toBe(LC.verseAutresCommunes);
+    expect(l).not.toContain("privées sous contrat");
+  });
 });

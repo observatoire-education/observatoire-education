@@ -2,14 +2,14 @@
 // Encart « Contributions scolaires entre collectivités » (page commune) : versé et reçu par exercice, ou l'absence.
 import type { ContributionsCommune } from "@obs/shared/donnees";
 import { LIBELLES_CONTRIBUTIONS as L } from "@obs/shared/libelles";
-import { formeContributions, montantContribution } from "../lib/contributions";
+import { formeContributions, libelleVerseContributions, montantContribution } from "../lib/contributions";
 import Absence from "./Absence.astro";
 import Cellule from "./Cellule.astro";
 
 interface Props { contributions: ContributionsCommune }
 const { contributions: c } = Astro.props;
 const table = formeContributions(c) === "table";
-const lignes = [{ libelle: L.verse, cle: "verse" }, { libelle: L.recu, cle: "recu" }] as const;
+const lignes = [{ libelle: libelleVerseContributions(c), cle: "verse" }, { libelle: L.recu, cle: "recu" }] as const;
 ---
 <section id="contributions">
   <h2>{L.titre}</h2>
