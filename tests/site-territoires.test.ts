@@ -1,6 +1,7 @@
 import { beforeAll, describe, expect, test } from "bun:test";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
+import { euros } from "../shared/src/format.ts";
 import { DIST_TEST, doc, page, siteTest, texte } from "./site.ts";
 
 beforeAll(async () => {
@@ -313,6 +314,35 @@ describe("territoires en onglets", () => {
     expect(s.querySelector(".ecoles-commune")).not.toBeNull();
     expect(s.querySelector(".moyens-synthese")).not.toBeNull();
     expect(s.querySelector(".ips-calcule")).not.toBeNull();
+  });
+
+  test("commune : cases dépenses et élèves des écoles, résumé avant le bloc des moyens", () => {
+    const d = doc("commune/44109");
+    const s = d.querySelector("#o-synthese")!;
+    expect(s.querySelector(".moyens-synthese .v")?.textContent).toContain("M€");
+    const el = (s.querySelector(".eleves-ecoles")?.textContent ?? "").replace(/\s+/g, " ");
+    expect(el).toContain("public");
+    expect(el).toContain("privé s. c.");
+    const r = d.querySelector("#o-moyens-commune #resume-moyens-commune")!;
+    expect(r).not.toBeNull();
+    const ids = [...d.querySelectorAll("#o-moyens-commune section[id]")].map((x) => x.id);
+    expect(ids.indexOf("resume-moyens-commune")).toBeLessThan(ids.indexOf("moyens-commune"));
+    const ligne = [...r.querySelectorAll("tbody tr")].find((t) => t.querySelector("th")?.textContent?.startsWith("Versé aux écoles privées sous contrat"));
+    expect(ligne).toBeDefined();
+    expect(ligne!.textContent).toContain(euros(320_000));
+    expect(r.querySelectorAll('th[scope="col"]').length).toBe(3);
+  });
+
+  test("commune au budget non publié : l'absence actuelle, ni élèves ni résumé", () => {
+    const d = doc("commune/44150");
+    expect(d.querySelector("#o-synthese .moyens-synthese .abs, #o-synthese .moyens-synthese")?.textContent).toContain("non publié");
+    expect(d.querySelector("#o-synthese .eleves-ecoles")).toBeNull();
+    expect(d.querySelector("#resume-moyens-commune")).toBeNull();
+  });
+
+  test("département : pas de case des élèves des écoles", () => {
+    expect(doc("departement/44").querySelector("#o-synthese .eleves-ecoles")).toBeNull();
+    expect(doc("departement/44").querySelector("#o-synthese .moyens-synthese")).not.toBeNull();
   });
 
   test("commune sans second degré : barre seulement à partir de trois onglets, aucun bloc perdu", () => {

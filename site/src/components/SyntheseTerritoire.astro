@@ -5,12 +5,13 @@
 // (les chiffres forts passent avant, au-dessus de la ligne de flottaison). Commune : ses écoles
 // et la dépense de la commune par élève ; commune sans second degré : ces deux cases seulement. Pas de case Résultats.
 import type { DonneesTerritoire, NiveauTerritoire, SyntheseFamille } from "@obs/shared/donnees";
-import { entier, part } from "@obs/shared/format";
+import { entier, euros, part } from "@obs/shared/format";
 import {
-  FAMILLES_PLURIEL, LIBELLES, LIBELLES_BUDGET, LIBELLES_COMMUNE_ECOLES as LC, LIBELLES_RATTACHEMENTS as LR, LIBELLES_SYNTHESE as LS,
+  FAMILLES_PLURIEL, LIBELLES, LIBELLES_BUDGET, LIBELLES_COMMUNE_ECOLES as LC, LIBELLES_RATTACHEMENTS as LR, LIBELLES_MOYENS_COMMUNE as LM, LIBELLES_SYNTHESE as LS,
 } from "@obs/shared/libelles";
 import type { FamilleSecondDegre } from "@obs/shared/types";
 import { absenceBudget } from "../lib/budget";
+import { resumeMoyensCommune } from "../lib/moyens-commune";
 import { lireFrance } from "../lib/donnees";
 import { moyensSynthese, moyensTerritoire, totalSecondDegre, type MoyensSynthese } from "../lib/synthese";
 import { nomFamille } from "../lib/territoire";
@@ -39,6 +40,7 @@ const moyens: (MoyensSynthese & { libelle: string }) | null = niveau === "commun
     return m && { ...m, libelle: LS.moyens };
   })()
   : moyensTerritoire(d);
+const resume = niveau === "commune" ? resumeMoyensCommune(d.budget) : null;
 const avecMoyens = niveau === "commune" ? avecBudgetCommune : moyens !== null;
 
 const e = d.ecoles;
@@ -78,7 +80,24 @@ const publiques = e ? e.ecoles.filter((x) => x.secteur === "public").length : 0;
         : e.plusDEcoleDepuis !== null ? <Absence texte={LC.plusDEcoleDepuis(e.plusDEcoleDepuis)} /> : <Absence texte={LIBELLES.nonDisponible} />}
     </div>
   )}
-  {avecMoyens && (
+  {avecMoyens && resume?.public && resume.total !== null && (
+    <div class="moyens-synthese">
+      <div class="k"><Libelle vers={versMoyens}>{LM.depenses}</Libelle> · {LIBELLES_BUDGET.interface.exercice(resume.exercice)}</div>
+      <div class="v">{euros(resume.total)}</div>
+      <div class="c" style="font-family:var(--sans)">{euros(resume.public.montant)} {resume.public.horsPersonnel ? LM.publicHorsPersonnel : LM.public}</div>
+      {resume.verse && <div class="c" style="font-family:var(--sans)">{euros(resume.verse.montant)} {resume.verse.vers === "prive" ? `${LM.prive}¹` : LM.autresCommunes}</div>}
+      {resume.verse?.vers === "prive" && <div class="c" style="font-family:var(--sans)">¹ {LM.notePrive}</div>}
+      {resume.priveNonRattache && <div class="c" style="font-family:var(--sans)">{LM.priveNonRattache}</div>}
+    </div>
+  )}
+  {resume?.eleves && resume.eleves.total !== null && (
+    <div class="eleves-ecoles">
+      <div class="k"><Libelle vers={versMoyens}>{LM.eleves}</Libelle> · {LM.rentree(resume.rentree)}</div>
+      <div class="v">{entier(resume.eleves.total)}</div>
+      <div class="c" style="font-family:var(--sans)">{LM.elevesDetail(resume.eleves.public === null ? "—" : entier(resume.eleves.public), resume.eleves.prive === null ? "—" : entier(resume.eleves.prive))}</div>
+    </div>
+  )}
+  {avecMoyens && !(resume?.public && resume.total !== null) && (
     <div class="moyens-synthese">
       <div class="k"><Libelle vers={versMoyens}>{moyens?.libelle ?? LS.moyens}</Libelle>{moyens && ` · ${LIBELLES_BUDGET.interface.exercice(moyens.exercice)}`}</div>
       {moyens === null

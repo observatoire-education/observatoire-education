@@ -1,0 +1,56 @@
+---
+// Récapitulatif des moyens de la commune pour ses écoles : chiffres bruts (élèves, fonctionnement, investissement, versé, reçu).
+import type { BudgetTerritoire, MontantBudget } from "@obs/shared/donnees";
+import { entier, euros, FINE } from "@obs/shared/format";
+import { LIBELLES_MOYENS_COMMUNE as L } from "@obs/shared/libelles";
+import { absenceBudget } from "../lib/budget";
+import { resumeMoyensCommune } from "../lib/moyens-commune";
+import Cellule from "./Cellule.astro";
+
+interface Props { budget: BudgetTerritoire }
+const r = resumeMoyensCommune(Astro.props.budget);
+type Cell = { texte: string; absent: boolean };
+const val = (texte: string): Cell => ({ texte, absent: false });
+const sans: Cell = { texte: "—", absent: false };
+const nb = (n: number | null): Cell => (n === null ? sans : val(entier(n)));
+const montant = (m: MontantBudget | undefined): [Cell, Cell] => {
+  if (!m) return [sans, sans];
+  const abs = (): Cell => ({ texte: absenceBudget(m.statut === "ok" ? "non_disponible" : m.statut, "ecoles"), absent: true });
+  return [
+    m.statut === "ok" && m.total !== null ? val(euros(m.total)) : abs(),
+    m.statut === "ok" && m.parEleve !== null ? val(`${entier(m.parEleve)}${FINE}€`) : abs(),
+  ];
+};
+const lignes: { libelle: string; cells: [Cell, Cell]; gras?: boolean }[] = [];
+if (r) {
+  const e = r.exerciceBudget;
+  lignes.push(
+    { libelle: L.lignes.elevesPublic, cells: [nb(r.eleves?.public ?? null), sans] },
+    { libelle: L.lignes.elevesPrive, cells: [nb(r.eleves?.prive ?? null), sans] },
+    { libelle: L.lignes.avecPersonnel, cells: montant(e.public.avecPersonnel) },
+    { libelle: L.lignes.horsPersonnel, cells: montant(e.public.horsPersonnel) },
+    { libelle: L.lignes.investissement, cells: montant(e.public.investissement) },
+  );
+  if (r.verse) lignes.push({ libelle: r.verse.vers === "prive" ? L.lignes.versePrive : L.lignes.verseAutresCommunes, cells: [val(euros(r.verse.montant)), sans] });
+  if (r.recu !== null) lignes.push({ libelle: L.lignes.recu, cells: [val(euros(r.recu)), sans] });
+  if (r.total !== null) lignes.push({ libelle: L.lignes.total, cells: [val(euros(r.total)), sans], gras: true });
+}
+---
+{r && (
+  <section id="resume-moyens-commune">
+    <h2>{L.resume(r.exercice, r.rentree)}</h2>
+    <div class="card wide">
+      <div class="table-wrap"><table class="cmp mini-t">
+        <thead><tr><th scope="col"><span class="visuel-masque">Poste</span></th>{L.colonnes.map((c) => <th scope="col" class="n">{c}</th>)}</tr></thead>
+        <tbody>
+          {lignes.map((l) => (
+            <tr>
+              <th scope="row">{l.libelle}</th>
+              {l.cells.map((c) => <td class="n"><Cellule texte={c.texte} absent={c.absent} gras={l.gras && !c.absent && c.texte !== "—"} /></td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+)}
