@@ -90,6 +90,15 @@
         "modified": "2026-12-03T06:01:21.685000+00:00",
         "collecteLe": "2026-12-04T03:14:17.938Z",
         "lignes": 63235
+      },
+      {
+        "sha256": "c5c319315c5bad2ad98dcb7b91e12109cf5cb772cb513d1c68ace885f6e2d28a",
+        "tag": "archives-annuaire-2026",
+        "fichier": "c5c319315c5bad2a.parquet",
+        "url": "https://github.com/observatoire-education/observatoire-education/releases/download/archives-annuaire-2026/c5c319315c5bad2a.parquet",
+        "modified": "2026-12-05T06:01:27.185000+00:00",
+        "collecteLe": "2026-12-05T10:45:09.551Z",
+        "lignes": 63235
       }
     ],
     "ips_colleges": [
@@ -389,6 +398,16 @@
         "modified": "2026-11-28T05:00:32.249000+00:00",
         "collecteLe": "2026-11-29T10:27:21.243Z",
         "lignes": 9504,
+        "requete": "https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-etablissements-fermes/exports/parquet?where=date_fermeture%20%3E%3D%20date'2012-01-01'%20and%20(nature_uai_libe%20like%20%22COLLEGE%25%22%20or%20nature_uai_libe%20like%20%22LYCEE%25%22%20or%20nature_uai_libe%20like%20%22ETAB%20REGIONAL%25%22%20or%20nature_uai_libe%20like%20%22ECOLE%25%22)"
+      },
+      {
+        "sha256": "3a450c166a79ee6e8d971701e8da2d63d16054fab656cce13e4906f8e5c756c9",
+        "tag": "archives-fermes-2026",
+        "fichier": "3a450c166a79ee6e.parquet",
+        "url": "https://github.com/observatoire-education/observatoire-education/releases/download/archives-fermes-2026/3a450c166a79ee6e.parquet",
+        "modified": "2026-12-04T05:00:32.170000+00:00",
+        "collecteLe": "2026-12-05T10:45:09.551Z",
+        "lignes": 9505,
         "requete": "https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-etablissements-fermes/exports/parquet?where=date_fermeture%20%3E%3D%20date'2012-01-01'%20and%20(nature_uai_libe%20like%20%22COLLEGE%25%22%20or%20nature_uai_libe%20like%20%22LYCEE%25%22%20or%20nature_uai_libe%20like%20%22ETAB%20REGIONAL%25%22%20or%20nature_uai_libe%20like%20%22ECOLE%25%22)"
       }
     ],
@@ -806,7 +825,7 @@
     ]
   },
   "vus": {
-    "annuaire": "2026-12-03T06:01:21.685000+00:00",
+    "annuaire": "2026-12-05T06:01:27.185000+00:00",
     "ips_colleges": "2026-11-27T09:52:44.314000+00:00",
     "ips_lycees": "2026-11-27T09:36:19.220000+00:00",
     "effectifs_colleges": "2026-07-27T10:24:40.709000+00:00",
@@ -819,7 +838,7 @@
     "budget_2023": "2024-12-06T13:57:17+00:00",
     "budget_2024": "2025-12-09T16:38:00+00:00",
     "budget_2025": "2026-07-13T16:06:26+00:00",
-    "fermes": "2026-12-03T05:00:31.169000+00:00",
+    "fermes": "2026-12-04T05:00:32.170000+00:00",
     "ips_colleges_2016": "2026-07-24T15:01:11.134000+00:00",
     "ips_colleges_2022": "2024-05-24T12:13:00+00:00",
     "ips_lycees_2016": "2024-05-24T11:30:32+00:00",
@@ -858,7 +877,7 @@
     "inserjeunes_cfa": "2026-07-20T07:36:20.370000+00:00"
   },
   "actuelles": {
-    "annuaire": "92591fb52ce6c7eb5b4fbb09ee88505b8452030d84c2536668850795a7008985",
+    "annuaire": "c5c319315c5bad2ad98dcb7b91e12109cf5cb772cb513d1c68ace885f6e2d28a",
     "ips_colleges": "7a4a1316bd2277c8a73ab77500a6e9f98dc2a1821ea27939badab7dfd8ef6e7c",
     "ips_lycees": "06dc158e506fefbb94f0655a5bb14ecf99a52f099b17f4e87cddbd2800490db8",
     "effectifs_colleges": "9071e44969f0046df5274895e4d13d8f2121fe6208fe3cfeaebb411e7c55f412",
@@ -871,7 +890,7 @@
     "budget_2023": "720b6c90506d4990f4789a9cf5f0f36115aaddd1039f646e0d897ef98f1aaff4",
     "budget_2024": "17aeff71dcedcd08cab81ede435b47a40b5330c5c56fee5fa3f293cc2f9ecc6d",
     "budget_2025": "d8240591a13d44fcfda56c49b8cc8f6984d367c8fdb98643f657586e29f710d4",
-    "fermes": "31a945510c09e786b32dd589144a309cf9530c824c9ed50db3ca29dac2a86525",
+    "fermes": "3a450c166a79ee6e8d971701e8da2d63d16054fab656cce13e4906f8e5c756c9",
     "ips_colleges_2016": "d419dc00a84a518873c98aff94072b8218464a3d84262f3aafd4265a3fc0168f",
     "ips_colleges_2022": "3ca63fec334f8ffa729b98e89eb70dcf98d51340f25c0db0305828953fca5421",
     "ips_lycees_2016": "93d47045360d3b1d23f6fb3586a4cd2b0e4d29d667bebee57ba62453284e710c",
