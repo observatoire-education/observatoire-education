@@ -62,7 +62,10 @@ export function domaineDe(adresse: string): string {
   return adresse.slice(adresse.lastIndexOf("@") + 1);
 }
 
-/** Forme sur laquelle se calcule l'empreinte : minuscules, sans suffixe `+…` ; Gmail sans points, googlemail.com → gmail.com. */
+/**
+ * Clé anti-doublon (adresse normalisée en entrée) : minuscules, sans suffixe `+…` ; Gmail sans points, googlemail.com → gmail.com.
+ * Sert à refuser un second compte sur une boîte déjà utilisée. Elle ne doit PAS servir à identifier qui se connecte : voir `formeConnexion`.
+ */
 export function formeCanonique(adresse: string): string {
   const bas = adresse.toLowerCase();
   const arobase = bas.lastIndexOf("@");
@@ -75,6 +78,15 @@ export function formeCanonique(adresse: string): string {
     domaine = "gmail.com";
   }
   return `${local}@${domaine}`;
+}
+
+/**
+ * Identité de connexion (adresse normalisée en entrée). Pour Gmail, elle égale `formeCanonique` (même boîte garantie).
+ * Ailleurs, c'est l'adresse entière en minuscules, `+…` et points conservés : `a+b@corp.fr` peut être une autre boîte que `a@corp.fr`.
+ */
+export function formeConnexion(adresse: string): string {
+  const bas = adresse.toLowerCase();
+  return DOMAINES_GMAIL.has(domaineDe(bas)) ? formeCanonique(bas) : bas;
 }
 
 /** Vrai si le domaine, ou l'un de ses domaines parents, figure dans la liste des messageries jetables. */

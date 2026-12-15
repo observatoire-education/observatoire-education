@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { academieDuDomaine, DOMAINES_ACADEMIQUES, domaineDe, estJetable, formeCanonique, normaliserAdresse } from "@obs/quotidien/comptes/adresse";
+import { academieDuDomaine, DOMAINES_ACADEMIQUES, domaineDe, estJetable, formeCanonique, formeConnexion, normaliserAdresse } from "@obs/quotidien/comptes/adresse";
 
 const ACADEMIES = [
   "Aix-Marseille", "Amiens", "Besançon", "Bordeaux", "Clermont-Ferrand", "Corse", "Créteil", "Dijon", "Grenoble", "Guadeloupe",
@@ -32,6 +32,18 @@ describe("formeCanonique", () => {
   });
   test("hors Gmail : points gardés", () => {
     expect(formeCanonique("Jean.Martin+x@ac-nantes.fr")).toBe("jean.martin@ac-nantes.fr");
+  });
+});
+
+describe("formeConnexion", () => {
+  test("Gmail : même boîte", () => {
+    expect(formeConnexion(normaliserAdresse("Marie.Dupont+ecole@Gmail.com")!)).toBe("mariedupont@gmail.com");
+    expect(formeConnexion("mariedupont@googlemail.com")).toBe("mariedupont@gmail.com");
+  });
+  test("hors Gmail : adresse entière, mais même clé anti-doublon", () => {
+    expect(formeConnexion("Jean.Martin+x@ac-nantes.fr")).toBe("jean.martin+x@ac-nantes.fr");
+    expect(formeConnexion("Jean.Martin+x@ac-nantes.fr")).not.toBe(formeConnexion("jean.martin@ac-nantes.fr"));
+    expect(formeCanonique("Jean.Martin+x@ac-nantes.fr")).toBe(formeCanonique("jean.martin@ac-nantes.fr"));
   });
 });
 
