@@ -3,7 +3,8 @@ export interface Requete {
   bind(...valeurs: unknown[]): Requete;
   all<T>(): Promise<{ results: T[] }>;
   first<T>(): Promise<T | null>;
-  run(): Promise<unknown>;
+  /** `meta.changes` : nombre de lignes modifiées (sert aux écritures conditionnelles). */
+  run(): Promise<{ meta: { changes: number } }>;
 }
 
 export interface Base {

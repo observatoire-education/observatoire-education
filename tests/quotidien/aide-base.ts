@@ -15,7 +15,7 @@ function requete(db: Database, sql: string, valeurs: unknown[] = []): Requete {
     bind: (...v) => requete(db, sql, v),
     all: async <T>() => ({ results: db.query(sql).all(...(valeurs as never[])) as T[] }),
     first: async <T>() => (db.query(sql).get(...(valeurs as never[])) as T | null) ?? null,
-    run: async () => db.query(sql).run(...(valeurs as never[])),
+    run: async () => ({ meta: { changes: db.query(sql).run(...(valeurs as never[])).changes } }),
   };
 }
 
