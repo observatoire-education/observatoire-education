@@ -10,6 +10,5 @@ export default defineConfig({
       DB: bindings.d1({ name: "quotidien" }),
     },
     domains: ["quotidien.observatoireeducation.fr"],
-    observability: { enabled: true },
   },
 });

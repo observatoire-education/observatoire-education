@@ -14,7 +14,10 @@ const MASQUE = "non publié (moins de 3 classes)";
 
 // Un minimum s'arrondit vers le bas : un volume proratisé (12,99 h) ne doit pas devenir 13 h.
 const minimum = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 1, roundingMode: "floor" });
-const temperature = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 1 });
+// Températures : du côté prudent. Le froid retient le relevé le plus chaud, arrondi vers le haut ;
+// la chaleur, le relevé le plus frais, arrondi vers le bas.
+const froid = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 1, roundingMode: "ceil" });
+const chaud = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 1, roundingMode: "floor" });
 
 /** « ≥ N unité », l'unité au singulier sous 2. */
 function auMoins(libelle: string, n: number | null, singulier: string, pluriel: string): LigneChiffre {
@@ -39,10 +42,10 @@ export function lignesChiffres(c: ChiffresFiche, degre: Degre): LigneChiffre[] {
   lignes.push(jours("Autres personnels absents", c.autresPersonnelsJours));
   lignes.push(jours("Bâtiment", c.batimentJours));
   if (c.froidPlusHaute !== null) {
-    lignes.push({ libelle: "dont froid", texte: `relevé le plus chaud ${temperature.format(c.froidPlusHaute)} °C`, nature: "detail" });
+    lignes.push({ libelle: "dont froid", texte: `relevé le plus chaud ${froid.format(c.froidPlusHaute)} °C`, nature: "detail" });
   }
   if (c.chaudPlusBasse !== null) {
-    lignes.push({ libelle: "dont chaud", texte: `relevé le plus frais ${temperature.format(c.chaudPlusBasse)} °C`, nature: "detail" });
+    lignes.push({ libelle: "dont chaud", texte: `relevé le plus frais ${chaud.format(c.chaudPlusBasse)} °C`, nature: "detail" });
   }
   lignes.push(auMoins("Transport", c.transportTrajets, "trajet non assuré", "trajets non assurés"));
   lignes.push(auMoins("Internat", c.internatNuits, "nuit avec un constat", "nuits avec un constat"));

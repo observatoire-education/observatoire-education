@@ -2,10 +2,12 @@
 // Recherche d'une école ou d'un établissement : formulaire GET, résultats rendus par le serveur.
 import { env } from "cloudflare:workers";
 import Page from "../layouts/Page.astro";
+import { normaliserRecherche } from "../referentiel/etablissement.ts";
 import { chercherEtablissements, type ResultatRecherche } from "../serveur/depot.ts";
 
 const q = (Astro.url.searchParams.get("q") ?? "").trim();
-const tropCourt = q !== "" && q.length < 3;
+// Même mesure que la recherche : une saisie faite de ponctuation est trop courte.
+const tropCourt = q !== "" && normaliserRecherche(q).length < 3;
 const resultats: ResultatRecherche[] = q !== "" && !tropCourt ? await chercherEtablissements(env.DB, q) : [];
 ---
 <Page description="Constats du quotidien dans les écoles, collèges et lycées : heures de cours perdues, bâtiment, transport, internat, accueil." indexable={q === ""}>

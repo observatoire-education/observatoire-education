@@ -6,7 +6,10 @@ import Page from "../../layouts/Page.astro";
 import { ficheEtablissement } from "../../serveur/fiche-etablissement.ts";
 import { aujourdhuiAParis } from "../../serveur/presentation.ts";
 
-const uai = (Astro.params.uai ?? "").toUpperCase();
+const brut = Astro.params.uai ?? "";
+const uai = brut.toUpperCase();
+// Un code en minuscules (saisi à la main) renvoie vers l'adresse canonique.
+if (brut !== uai) return Astro.redirect(`/e/${encodeURIComponent(uai)}/`, 301);
 type Fiche = NonNullable<Awaited<ReturnType<typeof ficheEtablissement>>>;
 let fiche: Fiche | null = null;
 let erreur = false;
@@ -41,7 +44,7 @@ else Astro.response.headers.set("Cache-Control", "public, max-age=300");
     <p class="info">Déclarations confirmées par au moins deux personnes ou par un personnel de l'établissement.</p>
     <p class="liens">
       <a href="/methode/">Méthode ›</a>
-      <span class="bientot" aria-disabled="true">Signaler un problème › (bientôt)</span>
+      <span class="bientot">Signaler un problème › (bientôt)</span>
     </p>
   </Page>
 )}

@@ -79,3 +79,12 @@ test("date du jour à Paris, pas en UTC", () => {
   expect(aujourdhuiAParis(new Date("2026-07-01T21:59:00Z"))).toBe("2026-07-01");
   expect(aujourdhuiAParis(new Date("2026-07-01T22:00:00Z"))).toBe("2026-07-02");
 });
+
+test("températures arrondies du côté prudent : froid vers le haut, chaud vers le bas", () => {
+  const lignes = lignesChiffres({ ...TOUT_NULL, batimentJours: 2, froidPlusHaute: 13.42, chaudPlusBasse: 28.97 }, "second");
+  expect(lignes.find((l) => l.libelle === "dont froid")?.texte).toBe("relevé le plus chaud 13,5 °C");
+  expect(lignes.find((l) => l.libelle === "dont chaud")?.texte).toBe("relevé le plus frais 28,9 °C");
+  const negatif = lignesChiffres({ ...TOUT_NULL, froidPlusHaute: -2.04, chaudPlusBasse: 30 }, "second");
+  expect(negatif.find((l) => l.libelle === "dont froid")?.texte).toBe("relevé le plus chaud -2 °C");
+  expect(negatif.find((l) => l.libelle === "dont chaud")?.texte).toBe("relevé le plus frais 30 °C");
+});
