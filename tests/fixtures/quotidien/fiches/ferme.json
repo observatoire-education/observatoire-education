@@ -1,0 +1,40 @@
+{
+  "uai": "0010136T",
+  "nom": "École primaire publique les Hameaux",
+  "famille": "elementaire",
+  "secteur": "public",
+  "dep": "01",
+  "acaLibelle": "Lyon",
+  "commune": "Divonne-les-Bains",
+  "codeCommune": "01143",
+  "internat": false,
+  "fermeLe": "2013-08-31",
+  "disparuLe": "2013-08-31",
+  "classes": {
+    "total": 4
+  },
+  "eleves": {
+    "niveaux": [
+      {
+        "libelle": "CP",
+        "eleves": 17
+      },
+      {
+        "libelle": "CE1",
+        "eleves": 22
+      },
+      {
+        "libelle": "CE2",
+        "eleves": 21
+      },
+      {
+        "libelle": "CM1",
+        "eleves": 20
+      },
+      {
+        "libelle": "CM2",
+        "eleves": 21
+      }
+    ]
+  }
+}

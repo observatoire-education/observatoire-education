@@ -14,7 +14,8 @@
     "data": "bun pipeline/src/cli.ts data",
     "build": "bun run data && bun run --cwd site astro build && bun scripts/garde-fous.ts",
     "test": "bun test",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "quotidien:referentiel": "bun quotidien/scripts/referentiel.ts"
   },
   "devDependencies": {
     "@obs/shared": "workspace:*",

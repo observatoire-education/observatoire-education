@@ -1,0 +1,34 @@
+{
+  "uai": "0010002X",
+  "nom": "Collège Saint-Exupéry",
+  "famille": "college",
+  "secteur": "public",
+  "dep": "01",
+  "acaLibelle": "Lyon",
+  "commune": "Ambérieu-en-Bugey",
+  "codeCommune": "01004",
+  "internat": false,
+  "fermeLe": null,
+  "disparuLe": null,
+  "classes": null,
+  "eleves": {
+    "niveaux": [
+      {
+        "libelle": "6e",
+        "eleves": 166
+      },
+      {
+        "libelle": "5e",
+        "eleves": 167
+      },
+      {
+        "libelle": "4e",
+        "eleves": 172
+      },
+      {
+        "libelle": "3e",
+        "eleves": 189
+      }
+    ]
+  }
+}

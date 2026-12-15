@@ -1,0 +1,44 @@
+# Déploiement de Quotidien (Worker « quotidien », base D1 « quotidien »).
+# Inactif tant que la variable de dépôt QUOTIDIEN_ACTIF ne vaut pas « true » (voir quotidien/README.md, étape 6).
+# La base D1, ses migrations et le référentiel sont gérés à la main par le porteur : ce workflow ne fait que déployer le code.
+name: quotidien
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "quotidien/**"
+      - "shared/**"
+      - "site/src/styles/obs.css"
+      - "bun.lock"
+      - "package.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quotidien
+  cancel-in-progress: false
+
+jobs:
+  deployer:
+    if: ${{ vars.QUOTIDIEN_ACTIF == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: "1.4.5"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: bun install --frozen-lockfile
+      - run: bun test tests/quotidien
+      - name: Déployer le Worker
+        working-directory: quotidien
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx cf deploy

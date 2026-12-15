@@ -1,1 +1,17 @@
-{"name":"@obs/quotidien","private":true,"type":"module","exports":{"./*":"./src/*.ts"}}
+{
+  "name": "@obs/quotidien",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "dev": "cf dev",
+    "build": "astro build"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^15",
+    "astro": "^7.5",
+    "cf": "^1.1"
+  }
+}

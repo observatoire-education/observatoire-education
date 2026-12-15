@@ -1,0 +1,58 @@
+---
+// Gabarit de Quotidien : système visuel de l'observatoire (obs.css importé tel quel), sans JavaScript.
+import "../../../site/src/styles/obs.css";
+
+interface Props {
+  /** Titre de la page, suivi du nom de l'appli ; absent sur l'accueil. */
+  titre?: string;
+  description?: string;
+  /** Faux pour une page à tenir hors des moteurs (résultats de recherche, erreurs). */
+  indexable?: boolean;
+}
+const NOM = "Quotidien";
+const { titre, description, indexable = true } = Astro.props;
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titre ? `${titre} — ${NOM}` : `${NOM} — constats du quotidien dans les écoles`}</title>
+    {description && <meta name="description" content={description} />}
+    {!indexable && <meta name="robots" content="noindex" />}
+  </head>
+  <body>
+    <header class="top quotidien-top">
+      <div class="container">
+        <a class="brand" href="/"><span>{NOM}</span></a>
+        <nav aria-label="Navigation principale"><a href="/">Rechercher</a><a href="/methode/">Méthode</a></nav>
+      </div>
+    </header>
+    <main class="container quotidien">
+      <slot />
+    </main>
+    <footer>
+      <div class="container">Quotidien, une appli de l'<a href="https://observatoireeducation.fr/">Observatoire citoyen de l'éducation en France</a> · <a href="/methode/">Méthode</a></div>
+    </footer>
+  </body>
+</html>
+<style is:global>
+  /* obs.css masque le nom et la navigation sous 720 px (le site a un logo et une recherche) : Quotidien les garde. */
+  .quotidien-top nav { margin-left: auto; }
+  @media (max-width: 720px) { .quotidien-top nav { display: flex; } .quotidien-top .brand span { display: inline; } }
+  .quotidien { max-width: 720px; padding-bottom: 32px; }
+  .quotidien .sous-titre { color: var(--muted); margin: 6px 0 20px; }
+  .quotidien form.recherche { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0; }
+  .quotidien form.recherche input { flex: 1 1 220px; min-width: 0; height: 40px; padding: 0 12px; font: inherit;
+    border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
+  .quotidien ul.resultats { list-style: none; padding: 0; margin: 0; border: 1px solid var(--line); border-radius: 10px;
+    background: var(--surface); overflow: hidden; }
+  .quotidien ul.resultats li + li { border-top: 1px solid var(--line); }
+  .quotidien ul.resultats a { display: block; padding: 10px 14px; text-decoration: none; }
+  .quotidien ul.resultats a:hover, .quotidien ul.resultats a:focus { background: var(--surface-2); }
+  .quotidien ul.resultats .commune { display: block; font-size: 13px; color: var(--muted); }
+  .quotidien .info { color: var(--muted); }
+  .quotidien .liens { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 12px; }
+  .quotidien .bientot { color: var(--muted); }
+  .quotidien .methode h2 { margin-top: 28px; }
+</style>

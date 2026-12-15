@@ -1,0 +1,9 @@
+---
+// Page introuvable.
+import Page from "../layouts/Page.astro";
+export const prerender = true;
+---
+<Page titre="Page introuvable" indexable={false}>
+  <h1>Page introuvable</h1>
+  <p>Cette page n'existe pas. <a href="/">Rechercher une école ou un établissement</a>.</p>
+</Page>
