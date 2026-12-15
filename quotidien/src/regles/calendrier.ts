@@ -1,5 +1,5 @@
 // Calendrier scolaire : périodes de vacances et jours de classe.
-import { ajouterJours, jourLocal, jourSemaine } from "./dates.ts";
+import { ajouterJours, jourLocal, jourSemaine, moisDe } from "./dates.ts";
 import { joursFeries, type Territoire } from "./feries.ts";
 
 /** Ligne du jeu `fr-en-calendrier-scolaire` (data.education.gouv.fr). */
@@ -45,4 +45,103 @@ export function estJourDeClasse(date: string, ctx: ContexteCalendrier): boolean 
   if (js === 6 || (js === 5 && !ctx.samediMatin)) return false;
   if (joursFeries(Number(date.slice(0, 4)), ctx.territoire).has(date)) return false;
   return !ctx.vacances.some((p) => date >= p.debut && date < p.finExclue);
+}
+
+export type Granularite = "demi" | "jour" | "nuit";
+export type Hachure = "a-venir" | "vacances" | "ferie" | "hors-semaine" | "mercredi-apres-midi";
+
+export interface CaseGrille {
+  cle: string;
+  cochable: boolean;
+  hachure?: Hachure;
+}
+
+export interface JourGrille {
+  date: string;
+  cases: CaseGrille[];
+}
+
+type CacheFeries = Map<number, Set<string>>;
+
+function estFerie(date: string, ctx: ContexteCalendrier, cache: CacheFeries): boolean {
+  const annee = Number(date.slice(0, 4));
+  let feries = cache.get(annee);
+  if (!feries) {
+    feries = joursFeries(annee, ctx.territoire);
+    cache.set(annee, feries);
+  }
+  return feries.has(date);
+}
+
+/** Motif pour lequel un jour n'est pas un jour de classe (férié, vacances), sinon `undefined`. */
+function motifFermeture(date: string, ctx: ContexteCalendrier, cache: CacheFeries): "ferie" | "vacances" | undefined {
+  if (estFerie(date, ctx, cache)) return "ferie";
+  if (ctx.vacances.some((p) => date >= p.debut && date < p.finExclue)) return "vacances";
+  return undefined;
+}
+
+/** Hors semaine : dimanche, ou samedi sans l'option `samediMatin`. */
+function estHorsSemaine(date: string, ctx: ContexteCalendrier): boolean {
+  const js = jourSemaine(date);
+  return js === 6 || (js === 5 && !ctx.samediMatin);
+}
+
+function hachureJour(date: string, ctx: ContexteCalendrier, cache: CacheFeries): Hachure | undefined {
+  if (date > ctx.aujourdhui) return "a-venir";
+  return motifFermeture(date, ctx, cache) ?? (estHorsSemaine(date, ctx) ? "hors-semaine" : undefined);
+}
+
+function hachureNuit(date: string, ctx: ContexteCalendrier, cache: CacheFeries): Hachure | undefined {
+  const lendemain = ajouterJours(date, 1);
+  if (lendemain > ctx.aujourdhui) return "a-venir";
+  const motif = motifFermeture(date, ctx, cache) ?? motifFermeture(lendemain, ctx, cache);
+  if (motif) return motif;
+  // Nuit cochable : du lundi au jeudi, J et J + 1 étant des jours de classe.
+  return jourSemaine(date) <= 3 && estJourDeClasse(date, ctx) && estJourDeClasse(lendemain, ctx) ? undefined : "hors-semaine";
+}
+
+const RE_DATE = /^\d{4}-\d{2}-\d{2}$/;
+const RE_DEMI = /^(\d{4}-\d{2}-\d{2}):(matin|apres-midi)$/;
+
+function dateValide(date: string): boolean {
+  return RE_DATE.test(date) && ajouterJours(date, 0) === date;
+}
+
+/** `null` si la clé est mal formée ou ne correspond pas à la granularité ; sinon sa hachure éventuelle. */
+function hachureCle(cle: string, granularite: Granularite, ctx: ContexteCalendrier, cache: CacheFeries): Hachure | undefined | null {
+  if (granularite === "demi") {
+    const m = RE_DEMI.exec(cle);
+    if (!m || !dateValide(m[1]!)) return null;
+    const date = m[1]!;
+    const h = hachureJour(date, ctx, cache);
+    if (h) return h;
+    if (m[2] === "apres-midi") return jourSemaine(date) === 2 ? "mercredi-apres-midi" : jourSemaine(date) === 5 ? "hors-semaine" : undefined;
+    return undefined;
+  }
+  if (!dateValide(cle)) return null;
+  return granularite === "jour" ? hachureJour(cle, ctx, cache) : hachureNuit(cle, ctx, cache);
+}
+
+export function estCaseCochable(cle: string, granularite: Granularite, ctx: ContexteCalendrier): boolean {
+  return hachureCle(cle, granularite, ctx, new Map()) === undefined;
+}
+
+/** Jours du lundi au vendredi du mois (plus le samedi avec `samediMatin`), avec leurs cases. */
+export function grilleMois(mois: string, granularite: Granularite, ctx: ContexteCalendrier): JourGrille[] {
+  const cache: CacheFeries = new Map();
+  const jours: JourGrille[] = [];
+  for (let date = `${mois}-01`; moisDe(date) === mois; date = ajouterJours(date, 1)) {
+    if (estHorsSemaine(date, ctx)) continue;
+    const cles = granularite === "demi"
+      ? [`${date}:matin`, ...(jourSemaine(date) === 5 ? [] : [`${date}:apres-midi`])]
+      : [date];
+    jours.push({
+      date,
+      cases: cles.map((cle) => {
+        const hachure = hachureCle(cle, granularite, ctx, cache) ?? undefined;
+        return hachure ? { cle, cochable: false, hachure } : { cle, cochable: true };
+      }),
+    });
+  }
+  return jours;
 }
