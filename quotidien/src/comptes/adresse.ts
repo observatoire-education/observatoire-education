@@ -50,6 +50,8 @@ export function normaliserAdresse(brute: string): string | null {
   if (morceaux.length !== 2) return null;
   const [local, domaine] = morceaux as [string, string];
   if (local.length === 0 || local.length > 64 || !PARTIE_LOCALE.test(local)) return null;
+  // Une partie locale vide après suppression du suffixe + ou des points fusionnerait des personnes différentes.
+  if (local.startsWith("+") || local.startsWith(".") || local.endsWith(".") || local.includes("..")) return null;
   const domaineBas = domaine.toLowerCase();
   if (!domaineBas.includes(".") || !DOMAINE.test(domaineBas)) return null;
   return `${local}@${domaineBas}`;

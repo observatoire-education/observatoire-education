@@ -12,7 +12,7 @@ describe("normaliserAdresse", () => {
     expect(normaliserAdresse("  Marie.Dupont+ecole@Gmail.COM ")).toBe("Marie.Dupont+ecole@gmail.com");
   });
   test("refuse les adresses invalides", () => {
-    for (const a of ["a@b", "ab.fr", "a@@b.fr", "a b@c.fr", `${"a".repeat(65)}@b.fr`, "@b.fr", "é@b.fr", "a@bé.fr", `a@${"b".repeat(250)}.fr`]) {
+    for (const a of ["a@b", "ab.fr", "a@@b.fr", "a b@c.fr", `${"a".repeat(65)}@b.fr`, "@b.fr", "é@b.fr", "a@bé.fr", "+a@x.fr", ".@gmail.com", ".a@x.fr", "a.@x.fr", "a..b@x.fr", '"a b"@x.fr', `a@${"b".repeat(250)}.fr`]) {
       expect(normaliserAdresse(a)).toBeNull();
     }
   });
@@ -25,6 +25,10 @@ describe("formeCanonique", () => {
   test("Gmail : suffixe, points et googlemail", () => {
     expect(formeCanonique("Marie.Dupont+ecole@gmail.com")).toBe("mariedupont@gmail.com");
     expect(formeCanonique("mariedupont@googlemail.com")).toBe("mariedupont@gmail.com");
+  });
+  test("majuscules et points distincts hors Gmail", () => {
+    expect(formeCanonique("A.B@X.fr")).toBe("a.b@x.fr");
+    expect(formeCanonique("a.b@x.fr")).not.toBe(formeCanonique("ab@x.fr"));
   });
   test("hors Gmail : points gardés", () => {
     expect(formeCanonique("Jean.Martin+x@ac-nantes.fr")).toBe("jean.martin@ac-nantes.fr");
