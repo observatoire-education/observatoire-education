@@ -12,15 +12,15 @@ import Page from "../../layouts/Page.astro";
 
 Astro.response.headers.set("Cache-Control", CACHE_PRIVE);
 const ouverte = connexionOuverte(env);
-const cles = clesDepuisEnv(env);
+const cles = ouverte ? clesDepuisEnv(env) : null; // non nul dès que la connexion est ouverte
 const post = Astro.request.method === "POST";
 type Etat = "formulaire" | "envoye" | "invalide" | "jetable" | "robot" | "erreur";
 let etat: Etat = "formulaire";
 let adresse = "";
 let retourBrut = Astro.url.searchParams.get("retour");
 
-if (ouverte && cles && !post && Astro.locals.compte) return redirection(retourSur(retourBrut));
-if (ouverte && cles && post) {
+if (ouverte && !post && Astro.locals.compte) return redirection(retourSur(retourBrut));
+if (cles && post) {
   const form = await Astro.request.formData();
   adresse = String(form.get("adresse") ?? "").trim();
   const champRetour = form.get("retour");
@@ -70,7 +70,7 @@ const retourChamp = retourBrut === null ? "" : retourSur(retourBrut);
 ---
 <Page titre="Connexion" indexable={false}>
   <h1>Connexion</h1>
-  {!ouverte || !cles ? (
+  {!ouverte ? (
     <p class="info">La connexion ouvrira bientôt.</p>
   ) : etat === "envoye" ? (
     <>

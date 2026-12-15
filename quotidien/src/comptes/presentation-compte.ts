@@ -8,9 +8,14 @@ export const CACHE_PRIVE = "private, no-store";
 
 export const MOINS_DE_15_ANS = "Au premier degré et au collège, ce sont les parents qui déclarent.";
 
-/** Connexion ouverte : sitekey Turnstile renseignée et les deux clés présentes. Sinon « La connexion ouvrira bientôt ». */
-export function connexionOuverte(env: { TURNSTILE_SITEKEY?: string; CLE_CHIFFREMENT?: string; CLE_EMPREINTE?: string }): boolean {
-  return Boolean(env.TURNSTILE_SITEKEY) && clesDepuisEnv(env) !== null;
+/** Connexion ouverte : sitekey et secret Turnstile, et les deux clés présents. Sinon « La connexion ouvrira bientôt ». */
+export function connexionOuverte(env: {
+  TURNSTILE_SITEKEY?: string;
+  TURNSTILE_SECRET?: string;
+  CLE_CHIFFREMENT?: string;
+  CLE_EMPREINTE?: string;
+}): boolean {
+  return Boolean(env.TURNSTILE_SITEKEY) && Boolean(env.TURNSTILE_SECRET) && clesDepuisEnv(env) !== null;
 }
 
 /** Redirection 303 (après un POST, le navigateur suit en GET), jamais mise en cache. */
@@ -30,7 +35,7 @@ export function adresseApresConnexion(compte: Compte, retour: string | null): st
   return compte.profil === null ? `/bienvenue/?retour=${encodeURIComponent(sur)}` : sur;
 }
 
-export type ResultatAction = "ok" | "deja" | "plein" | "inconnu" | "personnel-refuse" | "absent" | "preferences";
+export type ResultatAction = "ajoute" | "retire" | "deja" | "plein" | "inconnu" | "personnel-refuse" | "absent" | "preferences";
 
 /** `/compte/` avec le résultat d'une action en paramètre (`le` : date du prochain retrait possible). */
 export function adresseApresAction(r: ResultatAction | { resultat: ResultatAction } | { resultat: "trop-tot"; possibleLe: string }): string {
@@ -53,10 +58,11 @@ export function dateEnLettres(jour: string): string | null {
 }
 
 const MESSAGES: Readonly<Record<string, string>> = {
-  ok: "C'est enregistré.",
+  ajoute: "Établissement ajouté.",
+  retire: "Établissement retiré.",
   preferences: "Vos préférences sont enregistrées.",
   deja: "Cet établissement est déjà dans votre compte.",
-  absent: "Cet établissement n'est plus dans votre compte.",
+  absent: "Cet établissement ne fait pas partie de vos établissements.",
   inconnu: "Aucune école ni aucun établissement ne porte ce code.",
   plein: "Vous avez déjà 5 écoles ou établissements. Retirez-en un pour en ajouter un autre.",
   "personnel-refuse": "Le statut de personnel vaut pour 2 établissements au plus, dans l'académie de votre adresse.",

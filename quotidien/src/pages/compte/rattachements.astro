@@ -1,6 +1,7 @@
 ---
 // POST uai, action (ajouter | retirer), personnel : modifie les rattachements, puis revient sur /compte/ avec le résultat.
-// Sans session, mène à la connexion, qui ramène sur la fiche de l'établissement.
+// Sans session, mène à la connexion ; sans profil (bienvenue pas terminée), à la bienvenue.
+// Dans les deux cas, le retour ramène sur la fiche de l'établissement.
 import { env } from "cloudflare:workers";
 import { adresseApresAction, connexionOuverte, redirection } from "../../comptes/presentation-compte.ts";
 import { ajouterRattachement, retirerRattachement } from "../../comptes/rattachements.ts";
@@ -10,17 +11,23 @@ if (!connexionOuverte(env)) return redirection("/connexion/");
 const form = await Astro.request.formData();
 const uai = String(form.get("uai") ?? "").trim().toUpperCase();
 const valide = /^\d{7}[A-Z]$/.test(uai);
+const retour = encodeURIComponent(valide ? `/e/${uai}/` : "/compte/");
 const compte = Astro.locals.compte;
-if (!compte) return redirection(valide ? `/connexion/?retour=${encodeURIComponent(`/e/${uai}/`)}` : "/connexion/");
+if (!compte) return redirection(`/connexion/?retour=${retour}`);
+if (compte.profil === null) return redirection(`/bienvenue/?retour=${retour}`);
 if (!valide) return redirection(adresseApresAction("inconnu"));
 
 const maintenant = new Date();
 try {
   const action = form.get("action");
   if (action === "ajouter") {
-    return redirection(adresseApresAction(await ajouterRattachement(env.DB, compte, uai, form.has("personnel"), maintenant)));
+    const r = await ajouterRattachement(env.DB, compte, uai, form.has("personnel"), maintenant);
+    return redirection(adresseApresAction(r === "ok" ? "ajoute" : r));
   }
-  if (action === "retirer") return redirection(adresseApresAction(await retirerRattachement(env.DB, compte.id, uai, maintenant)));
+  if (action === "retirer") {
+    const r = await retirerRattachement(env.DB, compte.id, uai, maintenant);
+    return redirection(adresseApresAction(r.resultat === "ok" ? "retire" : r));
+  }
   return redirection("/compte/");
 } catch {
   console.error("Rattachements : base indisponible");

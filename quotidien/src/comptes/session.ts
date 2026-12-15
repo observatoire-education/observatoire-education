@@ -5,7 +5,7 @@ import { compteDeSession, type Compte } from "./depot-comptes";
 export const COOKIE_SESSION = "__Host-session";
 
 /** Forme d'un jeton émis par `jetonAleatoire` : 32 octets en base64url sans remplissage. */
-const FORME_JETON = /^[A-Za-z0-9_-]{43}$/;
+export const FORME_JETON_SESSION = /^[A-Za-z0-9_-]{43}$/;
 
 export type EtatSession =
   | { etat: "sans" } // pas de cookie, ou cookie mal formé : ignoré, aucune requête
@@ -13,7 +13,7 @@ export type EtatSession =
   | { etat: "ouverte"; compte: Compte; prolongee: Date | null }; // `prolongee` : nouvelle échéance du cookie
 
 export async function lireSession(db: Base, valeur: string | undefined, maintenant: Date): Promise<EtatSession> {
-  if (valeur === undefined || !FORME_JETON.test(valeur)) return { etat: "sans" };
+  if (valeur === undefined || !FORME_JETON_SESSION.test(valeur)) return { etat: "sans" };
   const session = await compteDeSession(db, valeur, maintenant);
   return session ? { etat: "ouverte", ...session } : { etat: "perimee" };
 }

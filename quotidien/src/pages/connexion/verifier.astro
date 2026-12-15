@@ -3,20 +3,20 @@
 // POST : consomme le jeton, ouvre la session, pose le cookie, puis redirige.
 import { env } from "cloudflare:workers";
 import { clesDepuisEnv } from "../../comptes/cles.ts";
-import { consommerLien, ouvrirSession } from "../../comptes/depot-comptes.ts";
+import { consommerLien, fermerSession, ouvrirSession } from "../../comptes/depot-comptes.ts";
 import { adresseApresConnexion, CACHE_PRIVE, connexionOuverte, redirection } from "../../comptes/presentation-compte.ts";
-import { COOKIE_SESSION, optionsCookieSession } from "../../comptes/session.ts";
+import { COOKIE_SESSION, FORME_JETON_SESSION, optionsCookieSession } from "../../comptes/session.ts";
 import Page from "../../layouts/Page.astro";
 
 Astro.response.headers.set("Cache-Control", CACHE_PRIVE);
-const cles = clesDepuisEnv(env);
-const ouverte = connexionOuverte(env) && cles !== null;
+const ouverte = connexionOuverte(env);
+const cles = ouverte ? clesDepuisEnv(env) : null; // non nul dès que la connexion est ouverte
 type Etat = "bouton" | "invalide" | "voisine" | "erreur";
 let etat: Etat = "bouton";
 let jeton = Astro.url.searchParams.get("j") ?? "";
 let r = Astro.url.searchParams.get("r") ?? "";
 
-if (ouverte && cles && Astro.request.method === "POST") {
+if (cles && Astro.request.method === "POST") {
   const form = await Astro.request.formData();
   jeton = String(form.get("j") ?? "");
   r = String(form.get("r") ?? "");
@@ -26,6 +26,9 @@ if (ouverte && cles && Astro.request.method === "POST") {
     if (lien === null) etat = "invalide";
     else if ("refus" in lien) etat = "voisine";
     else {
+      // Une session déjà ouverte dans ce navigateur est fermée avant d'en ouvrir une autre.
+      const ancienne = Astro.cookies.get(COOKIE_SESSION)?.value;
+      if (ancienne && FORME_JETON_SESSION.test(ancienne)) await fermerSession(env.DB, ancienne);
       const session = await ouvrirSession(env.DB, lien.compte.id, maintenant);
       Astro.cookies.set(COOKIE_SESSION, session.jeton, optionsCookieSession(session.expire));
       return redirection(adresseApresConnexion(lien.compte, lien.retour ?? (r || null)));

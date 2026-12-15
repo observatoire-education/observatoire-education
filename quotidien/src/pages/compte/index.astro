@@ -16,8 +16,8 @@ import { chercherEtablissements, type ResultatRecherche } from "../../serveur/de
 import Page from "../../layouts/Page.astro";
 
 Astro.response.headers.set("Cache-Control", CACHE_PRIVE);
-const cles = clesDepuisEnv(env);
-const ouverte = connexionOuverte(env) && cles !== null;
+const ouverte = connexionOuverte(env);
+const cles = ouverte ? clesDepuisEnv(env) : null; // non nul dès que la connexion est ouverte
 const compte = Astro.locals.compte;
 
 if (ouverte && !compte) return redirection(`/connexion/?retour=${encodeURIComponent("/compte/")}`);
@@ -41,7 +41,7 @@ let adresse = "";
 let liste: Rattachement[] = [];
 let resultats: (ResultatRecherche & { personnelPossible: boolean })[] = [];
 let erreur = Astro.url.searchParams.get("r") === "erreur";
-if (ouverte && cles && compte) {
+if (cles && compte) {
   try {
     [adresse, liste] = await Promise.all([adresseDuCompte(env.DB, cles, compte.id), rattachements(env.DB, compte.id)]);
     if (q !== "" && !tropCourt) {
@@ -69,7 +69,7 @@ const dejaRattache = new Set(liste.map((r) => r.uai));
     <>
       {message && <p class="alerte" role="status">{message}</p>}
       {erreur && <p class="alerte" role="alert">Votre compte est indisponible pour le moment. Réessayez plus tard.</p>}
-      {adresse && <p class="sous-titre">Connecté avec {adresse}</p>}
+      {adresse && <p class="sous-titre">Adresse du compte : {adresse}</p>}
 
       <h2>Mes écoles et établissements</h2>
       {liste.length === 0 ? (
@@ -88,7 +88,7 @@ const dejaRattache = new Set(liste.map((r) => r.uai));
           ))}
         </ul>
       )}
-      <p class="info">5 au plus. Un retrait par an, sauf pour corriger un ajout de moins de 24 heures.</p>
+      <p class="info">5 au plus. Un retrait par an, sauf pour corriger un ajout de moins de 24 heures, sans déclaration.</p>
 
       <h2>Ajouter une école ou un établissement</h2>
       <form class="recherche" action="/compte/" method="get" role="search">

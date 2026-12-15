@@ -84,7 +84,7 @@ Le script doit être appliqué **en entier** : il se termine en désactivant (`a
 
 ### 5. Premier déploiement
 
-Avant tout déploiement de la configuration actuelle, poser les trois secrets (section « Ouvrir la connexion », étapes 2 et 3) : sans eux, le déploiement peut être refusé.
+Avant tout déploiement de la configuration actuelle, mettre en place les trois secrets (section « Ouvrir la connexion », étapes 2 et 4) : sans eux, le déploiement peut être refusé. Pour un Worker jamais déployé, les joindre au déploiement avec `--secrets-file` (étape 4, second cas).
 
 ```sh
 cd quotidien
@@ -121,9 +121,9 @@ Réussite : `gh variable list` montre `QUOTIDIEN_ACTIF true`. Lancer ensuite le 
 
 ## Ouvrir la connexion
 
-Tant que `TURNSTILE_SITEKEY` est vide dans `cloudflare.config.ts`, ou qu'une des deux clés manque, toutes les pages de compte affichent « La connexion ouvrira bientôt » et rien n'est envoyé. Pour ouvrir, dans l'ordre :
+Tant que `TURNSTILE_SITEKEY` est vide dans `cloudflare.config.ts`, ou qu'un des trois secrets manque, toutes les pages de compte affichent « La connexion ouvrira bientôt » et rien n'est envoyé. Pour ouvrir, dans l'ordre :
 
-**Condition impérative : les trois secrets (`TURNSTILE_SECRET`, `CLE_CHIFFREMENT`, `CLE_EMPREINTE`) doivent être posés (étape 3) avant le premier déploiement qui contient la configuration actuelle.** Ils y sont déclarés comme secrets obligatoires : `astro build` signale déjà « Missing required secrets » quand ils manquent, et un déploiement peut être refusé sans eux. Cela vaut aussi pour le workflow automatique : poser les secrets avant de pousser sur `main`.
+**Condition impérative : les trois secrets (`TURNSTILE_SECRET`, `CLE_CHIFFREMENT`, `CLE_EMPREINTE`) doivent être en place au plus tard avec le premier déploiement qui contient la configuration actuelle.** Ils y sont déclarés comme secrets obligatoires : `astro build` signale « Missing required secrets » quand ils manquent, et un déploiement peut être refusé sans eux. Tant que les secrets et les migrations ne sont pas en place, **commiter sans pousser** sur `main` : le déploiement automatique partirait sans eux.
 
 ### 1. Créer le widget Turnstile
 
@@ -141,9 +141,20 @@ Les ranger dans un gestionnaire de mots de passe : il n'existe aucune autre copi
 - **Ne jamais changer `CLE_EMPREINTE`** : les comptes sont retrouvés par une empreinte calculée avec elle. Une autre clé, et plus aucune adresse ne retrouve son compte : tous les comptes sont perdus.
 - **Ne jamais changer `CLE_CHIFFREMENT`** : les adresses enregistrées deviendraient illisibles (plus d'envoi possible vers les comptes existants).
 
-### 3. Poser les trois secrets
+### 3. Appliquer les migrations
 
-Commande trouvée par `npx cf cli search "add a secret to a worker"` (`cf workers secrets update`) et vérifiée par `--help` et `--dry-run`. Depuis `quotidien/`, une fois par secret ; `read -rs` évite de laisser la valeur dans l'historique du terminal (coller la valeur, puis Entrée) :
+```sh
+cd quotidien
+npx cf d1 migrations apply <UUID de la base> --dir migrations
+```
+
+Réussite : `0003_comptes.sql` et `0004_rattachements.sql` (et `0002_recherche.sql` s'il ne l'était pas déjà) sont listés comme appliqués ; les migrations déjà passées ne sont pas rejouées. Les tables nouvelles ne gênent pas la version en ligne.
+
+### 4. Poser les trois secrets
+
+Deux cas, selon que le Worker `quotidien` a déjà été déployé ou non.
+
+**Le Worker existe déjà** (`npx cf deploy` a déjà été lancé une fois). Commande trouvée par `npx cf cli search "add a secret to a worker"` (`cf workers secrets update`, « crée une nouvelle version avec ce secret »), vérifiée par `--help` et `--dry-run`. Une fois par secret ; `read -rs` évite de laisser la valeur dans l'historique du terminal (coller la valeur, puis Entrée) :
 
 ```sh
 read -rs V && npx cf workers secrets update TURNSTILE_SECRET --worker quotidien --type secret_text --text "$V"; unset V
@@ -151,23 +162,30 @@ read -rs V && npx cf workers secrets update CLE_CHIFFREMENT --worker quotidien -
 read -rs V && npx cf workers secrets update CLE_EMPREINTE --worker quotidien --type secret_text --text "$V"; unset V
 ```
 
-Réussite : chaque commande répond sans erreur (elle crée une nouvelle version du Worker avec le secret).
-
-### 4. Écrire la sitekey
-
-Dans `cloudflare.config.ts`, remplacer `TURNSTILE_SITEKEY: bindings.text("")` par la clé de site de l'étape 1 (elle est publique : elle s'affiche dans la page). Commiter.
-
-### 5. Appliquer les migrations
+**Le Worker n'a jamais été déployé, ou en cas de doute** : non vérifié si `cf workers secrets update` accepte un Worker qui n'existe pas encore (la commande vise `…/workers/scripts/quotidien/secrets` ; aucun appel réel n'a été fait). La voie sûre est de joindre les secrets au déploiement de l'étape 6 avec `cf deploy --secrets-file` (option vue dans `npx cf deploy --help` ; `npx cf deploy --dry-run --secrets-file <fichier>` liste bien les trois secrets parmi les bindings, sans rien envoyer). Créer le fichier hors du dépôt, lisible par soi seul, puis y coller les valeurs avec un éditeur (pas en les tapant dans le terminal, qui les garderait dans l'historique) :
 
 ```sh
-npx cf d1 migrations apply <UUID de la base> --dir migrations
+(umask 077 && touch "${TMPDIR:-/tmp}/quotidien-secrets.env")
+open -e "${TMPDIR:-/tmp}/quotidien-secrets.env"    # trois lignes : TURNSTILE_SECRET=…, CLE_CHIFFREMENT=…, CLE_EMPREINTE=…
 ```
 
-Réussite : `0002_recherche.sql` (s'il ne l'était pas déjà), `0003_comptes.sql` et `0004_rattachements.sql` sont listés comme appliqués ; les migrations déjà passées ne sont pas rejouées.
+Un `$` dans une valeur doit s'écrire `\$` (le fichier suit le format dotenv, qui développe les variables).
+
+### 5. Écrire la sitekey
+
+Dans `cloudflare.config.ts`, remplacer `TURNSTILE_SITEKEY: bindings.text("")` par la clé de site de l'étape 1 (elle est publique : elle s'affiche dans la page). Commiter, **sans pousser** tant que les étapes 3 et 4 ne sont pas faites.
 
 ### 6. Déployer
 
-`npx cf deploy` depuis `quotidien/`, ou un push sur `main` si le déploiement automatique est actif. Le faire seulement après les étapes 3 et 5.
+Depuis `quotidien/` :
+
+```sh
+npx cf deploy                                                          # secrets déjà posés (étape 4, premier cas)
+npx cf deploy --secrets-file "${TMPDIR:-/tmp}/quotidien-secrets.env"   # sinon (étape 4, second cas)
+rm -f "${TMPDIR:-/tmp}/quotidien-secrets.env"
+```
+
+Réussite : la liste des bindings montre `env.TURNSTILE_SECRET`, `env.CLE_CHIFFREMENT` et `env.CLE_EMPREINTE` en `Secret`, et `env.TURNSTILE_SITEKEY` avec la clé de site. Ensuite seulement, pousser sur `main`. Non vérifié : que les déploiements suivants (workflow automatique, sans `--secrets-file`) gardent les secrets déjà posés ; le contrôler après le premier passage du workflow (étape 7 : la page de connexion doit toujours afficher le formulaire).
 
 ### 7. Tester avec sa propre adresse
 

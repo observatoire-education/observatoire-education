@@ -33,7 +33,13 @@ describe("messageResultat", () => {
     );
   });
   test("les autres résultats connus ont un texte", () => {
-    for (const r of ["ok", "deja", "inconnu", "absent", "preferences"]) expect(messageResultat(r, null)).toBeString();
+    for (const r of ["deja", "inconnu", "preferences"]) expect(messageResultat(r, null)).toBeString();
+  });
+  test("ajouté, retiré, absent", () => {
+    expect(messageResultat("ajoute", null)).toBe("Établissement ajouté.");
+    expect(messageResultat("retire", null)).toBe("Établissement retiré.");
+    expect(messageResultat("absent", null)).toBe("Cet établissement ne fait pas partie de vos établissements.");
+    expect(messageResultat("ok", null)).toBeNull();
   });
   test("valeur inconnue ou absente : null", () => {
     expect(messageResultat("n-importe-quoi", null)).toBeNull();
@@ -56,7 +62,8 @@ describe("dateEnLettres", () => {
 
 describe("adresseApresAction", () => {
   test("résultat simple", () => {
-    expect(adresseApresAction({ resultat: "ok" })).toBe("/compte/?r=ok");
+    expect(adresseApresAction("ajoute")).toBe("/compte/?r=ajoute");
+    expect(adresseApresAction({ resultat: "absent" })).toBe("/compte/?r=absent");
     expect(adresseApresAction("plein")).toBe("/compte/?r=plein");
   });
   test("trop-tot porte la date", () => {
@@ -90,10 +97,11 @@ describe("adresseApresConnexion", () => {
 });
 
 describe("connexionOuverte", () => {
-  const ENV = { TURNSTILE_SITEKEY: "1x00000000000000000000AA", CLE_CHIFFREMENT: "a", CLE_EMPREINTE: "b" };
+  const ENV = { TURNSTILE_SITEKEY: "1x00000000000000000000AA", TURNSTILE_SECRET: "s", CLE_CHIFFREMENT: "a", CLE_EMPREINTE: "b" };
   test("sitekey et clés présentes", () => expect(connexionOuverte(ENV)).toBe(true));
   test("sitekey vide : fermée", () => expect(connexionOuverte({ ...ENV, TURNSTILE_SITEKEY: "" })).toBe(false));
   test("clé absente : fermée", () => expect(connexionOuverte({ ...ENV, CLE_EMPREINTE: undefined })).toBe(false));
+  test("secret Turnstile absent : fermée", () => expect(connexionOuverte({ ...ENV, TURNSTILE_SECRET: "" })).toBe(false));
 });
 
 describe("lireChoixProfil", () => {
