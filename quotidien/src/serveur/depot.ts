@@ -75,6 +75,17 @@ export async function vacancesDeLAcademie(db: Base, academie: string): Promise<P
   return results.map((v) => ({ debut: v.debut, finExclue: v.fin_exclue, libelle: v.libelle }));
 }
 
+function decoderCases(brut: string, constatId: string): string[] {
+  let v: unknown;
+  try {
+    v = JSON.parse(brut);
+  } catch {
+    v = null;
+  }
+  if (!Array.isArray(v) || !v.every((c) => typeof c === "string")) throw new Error(`Cases illisibles pour le constat ${constatId}`);
+  return v;
+}
+
 /** Constats de l'établissement avec leurs déclarations (`cases` décodées). */
 export async function constatsDeLEtablissement(db: Base, uai: string): Promise<Constat[]> {
   const constats = await db
@@ -93,7 +104,7 @@ export async function constatsDeLEtablissement(db: Base, uai: string): Promise<C
     liste.push({
       compte: d.compte,
       personnel: d.personnel === 1,
-      cases: JSON.parse(d.cases) as string[],
+      cases: decoderCases(d.cases, d.constat_id),
       ...(d.quantite === null ? {} : { quantite: d.quantite }),
     });
     parConstat.set(d.constat_id, liste);

@@ -1,6 +1,6 @@
 // Fiche d'un établissement : constats de la base, bornés à l'année scolaire, fusionnés puis chiffrés.
 import type { LigneEtablissement } from "../referentiel/etablissement.ts";
-import type { ContexteCalendrier, PeriodeVacances } from "../regles/calendrier.ts";
+import { estCaseCochable, type ContexteCalendrier, type PeriodeVacances } from "../regles/calendrier.ts";
 import { chiffresFiche, type ChiffresFiche } from "../regles/fiche.ts";
 import { fusionner, type Constat } from "../regles/fusion.ts";
 import { typeConstat } from "../regles/types-constat.ts";
@@ -32,17 +32,21 @@ export function anneeScolaire(vacances: PeriodeVacances[], aujourdhui: string): 
 }
 
 /**
- * Ne garde que les cases de l'année. Heures et trajets sont réduits au prorata des cases gardées (une déclaration
- * ne gonfle pas l'année en cours) ; une température n'est pas réduite. Sans case gardée, la déclaration disparaît.
+ * Ne garde que les cases de l'année. Heures et trajets sont réduits au prorata des cases cochables gardées sur les
+ * cases cochables déclarées (même base que `fusionner`, sinon une déclaration gonflerait l'année en cours) ;
+ * une température n'est pas réduite. Sans case gardée, la déclaration disparaît.
  */
-function bornerALAnnee(constat: Constat, annee: AnneeScolaire): Constat {
-  const genre = typeConstat(constat.type)?.quantite(constat.degre) ?? null;
+function bornerALAnnee(constat: Constat, annee: AnneeScolaire, ctx: ContexteCalendrier): Constat {
+  const def = typeConstat(constat.type);
+  const genre = def?.quantite(constat.degre) ?? null;
+  const cochables = (cs: string[]) => (def ? cs.filter((c) => estCaseCochable(c, def.granularite(constat.degre), ctx)).length : 0);
   const declarations = constat.declarations.flatMap((d) => {
     const cases = d.cases.filter((c) => c.slice(0, 10) >= annee.debut && c.slice(0, 10) < annee.finExclue);
     if (cases.length === 0) return [];
     const { quantite, ...reste } = d;
     const proratiser = quantite !== undefined && (genre === "heures" || genre === "trajets");
-    const nouvelle = proratiser ? (quantite * cases.length) / d.cases.length : quantite;
+    const avant = cochables(d.cases);
+    const nouvelle = proratiser && avant > 0 ? (quantite * cochables(cases)) / avant : quantite;
     return [{ ...reste, cases, ...(nouvelle === undefined ? {} : { quantite: nouvelle }) }];
   });
   return { ...constat, declarations };
@@ -64,6 +68,6 @@ export async function ficheEtablissement(
   }
   const ctx: ContexteCalendrier = { vacances, territoire: etab.territoire, samediMatin: false, aujourdhui };
   const constats = await constatsDeLEtablissement(db, uai);
-  const retenus = constats.map((c) => fusionner(bornerALAnnee(c, annee), ctx));
+  const retenus = constats.map((c) => fusionner(bornerALAnnee(c, annee, ctx), ctx));
   return { etablissement: etab, annee: annee.libelle, chiffres: chiffresFiche(retenus, infos) };
 }

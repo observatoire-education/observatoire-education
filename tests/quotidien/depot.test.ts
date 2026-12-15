@@ -1,4 +1,5 @@
 import { expect, test } from "bun:test";
+import type { ChiffresFiche } from "@obs/quotidien/regles/fiche";
 import { chercherEtablissements, etablissement } from "@obs/quotidien/serveur/depot";
 import { anneeScolaire, ficheEtablissement } from "@obs/quotidien/serveur/fiche-etablissement";
 import { vacancesParAcademie } from "@obs/quotidien/referentiel/calendrier-api";
@@ -16,6 +17,10 @@ const ligne = (uai: string, nom: string, extra: Partial<LigneEtablissement> = {}
   territoire: "metropole", ...extra,
 });
 const vacancesNantes = vacancesParAcademie([...(fixtureEte as LigneCalendrier[]), ...(fixture as LigneCalendrier[])]);
+const TOUT_NULL: ChiffresFiche = {
+  heuresPerdues: null, uniteHeures: "heures", fermeturesTotales: null, uniteFermetures: "journees", autresPersonnelsJours: null,
+  batimentJours: null, froidPlusHaute: null, chaudPlusBasse: null, transportTrajets: null, internatNuits: null, accueilJours: null,
+};
 const COLLEGE = "0440001A";
 
 function base(lignes: LigneEtablissement[], vacances = vacancesNantes): BaseDeTest {
@@ -101,7 +106,7 @@ test("fiche : absence confirmée par deux comptes, quantité minorée", async ()
   expect(fiche?.annee).toBe("2026-2027");
   expect(fiche?.etablissement.uai).toBe(COLLEGE);
   expect(fiche?.chiffres.heuresPerdues).toEqual({ valeur: 4 });
-  expect(fiche?.chiffres).toMatchObject({ uniteHeures: "heures", fermeturesTotales: null, batimentJours: null, transportTrajets: null, accueilJours: null });
+  expect(fiche?.chiffres).toEqual({ ...TOUT_NULL, heuresPerdues: { valeur: 4 } });
 });
 
 test("fiche : une case de l'année précédente n'est pas comptée", async () => {
@@ -136,8 +141,37 @@ test("fiche : académie sans vacances en base, tous les chiffres à null", async
   ]);
   const fiche = await ficheEtablissement(b, "0990001A", "2026-12-15");
   expect(fiche).not.toBeNull();
-  expect(fiche?.chiffres).toEqual({
-    heuresPerdues: null, uniteHeures: "heures", fermeturesTotales: null, uniteFermetures: "journees", autresPersonnelsJours: null,
-    batimentJours: null, froidPlusHaute: null, chaudPlusBasse: null, transportTrajets: null, internatNuits: null, accueilJours: null,
-  });
+  expect(fiche?.chiffres).toEqual(TOUT_NULL);
+});
+
+test("fiche : le prorata ne compte que les cases cochables (samedi non cochable)", async () => {
+  const b = base([ligne(COLLEGE, "Collège Saint-Exupéry")]);
+  await declarer(b, "c1", COLLEGE, "prof-absent", [
+    { compte: "a", personnel: true, cases: ["2026-06-10", "2026-12-12", "2026-12-14"], quantite: 6 },
+  ]);
+  expect((await ficheEtablissement(b, COLLEGE, "2026-12-15"))?.chiffres.heuresPerdues).toEqual({ valeur: 3 });
+});
+
+test("fiche : les trajets sont réduits au prorata des cases de l'année", async () => {
+  const b = base([ligne(COLLEGE, "Collège Saint-Exupéry")]);
+  await declarer(b, "c1", COLLEGE, "car-absent", [
+    { compte: "a", personnel: true, cases: ["2026-06-10", "2026-06-11", "2026-12-09", "2026-12-10"], quantite: 4 },
+  ]);
+  expect((await ficheEtablissement(b, COLLEGE, "2026-12-15"))?.chiffres.transportTrajets).toBe(2);
+});
+
+test("fiche : académie avec vacances mais sans été suivant, annee vide et chiffres à null", async () => {
+  const sansSuivant = [{ academie: "Nantes", periodes: vacancesNantes[0]!.periodes.filter((p) => p.debut < "2027-01-01") }];
+  const b = base([ligne(COLLEGE, "Collège Saint-Exupéry")], sansSuivant);
+  await declarer(b, "c1", COLLEGE, "prof-absent", [{ compte: "a", personnel: true, cases: ["2026-12-14"], quantite: 4 }]);
+  const fiche = await ficheEtablissement(b, COLLEGE, "2026-12-15");
+  expect(fiche?.annee).toBe("");
+  expect(fiche?.chiffres).toEqual(TOUT_NULL);
+});
+
+test("cases illisibles : erreur nommant le constat", async () => {
+  const b = base([ligne(COLLEGE, "Collège Saint-Exupéry")]);
+  await declarer(b, "c1", COLLEGE, "prof-absent", [{ compte: "a", cases: [] }]);
+  await b.prepare("update declarations set cases = ?").bind('{"x":1}').run();
+  await expect(ficheEtablissement(b, COLLEGE, "2026-12-15")).rejects.toThrow("c1");
 });
