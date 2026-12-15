@@ -1,0 +1,24 @@
+{
+  "uai": "0010226R",
+  "nom": "Ecole maternelle",
+  "famille": "maternelle",
+  "secteur": "public",
+  "dep": "01",
+  "acaLibelle": "Lyon",
+  "commune": "Arvière-en-Valromey",
+  "codeCommune": "01453",
+  "internat": false,
+  "fermeLe": null,
+  "disparuLe": null,
+  "classes": {
+    "total": 2
+  },
+  "eleves": {
+    "niveaux": [
+      {
+        "libelle": "Préélémentaire",
+        "eleves": 11
+      }
+    ]
+  }
+}

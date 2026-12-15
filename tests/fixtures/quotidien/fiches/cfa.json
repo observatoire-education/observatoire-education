@@ -1,0 +1,17 @@
+{
+  "uai": "0010826T",
+  "nom": "Organisme de formation-Centre de formation d'apprentis CECOF BERNARD PALISSY AMBERIEU EN BUGEY",
+  "famille": "cfa",
+  "secteur": null,
+  "dep": "01",
+  "acaLibelle": "Lyon",
+  "commune": null,
+  "codeCommune": null,
+  "internat": false,
+  "fermeLe": null,
+  "disparuLe": null,
+  "classes": null,
+  "eleves": {
+    "niveaux": []
+  }
+}

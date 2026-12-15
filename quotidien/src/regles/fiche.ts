@@ -93,7 +93,8 @@ function auBonFormat(constats: ConstatRetenu[], degre: Degre): ConstatRetenu[] {
 
 export function chiffresFiche(constatsBruts: ConstatRetenu[], etabBrut: Etablissement): ChiffresFiche {
   // Un nombre de classes nul, négatif ou non fini est inconnu.
-  const etab: Etablissement = { ...etabBrut, nbClasses: etabBrut.nbClasses !== null && etabBrut.nbClasses > 0 ? etabBrut.nbClasses : null };
+  const n = etabBrut.nbClasses;
+  const etab: Etablissement = { ...etabBrut, nbClasses: n !== null && Number.isFinite(n) && n > 0 ? n : null };
   const connus = auBonFormat(constatsBruts.filter((c) => typeConstat(c.type)), etab.degre);
   const deFamille = (f: Famille) => connus.filter((c) => typeConstat(c.type)?.famille === f);
   const deType = (...codes: string[]) => connus.filter((c) => codes.includes(c.type));

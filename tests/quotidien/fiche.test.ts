@@ -130,3 +130,7 @@ test("cases au mauvais format de granularité ignorées (second degré sur une �
   const nuit = fiche([r("internat-ferme", ["2026-12-07:matin", "2026-12-08"])], { uai: "x", degre: "second", nbClasses: 20 });
   expect(nuit.internatNuits).toBe(1);
 });
+test("nombre de classes infini : traité comme inconnu, donc masqué", () => {
+  const c = fiche([r("prof-absent", ["2026-12-07:matin"], null, "CM1")], { uai: "x", degre: "premier", nbClasses: Infinity });
+  expect(c.heuresPerdues).toEqual({ masque: "petite-ecole" });
+});

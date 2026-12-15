@@ -1,0 +1,17 @@
+{
+  "uai": "0010006B",
+  "nom": "Lycée polyvalent Saint-Exupéry",
+  "famille": "lpo",
+  "secteur": "public",
+  "dep": "01",
+  "acaLibelle": "Lyon",
+  "commune": "Valserhône",
+  "codeCommune": "01033",
+  "internat": true,
+  "fermeLe": null,
+  "disparuLe": null,
+  "classes": null,
+  "eleves": {
+    "niveaux": []
+  }
+}
