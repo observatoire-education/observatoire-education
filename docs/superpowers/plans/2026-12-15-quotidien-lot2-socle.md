@@ -29,7 +29,7 @@
 **Précisions apportées par ce plan à la conception** (des choix du plan, à signaler au porteur) :
 - **Nombre de classes au second degré** : l'open data ne le publie pas (vérifié sur les jeux d'effectifs des collèges et des lycées). On retient un minorant : le nombre de niveaux qui ont au moins un élève (`eleves.niveaux`), soit 4 pour un collège complet. Ce nombre ne sert qu'au masque « moins de 3 classes ». Au second degré, la fermeture totale n'est jamais multipliée par le nombre de classes.
 - **Calendrier scolaire** : il est lu directement depuis l'API par le script des référentiels, sans passer par une nouvelle source de la collecte. Le jeu est petit, et il ne sert ni aux pages ni aux archives de l'observatoire.
-- **Année scolaire d'une fiche** : du 1er septembre au 31 août. Les cases hors de cette période ne comptent pas dans la fiche de l'année en cours.
+- **Année scolaire d'une fiche** : bornée par les vraies dates du calendrier de l'académie. Elle commence le jour de la rentrée (fin exclue des dernières « Vacances d'Été » terminées) et finit au début des vacances d'été suivantes. Les cases hors de cette période ne comptent pas. Si l'une des deux bornes manque dans le calendrier, aucun chiffre n'est publié.
 - **Reporté au lot 4 (saisie)** : la quantité obligatoire dans le formulaire, y compris pour un « moi aussi », et les listes de classes fixes. Ce lot ne crée aucun formulaire de saisie.
 
 ## Review Focus
@@ -130,7 +130,7 @@ create table declarations (
 - Consumes: `ligneEtablissement`, `sqlReferentiel`, `VacancesAcademie` (tâches 1 et 2) ; `periodesVacances`, `LigneCalendrier` (`regles/calendrier.ts`)
 - Produces:
   - `vacancesParAcademie(lignes: LigneCalendrier[]): VacancesAcademie[]` : regroupe par `location` et applique `periodesVacances`.
-  - `telechargerCalendrier(annees: string[], f?: typeof fetch): Promise<LigneCalendrier[]>` : appelle `https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-calendrier-scolaire/exports/json?where=annee_scolaire in (…)` en une seule requête, sur l'année en cours et la suivante.
+  - `telechargerCalendrier(annees: string[], f?: typeof fetch): Promise<LigneCalendrier[]>` : appelle `https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-calendrier-scolaire/exports/json?where=annee_scolaire in (…)` en une seule requête, sur l'année précédente, l'année en cours et la suivante. Les vacances d'été de l'année précédente donnent la date de rentrée.
   - Le script, lancé depuis la racine après `bun run data` : il lit `site/data/index.json` puis chaque `site/data/fiches/<uai>.json` du périmètre. Il écrit `.cache/quotidien/referentiel.sql`, puis affiche au journal le nombre d'établissements par degré et la liste des académies d'établissements absentes du calendrier. Il s'arrête en erreur si moins de 40 000 établissements sont retenus (garde-fou contre des données partielles).
 
 - [ ] **Step 1 : tests qui échouent.**
@@ -153,18 +153,19 @@ create table declarations (
 - Produces:
   - `chercherEtablissements(db: Base, q: string): Promise<{ uai: string; nom: string; commune: string }[]>` : à partir de 3 caractères normalisés, `nom_recherche like ?` sur chaque mot (tous les mots doivent figurer), 10 résultats au plus, triés par nom. En dessous de 3 caractères : `[]`, sans requête.
   - `etablissement(db: Base, uai: string): Promise<LigneEtablissement | null>`
-  - `anneeScolaire(aujourdhui: string): { debut: string; finExclue: string; libelle: string }` : par exemple `"2026-12-15"` donne `{ debut: "2026-09-01", finExclue: "2027-09-01", libelle: "2026-2027" }`.
+  - `anneeScolaire(vacances: PeriodeVacances[], aujourdhui: string): { debut: string; finExclue: string; libelle: string } | null` : les périodes de libellé « Vacances d'Été » de l'académie bornent l'année. `debut` est la plus grande `finExclue` d'un été inférieure ou égale à `aujourdhui`, c'est-à-dire la rentrée. `finExclue` est le `debut` de l'été suivant. `libelle` vaut `AAAA-AAAA`, d'après l'année de `debut`. La fonction renvoie `null` s'il manque l'une des deux bornes. Exemple pour Nantes au 15 décembre 2026, avec l'été 2026 (fin exclue le 1er septembre 2026, jour de la rentrée) et l'été 2027 (début le 3 juillet 2027) : `{ debut: "2026-09-01", finExclue: "2027-07-03", libelle: "2026-2027" }`. Pendant les vacances d'été, le 20 juillet 2027 par exemple, c'est l'année qui vient de finir qui s'affiche : `debut` vaut 2026-09-01 et `finExclue` 2027-07-03.
   - `ficheEtablissement(db: Base, uai: string, aujourdhui: string): Promise<{ etablissement: LigneEtablissement; annee: string; chiffres: ChiffresFiche } | null>`. Elle :
     - lit l'établissement, ses vacances et ses constats avec leurs déclarations (`cases` décodées en JSON) ;
     - construit le `ContexteCalendrier` (`samediMatin: false`) et applique `fusionner` à chaque constat ;
     - ne garde que les cases de l'année scolaire ;
-    - si l'académie n'a aucune période de vacances en base, renvoie des chiffres tous à `null` sans appeler `fusionner` ;
+    - si l'académie n'a aucune période de vacances en base, ou si `anneeScolaire` renvoie `null`, renvoie des chiffres tous à `null` sans appeler `fusionner` ;
     - applique `chiffresFiche`.
 
 - [ ] **Step 1 : tests qui échouent** (sur `baseDeTest()` alimentée par `sqlReferentiel`, plus des constats et déclarations insérés à la main).
   - Recherche : « saint exupery » et « SAINT-EXUPÉRY » trouvent « Collège Saint-Exupéry ». « sa » ne déclenche aucune requête. Une recherche qui couvre plus de 10 établissements en rend 10. Une requête qui contient `'` ne lève pas d'erreur.
   - Fiche : un collège de Nantes avec une absence `prof-absent` confirmée par deux comptes (le 14 décembre 2026, 4 h et 6 h) donne `heuresPerdues` `{ valeur: 4 }` au 15 décembre 2026. Les autres familles sont à `null`.
   - Une case du 10 juin 2026 (année précédente) n'est pas comptée en 2026-2027.
+  - `anneeScolaire` : l'exemple de Nantes (15 décembre 2026 et 20 juillet 2027) ; sans l'été suivant en base → `null`. La fixture `calendrier-nantes-2026-2027.json` est complétée par la ligne « Vacances d'Été » `Élèves` de 2025-2026, prise sur l'API.
   - Un établissement d'une académie sans vacances en base : la fiche est rendue avec tous ses chiffres à `null`, même avec une absence confirmée un mardi de décembre. Sans calendrier, on ne sait pas quels jours sont des jours de classe : on ne compte rien plutôt que de compter des vacances.
   - Un UAI inconnu donne `null`.
 - [ ] **Step 2 : vérifier l'échec**, puis **Step 3 : implémenter**.
