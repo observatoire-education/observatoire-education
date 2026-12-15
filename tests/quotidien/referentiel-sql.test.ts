@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { sqlReferentiel } from "@obs/quotidien/referentiel/sql";
+import { motsDe, sqlReferentiel } from "@obs/quotidien/referentiel/sql";
 import type { LigneEtablissement } from "@obs/quotidien/referentiel/etablissement";
 import { baseDeTest, executerScript } from "./aide-base.ts";
 
@@ -89,4 +89,36 @@ test("noms adversaires relus à l'identique", async () => {
   executerScript(base, sqlReferentiel(noms.map((n, i) => ligne(`U${i}`, n)), vacances, "t1"));
   const r = await base.prepare("select nom from etablissements order by uai").all<{ nom: string }>();
   expect(r.results.map((x) => x.nom)).toEqual(noms.map((n) => n.replaceAll("\u0000", "")));
+});
+
+test("motsDe : mots distincts de 2 caractères au moins", () => {
+  expect(motsDe("ecole jules ferry l isle d abeau")).toEqual(["ecole", "jules", "ferry", "isle", "abeau"]);
+  expect(motsDe("ecole ecole jules")).toEqual(["ecole", "jules"]);
+});
+
+test("index de mots : vidé puis une ligne par mot et par établissement, instructions sous 60 000 octets", async () => {
+  const base = baseDeTest();
+  const lignes = [{ ...ligne("0440001A", "x"), nomRecherche: "ecole jules ferry nantes" }, { ...ligne("0440002B", "x"), nomRecherche: "college jean moulin nantes" }];
+  const sql = sqlReferentiel(lignes, vacances, "t1");
+  expect(sql.startsWith("delete from mots_recherche;")).toBe(true);
+  executerScript(base, sql);
+  executerScript(base, sql);
+  expect((await base.prepare("select count(*) as n from mots_recherche").first<{ n: number }>())?.n).toBe(8);
+  const r = await base.prepare("select uai from mots_recherche where mot = ? order by uai").bind("nantes").all<{ uai: string }>();
+  expect(r.results.map((x) => x.uai)).toEqual(["0440001A", "0440002B"]);
+  // Beaucoup de mots : lots fermés avant 60 000 octets, 500 lignes.
+  const gros = Array.from({ length: 3000 }, (_, i) => ({ ...ligne(`044${String(i).padStart(4, "0")}A`, "x"), nomRecherche: `ecole mot${i} autre${i} nantes` }));
+  const instructions = sqlReferentiel(gros, vacances, "t2").split(";\n").filter((i) => i.startsWith("insert or ignore into mots_recherche"));
+  expect(instructions.length).toBeGreaterThan(1);
+  for (const i of instructions) expect(new TextEncoder().encode(i).length).toBeLessThanOrEqual(60_000);
+  executerScript(base, sqlReferentiel(gros, vacances, "t2"));
+  expect((await base.prepare("select count(*) as n from mots_recherche").first<{ n: number }>())?.n).toBe(3000 * 4);
+});
+
+test("établissement désactivé : ses mots sont retirés de l'index", async () => {
+  const base = baseDeTest();
+  executerScript(base, sqlReferentiel([ligne("0440001A", "Alpha"), ligne("0440002B", "Beta")], vacances, "t1"));
+  executerScript(base, sqlReferentiel([ligne("0440002B", "Beta")], vacances, "t2"));
+  const r = await base.prepare("select distinct uai from mots_recherche").all<{ uai: string }>();
+  expect(r.results).toEqual([{ uai: "0440002B" }]);
 });

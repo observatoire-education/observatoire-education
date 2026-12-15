@@ -133,7 +133,7 @@ Le fichier `quotidien-import.jsonc` est celui de l'étape 4 : le recréer s'il a
 
 ## Coût
 
-Chaque recherche lit toute la table des établissements (environ 58 000 lignes) : le motif `like '%…%'` ne peut pas utiliser d'index. L'offre gratuite de D1 (5 millions de lignes lues par jour) ne tient donc qu'environ **85 recherches par jour**. L'offre payante (Workers Paid) est conseillée dès la mise en ligne. Si la recherche est très utilisée, prévoir un index plein texte (FTS5) pour ne plus lire toute la table.
+Une recherche passe par la table `mots_recherche` : elle lit à peu près les établissements dont un mot commence par le mot le plus long de la requête (quelques centaines de lignes), au lieu des 58 000 de la table. Une requête réduite à un mot très courant (« ecole ») lit encore beaucoup de lignes. Le rafraîchissement du référentiel écrit environ 300 000 lignes de mots (il vide puis reconstruit l'index), ce qui compte dans les écritures quotidiennes de D1. Après `0002_recherche.sql`, la recherche ne trouve rien tant que le référentiel n'a pas été réappliqué.
 
 ## Développement local
 

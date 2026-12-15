@@ -88,6 +88,28 @@ test("recherche : au plus 8 mots pris en compte, une requête de 120 mots ne lè
   expect(Math.max(...valeursLiees)).toBeLessThanOrEqual(8);
 });
 
+test("recherche : préfixes de mots, mots combinés, mot qui ne commence aucun mot", async () => {
+  const b = base([
+    ligne(COLLEGE, "École Jules Ferry"),
+    ligne("0440002B", "École Jules Ferry", { commune: "Rezé", nomRecherche: normaliserRecherche("École Jules Ferry Rezé") }),
+  ]);
+  expect(await chercherEtablissements(b, "jul fer")).toHaveLength(2);
+  expect(await chercherEtablissements(b, "ferry nantes")).toEqual([{ uai: COLLEGE, nom: "École Jules Ferry", commune: "Nantes" }]);
+  expect(await chercherEtablissements(b, "erry")).toEqual([]);
+});
+
+test("recherche : le plan de requête passe par l'index de mots, sans balayer les établissements", async () => {
+  const b = base([ligne(COLLEGE, "École Jules Ferry")]);
+  let sqlVu = "";
+  const espion = { prepare: (sql: string) => { sqlVu = sql; return b.prepare(sql); } };
+  await chercherEtablissements(espion, "jules ferry");
+  const plan = b.brut.query(`explain query plan ${sqlVu}`).all("jules", "%ferry%" as never) as { detail: string }[];
+  const texte = plan.map((p) => p.detail).join("\n");
+  expect(texte).toContain("mots_recherche");
+  expect(texte).toContain("PRIMARY KEY");
+  expect(texte).not.toContain("SCAN etablissements");
+});
+
 test("recherche et lecture : un établissement inactif est inconnu", async () => {
   const b = base([ligne(COLLEGE, "Collège Saint-Exupéry")]);
   await b.prepare("update etablissements set actif = 0").run();

@@ -24,10 +24,16 @@ export async function chercherEtablissements(db: Base, q: string): Promise<Resul
   const normalisee = normaliserRecherche(q);
   if (normalisee.length < LONGUEUR_MINI) return [];
   const mots = normalisee.split(" ").slice(0, MOTS_MAX);
-  const conditions = mots.map(() => "nom_recherche like ? escape '\\'").join(" and ");
+  // Pivot : le mot le plus long (le premier en cas d'égalité) ; l'index borne les candidats à ses préfixes.
+  const pivot = mots.filter((m) => m.length >= 2).reduce<string | null>((p, m) => (p === null || m.length > p.length ? m : p), null);
+  if (pivot === null) return [];
+  const autres = mots.filter((m) => m !== pivot);
+  const filtres = autres.map(() => " and e.nom_recherche like ? escape '\\'").join("");
   const { results } = await db
-    .prepare(`select uai, nom, commune from etablissements where actif = 1 and ${conditions} order by nom, uai limit ${RESULTATS_MAX}`)
-    .bind(...mots.map((m) => `%${echapperLike(m)}%`))
+    .prepare(
+      `select distinct e.uai, e.nom, e.commune from mots_recherche join etablissements e on e.uai = mots_recherche.uai where mots_recherche.mot >= ?1 and mots_recherche.mot < ?1 || char(65535) and e.actif = 1${filtres} order by e.nom, e.uai limit ${RESULTATS_MAX}`,
+    )
+    .bind(pivot, ...autres.map((m) => `%${echapperLike(m)}%`))
     .all<ResultatRecherche>();
   return results;
 }
