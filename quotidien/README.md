@@ -58,7 +58,9 @@ bun run quotidien:referentiel     # écrit .cache/quotidien/referentiel.sql (env
 
 Réussite : le script affiche le nombre d'établissements retenus (au moins 40 000, sinon il s'arrête).
 
-`cf` n'a pas de commande d'import de fichier SQL (`cf d1 raw` n'a pas d'option `--file` et le script dépasse la limite d'arguments). On utilise donc Wrangler 4.159.0 (la version fixée par la publication de l'observatoire). Il ne lit pas `cloudflare.config.ts` et retrouve une base par son nom dans un fichier de configuration Wrangler : on lui en donne un, temporaire et hors du dépôt, avec l'UUID de l'étape 2. À lancer depuis la racine du dépôt :
+`cf` n'a pas de commande d'import de fichier SQL (`cf d1 raw` n'a pas d'option `--file` et le script dépasse la limite d'arguments). On utilise donc Wrangler 4.159.0 (la version fixée par la publication de l'observatoire). Il ne lit pas `cloudflare.config.ts` et retrouve une base par son nom dans un fichier de configuration Wrangler : on lui en donne un, temporaire et hors du dépôt, avec l'UUID de l'étape 2.
+
+Wrangler a sa propre authentification, distincte de celle de `cf` : avant la première commande, lancer `npx wrangler@4.159.0 login` (une fenêtre de navigateur s'ouvre), ou exporter `CLOUDFLARE_API_TOKEN` et `CLOUDFLARE_ACCOUNT_ID` dans le terminal. Dans le heredoc ci-dessous, **remplacer `<UUID de l'étape 2>`** par l'identifiant noté à l'étape 2, sans les chevrons. À lancer depuis la racine du dépôt :
 
 ```sh
 # configuration Wrangler temporaire, hors du dépôt (ne pas la ranger dans le dépôt)
@@ -68,7 +70,7 @@ EOF
 npx wrangler@4.159.0 d1 execute quotidien --remote -y --file=.cache/quotidien/referentiel.sql --config "${TMPDIR:-/tmp}/quotidien-import.jsonc"
 ```
 
-Wrangler demande confirmation, puis exécute le script. Réussite : un compte de requêtes exécutées, sans erreur. Vérification :
+L'option `-y` évite toute question : le script s'exécute directement. Réussite : un compte de requêtes exécutées, sans erreur. Vérification :
 
 ```sh
 npx cf d1 raw <UUID de la base> --sql "select count(*) from etablissements where actif = 1"
@@ -100,7 +102,12 @@ Réussite : `200`, et `cache-control: public, max-age=300` sur la fiche. Si le c
 
 ### 7. Activer le déploiement automatique
 
-Le workflow `.github/workflows/quotidien.yml` se lance à chaque push sur `main` qui touche `quotidien/**`, `shared/**` ou `site/src/styles/obs.css`, et à la demande. Il ne fait rien tant que la variable de dépôt `QUOTIDIEN_ACTIF` n'est pas `true`. Il utilise les secrets `CLOUDFLARE_API_TOKEN` et `CLOUDFLARE_ACCOUNT_ID`, déjà présents.
+Le workflow `.github/workflows/quotidien.yml` se lance à chaque push sur `main` qui touche `quotidien/**`, `shared/**`, `site/src/styles/obs.css`, `bun.lock` ou `package.json` (racine), et à la demande. Il ne fait rien tant que la variable de dépôt `QUOTIDIEN_ACTIF` n'est pas `true`. Il utilise les secrets `CLOUDFLARE_API_TOKEN` et `CLOUDFLARE_ACCOUNT_ID`, déjà présents.
+
+Le jeton existant sert à la publication de l'observatoire : il n'a peut-être pas tous les droits dont Quotidien a besoin. **Avant d'activer `QUOTIDIEN_ACTIF`**, vérifier le jeton dans le tableau de bord Cloudflare (Mon profil › Jetons d'API) et le compléter si besoin :
+
+- compte : **Workers Scripts** en édition, **D1** en édition ;
+- zone `observatoireeducation.fr` : **Workers Routes** en édition et **DNS** en édition (pour le domaine personnalisé).
 
 ```sh
 gh variable set QUOTIDIEN_ACTIF --body true
@@ -110,7 +117,7 @@ Réussite : `gh variable list` montre `QUOTIDIEN_ACTIF true`. Lancer ensuite le 
 
 ## Rafraîchir le référentiel
 
-Manuel, à refaire après chaque publication de l'observatoire (le référentiel n'est pas automatisé dans ce lot, et le workflow ne le touche pas). Depuis la racine :
+Manuel, à refaire après chaque publication de l'observatoire (le référentiel n'est pas automatisé dans ce lot, et le workflow ne le touche pas). Wrangler doit être authentifié (`npx wrangler@4.159.0 login`, ou `CLOUDFLARE_API_TOKEN` et `CLOUDFLARE_ACCOUNT_ID` exportés), et `<UUID de l'étape 2>` remplacé dans le heredoc par l'identifiant de la base. Depuis la racine :
 
 ```sh
 bun run data
@@ -122,7 +129,11 @@ EOF
 npx wrangler@4.159.0 d1 execute quotidien --remote -y --file=.cache/quotidien/referentiel.sql --config "${TMPDIR:-/tmp}/quotidien-import.jsonc"
 ```
 
-Le fichier `quotidien-import.jsonc` est celui de l'étape 4 : le recréer s'il a disparu. Le script remet à jour les établissements et les vacances scolaires, puis désactive ceux qui n'apparaissent plus. Il faut l'appliquer en entier (voir l'étape 4). Après coup, refaire le comptage de l'étape 4.
+Le fichier `quotidien-import.jsonc` est celui de l'étape 4 : le recréer s'il a disparu. Le script des référentiels affiche aussi les académies sans année scolaire bornée à la date du jour (et leur nombre d'établissements) : leurs fiches ne publient aucun chiffre tant que le calendrier officiel n'a pas de rentrée pour elles. Le script remet à jour les établissements et les vacances scolaires, puis désactive ceux qui n'apparaissent plus. Il faut l'appliquer en entier (voir l'étape 4). Après coup, refaire le comptage de l'étape 4.
+
+## Coût
+
+Chaque recherche lit toute la table des établissements (environ 58 000 lignes) : le motif `like '%…%'` ne peut pas utiliser d'index. L'offre gratuite de D1 (5 millions de lignes lues par jour) ne tient donc qu'environ **85 recherches par jour**. L'offre payante (Workers Paid) est conseillée dès la mise en ligne. Si la recherche est très utilisée, prévoir un index plein texte (FTS5) pour ne plus lire toute la table.
 
 ## Développement local
 
