@@ -15,7 +15,8 @@
     "build": "bun run data && bun run --cwd site astro build && bun scripts/garde-fous.ts",
     "test": "bun test",
     "typecheck": "tsc --noEmit",
-    "quotidien:referentiel": "bun quotidien/scripts/referentiel.ts"
+    "quotidien:referentiel": "bun quotidien/scripts/referentiel.ts",
+    "quotidien:jetables": "bun quotidien/scripts/jetables.ts"
   },
   "devDependencies": {
     "@obs/shared": "workspace:*",
