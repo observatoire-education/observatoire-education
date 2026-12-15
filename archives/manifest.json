@@ -90,6 +90,60 @@
         "modified": "2026-12-03T06:01:21.685000+00:00",
         "collecteLe": "2026-12-04T03:14:17.938Z",
         "lignes": 63235
+      },
+      {
+        "sha256": "c5c319315c5bad2ad98dcb7b91e12109cf5cb772cb513d1c68ace885f6e2d28a",
+        "tag": "archives-annuaire-2026",
+        "fichier": "c5c319315c5bad2a.parquet",
+        "url": "https://github.com/observatoire-education/observatoire-education/releases/download/archives-annuaire-2026/c5c319315c5bad2a.parquet",
+        "modified": "2026-12-05T06:01:27.185000+00:00",
+        "collecteLe": "2026-12-05T10:45:09.551Z",
+        "lignes": 63235
+      },
+      {
+        "sha256": "4e42fbe0854633e8e2109221573a4008331fd1b03ad47037e9d4a125b4bc199c",
+        "tag": "archives-annuaire-2026",
+        "fichier": "4e42fbe0854633e8.parquet",
+        "url": "https://github.com/observatoire-education/observatoire-education/releases/download/archives-annuaire-2026/4e42fbe0854633e8.parquet",
+        "modified": "2026-12-07T06:01:22.566000+00:00",
+        "collecteLe": "2026-12-07T11:36:39.558Z",
+        "lignes": 63235
+      },
+      {
+        "sha256": "b7bb90887d024ba6b2008abdcb14a7645ce14abdda29443c14ae67cf476bd601",
+        "tag": "archives-annuaire-2026",
+        "fichier": "b7bb90887d024ba6.parquet",
+        "url": "https://github.com/observatoire-education/observatoire-education/releases/download/archives-annuaire-2026/b7bb90887d024ba6.parquet",
+        "modified": "2026-12-09T06:01:30.349000+00:00",
+        "collecteLe": "2026-12-09T14:55:53.546Z",
+        "lignes": 63235
+      },
+      {
+        "sha256": "bf49052d09fd7a4ab481f525815b51157870e81c5c31c5538b6243f02582842b",
+        "tag": "archives-annuaire-2026",
+        "fichier": "bf49052d09fd7a4a.parquet",
+        "url": "https://github.com/observatoire-education/observatoire-education/releases/download/archives-annuaire-2026/bf49052d09fd7a4a.parquet",
+        "modified": "2026-12-11T06:01:32.325000+00:00",
+        "collecteLe": "2026-12-11T18:14:20.719Z",
+        "lignes": 63233
+      },
+      {
+        "sha256": "74f2a94fc1f2d1c1dca307faf52f222e6cb9fe92e634fd0adcc3419a82ffdc35",
+        "tag": "archives-annuaire-2026",
+        "fichier": "74f2a94fc1f2d1c1.parquet",
+        "url": "https://github.com/observatoire-education/observatoire-education/releases/download/archives-annuaire-2026/74f2a94fc1f2d1c1.parquet",
+        "modified": "2026-12-12T06:01:31.149000+00:00",
+        "collecteLe": "2026-12-12T16:56:07.109Z",
+        "lignes": 63233
+      },
+      {
+        "sha256": "f7c583ff2ca70726d3dba51bd28dd3c2c907f20f37e2afd31068d037383a9159",
+        "tag": "archives-annuaire-2026",
+        "fichier": "f7c583ff2ca70726.parquet",
+        "url": "https://github.com/observatoire-education/observatoire-education/releases/download/archives-annuaire-2026/f7c583ff2ca70726.parquet",
+        "modified": "2026-12-14T06:01:32.549000+00:00",
+        "collecteLe": "2026-12-14T17:29:23.116Z",
+        "lignes": 63233
       }
     ],
     "ips_colleges": [
@@ -348,6 +402,16 @@
         "collecteLe": "2026-12-04T03:14:17.938Z",
         "lignes": 219095,
         "requete": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/balances-comptables-des-collectivites-et-des-etablissements-publics-locaux-avec-la-presentation-croisee-nature-fonction-2025/exports/parquet?where=cbudg%20%3D%20%221%22%20and%20((categ%20in%20(%22DEPT%22%2C%22REG%22%2C%22CTU%22%2C%22ML%22%2C%22PARIS%22)%20and%20fonction%20in%20(%22221%22%2C%2290221%22%2C%2291221%22%2C%2292221%22%2C%2293221%22%2C%2294221%22%2C%22222%22%2C%2290222%22%2C%2291222%22%2C%2292222%22%2C%2293222%22%2C%2294222%22%2C%22223%22%2C%2290223%22%2C%2291223%22%2C%2292223%22%2C%2293223%22%2C%2294223%22%2C%2222%22%2C%229022%22%2C%229122%22%2C%229222%22%2C%229322%22%2C%229422%22%2C%2224%22%2C%229024%22%2C%229124%22%2C%229224%22%2C%229324%22%2C%229424%22))%20or%20(categ%20in%20(%22Commune%22%2C%22SYND%22%2C%22PARIS%22)%20and%20(startswith(fonction%2C%20%2221%22)%20or%20startswith(fonction%2C%20%229021%22)%20or%20startswith(fonction%2C%20%229121%22)%20or%20startswith(fonction%2C%20%229221%22)%20or%20startswith(fonction%2C%20%229321%22)%20or%20startswith(fonction%2C%20%229421%22)))%20or%20(categ%20in%20(%22Commune%22%2C%22PARIS%22)%20and%20compte%20in%20(%226558%22%2C%2274741%22%2C%2274748%22)%20and%20(startswith(fonction%2C%20%2220%22)%20or%20startswith(fonction%2C%20%229020%22)%20or%20startswith(fonction%2C%20%229120%22)%20or%20startswith(fonction%2C%20%229220%22)%20or%20startswith(fonction%2C%20%229320%22)%20or%20startswith(fonction%2C%20%229420%22))))"
+      },
+      {
+        "sha256": "ec103851505ddacc5c6443bf6175df821b78717eccf93e3383ed7225efe7a386",
+        "tag": "archives-budget_2025-2026",
+        "fichier": "ec103851505ddacc.parquet",
+        "url": "https://github.com/observatoire-education/observatoire-education/releases/download/archives-budget_2025-2026/ec103851505ddacc.parquet",
+        "modified": "2026-12-11T12:47:39+00:00",
+        "collecteLe": "2026-12-11T18:14:20.719Z",
+        "lignes": 219406,
+        "requete": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/balances-comptables-des-collectivites-et-des-etablissements-publics-locaux-avec-la-presentation-croisee-nature-fonction-2025/exports/parquet?where=cbudg%20%3D%20%221%22%20and%20((categ%20in%20(%22DEPT%22%2C%22REG%22%2C%22CTU%22%2C%22ML%22%2C%22PARIS%22)%20and%20fonction%20in%20(%22221%22%2C%2290221%22%2C%2291221%22%2C%2292221%22%2C%2293221%22%2C%2294221%22%2C%22222%22%2C%2290222%22%2C%2291222%22%2C%2292222%22%2C%2293222%22%2C%2294222%22%2C%22223%22%2C%2290223%22%2C%2291223%22%2C%2292223%22%2C%2293223%22%2C%2294223%22%2C%2222%22%2C%229022%22%2C%229122%22%2C%229222%22%2C%229322%22%2C%229422%22%2C%2224%22%2C%229024%22%2C%229124%22%2C%229224%22%2C%229324%22%2C%229424%22))%20or%20(categ%20in%20(%22Commune%22%2C%22SYND%22%2C%22PARIS%22)%20and%20(startswith(fonction%2C%20%2221%22)%20or%20startswith(fonction%2C%20%229021%22)%20or%20startswith(fonction%2C%20%229121%22)%20or%20startswith(fonction%2C%20%229221%22)%20or%20startswith(fonction%2C%20%229321%22)%20or%20startswith(fonction%2C%20%229421%22)))%20or%20(categ%20in%20(%22Commune%22%2C%22PARIS%22)%20and%20compte%20in%20(%226558%22%2C%2274741%22%2C%2274748%22)%20and%20(startswith(fonction%2C%20%2220%22)%20or%20startswith(fonction%2C%20%229020%22)%20or%20startswith(fonction%2C%20%229120%22)%20or%20startswith(fonction%2C%20%229220%22)%20or%20startswith(fonction%2C%20%229320%22)%20or%20startswith(fonction%2C%20%229420%22))))"
       }
     ],
     "fermes": [
@@ -389,6 +453,26 @@
         "modified": "2026-11-28T05:00:32.249000+00:00",
         "collecteLe": "2026-11-29T10:27:21.243Z",
         "lignes": 9504,
+        "requete": "https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-etablissements-fermes/exports/parquet?where=date_fermeture%20%3E%3D%20date'2012-01-01'%20and%20(nature_uai_libe%20like%20%22COLLEGE%25%22%20or%20nature_uai_libe%20like%20%22LYCEE%25%22%20or%20nature_uai_libe%20like%20%22ETAB%20REGIONAL%25%22%20or%20nature_uai_libe%20like%20%22ECOLE%25%22)"
+      },
+      {
+        "sha256": "3a450c166a79ee6e8d971701e8da2d63d16054fab656cce13e4906f8e5c756c9",
+        "tag": "archives-fermes-2026",
+        "fichier": "3a450c166a79ee6e.parquet",
+        "url": "https://github.com/observatoire-education/observatoire-education/releases/download/archives-fermes-2026/3a450c166a79ee6e.parquet",
+        "modified": "2026-12-04T05:00:32.170000+00:00",
+        "collecteLe": "2026-12-05T10:45:09.551Z",
+        "lignes": 9505,
+        "requete": "https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-etablissements-fermes/exports/parquet?where=date_fermeture%20%3E%3D%20date'2012-01-01'%20and%20(nature_uai_libe%20like%20%22COLLEGE%25%22%20or%20nature_uai_libe%20like%20%22LYCEE%25%22%20or%20nature_uai_libe%20like%20%22ETAB%20REGIONAL%25%22%20or%20nature_uai_libe%20like%20%22ECOLE%25%22)"
+      },
+      {
+        "sha256": "0dc42351f9bdcb32819e3d300d0da681f2eccd841486f26f9034ecd8f59e9b5a",
+        "tag": "archives-fermes-2026",
+        "fichier": "0dc42351f9bdcb32.parquet",
+        "url": "https://github.com/observatoire-education/observatoire-education/releases/download/archives-fermes-2026/0dc42351f9bdcb32.parquet",
+        "modified": "2026-12-12T05:00:42.066000+00:00",
+        "collecteLe": "2026-12-12T16:56:07.109Z",
+        "lignes": 9506,
         "requete": "https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-etablissements-fermes/exports/parquet?where=date_fermeture%20%3E%3D%20date'2012-01-01'%20and%20(nature_uai_libe%20like%20%22COLLEGE%25%22%20or%20nature_uai_libe%20like%20%22LYCEE%25%22%20or%20nature_uai_libe%20like%20%22ETAB%20REGIONAL%25%22%20or%20nature_uai_libe%20like%20%22ECOLE%25%22)"
       }
     ],
@@ -671,6 +755,16 @@
         "collecteLe": "2026-11-25T11:17:25.558Z",
         "lignes": 3952,
         "requete": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/balances-comptables-des-collectivites-et-des-etablissements-publics-locaux-avec-la-presentation-croisee-nature-fonction-2025/exports/parquet?where=cbudg%20%3D%20%221%22%20and%20categ%20in%20(%22REG%22%2C%22CTU%22%2C%22DEPT%22%2C%22ML%22%2C%22PARIS%22%2C%22GFP%22%2C%22SYND%22)%20and%20((nomen%20in%20(%22M57%22%2C%20%22M52%22)%20and%20fonction%20in%20(%2281%22%2C%229081%22%2C%229381%22%2C%22252%22%2C%2290252%22%2C%2293252%22))%20or%20(nomen%20%3D%20%22M14%22%20and%20fonction%20in%20(%22252%22%2C%2290252%22%2C%2293252%22))%20or%20(nomen%20%3D%20%22M71%22%20and%20categ%20%3D%20%22REG%22%20and%20fonction%20in%20(%2293811%22%2C%2293813%22%2C%2293815%22)))"
+      },
+      {
+        "sha256": "19a42ff3f68b161c4dd6c258b5b31a8b7eacd6f86c89d97eb3566a9846d72f31",
+        "tag": "archives-transport_2025-2026",
+        "fichier": "19a42ff3f68b161c.parquet",
+        "url": "https://github.com/observatoire-education/observatoire-education/releases/download/archives-transport_2025-2026/19a42ff3f68b161c.parquet",
+        "modified": "2026-12-11T12:47:39+00:00",
+        "collecteLe": "2026-12-11T18:14:20.719Z",
+        "lignes": 3953,
+        "requete": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/balances-comptables-des-collectivites-et-des-etablissements-publics-locaux-avec-la-presentation-croisee-nature-fonction-2025/exports/parquet?where=cbudg%20%3D%20%221%22%20and%20categ%20in%20(%22REG%22%2C%22CTU%22%2C%22DEPT%22%2C%22ML%22%2C%22PARIS%22%2C%22GFP%22%2C%22SYND%22)%20and%20((nomen%20in%20(%22M57%22%2C%20%22M52%22)%20and%20fonction%20in%20(%2281%22%2C%229081%22%2C%229381%22%2C%22252%22%2C%2290252%22%2C%2293252%22))%20or%20(nomen%20%3D%20%22M14%22%20and%20fonction%20in%20(%22252%22%2C%2290252%22%2C%2293252%22))%20or%20(nomen%20%3D%20%22M71%22%20and%20categ%20%3D%20%22REG%22%20and%20fonction%20in%20(%2293811%22%2C%2293813%22%2C%2293815%22)))"
       }
     ],
     "idf_lycees": [
@@ -690,6 +784,15 @@
         "url": "https://github.com/observatoire-education/observatoire-education/releases/download/archives-idf_lycees-2026/a61d0742f726f578.parquet",
         "modified": "2026-12-01T07:08:08.685000+00:00",
         "collecteLe": "2026-12-01T19:22:38.553Z",
+        "lignes": 688
+      },
+      {
+        "sha256": "3e790ac225abb51997e3eca8906b66d12addccd33698252996356295ba3a5105",
+        "tag": "archives-idf_lycees-2026",
+        "fichier": "3e790ac225abb519.parquet",
+        "url": "https://github.com/observatoire-education/observatoire-education/releases/download/archives-idf_lycees-2026/3e790ac225abb519.parquet",
+        "modified": "2026-12-08T07:08:08.535000+00:00",
+        "collecteLe": "2026-12-08T13:15:54.302Z",
         "lignes": 688
       }
     ],
@@ -791,6 +894,26 @@
         "collecteLe": "2026-12-02T11:14:38.277Z",
         "lignes": 1403,
         "requete": "https://enseignement-agricole.opendatasoft.com/api/explore/v2.1/catalog/datasets/refea-liste-des-etablissements-proposant-des-formations-agricoles-2026-2027/exports/parquet?where=uai_code_educnationale%20is%20not%20null"
+      },
+      {
+        "sha256": "237e449871aec2e7a130b1a9f9b40b2ecaf7d644e9b8650e5d3d370c0507aae0",
+        "tag": "archives-refea-2026",
+        "fichier": "237e449871aec2e7.parquet",
+        "url": "https://github.com/observatoire-education/observatoire-education/releases/download/archives-refea-2026/237e449871aec2e7.parquet",
+        "modified": "2026-12-07T12:10:09+00:00",
+        "collecteLe": "2026-12-08T13:15:54.302Z",
+        "lignes": 1403,
+        "requete": "https://enseignement-agricole.opendatasoft.com/api/explore/v2.1/catalog/datasets/refea-liste-des-etablissements-proposant-des-formations-agricoles-2026-2027/exports/parquet?where=uai_code_educnationale%20is%20not%20null"
+      },
+      {
+        "sha256": "3ce99e52185a3be9950eb86817b5f720459719e7c16d8309ff5b1161a1fe52f3",
+        "tag": "archives-refea-2026",
+        "fichier": "3ce99e52185a3be9.parquet",
+        "url": "https://github.com/observatoire-education/observatoire-education/releases/download/archives-refea-2026/3ce99e52185a3be9.parquet",
+        "modified": "2026-12-14T12:10:36+00:00",
+        "collecteLe": "2026-12-14T17:29:23.116Z",
+        "lignes": 1403,
+        "requete": "https://enseignement-agricole.opendatasoft.com/api/explore/v2.1/catalog/datasets/refea-liste-des-etablissements-proposant-des-formations-agricoles-2026-2027/exports/parquet?where=uai_code_educnationale%20is%20not%20null"
       }
     ],
     "inserjeunes_cfa": [
@@ -806,7 +929,7 @@
     ]
   },
   "vus": {
-    "annuaire": "2026-12-03T06:01:21.685000+00:00",
+    "annuaire": "2026-12-14T06:01:32.549000+00:00",
     "ips_colleges": "2026-11-27T09:52:44.314000+00:00",
     "ips_lycees": "2026-11-27T09:36:19.220000+00:00",
     "effectifs_colleges": "2026-07-27T10:24:40.709000+00:00",
@@ -818,8 +941,8 @@
     "budget_2022": "2023-12-07T12:04:35+00:00",
     "budget_2023": "2024-12-06T13:57:17+00:00",
     "budget_2024": "2025-12-09T16:38:00+00:00",
-    "budget_2025": "2026-07-13T16:06:26+00:00",
-    "fermes": "2026-12-03T05:00:31.169000+00:00",
+    "budget_2025": "2026-12-11T12:47:39+00:00",
+    "fermes": "2026-12-14T05:00:43.780000+00:00",
     "ips_colleges_2016": "2026-07-24T15:01:11.134000+00:00",
     "ips_colleges_2022": "2024-05-24T12:13:00+00:00",
     "ips_lycees_2016": "2024-05-24T11:30:32+00:00",
@@ -844,8 +967,8 @@
     "transport_2022": "2023-12-07T12:04:35+00:00",
     "transport_2023": "2024-12-06T13:57:17+00:00",
     "transport_2024": "2025-12-09T16:38:00+00:00",
-    "transport_2025": "2026-07-13T16:06:26+00:00",
-    "idf_lycees": "2026-12-01T07:08:08.685000+00:00",
+    "transport_2025": "2026-12-11T12:47:39+00:00",
+    "idf_lycees": "2026-12-08T07:08:08.535000+00:00",
     "idf_ppi": "2018-01-26T16:48:20+00:00",
     "idf_operations": "2024-03-20T17:12:03.285000+00:00",
     "bzh_batiments": "2025-05-26",
@@ -854,11 +977,11 @@
     "moyens_prive": "2026-11-03T14:39:48.163000+00:00",
     "inserjeunes_pro": "2026-07-20T08:29:09.764000+00:00",
     "inserjeunes_agri": "2026-07-20T08:39:04.960000+00:00",
-    "refea": "2026-11-30T12:10:21+00:00",
+    "refea": "2026-12-14T12:10:36+00:00",
     "inserjeunes_cfa": "2026-07-20T07:36:20.370000+00:00"
   },
   "actuelles": {
-    "annuaire": "92591fb52ce6c7eb5b4fbb09ee88505b8452030d84c2536668850795a7008985",
+    "annuaire": "f7c583ff2ca70726d3dba51bd28dd3c2c907f20f37e2afd31068d037383a9159",
     "ips_colleges": "7a4a1316bd2277c8a73ab77500a6e9f98dc2a1821ea27939badab7dfd8ef6e7c",
     "ips_lycees": "06dc158e506fefbb94f0655a5bb14ecf99a52f099b17f4e87cddbd2800490db8",
     "effectifs_colleges": "9071e44969f0046df5274895e4d13d8f2121fe6208fe3cfeaebb411e7c55f412",
@@ -870,8 +993,8 @@
     "budget_2022": "668a831252cb38abf8cbfbe5a103771f328f86e2d1f9f036ac56c58ee91449ed",
     "budget_2023": "720b6c90506d4990f4789a9cf5f0f36115aaddd1039f646e0d897ef98f1aaff4",
     "budget_2024": "17aeff71dcedcd08cab81ede435b47a40b5330c5c56fee5fa3f293cc2f9ecc6d",
-    "budget_2025": "d8240591a13d44fcfda56c49b8cc8f6984d367c8fdb98643f657586e29f710d4",
-    "fermes": "31a945510c09e786b32dd589144a309cf9530c824c9ed50db3ca29dac2a86525",
+    "budget_2025": "ec103851505ddacc5c6443bf6175df821b78717eccf93e3383ed7225efe7a386",
+    "fermes": "0dc42351f9bdcb32819e3d300d0da681f2eccd841486f26f9034ecd8f59e9b5a",
     "ips_colleges_2016": "d419dc00a84a518873c98aff94072b8218464a3d84262f3aafd4265a3fc0168f",
     "ips_colleges_2022": "3ca63fec334f8ffa729b98e89eb70dcf98d51340f25c0db0305828953fca5421",
     "ips_lycees_2016": "93d47045360d3b1d23f6fb3586a4cd2b0e4d29d667bebee57ba62453284e710c",
@@ -896,8 +1019,8 @@
     "transport_2022": "3bc0186565ca62dabe36912c857d1d14aa6ad9bd458499fc5c79b6507bd61950",
     "transport_2023": "0c4c9ad5e16516d9763c2fe4599543d2d166da64992c6564577fa2e694747b91",
     "transport_2024": "0149810abc561fa720e811675e518b918c8fdc5407ed91bbd13b25be6c6630f9",
-    "transport_2025": "bab0ec6d3ed04d568a1b4698253becb335344c32f2b060b471addd77347f920f",
-    "idf_lycees": "a61d0742f726f57815c11e6eb95b0bcc5023ff9195c955385106200bdb389fa6",
+    "transport_2025": "19a42ff3f68b161c4dd6c258b5b31a8b7eacd6f86c89d97eb3566a9846d72f31",
+    "idf_lycees": "3e790ac225abb51997e3eca8906b66d12addccd33698252996356295ba3a5105",
     "idf_ppi": "6cb6918f0ebebd1860d4e3e4963bf79675129be0bbe0d52a119dafa529331d83",
     "idf_operations": "f214fe003546a3ebf8d406e352da598aea5e5720951f5e9a955323b98daa5430",
     "bzh_batiments": "ed31dcfa92b60fd3231f0bba54f620f9460ed8b45760261c84e80623fbe8e954",
@@ -906,7 +1029,7 @@
     "moyens_prive": "d70802d4351a9fd95e83ec44aaa502475f1c16dea547c39242514bde991eb928",
     "inserjeunes_pro": "cd9aad04637045eb895ed6a8d328ad18129ee799b8d02c45b2cb263fe8782cae",
     "inserjeunes_agri": "5f34cf93b8cf91fa0f015a01f7680c4ccd5b6f1f5f5ac8d26afdc944f67b1d41",
-    "refea": "141bd2eb920f3232ee65132b1648e7aa27c28381973d02ee93a54f136d142015",
+    "refea": "3ce99e52185a3be9950eb86817b5f720459719e7c16d8309ff5b1161a1fe52f3",
     "inserjeunes_cfa": "ff0bb6283bb0f98326206a7bd8c34e120941f3efe948592cecdb4fea69c23c98"
   },
   "jeux": {}

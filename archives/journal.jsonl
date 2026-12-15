@@ -604,3 +604,503 @@
 {"date":"2026-12-04T03:14:17.938Z","source":"transport_2023","action":"inchange","modified":"2024-12-06T13:57:17+00:00"}
 {"date":"2026-12-04T03:14:17.938Z","source":"transport_2024","action":"inchange","modified":"2025-12-09T16:38:00+00:00"}
 {"date":"2026-12-04T03:14:17.938Z","source":"transport_2025","action":"inchange","modified":"2026-07-13T16:06:26+00:00"}
+{"date":"2026-12-05T10:45:09.551Z","source":"annuaire","action":"telecharge","modified":"2026-12-05T06:01:27.185000+00:00","sha256":"c5c319315c5bad2ad98dcb7b91e12109cf5cb772cb513d1c68ace885f6e2d28a","lignes":63235}
+{"date":"2026-12-05T10:45:09.551Z","source":"ips_colleges","action":"inchange","modified":"2026-11-27T09:52:44.314000+00:00"}
+{"date":"2026-12-05T10:45:09.551Z","source":"ips_lycees","action":"inchange","modified":"2026-11-27T09:36:19.220000+00:00"}
+{"date":"2026-12-05T10:45:09.551Z","source":"effectifs_colleges","action":"inchange","modified":"2026-07-27T10:24:40.709000+00:00"}
+{"date":"2026-12-05T10:45:09.551Z","source":"effectifs_lycees_gt","action":"inchange","modified":"2026-07-27T08:15:52.712000+00:00"}
+{"date":"2026-12-05T10:45:09.551Z","source":"effectifs_lycees_pro","action":"inchange","modified":"2026-07-27T10:21:28.880000+00:00"}
+{"date":"2026-12-05T10:45:09.551Z","source":"personnels","action":"inchange","modified":"2026-10-26T12:56:29.896000+00:00"}
+{"date":"2026-12-05T10:45:09.551Z","source":"moyens_public","action":"inchange","modified":"2026-11-03T14:40:07.267000+00:00"}
+{"date":"2026-12-05T10:45:09.551Z","source":"moyens_prive","action":"inchange","modified":"2026-11-03T14:39:48.163000+00:00"}
+{"date":"2026-12-05T10:45:09.551Z","source":"inserjeunes_pro","action":"inchange","modified":"2026-07-20T08:29:09.764000+00:00"}
+{"date":"2026-12-05T10:45:09.551Z","source":"inserjeunes_agri","action":"inchange","modified":"2026-07-20T08:39:04.960000+00:00"}
+{"date":"2026-12-05T10:45:09.551Z","source":"inserjeunes_cfa","action":"inchange","modified":"2026-07-20T07:36:20.370000+00:00"}
+{"date":"2026-12-05T10:45:09.551Z","source":"refea","action":"inchange","modified":"2026-11-30T12:10:21+00:00","sha256":"141bd2eb920f3232ee65132b1648e7aa27c28381973d02ee93a54f136d142015","lignes":1403,"motif":"contenu identique"}
+{"date":"2026-12-05T10:45:09.551Z","source":"fermes","action":"telecharge","modified":"2026-12-04T05:00:32.170000+00:00","sha256":"3a450c166a79ee6e8d971701e8da2d63d16054fab656cce13e4906f8e5c756c9","lignes":9505}
+{"date":"2026-12-05T10:45:09.551Z","source":"ips_colleges_2016","action":"inchange","modified":"2026-07-24T15:01:11.134000+00:00"}
+{"date":"2026-12-05T10:45:09.551Z","source":"ips_colleges_2022","action":"inchange","modified":"2024-05-24T12:13:00+00:00"}
+{"date":"2026-12-05T10:45:09.551Z","source":"ips_lycees_2016","action":"inchange","modified":"2024-05-24T11:30:32+00:00"}
+{"date":"2026-12-05T10:45:09.551Z","source":"ips_lycees_2022","action":"inchange","modified":"2024-05-24T12:13:01+00:00"}
+{"date":"2026-12-05T10:45:09.551Z","source":"ips_erea_2016","action":"inchange","modified":"2024-05-24T12:30:47+00:00"}
+{"date":"2026-12-05T10:45:09.551Z","source":"ips_erea","action":"inchange","modified":"2026-08-03T08:34:49.986000+00:00"}
+{"date":"2026-12-05T10:45:09.551Z","source":"ivac","action":"inchange","modified":"2026-08-03T09:55:18.316000+00:00"}
+{"date":"2026-12-05T10:45:09.551Z","source":"ival_gt","action":"inchange","modified":"2026-06-10T10:17:27.564000+00:00"}
+{"date":"2026-12-05T10:45:09.551Z","source":"ival_pro","action":"inchange","modified":"2026-06-10T10:16:56.029000+00:00"}
+{"date":"2026-12-05T10:45:09.551Z","source":"segregation","action":"inchange","modified":"2026-07-02T08:21:24.489000+00:00"}
+{"date":"2026-12-05T10:45:09.551Z","source":"effectifs_ecoles","action":"inchange","modified":"2026-08-27T09:25:30.169000+00:00"}
+{"date":"2026-12-05T10:45:09.551Z","source":"ips_ecoles_2016","action":"inchange","modified":"2024-05-24T11:31:04+00:00"}
+{"date":"2026-12-05T10:45:09.551Z","source":"ips_ecoles","action":"inchange","modified":"2026-08-07T07:34:04.835000+00:00"}
+{"date":"2026-12-05T10:45:09.551Z","source":"personnels_ecoles","action":"inchange","modified":"2026-10-26T13:06:14.477000+00:00"}
+{"date":"2026-12-05T10:45:09.551Z","source":"classes_ecoles","action":"inchange","modified":"2026-10-05T12:03:50+00:00"}
+{"date":"2026-12-05T10:45:09.551Z","source":"ecoles_ep","action":"inchange","modified":"2026-01-29T18:36:59.885000+00:00"}
+{"date":"2026-12-05T10:45:09.551Z","source":"carte_scolaire","action":"inchange","modified":"2026-10-09T15:00:57.180000+00:00","sha256":"2db3ab13e73aecb8e1dbaf35d415b5195981613edc2462aecbd3edd8d4e4203c","lignes":499680,"motif":"contenu identique"}
+{"date":"2026-12-05T10:45:09.551Z","source":"cog_mouvements","action":"inchange","modified":"2026-01-01","sha256":"dfa0cdb9e258197b08469f6e5fd872a56245d4295bf2fb92c79367f28f413de3","lignes":13734,"motif":"contenu identique"}
+{"date":"2026-12-05T10:45:09.551Z","source":"cog_communes","action":"inchange","modified":"2026-01-01","sha256":"bdb5470c63066fc9cc27dac41fb75c5fb23aa2588a82598e7b51c08568725ecd","lignes":37496,"motif":"contenu identique"}
+{"date":"2026-12-05T10:45:09.551Z","source":"idf_lycees","action":"inchange","modified":"2026-12-01T07:08:08.685000+00:00"}
+{"date":"2026-12-05T10:45:09.551Z","source":"idf_ppi","action":"inchange","modified":"2018-01-26T16:48:20+00:00"}
+{"date":"2026-12-05T10:45:09.551Z","source":"idf_operations","action":"inchange","modified":"2024-03-20T17:12:03.285000+00:00"}
+{"date":"2026-12-05T10:45:09.551Z","source":"bzh_batiments","action":"local","motif":"collecte locale : serveur injoignable depuis GitHub, lancer bun run collect depuis un poste"}
+{"date":"2026-12-05T10:45:09.551Z","source":"marseille_dta","action":"inchange","modified":"2024-10-22","sha256":"a25fb730064f1724ecb03e4c80a63e06fd652608c79400d6d1f1635928e768ee","lignes":481,"motif":"contenu identique"}
+{"date":"2026-12-05T10:45:09.551Z","source":"budget_2020","action":"inchange","modified":"2021-12-17T08:18:43.488000+00:00"}
+{"date":"2026-12-05T10:45:09.551Z","source":"budget_2021","action":"inchange","modified":"2022-12-22T16:43:32+00:00"}
+{"date":"2026-12-05T10:45:09.551Z","source":"budget_2022","action":"inchange","modified":"2023-12-07T12:04:35+00:00"}
+{"date":"2026-12-05T10:45:09.551Z","source":"budget_2023","action":"inchange","modified":"2024-12-06T13:57:17+00:00"}
+{"date":"2026-12-05T10:45:09.551Z","source":"budget_2024","action":"inchange","modified":"2025-12-09T16:38:00+00:00"}
+{"date":"2026-12-05T10:45:09.551Z","source":"budget_2025","action":"inchange","modified":"2026-07-13T16:06:26+00:00"}
+{"date":"2026-12-05T10:45:09.551Z","source":"transport_2020","action":"inchange","modified":"2021-12-17T08:18:43.488000+00:00"}
+{"date":"2026-12-05T10:45:09.551Z","source":"transport_2021","action":"inchange","modified":"2022-12-22T16:43:32+00:00"}
+{"date":"2026-12-05T10:45:09.551Z","source":"transport_2022","action":"inchange","modified":"2023-12-07T12:04:35+00:00"}
+{"date":"2026-12-05T10:45:09.551Z","source":"transport_2023","action":"inchange","modified":"2024-12-06T13:57:17+00:00"}
+{"date":"2026-12-05T10:45:09.551Z","source":"transport_2024","action":"inchange","modified":"2025-12-09T16:38:00+00:00"}
+{"date":"2026-12-05T10:45:09.551Z","source":"transport_2025","action":"inchange","modified":"2026-07-13T16:06:26+00:00"}
+{"date":"2026-12-06T10:26:23.363Z","source":"annuaire","action":"inchange","modified":"2026-12-06T06:01:28.671000+00:00","sha256":"c5c319315c5bad2ad98dcb7b91e12109cf5cb772cb513d1c68ace885f6e2d28a","lignes":63235,"motif":"contenu identique"}
+{"date":"2026-12-06T10:26:23.363Z","source":"ips_colleges","action":"inchange","modified":"2026-11-27T09:52:44.314000+00:00"}
+{"date":"2026-12-06T10:26:23.363Z","source":"ips_lycees","action":"inchange","modified":"2026-11-27T09:36:19.220000+00:00"}
+{"date":"2026-12-06T10:26:23.363Z","source":"effectifs_colleges","action":"inchange","modified":"2026-07-27T10:24:40.709000+00:00"}
+{"date":"2026-12-06T10:26:23.363Z","source":"effectifs_lycees_gt","action":"inchange","modified":"2026-07-27T08:15:52.712000+00:00"}
+{"date":"2026-12-06T10:26:23.363Z","source":"effectifs_lycees_pro","action":"inchange","modified":"2026-07-27T10:21:28.880000+00:00"}
+{"date":"2026-12-06T10:26:23.363Z","source":"personnels","action":"inchange","modified":"2026-10-26T12:56:29.896000+00:00"}
+{"date":"2026-12-06T10:26:23.363Z","source":"moyens_public","action":"inchange","modified":"2026-11-03T14:40:07.267000+00:00"}
+{"date":"2026-12-06T10:26:23.363Z","source":"moyens_prive","action":"inchange","modified":"2026-11-03T14:39:48.163000+00:00"}
+{"date":"2026-12-06T10:26:23.363Z","source":"inserjeunes_pro","action":"inchange","modified":"2026-07-20T08:29:09.764000+00:00"}
+{"date":"2026-12-06T10:26:23.363Z","source":"inserjeunes_agri","action":"inchange","modified":"2026-07-20T08:39:04.960000+00:00"}
+{"date":"2026-12-06T10:26:23.363Z","source":"inserjeunes_cfa","action":"inchange","modified":"2026-07-20T07:36:20.370000+00:00"}
+{"date":"2026-12-06T10:26:23.363Z","source":"refea","action":"inchange","modified":"2026-11-30T12:10:21+00:00","sha256":"141bd2eb920f3232ee65132b1648e7aa27c28381973d02ee93a54f136d142015","lignes":1403,"motif":"contenu identique"}
+{"date":"2026-12-06T10:26:23.363Z","source":"fermes","action":"inchange","modified":"2026-12-05T05:00:29.771000+00:00","sha256":"3a450c166a79ee6e8d971701e8da2d63d16054fab656cce13e4906f8e5c756c9","lignes":9505,"motif":"contenu identique"}
+{"date":"2026-12-06T10:26:23.363Z","source":"ips_colleges_2016","action":"inchange","modified":"2026-07-24T15:01:11.134000+00:00"}
+{"date":"2026-12-06T10:26:23.363Z","source":"ips_colleges_2022","action":"inchange","modified":"2024-05-24T12:13:00+00:00"}
+{"date":"2026-12-06T10:26:23.363Z","source":"ips_lycees_2016","action":"inchange","modified":"2024-05-24T11:30:32+00:00"}
+{"date":"2026-12-06T10:26:23.363Z","source":"ips_lycees_2022","action":"inchange","modified":"2024-05-24T12:13:01+00:00"}
+{"date":"2026-12-06T10:26:23.363Z","source":"ips_erea_2016","action":"inchange","modified":"2024-05-24T12:30:47+00:00"}
+{"date":"2026-12-06T10:26:23.363Z","source":"ips_erea","action":"inchange","modified":"2026-08-03T08:34:49.986000+00:00"}
+{"date":"2026-12-06T10:26:23.363Z","source":"ivac","action":"inchange","modified":"2026-08-03T09:55:18.316000+00:00"}
+{"date":"2026-12-06T10:26:23.363Z","source":"ival_gt","action":"inchange","modified":"2026-06-10T10:17:27.564000+00:00"}
+{"date":"2026-12-06T10:26:23.363Z","source":"ival_pro","action":"inchange","modified":"2026-06-10T10:16:56.029000+00:00"}
+{"date":"2026-12-06T10:26:23.363Z","source":"segregation","action":"inchange","modified":"2026-07-02T08:21:24.489000+00:00"}
+{"date":"2026-12-06T10:26:23.363Z","source":"effectifs_ecoles","action":"inchange","modified":"2026-08-27T09:25:30.169000+00:00"}
+{"date":"2026-12-06T10:26:23.363Z","source":"ips_ecoles_2016","action":"inchange","modified":"2024-05-24T11:31:04+00:00"}
+{"date":"2026-12-06T10:26:23.363Z","source":"ips_ecoles","action":"inchange","modified":"2026-08-07T07:34:04.835000+00:00"}
+{"date":"2026-12-06T10:26:23.363Z","source":"personnels_ecoles","action":"inchange","modified":"2026-10-26T13:06:14.477000+00:00"}
+{"date":"2026-12-06T10:26:23.363Z","source":"classes_ecoles","action":"inchange","modified":"2026-10-05T12:03:50+00:00"}
+{"date":"2026-12-06T10:26:23.363Z","source":"ecoles_ep","action":"inchange","modified":"2026-01-29T18:36:59.885000+00:00"}
+{"date":"2026-12-06T10:26:23.363Z","source":"carte_scolaire","action":"inchange","modified":"2026-10-09T15:00:57.180000+00:00","sha256":"2db3ab13e73aecb8e1dbaf35d415b5195981613edc2462aecbd3edd8d4e4203c","lignes":499680,"motif":"contenu identique"}
+{"date":"2026-12-06T10:26:23.363Z","source":"cog_mouvements","action":"inchange","modified":"2026-01-01","sha256":"dfa0cdb9e258197b08469f6e5fd872a56245d4295bf2fb92c79367f28f413de3","lignes":13734,"motif":"contenu identique"}
+{"date":"2026-12-06T10:26:23.363Z","source":"cog_communes","action":"inchange","modified":"2026-01-01","sha256":"bdb5470c63066fc9cc27dac41fb75c5fb23aa2588a82598e7b51c08568725ecd","lignes":37496,"motif":"contenu identique"}
+{"date":"2026-12-06T10:26:23.363Z","source":"idf_lycees","action":"inchange","modified":"2026-12-01T07:08:08.685000+00:00"}
+{"date":"2026-12-06T10:26:23.363Z","source":"idf_ppi","action":"inchange","modified":"2018-01-26T16:48:20+00:00"}
+{"date":"2026-12-06T10:26:23.363Z","source":"idf_operations","action":"inchange","modified":"2024-03-20T17:12:03.285000+00:00"}
+{"date":"2026-12-06T10:26:23.363Z","source":"bzh_batiments","action":"local","motif":"collecte locale : serveur injoignable depuis GitHub, lancer bun run collect depuis un poste"}
+{"date":"2026-12-06T10:26:23.363Z","source":"marseille_dta","action":"inchange","modified":"2024-10-22","sha256":"a25fb730064f1724ecb03e4c80a63e06fd652608c79400d6d1f1635928e768ee","lignes":481,"motif":"contenu identique"}
+{"date":"2026-12-06T10:26:23.363Z","source":"budget_2020","action":"inchange","modified":"2021-12-17T08:18:43.488000+00:00"}
+{"date":"2026-12-06T10:26:23.363Z","source":"budget_2021","action":"inchange","modified":"2022-12-22T16:43:32+00:00"}
+{"date":"2026-12-06T10:26:23.363Z","source":"budget_2022","action":"inchange","modified":"2023-12-07T12:04:35+00:00"}
+{"date":"2026-12-06T10:26:23.363Z","source":"budget_2023","action":"inchange","modified":"2024-12-06T13:57:17+00:00"}
+{"date":"2026-12-06T10:26:23.363Z","source":"budget_2024","action":"inchange","modified":"2025-12-09T16:38:00+00:00"}
+{"date":"2026-12-06T10:26:23.363Z","source":"budget_2025","action":"inchange","modified":"2026-07-13T16:06:26+00:00"}
+{"date":"2026-12-06T10:26:23.363Z","source":"transport_2020","action":"inchange","modified":"2021-12-17T08:18:43.488000+00:00"}
+{"date":"2026-12-06T10:26:23.363Z","source":"transport_2021","action":"inchange","modified":"2022-12-22T16:43:32+00:00"}
+{"date":"2026-12-06T10:26:23.363Z","source":"transport_2022","action":"inchange","modified":"2023-12-07T12:04:35+00:00"}
+{"date":"2026-12-06T10:26:23.363Z","source":"transport_2023","action":"inchange","modified":"2024-12-06T13:57:17+00:00"}
+{"date":"2026-12-06T10:26:23.363Z","source":"transport_2024","action":"inchange","modified":"2025-12-09T16:38:00+00:00"}
+{"date":"2026-12-06T10:26:23.363Z","source":"transport_2025","action":"inchange","modified":"2026-07-13T16:06:26+00:00"}
+{"date":"2026-12-07T11:36:39.558Z","source":"annuaire","action":"telecharge","modified":"2026-12-07T06:01:22.566000+00:00","sha256":"4e42fbe0854633e8e2109221573a4008331fd1b03ad47037e9d4a125b4bc199c","lignes":63235}
+{"date":"2026-12-07T11:36:39.558Z","source":"ips_colleges","action":"inchange","modified":"2026-11-27T09:52:44.314000+00:00"}
+{"date":"2026-12-07T11:36:39.558Z","source":"ips_lycees","action":"inchange","modified":"2026-11-27T09:36:19.220000+00:00"}
+{"date":"2026-12-07T11:36:39.558Z","source":"effectifs_colleges","action":"inchange","modified":"2026-07-27T10:24:40.709000+00:00"}
+{"date":"2026-12-07T11:36:39.558Z","source":"effectifs_lycees_gt","action":"inchange","modified":"2026-07-27T08:15:52.712000+00:00"}
+{"date":"2026-12-07T11:36:39.558Z","source":"effectifs_lycees_pro","action":"inchange","modified":"2026-07-27T10:21:28.880000+00:00"}
+{"date":"2026-12-07T11:36:39.558Z","source":"personnels","action":"inchange","modified":"2026-10-26T12:56:29.896000+00:00"}
+{"date":"2026-12-07T11:36:39.558Z","source":"moyens_public","action":"inchange","modified":"2026-11-03T14:40:07.267000+00:00"}
+{"date":"2026-12-07T11:36:39.558Z","source":"moyens_prive","action":"inchange","modified":"2026-11-03T14:39:48.163000+00:00"}
+{"date":"2026-12-07T11:36:39.558Z","source":"inserjeunes_pro","action":"inchange","modified":"2026-07-20T08:29:09.764000+00:00"}
+{"date":"2026-12-07T11:36:39.558Z","source":"inserjeunes_agri","action":"inchange","modified":"2026-07-20T08:39:04.960000+00:00"}
+{"date":"2026-12-07T11:36:39.558Z","source":"inserjeunes_cfa","action":"inchange","modified":"2026-07-20T07:36:20.370000+00:00"}
+{"date":"2026-12-07T11:36:39.558Z","source":"refea","action":"inchange","modified":"2026-11-30T12:10:21+00:00","sha256":"141bd2eb920f3232ee65132b1648e7aa27c28381973d02ee93a54f136d142015","lignes":1403,"motif":"contenu identique"}
+{"date":"2026-12-07T11:36:39.558Z","source":"fermes","action":"inchange","modified":"2026-12-06T05:00:31.190000+00:00","sha256":"3a450c166a79ee6e8d971701e8da2d63d16054fab656cce13e4906f8e5c756c9","lignes":9505,"motif":"contenu identique"}
+{"date":"2026-12-07T11:36:39.558Z","source":"ips_colleges_2016","action":"inchange","modified":"2026-07-24T15:01:11.134000+00:00"}
+{"date":"2026-12-07T11:36:39.558Z","source":"ips_colleges_2022","action":"inchange","modified":"2024-05-24T12:13:00+00:00"}
+{"date":"2026-12-07T11:36:39.558Z","source":"ips_lycees_2016","action":"inchange","modified":"2024-05-24T11:30:32+00:00"}
+{"date":"2026-12-07T11:36:39.558Z","source":"ips_lycees_2022","action":"inchange","modified":"2024-05-24T12:13:01+00:00"}
+{"date":"2026-12-07T11:36:39.558Z","source":"ips_erea_2016","action":"inchange","modified":"2024-05-24T12:30:47+00:00"}
+{"date":"2026-12-07T11:36:39.558Z","source":"ips_erea","action":"inchange","modified":"2026-08-03T08:34:49.986000+00:00"}
+{"date":"2026-12-07T11:36:39.558Z","source":"ivac","action":"inchange","modified":"2026-08-03T09:55:18.316000+00:00"}
+{"date":"2026-12-07T11:36:39.558Z","source":"ival_gt","action":"inchange","modified":"2026-06-10T10:17:27.564000+00:00"}
+{"date":"2026-12-07T11:36:39.558Z","source":"ival_pro","action":"inchange","modified":"2026-06-10T10:16:56.029000+00:00"}
+{"date":"2026-12-07T11:36:39.558Z","source":"segregation","action":"inchange","modified":"2026-07-02T08:21:24.489000+00:00"}
+{"date":"2026-12-07T11:36:39.558Z","source":"effectifs_ecoles","action":"inchange","modified":"2026-08-27T09:25:30.169000+00:00"}
+{"date":"2026-12-07T11:36:39.558Z","source":"ips_ecoles_2016","action":"inchange","modified":"2024-05-24T11:31:04+00:00"}
+{"date":"2026-12-07T11:36:39.558Z","source":"ips_ecoles","action":"inchange","modified":"2026-08-07T07:34:04.835000+00:00"}
+{"date":"2026-12-07T11:36:39.558Z","source":"personnels_ecoles","action":"inchange","modified":"2026-10-26T13:06:14.477000+00:00"}
+{"date":"2026-12-07T11:36:39.558Z","source":"classes_ecoles","action":"inchange","modified":"2026-10-05T12:03:50+00:00"}
+{"date":"2026-12-07T11:36:39.558Z","source":"ecoles_ep","action":"inchange","modified":"2026-01-29T18:36:59.885000+00:00"}
+{"date":"2026-12-07T11:36:39.558Z","source":"carte_scolaire","action":"inchange","modified":"2026-10-09T15:00:57.180000+00:00","sha256":"2db3ab13e73aecb8e1dbaf35d415b5195981613edc2462aecbd3edd8d4e4203c","lignes":499680,"motif":"contenu identique"}
+{"date":"2026-12-07T11:36:39.558Z","source":"cog_mouvements","action":"inchange","modified":"2026-01-01","sha256":"dfa0cdb9e258197b08469f6e5fd872a56245d4295bf2fb92c79367f28f413de3","lignes":13734,"motif":"contenu identique"}
+{"date":"2026-12-07T11:36:39.558Z","source":"cog_communes","action":"inchange","modified":"2026-01-01","sha256":"bdb5470c63066fc9cc27dac41fb75c5fb23aa2588a82598e7b51c08568725ecd","lignes":37496,"motif":"contenu identique"}
+{"date":"2026-12-07T11:36:39.558Z","source":"idf_lycees","action":"inchange","modified":"2026-12-01T07:08:08.685000+00:00"}
+{"date":"2026-12-07T11:36:39.558Z","source":"idf_ppi","action":"inchange","modified":"2018-01-26T16:48:20+00:00"}
+{"date":"2026-12-07T11:36:39.558Z","source":"idf_operations","action":"inchange","modified":"2024-03-20T17:12:03.285000+00:00"}
+{"date":"2026-12-07T11:36:39.558Z","source":"bzh_batiments","action":"local","motif":"collecte locale : serveur injoignable depuis GitHub, lancer bun run collect depuis un poste"}
+{"date":"2026-12-07T11:36:39.558Z","source":"marseille_dta","action":"inchange","modified":"2024-10-22","sha256":"a25fb730064f1724ecb03e4c80a63e06fd652608c79400d6d1f1635928e768ee","lignes":481,"motif":"contenu identique"}
+{"date":"2026-12-07T11:36:39.558Z","source":"budget_2020","action":"inchange","modified":"2021-12-17T08:18:43.488000+00:00"}
+{"date":"2026-12-07T11:36:39.558Z","source":"budget_2021","action":"inchange","modified":"2022-12-22T16:43:32+00:00"}
+{"date":"2026-12-07T11:36:39.558Z","source":"budget_2022","action":"inchange","modified":"2023-12-07T12:04:35+00:00"}
+{"date":"2026-12-07T11:36:39.558Z","source":"budget_2023","action":"inchange","modified":"2024-12-06T13:57:17+00:00"}
+{"date":"2026-12-07T11:36:39.558Z","source":"budget_2024","action":"inchange","modified":"2025-12-09T16:38:00+00:00"}
+{"date":"2026-12-07T11:36:39.558Z","source":"budget_2025","action":"inchange","modified":"2026-07-13T16:06:26+00:00"}
+{"date":"2026-12-07T11:36:39.558Z","source":"transport_2020","action":"inchange","modified":"2021-12-17T08:18:43.488000+00:00"}
+{"date":"2026-12-07T11:36:39.558Z","source":"transport_2021","action":"inchange","modified":"2022-12-22T16:43:32+00:00"}
+{"date":"2026-12-07T11:36:39.558Z","source":"transport_2022","action":"inchange","modified":"2023-12-07T12:04:35+00:00"}
+{"date":"2026-12-07T11:36:39.558Z","source":"transport_2023","action":"inchange","modified":"2024-12-06T13:57:17+00:00"}
+{"date":"2026-12-07T11:36:39.558Z","source":"transport_2024","action":"inchange","modified":"2025-12-09T16:38:00+00:00"}
+{"date":"2026-12-07T11:36:39.558Z","source":"transport_2025","action":"inchange","modified":"2026-07-13T16:06:26+00:00"}
+{"date":"2026-12-08T13:15:54.302Z","source":"annuaire","action":"inchange","modified":"2026-12-08T06:01:40.969000+00:00","sha256":"4e42fbe0854633e8e2109221573a4008331fd1b03ad47037e9d4a125b4bc199c","lignes":63235,"motif":"contenu identique"}
+{"date":"2026-12-08T13:15:54.302Z","source":"ips_colleges","action":"inchange","modified":"2026-11-27T09:52:44.314000+00:00"}
+{"date":"2026-12-08T13:15:54.302Z","source":"ips_lycees","action":"inchange","modified":"2026-11-27T09:36:19.220000+00:00"}
+{"date":"2026-12-08T13:15:54.302Z","source":"effectifs_colleges","action":"inchange","modified":"2026-07-27T10:24:40.709000+00:00"}
+{"date":"2026-12-08T13:15:54.302Z","source":"effectifs_lycees_gt","action":"inchange","modified":"2026-07-27T08:15:52.712000+00:00"}
+{"date":"2026-12-08T13:15:54.302Z","source":"effectifs_lycees_pro","action":"inchange","modified":"2026-07-27T10:21:28.880000+00:00"}
+{"date":"2026-12-08T13:15:54.302Z","source":"personnels","action":"inchange","modified":"2026-10-26T12:56:29.896000+00:00"}
+{"date":"2026-12-08T13:15:54.302Z","source":"moyens_public","action":"inchange","modified":"2026-11-03T14:40:07.267000+00:00"}
+{"date":"2026-12-08T13:15:54.302Z","source":"moyens_prive","action":"inchange","modified":"2026-11-03T14:39:48.163000+00:00"}
+{"date":"2026-12-08T13:15:54.302Z","source":"inserjeunes_pro","action":"inchange","modified":"2026-07-20T08:29:09.764000+00:00"}
+{"date":"2026-12-08T13:15:54.302Z","source":"inserjeunes_agri","action":"inchange","modified":"2026-07-20T08:39:04.960000+00:00"}
+{"date":"2026-12-08T13:15:54.302Z","source":"inserjeunes_cfa","action":"inchange","modified":"2026-07-20T07:36:20.370000+00:00"}
+{"date":"2026-12-08T13:15:54.302Z","source":"refea","action":"telecharge","modified":"2026-12-07T12:10:09+00:00","sha256":"237e449871aec2e7a130b1a9f9b40b2ecaf7d644e9b8650e5d3d370c0507aae0","lignes":1403}
+{"date":"2026-12-08T13:15:54.302Z","source":"fermes","action":"inchange","modified":"2026-12-08T05:00:45.547000+00:00","sha256":"3a450c166a79ee6e8d971701e8da2d63d16054fab656cce13e4906f8e5c756c9","lignes":9505,"motif":"contenu identique"}
+{"date":"2026-12-08T13:15:54.302Z","source":"ips_colleges_2016","action":"inchange","modified":"2026-07-24T15:01:11.134000+00:00"}
+{"date":"2026-12-08T13:15:54.302Z","source":"ips_colleges_2022","action":"inchange","modified":"2024-05-24T12:13:00+00:00"}
+{"date":"2026-12-08T13:15:54.302Z","source":"ips_lycees_2016","action":"inchange","modified":"2024-05-24T11:30:32+00:00"}
+{"date":"2026-12-08T13:15:54.302Z","source":"ips_lycees_2022","action":"inchange","modified":"2024-05-24T12:13:01+00:00"}
+{"date":"2026-12-08T13:15:54.302Z","source":"ips_erea_2016","action":"inchange","modified":"2024-05-24T12:30:47+00:00"}
+{"date":"2026-12-08T13:15:54.302Z","source":"ips_erea","action":"inchange","modified":"2026-08-03T08:34:49.986000+00:00"}
+{"date":"2026-12-08T13:15:54.302Z","source":"ivac","action":"inchange","modified":"2026-08-03T09:55:18.316000+00:00"}
+{"date":"2026-12-08T13:15:54.302Z","source":"ival_gt","action":"inchange","modified":"2026-06-10T10:17:27.564000+00:00"}
+{"date":"2026-12-08T13:15:54.302Z","source":"ival_pro","action":"inchange","modified":"2026-06-10T10:16:56.029000+00:00"}
+{"date":"2026-12-08T13:15:54.302Z","source":"segregation","action":"inchange","modified":"2026-07-02T08:21:24.489000+00:00"}
+{"date":"2026-12-08T13:15:54.302Z","source":"effectifs_ecoles","action":"inchange","modified":"2026-08-27T09:25:30.169000+00:00"}
+{"date":"2026-12-08T13:15:54.302Z","source":"ips_ecoles_2016","action":"inchange","modified":"2024-05-24T11:31:04+00:00"}
+{"date":"2026-12-08T13:15:54.302Z","source":"ips_ecoles","action":"inchange","modified":"2026-08-07T07:34:04.835000+00:00"}
+{"date":"2026-12-08T13:15:54.302Z","source":"personnels_ecoles","action":"inchange","modified":"2026-10-26T13:06:14.477000+00:00"}
+{"date":"2026-12-08T13:15:54.302Z","source":"classes_ecoles","action":"inchange","modified":"2026-10-05T12:03:50+00:00"}
+{"date":"2026-12-08T13:15:54.302Z","source":"ecoles_ep","action":"inchange","modified":"2026-01-29T18:36:59.885000+00:00"}
+{"date":"2026-12-08T13:15:54.302Z","source":"carte_scolaire","action":"inchange","modified":"2026-10-09T15:00:57.180000+00:00","sha256":"2db3ab13e73aecb8e1dbaf35d415b5195981613edc2462aecbd3edd8d4e4203c","lignes":499680,"motif":"contenu identique"}
+{"date":"2026-12-08T13:15:54.302Z","source":"cog_mouvements","action":"inchange","modified":"2026-01-01","sha256":"dfa0cdb9e258197b08469f6e5fd872a56245d4295bf2fb92c79367f28f413de3","lignes":13734,"motif":"contenu identique"}
+{"date":"2026-12-08T13:15:54.302Z","source":"cog_communes","action":"inchange","modified":"2026-01-01","sha256":"bdb5470c63066fc9cc27dac41fb75c5fb23aa2588a82598e7b51c08568725ecd","lignes":37496,"motif":"contenu identique"}
+{"date":"2026-12-08T13:15:54.302Z","source":"idf_lycees","action":"telecharge","modified":"2026-12-08T07:08:08.535000+00:00","sha256":"3e790ac225abb51997e3eca8906b66d12addccd33698252996356295ba3a5105","lignes":688}
+{"date":"2026-12-08T13:15:54.302Z","source":"idf_ppi","action":"inchange","modified":"2018-01-26T16:48:20+00:00"}
+{"date":"2026-12-08T13:15:54.302Z","source":"idf_operations","action":"inchange","modified":"2024-03-20T17:12:03.285000+00:00"}
+{"date":"2026-12-08T13:15:54.302Z","source":"bzh_batiments","action":"local","motif":"collecte locale : serveur injoignable depuis GitHub, lancer bun run collect depuis un poste"}
+{"date":"2026-12-08T13:15:54.302Z","source":"marseille_dta","action":"inchange","modified":"2024-10-22","sha256":"a25fb730064f1724ecb03e4c80a63e06fd652608c79400d6d1f1635928e768ee","lignes":481,"motif":"contenu identique"}
+{"date":"2026-12-08T13:15:54.302Z","source":"budget_2020","action":"inchange","modified":"2021-12-17T08:18:43.488000+00:00"}
+{"date":"2026-12-08T13:15:54.302Z","source":"budget_2021","action":"inchange","modified":"2022-12-22T16:43:32+00:00"}
+{"date":"2026-12-08T13:15:54.302Z","source":"budget_2022","action":"inchange","modified":"2023-12-07T12:04:35+00:00"}
+{"date":"2026-12-08T13:15:54.302Z","source":"budget_2023","action":"inchange","modified":"2024-12-06T13:57:17+00:00"}
+{"date":"2026-12-08T13:15:54.302Z","source":"budget_2024","action":"inchange","modified":"2025-12-09T16:38:00+00:00"}
+{"date":"2026-12-08T13:15:54.302Z","source":"budget_2025","action":"inchange","modified":"2026-07-13T16:06:26+00:00"}
+{"date":"2026-12-08T13:15:54.302Z","source":"transport_2020","action":"inchange","modified":"2021-12-17T08:18:43.488000+00:00"}
+{"date":"2026-12-08T13:15:54.302Z","source":"transport_2021","action":"inchange","modified":"2022-12-22T16:43:32+00:00"}
+{"date":"2026-12-08T13:15:54.302Z","source":"transport_2022","action":"inchange","modified":"2023-12-07T12:04:35+00:00"}
+{"date":"2026-12-08T13:15:54.302Z","source":"transport_2023","action":"inchange","modified":"2024-12-06T13:57:17+00:00"}
+{"date":"2026-12-08T13:15:54.302Z","source":"transport_2024","action":"inchange","modified":"2025-12-09T16:38:00+00:00"}
+{"date":"2026-12-08T13:15:54.302Z","source":"transport_2025","action":"inchange","modified":"2026-07-13T16:06:26+00:00"}
+{"date":"2026-12-09T14:55:53.546Z","source":"annuaire","action":"telecharge","modified":"2026-12-09T06:01:30.349000+00:00","sha256":"b7bb90887d024ba6b2008abdcb14a7645ce14abdda29443c14ae67cf476bd601","lignes":63235}
+{"date":"2026-12-09T14:55:53.546Z","source":"ips_colleges","action":"inchange","modified":"2026-11-27T09:52:44.314000+00:00"}
+{"date":"2026-12-09T14:55:53.546Z","source":"ips_lycees","action":"inchange","modified":"2026-11-27T09:36:19.220000+00:00"}
+{"date":"2026-12-09T14:55:53.546Z","source":"effectifs_colleges","action":"inchange","modified":"2026-07-27T10:24:40.709000+00:00"}
+{"date":"2026-12-09T14:55:53.546Z","source":"effectifs_lycees_gt","action":"inchange","modified":"2026-07-27T08:15:52.712000+00:00"}
+{"date":"2026-12-09T14:55:53.546Z","source":"effectifs_lycees_pro","action":"inchange","modified":"2026-07-27T10:21:28.880000+00:00"}
+{"date":"2026-12-09T14:55:53.546Z","source":"personnels","action":"inchange","modified":"2026-10-26T12:56:29.896000+00:00"}
+{"date":"2026-12-09T14:55:53.546Z","source":"moyens_public","action":"inchange","modified":"2026-11-03T14:40:07.267000+00:00"}
+{"date":"2026-12-09T14:55:53.546Z","source":"moyens_prive","action":"inchange","modified":"2026-11-03T14:39:48.163000+00:00"}
+{"date":"2026-12-09T14:55:53.546Z","source":"inserjeunes_pro","action":"inchange","modified":"2026-07-20T08:29:09.764000+00:00"}
+{"date":"2026-12-09T14:55:53.546Z","source":"inserjeunes_agri","action":"inchange","modified":"2026-07-20T08:39:04.960000+00:00"}
+{"date":"2026-12-09T14:55:53.546Z","source":"inserjeunes_cfa","action":"inchange","modified":"2026-07-20T07:36:20.370000+00:00"}
+{"date":"2026-12-09T14:55:53.546Z","source":"refea","action":"inchange","modified":"2026-12-07T12:10:09+00:00","sha256":"237e449871aec2e7a130b1a9f9b40b2ecaf7d644e9b8650e5d3d370c0507aae0","lignes":1403,"motif":"contenu identique"}
+{"date":"2026-12-09T14:55:53.546Z","source":"fermes","action":"inchange","modified":"2026-12-09T05:00:41.082000+00:00","sha256":"3a450c166a79ee6e8d971701e8da2d63d16054fab656cce13e4906f8e5c756c9","lignes":9505,"motif":"contenu identique"}
+{"date":"2026-12-09T14:55:53.546Z","source":"ips_colleges_2016","action":"inchange","modified":"2026-07-24T15:01:11.134000+00:00"}
+{"date":"2026-12-09T14:55:53.546Z","source":"ips_colleges_2022","action":"inchange","modified":"2024-05-24T12:13:00+00:00"}
+{"date":"2026-12-09T14:55:53.546Z","source":"ips_lycees_2016","action":"inchange","modified":"2024-05-24T11:30:32+00:00"}
+{"date":"2026-12-09T14:55:53.546Z","source":"ips_lycees_2022","action":"inchange","modified":"2024-05-24T12:13:01+00:00"}
+{"date":"2026-12-09T14:55:53.546Z","source":"ips_erea_2016","action":"inchange","modified":"2024-05-24T12:30:47+00:00"}
+{"date":"2026-12-09T14:55:53.546Z","source":"ips_erea","action":"inchange","modified":"2026-08-03T08:34:49.986000+00:00"}
+{"date":"2026-12-09T14:55:53.546Z","source":"ivac","action":"inchange","modified":"2026-08-03T09:55:18.316000+00:00"}
+{"date":"2026-12-09T14:55:53.546Z","source":"ival_gt","action":"inchange","modified":"2026-06-10T10:17:27.564000+00:00"}
+{"date":"2026-12-09T14:55:53.546Z","source":"ival_pro","action":"inchange","modified":"2026-06-10T10:16:56.029000+00:00"}
+{"date":"2026-12-09T14:55:53.546Z","source":"segregation","action":"inchange","modified":"2026-07-02T08:21:24.489000+00:00"}
+{"date":"2026-12-09T14:55:53.546Z","source":"effectifs_ecoles","action":"inchange","modified":"2026-08-27T09:25:30.169000+00:00"}
+{"date":"2026-12-09T14:55:53.546Z","source":"ips_ecoles_2016","action":"inchange","modified":"2024-05-24T11:31:04+00:00"}
+{"date":"2026-12-09T14:55:53.546Z","source":"ips_ecoles","action":"inchange","modified":"2026-08-07T07:34:04.835000+00:00"}
+{"date":"2026-12-09T14:55:53.546Z","source":"personnels_ecoles","action":"inchange","modified":"2026-10-26T13:06:14.477000+00:00"}
+{"date":"2026-12-09T14:55:53.546Z","source":"classes_ecoles","action":"inchange","modified":"2026-10-05T12:03:50+00:00"}
+{"date":"2026-12-09T14:55:53.546Z","source":"ecoles_ep","action":"inchange","modified":"2026-01-29T18:36:59.885000+00:00"}
+{"date":"2026-12-09T14:55:53.546Z","source":"carte_scolaire","action":"inchange","modified":"2026-10-09T15:00:57.180000+00:00","sha256":"2db3ab13e73aecb8e1dbaf35d415b5195981613edc2462aecbd3edd8d4e4203c","lignes":499680,"motif":"contenu identique"}
+{"date":"2026-12-09T14:55:53.546Z","source":"cog_mouvements","action":"inchange","modified":"2026-01-01","sha256":"dfa0cdb9e258197b08469f6e5fd872a56245d4295bf2fb92c79367f28f413de3","lignes":13734,"motif":"contenu identique"}
+{"date":"2026-12-09T14:55:53.546Z","source":"cog_communes","action":"inchange","modified":"2026-01-01","sha256":"bdb5470c63066fc9cc27dac41fb75c5fb23aa2588a82598e7b51c08568725ecd","lignes":37496,"motif":"contenu identique"}
+{"date":"2026-12-09T14:55:53.546Z","source":"idf_lycees","action":"inchange","modified":"2026-12-08T07:08:08.535000+00:00"}
+{"date":"2026-12-09T14:55:53.546Z","source":"idf_ppi","action":"inchange","modified":"2018-01-26T16:48:20+00:00"}
+{"date":"2026-12-09T14:55:53.546Z","source":"idf_operations","action":"inchange","modified":"2024-03-20T17:12:03.285000+00:00"}
+{"date":"2026-12-09T14:55:53.546Z","source":"bzh_batiments","action":"local","motif":"collecte locale : serveur injoignable depuis GitHub, lancer bun run collect depuis un poste"}
+{"date":"2026-12-09T14:55:53.546Z","source":"marseille_dta","action":"inchange","modified":"2024-10-22","sha256":"a25fb730064f1724ecb03e4c80a63e06fd652608c79400d6d1f1635928e768ee","lignes":481,"motif":"contenu identique"}
+{"date":"2026-12-09T14:55:53.546Z","source":"budget_2020","action":"inchange","modified":"2021-12-17T08:18:43.488000+00:00"}
+{"date":"2026-12-09T14:55:53.546Z","source":"budget_2021","action":"inchange","modified":"2022-12-22T16:43:32+00:00"}
+{"date":"2026-12-09T14:55:53.546Z","source":"budget_2022","action":"inchange","modified":"2023-12-07T12:04:35+00:00"}
+{"date":"2026-12-09T14:55:53.546Z","source":"budget_2023","action":"inchange","modified":"2024-12-06T13:57:17+00:00"}
+{"date":"2026-12-09T14:55:53.546Z","source":"budget_2024","action":"inchange","modified":"2025-12-09T16:38:00+00:00"}
+{"date":"2026-12-09T14:55:53.546Z","source":"budget_2025","action":"inchange","modified":"2026-07-13T16:06:26+00:00"}
+{"date":"2026-12-09T14:55:53.546Z","source":"transport_2020","action":"inchange","modified":"2021-12-17T08:18:43.488000+00:00"}
+{"date":"2026-12-09T14:55:53.546Z","source":"transport_2021","action":"inchange","modified":"2022-12-22T16:43:32+00:00"}
+{"date":"2026-12-09T14:55:53.546Z","source":"transport_2022","action":"inchange","modified":"2023-12-07T12:04:35+00:00"}
+{"date":"2026-12-09T14:55:53.546Z","source":"transport_2023","action":"inchange","modified":"2024-12-06T13:57:17+00:00"}
+{"date":"2026-12-09T14:55:53.546Z","source":"transport_2024","action":"inchange","modified":"2025-12-09T16:38:00+00:00"}
+{"date":"2026-12-09T14:55:53.546Z","source":"transport_2025","action":"inchange","modified":"2026-07-13T16:06:26+00:00"}
+{"date":"2026-12-10T16:54:31.634Z","source":"annuaire","action":"inchange","modified":"2026-12-10T06:01:27.526000+00:00","sha256":"b7bb90887d024ba6b2008abdcb14a7645ce14abdda29443c14ae67cf476bd601","lignes":63235,"motif":"contenu identique"}
+{"date":"2026-12-10T16:54:31.634Z","source":"ips_colleges","action":"inchange","modified":"2026-11-27T09:52:44.314000+00:00"}
+{"date":"2026-12-10T16:54:31.634Z","source":"ips_lycees","action":"inchange","modified":"2026-11-27T09:36:19.220000+00:00"}
+{"date":"2026-12-10T16:54:31.634Z","source":"effectifs_colleges","action":"inchange","modified":"2026-07-27T10:24:40.709000+00:00"}
+{"date":"2026-12-10T16:54:31.634Z","source":"effectifs_lycees_gt","action":"inchange","modified":"2026-07-27T08:15:52.712000+00:00"}
+{"date":"2026-12-10T16:54:31.634Z","source":"effectifs_lycees_pro","action":"inchange","modified":"2026-07-27T10:21:28.880000+00:00"}
+{"date":"2026-12-10T16:54:31.634Z","source":"personnels","action":"inchange","modified":"2026-10-26T12:56:29.896000+00:00"}
+{"date":"2026-12-10T16:54:31.634Z","source":"moyens_public","action":"inchange","modified":"2026-11-03T14:40:07.267000+00:00"}
+{"date":"2026-12-10T16:54:31.634Z","source":"moyens_prive","action":"inchange","modified":"2026-11-03T14:39:48.163000+00:00"}
+{"date":"2026-12-10T16:54:31.634Z","source":"inserjeunes_pro","action":"inchange","modified":"2026-07-20T08:29:09.764000+00:00"}
+{"date":"2026-12-10T16:54:31.634Z","source":"inserjeunes_agri","action":"inchange","modified":"2026-07-20T08:39:04.960000+00:00"}
+{"date":"2026-12-10T16:54:31.634Z","source":"inserjeunes_cfa","action":"inchange","modified":"2026-07-20T07:36:20.370000+00:00"}
+{"date":"2026-12-10T16:54:31.634Z","source":"refea","action":"inchange","modified":"2026-12-07T12:10:09+00:00","sha256":"237e449871aec2e7a130b1a9f9b40b2ecaf7d644e9b8650e5d3d370c0507aae0","lignes":1403,"motif":"contenu identique"}
+{"date":"2026-12-10T16:54:31.634Z","source":"fermes","action":"inchange","modified":"2026-12-10T05:00:49.941000+00:00","sha256":"3a450c166a79ee6e8d971701e8da2d63d16054fab656cce13e4906f8e5c756c9","lignes":9505,"motif":"contenu identique"}
+{"date":"2026-12-10T16:54:31.634Z","source":"ips_colleges_2016","action":"inchange","modified":"2026-07-24T15:01:11.134000+00:00"}
+{"date":"2026-12-10T16:54:31.634Z","source":"ips_colleges_2022","action":"inchange","modified":"2024-05-24T12:13:00+00:00"}
+{"date":"2026-12-10T16:54:31.634Z","source":"ips_lycees_2016","action":"inchange","modified":"2024-05-24T11:30:32+00:00"}
+{"date":"2026-12-10T16:54:31.634Z","source":"ips_lycees_2022","action":"inchange","modified":"2024-05-24T12:13:01+00:00"}
+{"date":"2026-12-10T16:54:31.634Z","source":"ips_erea_2016","action":"inchange","modified":"2024-05-24T12:30:47+00:00"}
+{"date":"2026-12-10T16:54:31.634Z","source":"ips_erea","action":"inchange","modified":"2026-08-03T08:34:49.986000+00:00"}
+{"date":"2026-12-10T16:54:31.634Z","source":"ivac","action":"inchange","modified":"2026-08-03T09:55:18.316000+00:00"}
+{"date":"2026-12-10T16:54:31.634Z","source":"ival_gt","action":"inchange","modified":"2026-06-10T10:17:27.564000+00:00"}
+{"date":"2026-12-10T16:54:31.634Z","source":"ival_pro","action":"inchange","modified":"2026-06-10T10:16:56.029000+00:00"}
+{"date":"2026-12-10T16:54:31.634Z","source":"segregation","action":"inchange","modified":"2026-07-02T08:21:24.489000+00:00"}
+{"date":"2026-12-10T16:54:31.634Z","source":"effectifs_ecoles","action":"inchange","modified":"2026-08-27T09:25:30.169000+00:00"}
+{"date":"2026-12-10T16:54:31.634Z","source":"ips_ecoles_2016","action":"inchange","modified":"2024-05-24T11:31:04+00:00"}
+{"date":"2026-12-10T16:54:31.634Z","source":"ips_ecoles","action":"inchange","modified":"2026-08-07T07:34:04.835000+00:00"}
+{"date":"2026-12-10T16:54:31.634Z","source":"personnels_ecoles","action":"inchange","modified":"2026-10-26T13:06:14.477000+00:00"}
+{"date":"2026-12-10T16:54:31.634Z","source":"classes_ecoles","action":"inchange","modified":"2026-10-05T12:03:50+00:00"}
+{"date":"2026-12-10T16:54:31.634Z","source":"ecoles_ep","action":"inchange","modified":"2026-01-29T18:36:59.885000+00:00"}
+{"date":"2026-12-10T16:54:31.634Z","source":"carte_scolaire","action":"inchange","modified":"2026-10-09T15:00:57.180000+00:00","sha256":"2db3ab13e73aecb8e1dbaf35d415b5195981613edc2462aecbd3edd8d4e4203c","lignes":499680,"motif":"contenu identique"}
+{"date":"2026-12-10T16:54:31.634Z","source":"cog_mouvements","action":"inchange","modified":"2026-01-01","sha256":"dfa0cdb9e258197b08469f6e5fd872a56245d4295bf2fb92c79367f28f413de3","lignes":13734,"motif":"contenu identique"}
+{"date":"2026-12-10T16:54:31.634Z","source":"cog_communes","action":"inchange","modified":"2026-01-01","sha256":"bdb5470c63066fc9cc27dac41fb75c5fb23aa2588a82598e7b51c08568725ecd","lignes":37496,"motif":"contenu identique"}
+{"date":"2026-12-10T16:54:31.634Z","source":"idf_lycees","action":"inchange","modified":"2026-12-08T07:08:08.535000+00:00"}
+{"date":"2026-12-10T16:54:31.634Z","source":"idf_ppi","action":"inchange","modified":"2018-01-26T16:48:20+00:00"}
+{"date":"2026-12-10T16:54:31.634Z","source":"idf_operations","action":"inchange","modified":"2024-03-20T17:12:03.285000+00:00"}
+{"date":"2026-12-10T16:54:31.634Z","source":"bzh_batiments","action":"local","motif":"collecte locale : serveur injoignable depuis GitHub, lancer bun run collect depuis un poste"}
+{"date":"2026-12-10T16:54:31.634Z","source":"marseille_dta","action":"inchange","modified":"2024-10-22","sha256":"a25fb730064f1724ecb03e4c80a63e06fd652608c79400d6d1f1635928e768ee","lignes":481,"motif":"contenu identique"}
+{"date":"2026-12-10T16:54:31.634Z","source":"budget_2020","action":"inchange","modified":"2021-12-17T08:18:43.488000+00:00"}
+{"date":"2026-12-10T16:54:31.634Z","source":"budget_2021","action":"inchange","modified":"2022-12-22T16:43:32+00:00"}
+{"date":"2026-12-10T16:54:31.634Z","source":"budget_2022","action":"inchange","modified":"2023-12-07T12:04:35+00:00"}
+{"date":"2026-12-10T16:54:31.634Z","source":"budget_2023","action":"inchange","modified":"2024-12-06T13:57:17+00:00"}
+{"date":"2026-12-10T16:54:31.634Z","source":"budget_2024","action":"inchange","modified":"2025-12-09T16:38:00+00:00"}
+{"date":"2026-12-10T16:54:31.634Z","source":"budget_2025","action":"inchange","modified":"2026-07-13T16:06:26+00:00"}
+{"date":"2026-12-10T16:54:31.634Z","source":"transport_2020","action":"inchange","modified":"2021-12-17T08:18:43.488000+00:00"}
+{"date":"2026-12-10T16:54:31.634Z","source":"transport_2021","action":"inchange","modified":"2022-12-22T16:43:32+00:00"}
+{"date":"2026-12-10T16:54:31.634Z","source":"transport_2022","action":"inchange","modified":"2023-12-07T12:04:35+00:00"}
+{"date":"2026-12-10T16:54:31.634Z","source":"transport_2023","action":"inchange","modified":"2024-12-06T13:57:17+00:00"}
+{"date":"2026-12-10T16:54:31.634Z","source":"transport_2024","action":"inchange","modified":"2025-12-09T16:38:00+00:00"}
+{"date":"2026-12-10T16:54:31.634Z","source":"transport_2025","action":"inchange","modified":"2026-07-13T16:06:26+00:00"}
+{"date":"2026-12-11T18:14:20.719Z","source":"annuaire","action":"telecharge","modified":"2026-12-11T06:01:32.325000+00:00","sha256":"bf49052d09fd7a4ab481f525815b51157870e81c5c31c5538b6243f02582842b","lignes":63233}
+{"date":"2026-12-11T18:14:20.719Z","source":"ips_colleges","action":"inchange","modified":"2026-11-27T09:52:44.314000+00:00"}
+{"date":"2026-12-11T18:14:20.719Z","source":"ips_lycees","action":"inchange","modified":"2026-11-27T09:36:19.220000+00:00"}
+{"date":"2026-12-11T18:14:20.719Z","source":"effectifs_colleges","action":"inchange","modified":"2026-07-27T10:24:40.709000+00:00"}
+{"date":"2026-12-11T18:14:20.719Z","source":"effectifs_lycees_gt","action":"inchange","modified":"2026-07-27T08:15:52.712000+00:00"}
+{"date":"2026-12-11T18:14:20.719Z","source":"effectifs_lycees_pro","action":"inchange","modified":"2026-07-27T10:21:28.880000+00:00"}
+{"date":"2026-12-11T18:14:20.719Z","source":"personnels","action":"inchange","modified":"2026-10-26T12:56:29.896000+00:00"}
+{"date":"2026-12-11T18:14:20.719Z","source":"moyens_public","action":"inchange","modified":"2026-11-03T14:40:07.267000+00:00"}
+{"date":"2026-12-11T18:14:20.719Z","source":"moyens_prive","action":"inchange","modified":"2026-11-03T14:39:48.163000+00:00"}
+{"date":"2026-12-11T18:14:20.719Z","source":"inserjeunes_pro","action":"inchange","modified":"2026-07-20T08:29:09.764000+00:00"}
+{"date":"2026-12-11T18:14:20.719Z","source":"inserjeunes_agri","action":"inchange","modified":"2026-07-20T08:39:04.960000+00:00"}
+{"date":"2026-12-11T18:14:20.719Z","source":"inserjeunes_cfa","action":"inchange","modified":"2026-07-20T07:36:20.370000+00:00"}
+{"date":"2026-12-11T18:14:20.719Z","source":"refea","action":"inchange","modified":"2026-12-07T12:10:09+00:00","sha256":"237e449871aec2e7a130b1a9f9b40b2ecaf7d644e9b8650e5d3d370c0507aae0","lignes":1403,"motif":"contenu identique"}
+{"date":"2026-12-11T18:14:20.719Z","source":"fermes","action":"inchange","modified":"2026-12-11T05:00:36.735000+00:00","sha256":"3a450c166a79ee6e8d971701e8da2d63d16054fab656cce13e4906f8e5c756c9","lignes":9505,"motif":"contenu identique"}
+{"date":"2026-12-11T18:14:20.719Z","source":"ips_colleges_2016","action":"inchange","modified":"2026-07-24T15:01:11.134000+00:00"}
+{"date":"2026-12-11T18:14:20.719Z","source":"ips_colleges_2022","action":"inchange","modified":"2024-05-24T12:13:00+00:00"}
+{"date":"2026-12-11T18:14:20.719Z","source":"ips_lycees_2016","action":"inchange","modified":"2024-05-24T11:30:32+00:00"}
+{"date":"2026-12-11T18:14:20.719Z","source":"ips_lycees_2022","action":"inchange","modified":"2024-05-24T12:13:01+00:00"}
+{"date":"2026-12-11T18:14:20.719Z","source":"ips_erea_2016","action":"inchange","modified":"2024-05-24T12:30:47+00:00"}
+{"date":"2026-12-11T18:14:20.719Z","source":"ips_erea","action":"inchange","modified":"2026-08-03T08:34:49.986000+00:00"}
+{"date":"2026-12-11T18:14:20.719Z","source":"ivac","action":"inchange","modified":"2026-08-03T09:55:18.316000+00:00"}
+{"date":"2026-12-11T18:14:20.719Z","source":"ival_gt","action":"inchange","modified":"2026-06-10T10:17:27.564000+00:00"}
+{"date":"2026-12-11T18:14:20.719Z","source":"ival_pro","action":"inchange","modified":"2026-06-10T10:16:56.029000+00:00"}
+{"date":"2026-12-11T18:14:20.719Z","source":"segregation","action":"inchange","modified":"2026-07-02T08:21:24.489000+00:00"}
+{"date":"2026-12-11T18:14:20.719Z","source":"effectifs_ecoles","action":"inchange","modified":"2026-08-27T09:25:30.169000+00:00"}
+{"date":"2026-12-11T18:14:20.719Z","source":"ips_ecoles_2016","action":"inchange","modified":"2024-05-24T11:31:04+00:00"}
+{"date":"2026-12-11T18:14:20.719Z","source":"ips_ecoles","action":"inchange","modified":"2026-08-07T07:34:04.835000+00:00"}
+{"date":"2026-12-11T18:14:20.719Z","source":"personnels_ecoles","action":"inchange","modified":"2026-10-26T13:06:14.477000+00:00"}
+{"date":"2026-12-11T18:14:20.719Z","source":"classes_ecoles","action":"inchange","modified":"2026-10-05T12:03:50+00:00"}
+{"date":"2026-12-11T18:14:20.719Z","source":"ecoles_ep","action":"inchange","modified":"2026-01-29T18:36:59.885000+00:00"}
+{"date":"2026-12-11T18:14:20.719Z","source":"carte_scolaire","action":"inchange","modified":"2026-10-09T15:00:57.180000+00:00","sha256":"2db3ab13e73aecb8e1dbaf35d415b5195981613edc2462aecbd3edd8d4e4203c","lignes":499680,"motif":"contenu identique"}
+{"date":"2026-12-11T18:14:20.719Z","source":"cog_mouvements","action":"inchange","modified":"2026-01-01","sha256":"dfa0cdb9e258197b08469f6e5fd872a56245d4295bf2fb92c79367f28f413de3","lignes":13734,"motif":"contenu identique"}
+{"date":"2026-12-11T18:14:20.719Z","source":"cog_communes","action":"inchange","modified":"2026-01-01","sha256":"bdb5470c63066fc9cc27dac41fb75c5fb23aa2588a82598e7b51c08568725ecd","lignes":37496,"motif":"contenu identique"}
+{"date":"2026-12-11T18:14:20.719Z","source":"idf_lycees","action":"inchange","modified":"2026-12-08T07:08:08.535000+00:00"}
+{"date":"2026-12-11T18:14:20.719Z","source":"idf_ppi","action":"inchange","modified":"2018-01-26T16:48:20+00:00"}
+{"date":"2026-12-11T18:14:20.719Z","source":"idf_operations","action":"inchange","modified":"2024-03-20T17:12:03.285000+00:00"}
+{"date":"2026-12-11T18:14:20.719Z","source":"bzh_batiments","action":"local","motif":"collecte locale : serveur injoignable depuis GitHub, lancer bun run collect depuis un poste"}
+{"date":"2026-12-11T18:14:20.719Z","source":"marseille_dta","action":"inchange","modified":"2024-10-22","sha256":"a25fb730064f1724ecb03e4c80a63e06fd652608c79400d6d1f1635928e768ee","lignes":481,"motif":"contenu identique"}
+{"date":"2026-12-11T18:14:20.719Z","source":"budget_2020","action":"inchange","modified":"2021-12-17T08:18:43.488000+00:00"}
+{"date":"2026-12-11T18:14:20.719Z","source":"budget_2021","action":"inchange","modified":"2022-12-22T16:43:32+00:00"}
+{"date":"2026-12-11T18:14:20.719Z","source":"budget_2022","action":"inchange","modified":"2023-12-07T12:04:35+00:00"}
+{"date":"2026-12-11T18:14:20.719Z","source":"budget_2023","action":"inchange","modified":"2024-12-06T13:57:17+00:00"}
+{"date":"2026-12-11T18:14:20.719Z","source":"budget_2024","action":"inchange","modified":"2025-12-09T16:38:00+00:00"}
+{"date":"2026-12-11T18:14:20.719Z","source":"budget_2025","action":"telecharge","modified":"2026-12-11T12:47:39+00:00","sha256":"ec103851505ddacc5c6443bf6175df821b78717eccf93e3383ed7225efe7a386","lignes":219406}
+{"date":"2026-12-11T18:14:20.719Z","source":"transport_2020","action":"inchange","modified":"2021-12-17T08:18:43.488000+00:00"}
+{"date":"2026-12-11T18:14:20.719Z","source":"transport_2021","action":"inchange","modified":"2022-12-22T16:43:32+00:00"}
+{"date":"2026-12-11T18:14:20.719Z","source":"transport_2022","action":"inchange","modified":"2023-12-07T12:04:35+00:00"}
+{"date":"2026-12-11T18:14:20.719Z","source":"transport_2023","action":"inchange","modified":"2024-12-06T13:57:17+00:00"}
+{"date":"2026-12-11T18:14:20.719Z","source":"transport_2024","action":"inchange","modified":"2025-12-09T16:38:00+00:00"}
+{"date":"2026-12-11T18:14:20.719Z","source":"transport_2025","action":"telecharge","modified":"2026-12-11T12:47:39+00:00","sha256":"19a42ff3f68b161c4dd6c258b5b31a8b7eacd6f86c89d97eb3566a9846d72f31","lignes":3953}
+{"date":"2026-12-12T16:56:07.109Z","source":"annuaire","action":"telecharge","modified":"2026-12-12T06:01:31.149000+00:00","sha256":"74f2a94fc1f2d1c1dca307faf52f222e6cb9fe92e634fd0adcc3419a82ffdc35","lignes":63233}
+{"date":"2026-12-12T16:56:07.109Z","source":"ips_colleges","action":"inchange","modified":"2026-11-27T09:52:44.314000+00:00"}
+{"date":"2026-12-12T16:56:07.109Z","source":"ips_lycees","action":"inchange","modified":"2026-11-27T09:36:19.220000+00:00"}
+{"date":"2026-12-12T16:56:07.109Z","source":"effectifs_colleges","action":"inchange","modified":"2026-07-27T10:24:40.709000+00:00"}
+{"date":"2026-12-12T16:56:07.109Z","source":"effectifs_lycees_gt","action":"inchange","modified":"2026-07-27T08:15:52.712000+00:00"}
+{"date":"2026-12-12T16:56:07.109Z","source":"effectifs_lycees_pro","action":"inchange","modified":"2026-07-27T10:21:28.880000+00:00"}
+{"date":"2026-12-12T16:56:07.109Z","source":"personnels","action":"inchange","modified":"2026-10-26T12:56:29.896000+00:00"}
+{"date":"2026-12-12T16:56:07.109Z","source":"moyens_public","action":"inchange","modified":"2026-11-03T14:40:07.267000+00:00"}
+{"date":"2026-12-12T16:56:07.109Z","source":"moyens_prive","action":"inchange","modified":"2026-11-03T14:39:48.163000+00:00"}
+{"date":"2026-12-12T16:56:07.109Z","source":"inserjeunes_pro","action":"inchange","modified":"2026-07-20T08:29:09.764000+00:00"}
+{"date":"2026-12-12T16:56:07.109Z","source":"inserjeunes_agri","action":"inchange","modified":"2026-07-20T08:39:04.960000+00:00"}
+{"date":"2026-12-12T16:56:07.109Z","source":"inserjeunes_cfa","action":"inchange","modified":"2026-07-20T07:36:20.370000+00:00"}
+{"date":"2026-12-12T16:56:07.109Z","source":"refea","action":"inchange","modified":"2026-12-07T12:10:09+00:00","sha256":"237e449871aec2e7a130b1a9f9b40b2ecaf7d644e9b8650e5d3d370c0507aae0","lignes":1403,"motif":"contenu identique"}
+{"date":"2026-12-12T16:56:07.109Z","source":"fermes","action":"telecharge","modified":"2026-12-12T05:00:42.066000+00:00","sha256":"0dc42351f9bdcb32819e3d300d0da681f2eccd841486f26f9034ecd8f59e9b5a","lignes":9506}
+{"date":"2026-12-12T16:56:07.109Z","source":"ips_colleges_2016","action":"inchange","modified":"2026-07-24T15:01:11.134000+00:00"}
+{"date":"2026-12-12T16:56:07.109Z","source":"ips_colleges_2022","action":"inchange","modified":"2024-05-24T12:13:00+00:00"}
+{"date":"2026-12-12T16:56:07.109Z","source":"ips_lycees_2016","action":"inchange","modified":"2024-05-24T11:30:32+00:00"}
+{"date":"2026-12-12T16:56:07.109Z","source":"ips_lycees_2022","action":"inchange","modified":"2024-05-24T12:13:01+00:00"}
+{"date":"2026-12-12T16:56:07.109Z","source":"ips_erea_2016","action":"inchange","modified":"2024-05-24T12:30:47+00:00"}
+{"date":"2026-12-12T16:56:07.109Z","source":"ips_erea","action":"inchange","modified":"2026-08-03T08:34:49.986000+00:00"}
+{"date":"2026-12-12T16:56:07.109Z","source":"ivac","action":"inchange","modified":"2026-08-03T09:55:18.316000+00:00"}
+{"date":"2026-12-12T16:56:07.109Z","source":"ival_gt","action":"inchange","modified":"2026-06-10T10:17:27.564000+00:00"}
+{"date":"2026-12-12T16:56:07.109Z","source":"ival_pro","action":"inchange","modified":"2026-06-10T10:16:56.029000+00:00"}
+{"date":"2026-12-12T16:56:07.109Z","source":"segregation","action":"inchange","modified":"2026-07-02T08:21:24.489000+00:00"}
+{"date":"2026-12-12T16:56:07.109Z","source":"effectifs_ecoles","action":"inchange","modified":"2026-08-27T09:25:30.169000+00:00"}
+{"date":"2026-12-12T16:56:07.109Z","source":"ips_ecoles_2016","action":"inchange","modified":"2024-05-24T11:31:04+00:00"}
+{"date":"2026-12-12T16:56:07.109Z","source":"ips_ecoles","action":"inchange","modified":"2026-08-07T07:34:04.835000+00:00"}
+{"date":"2026-12-12T16:56:07.109Z","source":"personnels_ecoles","action":"inchange","modified":"2026-10-26T13:06:14.477000+00:00"}
+{"date":"2026-12-12T16:56:07.109Z","source":"classes_ecoles","action":"inchange","modified":"2026-10-05T12:03:50+00:00"}
+{"date":"2026-12-12T16:56:07.109Z","source":"ecoles_ep","action":"inchange","modified":"2026-01-29T18:36:59.885000+00:00"}
+{"date":"2026-12-12T16:56:07.109Z","source":"carte_scolaire","action":"inchange","modified":"2026-10-09T15:00:57.180000+00:00","sha256":"2db3ab13e73aecb8e1dbaf35d415b5195981613edc2462aecbd3edd8d4e4203c","lignes":499680,"motif":"contenu identique"}
+{"date":"2026-12-12T16:56:07.109Z","source":"cog_mouvements","action":"inchange","modified":"2026-01-01","sha256":"dfa0cdb9e258197b08469f6e5fd872a56245d4295bf2fb92c79367f28f413de3","lignes":13734,"motif":"contenu identique"}
+{"date":"2026-12-12T16:56:07.109Z","source":"cog_communes","action":"inchange","modified":"2026-01-01","sha256":"bdb5470c63066fc9cc27dac41fb75c5fb23aa2588a82598e7b51c08568725ecd","lignes":37496,"motif":"contenu identique"}
+{"date":"2026-12-12T16:56:07.109Z","source":"idf_lycees","action":"inchange","modified":"2026-12-08T07:08:08.535000+00:00"}
+{"date":"2026-12-12T16:56:07.109Z","source":"idf_ppi","action":"inchange","modified":"2018-01-26T16:48:20+00:00"}
+{"date":"2026-12-12T16:56:07.109Z","source":"idf_operations","action":"inchange","modified":"2024-03-20T17:12:03.285000+00:00"}
+{"date":"2026-12-12T16:56:07.109Z","source":"bzh_batiments","action":"local","motif":"collecte locale : serveur injoignable depuis GitHub, lancer bun run collect depuis un poste"}
+{"date":"2026-12-12T16:56:07.109Z","source":"marseille_dta","action":"inchange","modified":"2024-10-22","sha256":"a25fb730064f1724ecb03e4c80a63e06fd652608c79400d6d1f1635928e768ee","lignes":481,"motif":"contenu identique"}
+{"date":"2026-12-12T16:56:07.109Z","source":"budget_2020","action":"inchange","modified":"2021-12-17T08:18:43.488000+00:00"}
+{"date":"2026-12-12T16:56:07.109Z","source":"budget_2021","action":"inchange","modified":"2022-12-22T16:43:32+00:00"}
+{"date":"2026-12-12T16:56:07.109Z","source":"budget_2022","action":"inchange","modified":"2023-12-07T12:04:35+00:00"}
+{"date":"2026-12-12T16:56:07.109Z","source":"budget_2023","action":"inchange","modified":"2024-12-06T13:57:17+00:00"}
+{"date":"2026-12-12T16:56:07.109Z","source":"budget_2024","action":"inchange","modified":"2025-12-09T16:38:00+00:00"}
+{"date":"2026-12-12T16:56:07.109Z","source":"budget_2025","action":"inchange","modified":"2026-12-11T12:47:39+00:00"}
+{"date":"2026-12-12T16:56:07.109Z","source":"transport_2020","action":"inchange","modified":"2021-12-17T08:18:43.488000+00:00"}
+{"date":"2026-12-12T16:56:07.109Z","source":"transport_2021","action":"inchange","modified":"2022-12-22T16:43:32+00:00"}
+{"date":"2026-12-12T16:56:07.109Z","source":"transport_2022","action":"inchange","modified":"2023-12-07T12:04:35+00:00"}
+{"date":"2026-12-12T16:56:07.109Z","source":"transport_2023","action":"inchange","modified":"2024-12-06T13:57:17+00:00"}
+{"date":"2026-12-12T16:56:07.109Z","source":"transport_2024","action":"inchange","modified":"2025-12-09T16:38:00+00:00"}
+{"date":"2026-12-12T16:56:07.109Z","source":"transport_2025","action":"inchange","modified":"2026-12-11T12:47:39+00:00"}
+{"date":"2026-12-13T16:02:02.461Z","source":"annuaire","action":"inchange","modified":"2026-12-13T06:01:31.882000+00:00","sha256":"74f2a94fc1f2d1c1dca307faf52f222e6cb9fe92e634fd0adcc3419a82ffdc35","lignes":63233,"motif":"contenu identique"}
+{"date":"2026-12-13T16:02:02.461Z","source":"ips_colleges","action":"inchange","modified":"2026-11-27T09:52:44.314000+00:00"}
+{"date":"2026-12-13T16:02:02.461Z","source":"ips_lycees","action":"inchange","modified":"2026-11-27T09:36:19.220000+00:00"}
+{"date":"2026-12-13T16:02:02.461Z","source":"effectifs_colleges","action":"inchange","modified":"2026-07-27T10:24:40.709000+00:00"}
+{"date":"2026-12-13T16:02:02.461Z","source":"effectifs_lycees_gt","action":"inchange","modified":"2026-07-27T08:15:52.712000+00:00"}
+{"date":"2026-12-13T16:02:02.461Z","source":"effectifs_lycees_pro","action":"inchange","modified":"2026-07-27T10:21:28.880000+00:00"}
+{"date":"2026-12-13T16:02:02.461Z","source":"personnels","action":"inchange","modified":"2026-10-26T12:56:29.896000+00:00"}
+{"date":"2026-12-13T16:02:02.461Z","source":"moyens_public","action":"inchange","modified":"2026-11-03T14:40:07.267000+00:00"}
+{"date":"2026-12-13T16:02:02.461Z","source":"moyens_prive","action":"inchange","modified":"2026-11-03T14:39:48.163000+00:00"}
+{"date":"2026-12-13T16:02:02.461Z","source":"inserjeunes_pro","action":"inchange","modified":"2026-07-20T08:29:09.764000+00:00"}
+{"date":"2026-12-13T16:02:02.461Z","source":"inserjeunes_agri","action":"inchange","modified":"2026-07-20T08:39:04.960000+00:00"}
+{"date":"2026-12-13T16:02:02.461Z","source":"inserjeunes_cfa","action":"inchange","modified":"2026-07-20T07:36:20.370000+00:00"}
+{"date":"2026-12-13T16:02:02.461Z","source":"refea","action":"inchange","modified":"2026-12-07T12:10:09+00:00","sha256":"237e449871aec2e7a130b1a9f9b40b2ecaf7d644e9b8650e5d3d370c0507aae0","lignes":1403,"motif":"contenu identique"}
+{"date":"2026-12-13T16:02:02.461Z","source":"fermes","action":"inchange","modified":"2026-12-13T05:00:49.793000+00:00","sha256":"0dc42351f9bdcb32819e3d300d0da681f2eccd841486f26f9034ecd8f59e9b5a","lignes":9506,"motif":"contenu identique"}
+{"date":"2026-12-13T16:02:02.461Z","source":"ips_colleges_2016","action":"inchange","modified":"2026-07-24T15:01:11.134000+00:00"}
+{"date":"2026-12-13T16:02:02.461Z","source":"ips_colleges_2022","action":"inchange","modified":"2024-05-24T12:13:00+00:00"}
+{"date":"2026-12-13T16:02:02.461Z","source":"ips_lycees_2016","action":"inchange","modified":"2024-05-24T11:30:32+00:00"}
+{"date":"2026-12-13T16:02:02.461Z","source":"ips_lycees_2022","action":"inchange","modified":"2024-05-24T12:13:01+00:00"}
+{"date":"2026-12-13T16:02:02.461Z","source":"ips_erea_2016","action":"inchange","modified":"2024-05-24T12:30:47+00:00"}
+{"date":"2026-12-13T16:02:02.461Z","source":"ips_erea","action":"inchange","modified":"2026-08-03T08:34:49.986000+00:00"}
+{"date":"2026-12-13T16:02:02.461Z","source":"ivac","action":"inchange","modified":"2026-08-03T09:55:18.316000+00:00"}
+{"date":"2026-12-13T16:02:02.461Z","source":"ival_gt","action":"inchange","modified":"2026-06-10T10:17:27.564000+00:00"}
+{"date":"2026-12-13T16:02:02.461Z","source":"ival_pro","action":"inchange","modified":"2026-06-10T10:16:56.029000+00:00"}
+{"date":"2026-12-13T16:02:02.461Z","source":"segregation","action":"inchange","modified":"2026-07-02T08:21:24.489000+00:00"}
+{"date":"2026-12-13T16:02:02.461Z","source":"effectifs_ecoles","action":"inchange","modified":"2026-08-27T09:25:30.169000+00:00"}
+{"date":"2026-12-13T16:02:02.461Z","source":"ips_ecoles_2016","action":"inchange","modified":"2024-05-24T11:31:04+00:00"}
+{"date":"2026-12-13T16:02:02.461Z","source":"ips_ecoles","action":"inchange","modified":"2026-08-07T07:34:04.835000+00:00"}
+{"date":"2026-12-13T16:02:02.461Z","source":"personnels_ecoles","action":"inchange","modified":"2026-10-26T13:06:14.477000+00:00"}
+{"date":"2026-12-13T16:02:02.461Z","source":"classes_ecoles","action":"inchange","modified":"2026-10-05T12:03:50+00:00"}
+{"date":"2026-12-13T16:02:02.461Z","source":"ecoles_ep","action":"inchange","modified":"2026-01-29T18:36:59.885000+00:00"}
+{"date":"2026-12-13T16:02:02.461Z","source":"carte_scolaire","action":"inchange","modified":"2026-10-09T15:00:57.180000+00:00","sha256":"2db3ab13e73aecb8e1dbaf35d415b5195981613edc2462aecbd3edd8d4e4203c","lignes":499680,"motif":"contenu identique"}
+{"date":"2026-12-13T16:02:02.461Z","source":"cog_mouvements","action":"inchange","modified":"2026-01-01","sha256":"dfa0cdb9e258197b08469f6e5fd872a56245d4295bf2fb92c79367f28f413de3","lignes":13734,"motif":"contenu identique"}
+{"date":"2026-12-13T16:02:02.461Z","source":"cog_communes","action":"inchange","modified":"2026-01-01","sha256":"bdb5470c63066fc9cc27dac41fb75c5fb23aa2588a82598e7b51c08568725ecd","lignes":37496,"motif":"contenu identique"}
+{"date":"2026-12-13T16:02:02.461Z","source":"idf_lycees","action":"inchange","modified":"2026-12-08T07:08:08.535000+00:00"}
+{"date":"2026-12-13T16:02:02.461Z","source":"idf_ppi","action":"inchange","modified":"2018-01-26T16:48:20+00:00"}
+{"date":"2026-12-13T16:02:02.461Z","source":"idf_operations","action":"inchange","modified":"2024-03-20T17:12:03.285000+00:00"}
+{"date":"2026-12-13T16:02:02.461Z","source":"bzh_batiments","action":"local","motif":"collecte locale : serveur injoignable depuis GitHub, lancer bun run collect depuis un poste"}
+{"date":"2026-12-13T16:02:02.461Z","source":"marseille_dta","action":"inchange","modified":"2024-10-22","sha256":"a25fb730064f1724ecb03e4c80a63e06fd652608c79400d6d1f1635928e768ee","lignes":481,"motif":"contenu identique"}
+{"date":"2026-12-13T16:02:02.461Z","source":"budget_2020","action":"inchange","modified":"2021-12-17T08:18:43.488000+00:00"}
+{"date":"2026-12-13T16:02:02.461Z","source":"budget_2021","action":"inchange","modified":"2022-12-22T16:43:32+00:00"}
+{"date":"2026-12-13T16:02:02.461Z","source":"budget_2022","action":"inchange","modified":"2023-12-07T12:04:35+00:00"}
+{"date":"2026-12-13T16:02:02.461Z","source":"budget_2023","action":"inchange","modified":"2024-12-06T13:57:17+00:00"}
+{"date":"2026-12-13T16:02:02.461Z","source":"budget_2024","action":"inchange","modified":"2025-12-09T16:38:00+00:00"}
+{"date":"2026-12-13T16:02:02.461Z","source":"budget_2025","action":"inchange","modified":"2026-12-11T12:47:39+00:00"}
+{"date":"2026-12-13T16:02:02.461Z","source":"transport_2020","action":"inchange","modified":"2021-12-17T08:18:43.488000+00:00"}
+{"date":"2026-12-13T16:02:02.461Z","source":"transport_2021","action":"inchange","modified":"2022-12-22T16:43:32+00:00"}
+{"date":"2026-12-13T16:02:02.461Z","source":"transport_2022","action":"inchange","modified":"2023-12-07T12:04:35+00:00"}
+{"date":"2026-12-13T16:02:02.461Z","source":"transport_2023","action":"inchange","modified":"2024-12-06T13:57:17+00:00"}
+{"date":"2026-12-13T16:02:02.461Z","source":"transport_2024","action":"inchange","modified":"2025-12-09T16:38:00+00:00"}
+{"date":"2026-12-13T16:02:02.461Z","source":"transport_2025","action":"inchange","modified":"2026-12-11T12:47:39+00:00"}
+{"date":"2026-12-14T17:29:23.116Z","source":"annuaire","action":"telecharge","modified":"2026-12-14T06:01:32.549000+00:00","sha256":"f7c583ff2ca70726d3dba51bd28dd3c2c907f20f37e2afd31068d037383a9159","lignes":63233}
+{"date":"2026-12-14T17:29:23.116Z","source":"ips_colleges","action":"inchange","modified":"2026-11-27T09:52:44.314000+00:00"}
+{"date":"2026-12-14T17:29:23.116Z","source":"ips_lycees","action":"inchange","modified":"2026-11-27T09:36:19.220000+00:00"}
+{"date":"2026-12-14T17:29:23.116Z","source":"effectifs_colleges","action":"inchange","modified":"2026-07-27T10:24:40.709000+00:00"}
+{"date":"2026-12-14T17:29:23.116Z","source":"effectifs_lycees_gt","action":"inchange","modified":"2026-07-27T08:15:52.712000+00:00"}
+{"date":"2026-12-14T17:29:23.116Z","source":"effectifs_lycees_pro","action":"inchange","modified":"2026-07-27T10:21:28.880000+00:00"}
+{"date":"2026-12-14T17:29:23.116Z","source":"personnels","action":"inchange","modified":"2026-10-26T12:56:29.896000+00:00"}
+{"date":"2026-12-14T17:29:23.116Z","source":"moyens_public","action":"inchange","modified":"2026-11-03T14:40:07.267000+00:00"}
+{"date":"2026-12-14T17:29:23.116Z","source":"moyens_prive","action":"inchange","modified":"2026-11-03T14:39:48.163000+00:00"}
+{"date":"2026-12-14T17:29:23.116Z","source":"inserjeunes_pro","action":"inchange","modified":"2026-07-20T08:29:09.764000+00:00"}
+{"date":"2026-12-14T17:29:23.116Z","source":"inserjeunes_agri","action":"inchange","modified":"2026-07-20T08:39:04.960000+00:00"}
+{"date":"2026-12-14T17:29:23.116Z","source":"inserjeunes_cfa","action":"inchange","modified":"2026-07-20T07:36:20.370000+00:00"}
+{"date":"2026-12-14T17:29:23.116Z","source":"refea","action":"telecharge","modified":"2026-12-14T12:10:36+00:00","sha256":"3ce99e52185a3be9950eb86817b5f720459719e7c16d8309ff5b1161a1fe52f3","lignes":1403}
+{"date":"2026-12-14T17:29:23.116Z","source":"fermes","action":"inchange","modified":"2026-12-14T05:00:43.780000+00:00","sha256":"0dc42351f9bdcb32819e3d300d0da681f2eccd841486f26f9034ecd8f59e9b5a","lignes":9506,"motif":"contenu identique"}
+{"date":"2026-12-14T17:29:23.116Z","source":"ips_colleges_2016","action":"inchange","modified":"2026-07-24T15:01:11.134000+00:00"}
+{"date":"2026-12-14T17:29:23.116Z","source":"ips_colleges_2022","action":"inchange","modified":"2024-05-24T12:13:00+00:00"}
+{"date":"2026-12-14T17:29:23.116Z","source":"ips_lycees_2016","action":"inchange","modified":"2024-05-24T11:30:32+00:00"}
+{"date":"2026-12-14T17:29:23.116Z","source":"ips_lycees_2022","action":"inchange","modified":"2024-05-24T12:13:01+00:00"}
+{"date":"2026-12-14T17:29:23.116Z","source":"ips_erea_2016","action":"inchange","modified":"2024-05-24T12:30:47+00:00"}
+{"date":"2026-12-14T17:29:23.116Z","source":"ips_erea","action":"inchange","modified":"2026-08-03T08:34:49.986000+00:00"}
+{"date":"2026-12-14T17:29:23.116Z","source":"ivac","action":"inchange","modified":"2026-08-03T09:55:18.316000+00:00"}
+{"date":"2026-12-14T17:29:23.116Z","source":"ival_gt","action":"inchange","modified":"2026-06-10T10:17:27.564000+00:00"}
+{"date":"2026-12-14T17:29:23.116Z","source":"ival_pro","action":"inchange","modified":"2026-06-10T10:16:56.029000+00:00"}
+{"date":"2026-12-14T17:29:23.116Z","source":"segregation","action":"inchange","modified":"2026-07-02T08:21:24.489000+00:00"}
+{"date":"2026-12-14T17:29:23.116Z","source":"effectifs_ecoles","action":"inchange","modified":"2026-08-27T09:25:30.169000+00:00"}
+{"date":"2026-12-14T17:29:23.116Z","source":"ips_ecoles_2016","action":"inchange","modified":"2024-05-24T11:31:04+00:00"}
+{"date":"2026-12-14T17:29:23.116Z","source":"ips_ecoles","action":"inchange","modified":"2026-08-07T07:34:04.835000+00:00"}
+{"date":"2026-12-14T17:29:23.116Z","source":"personnels_ecoles","action":"inchange","modified":"2026-10-26T13:06:14.477000+00:00"}
+{"date":"2026-12-14T17:29:23.116Z","source":"classes_ecoles","action":"inchange","modified":"2026-10-05T12:03:50+00:00"}
+{"date":"2026-12-14T17:29:23.116Z","source":"ecoles_ep","action":"inchange","modified":"2026-01-29T18:36:59.885000+00:00"}
+{"date":"2026-12-14T17:29:23.116Z","source":"carte_scolaire","action":"inchange","modified":"2026-10-09T15:00:57.180000+00:00","sha256":"2db3ab13e73aecb8e1dbaf35d415b5195981613edc2462aecbd3edd8d4e4203c","lignes":499680,"motif":"contenu identique"}
+{"date":"2026-12-14T17:29:23.116Z","source":"cog_mouvements","action":"inchange","modified":"2026-01-01","sha256":"dfa0cdb9e258197b08469f6e5fd872a56245d4295bf2fb92c79367f28f413de3","lignes":13734,"motif":"contenu identique"}
+{"date":"2026-12-14T17:29:23.116Z","source":"cog_communes","action":"inchange","modified":"2026-01-01","sha256":"bdb5470c63066fc9cc27dac41fb75c5fb23aa2588a82598e7b51c08568725ecd","lignes":37496,"motif":"contenu identique"}
+{"date":"2026-12-14T17:29:23.116Z","source":"idf_lycees","action":"inchange","modified":"2026-12-08T07:08:08.535000+00:00"}
+{"date":"2026-12-14T17:29:23.116Z","source":"idf_ppi","action":"inchange","modified":"2018-01-26T16:48:20+00:00"}
+{"date":"2026-12-14T17:29:23.116Z","source":"idf_operations","action":"inchange","modified":"2024-03-20T17:12:03.285000+00:00"}
+{"date":"2026-12-14T17:29:23.116Z","source":"bzh_batiments","action":"local","motif":"collecte locale : serveur injoignable depuis GitHub, lancer bun run collect depuis un poste"}
+{"date":"2026-12-14T17:29:23.116Z","source":"marseille_dta","action":"inchange","modified":"2024-10-22","sha256":"a25fb730064f1724ecb03e4c80a63e06fd652608c79400d6d1f1635928e768ee","lignes":481,"motif":"contenu identique"}
+{"date":"2026-12-14T17:29:23.116Z","source":"budget_2020","action":"inchange","modified":"2021-12-17T08:18:43.488000+00:00"}
+{"date":"2026-12-14T17:29:23.116Z","source":"budget_2021","action":"inchange","modified":"2022-12-22T16:43:32+00:00"}
+{"date":"2026-12-14T17:29:23.116Z","source":"budget_2022","action":"inchange","modified":"2023-12-07T12:04:35+00:00"}
+{"date":"2026-12-14T17:29:23.116Z","source":"budget_2023","action":"inchange","modified":"2024-12-06T13:57:17+00:00"}
+{"date":"2026-12-14T17:29:23.116Z","source":"budget_2024","action":"inchange","modified":"2025-12-09T16:38:00+00:00"}
+{"date":"2026-12-14T17:29:23.116Z","source":"budget_2025","action":"inchange","modified":"2026-12-11T12:47:39+00:00"}
+{"date":"2026-12-14T17:29:23.116Z","source":"transport_2020","action":"inchange","modified":"2021-12-17T08:18:43.488000+00:00"}
+{"date":"2026-12-14T17:29:23.116Z","source":"transport_2021","action":"inchange","modified":"2022-12-22T16:43:32+00:00"}
+{"date":"2026-12-14T17:29:23.116Z","source":"transport_2022","action":"inchange","modified":"2023-12-07T12:04:35+00:00"}
+{"date":"2026-12-14T17:29:23.116Z","source":"transport_2023","action":"inchange","modified":"2024-12-06T13:57:17+00:00"}
+{"date":"2026-12-14T17:29:23.116Z","source":"transport_2024","action":"inchange","modified":"2025-12-09T16:38:00+00:00"}
+{"date":"2026-12-14T17:29:23.116Z","source":"transport_2025","action":"inchange","modified":"2026-12-11T12:47:39+00:00"}
