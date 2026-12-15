@@ -7,16 +7,32 @@ export interface VacancesAcademie {
   periodes: PeriodeVacances[];
 }
 
-const TAILLE_LOT = 500;
+const LIGNES_PAR_LOT = 500;
+// D1 plafonne une instruction à 100 000 octets : on ferme le lot bien avant.
+const OCTETS_PAR_LOT = 60_000;
+const encodeur = new TextEncoder();
 
-const texte = (v: string): string => `'${v.replaceAll("'", "''")}'`;
+const texte = (v: string): string => `'${v.replaceAll("\u0000", "").replaceAll("'", "''")}'`;
 const texteOuNull = (v: string | null): string => (v === null ? "null" : texte(v));
 const nombreOuNull = (v: number | null): string => (v !== null && Number.isFinite(v) ? String(v) : "null");
 const booleen = (v: boolean): string => (v ? "1" : "0");
 
-function lots<T>(items: T[]): T[][] {
-  const res: T[][] = [];
-  for (let i = 0; i < items.length; i += TAILLE_LOT) res.push(items.slice(i, i + TAILLE_LOT));
+// Découpe en lots d'au plus LIGNES_PAR_LOT lignes et OCTETS_PAR_LOT octets (UTF-8).
+function lots(valeurs: string[]): string[][] {
+  const res: string[][] = [];
+  let courant: string[] = [];
+  let octets = 0;
+  for (const v of valeurs) {
+    const taille = encodeur.encode(v).length + 2;
+    if (courant.length > 0 && (courant.length >= LIGNES_PAR_LOT || octets + taille > OCTETS_PAR_LOT)) {
+      res.push(courant);
+      courant = [];
+      octets = 0;
+    }
+    courant.push(v);
+    octets += taille;
+  }
+  if (courant.length > 0) res.push(courant);
   return res;
 }
 
@@ -43,17 +59,23 @@ function valeursEtab(l: LigneEtablissement): string {
   ].join(", ")})`;
 }
 
-export function sqlReferentiel(lignes: LigneEtablissement[], vacances: VacancesAcademie[]): string {
-  const instructions: string[] = ["update etablissements set actif = 0;", "delete from vacances;"];
-  for (const lot of lots(lignes)) {
+export function sqlReferentiel(lignes: LigneEtablissement[], vacances: VacancesAcademie[], horodatage: string): string {
+  if (lignes.length === 0) throw new Error("sqlReferentiel : aucune ligne d'établissement");
+  if (vacances.length === 0) throw new Error("sqlReferentiel : aucun calendrier de vacances");
+  const stamp = texte(horodatage);
+  const miseAJour = `${MISE_A_JOUR}, vu_le = ${stamp}`;
+  const instructions: string[] = ["delete from vacances;"];
+  for (const lot of lots(lignes.map(valeursEtab))) {
     instructions.push(
-      `insert into etablissements (${COLONNES_ETAB}) values\n${lot.map(valeursEtab).join(",\n")}\non conflict (uai) do update set ${MISE_A_JOUR};`,
+      `insert into etablissements (${COLONNES_ETAB}, actif, vu_le) values\n${lot.map((v) => `${v.slice(0, -1)}, 1, ${stamp})`).join(",\n")}\non conflict (uai) do update set ${miseAJour};`,
     );
   }
   const periodes = vacances.flatMap((v) => v.periodes.map((p) => ({ academie: v.academie, ...p })));
-  for (const lot of lots(periodes)) {
-    const valeurs = lot.map((p) => `(${[texte(p.academie), texte(p.debut), texte(p.finExclue), texte(p.libelle)].join(", ")})`);
-    instructions.push(`insert into vacances (academie, debut, fin_exclue, libelle) values\n${valeurs.join(",\n")};`);
+  const valeursVacances = periodes.map((p) => `(${[texte(p.academie), texte(p.debut), texte(p.finExclue), texte(p.libelle)].join(", ")})`);
+  for (const lot of lots(valeursVacances)) {
+    instructions.push(`insert into vacances (academie, debut, fin_exclue, libelle) values\n${lot.join(",\n")};`);
   }
+  // Fin de script : une exécution interrompue avant ici ne désactive rien.
+  instructions.push(`update etablissements set actif = 0 where vu_le is not ${stamp};`);
   return instructions.join("\n") + "\n";
 }

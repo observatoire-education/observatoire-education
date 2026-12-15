@@ -1,7 +1,7 @@
 create table etablissements (
   uai text primary key, nom text not null, nom_recherche text not null, commune text not null, code_commune text,
   dep text not null, academie text not null, degre text not null check (degre in ('premier','second')),
-  famille text not null, secteur text not null, internat integer not null, nb_classes integer, territoire text not null, actif integer not null default 1
+  famille text not null, secteur text not null, internat integer not null, nb_classes integer, territoire text not null, actif integer not null default 1, vu_le text
 );
 create index etablissements_recherche on etablissements (nom_recherche);
 create table vacances (academie text not null, debut text not null, fin_exclue text not null, libelle text not null);
