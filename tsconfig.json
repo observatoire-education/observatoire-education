@@ -19,6 +19,7 @@
     "tests",
     "scripts",
     "site/src/lib",
-    "worker"
+    "worker",
+    "quotidien/src"
   ]
 }
