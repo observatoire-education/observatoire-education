@@ -21,5 +21,8 @@
     "site/src/lib",
     "worker",
     "quotidien/src"
+  ],
+  "exclude": [
+    "quotidien/src/middleware.ts"
   ]
 }

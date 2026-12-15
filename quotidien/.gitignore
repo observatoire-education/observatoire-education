@@ -1,3 +1,4 @@
 .astro/
 .cloudflare/
 .dev.vars*
+.env*

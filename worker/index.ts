@@ -2,7 +2,7 @@
 // Invoqué seulement pour /api/* (assets.run_worker_first) : les pages restent servies en statique.
 // Aucune dépendance npm ni import @obs/* : le déploiement compile ce fichier sans installer le dépôt.
 import { composerMail, validerSignalement } from "../shared/src/signalement.ts";
-import { verifierTurnstile } from "./turnstile.ts";
+import { verifierTurnstile } from "../shared/src/turnstile.ts";
 
 export interface EmailBinding {
   send(m: {
