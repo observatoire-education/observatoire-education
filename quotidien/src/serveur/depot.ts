@@ -1,0 +1,108 @@
+// Lectures de la base : recherche, établissement, vacances, constats avec leurs déclarations.
+import type { LigneEtablissement } from "../referentiel/etablissement.ts";
+import { normaliserRecherche } from "../referentiel/etablissement.ts";
+import type { PeriodeVacances } from "../regles/calendrier.ts";
+import type { Constat, Declaration } from "../regles/fusion.ts";
+import type { Degre } from "../regles/types-constat.ts";
+import type { Base } from "./base.ts";
+
+const LONGUEUR_MINI = 3;
+const RESULTATS_MAX = 10;
+
+export interface ResultatRecherche {
+  uai: string;
+  nom: string;
+  commune: string;
+}
+
+// `%`, `_` et `\` sont des caractères littéraux dans la saisie (clause `escape '\'`).
+const echapperLike = (mot: string): string => mot.replace(/[\\%_]/g, "\\$&");
+
+export async function chercherEtablissements(db: Base, q: string): Promise<ResultatRecherche[]> {
+  const normalisee = normaliserRecherche(q);
+  if (normalisee.length < LONGUEUR_MINI) return [];
+  const mots = normalisee.split(" ");
+  const conditions = mots.map(() => "nom_recherche like ? escape '\\'").join(" and ");
+  const { results } = await db
+    .prepare(`select uai, nom, commune from etablissements where actif = 1 and ${conditions} order by nom, uai limit ${RESULTATS_MAX}`)
+    .bind(...mots.map((m) => `%${echapperLike(m)}%`))
+    .all<ResultatRecherche>();
+  return results;
+}
+
+interface LigneBase {
+  uai: string;
+  nom: string;
+  nom_recherche: string;
+  commune: string;
+  code_commune: string | null;
+  dep: string;
+  academie: string;
+  degre: Degre;
+  famille: string;
+  secteur: string;
+  internat: number;
+  nb_classes: number | null;
+  territoire: LigneEtablissement["territoire"];
+}
+
+/** Un établissement désactivé (`actif = 0`) est traité comme inconnu. */
+export async function etablissement(db: Base, uai: string): Promise<LigneEtablissement | null> {
+  const r = await db.prepare("select * from etablissements where uai = ? and actif = 1").bind(uai).first<LigneBase>();
+  if (!r) return null;
+  return {
+    uai: r.uai,
+    nom: r.nom,
+    nomRecherche: r.nom_recherche,
+    commune: r.commune,
+    codeCommune: r.code_commune,
+    dep: r.dep,
+    academie: r.academie,
+    degre: r.degre,
+    famille: r.famille,
+    secteur: r.secteur,
+    internat: r.internat === 1,
+    nbClasses: r.nb_classes,
+    territoire: r.territoire,
+  };
+}
+
+export async function vacancesDeLAcademie(db: Base, academie: string): Promise<PeriodeVacances[]> {
+  const { results } = await db
+    .prepare("select debut, fin_exclue, libelle from vacances where academie = ? order by debut")
+    .bind(academie)
+    .all<{ debut: string; fin_exclue: string; libelle: string }>();
+  return results.map((v) => ({ debut: v.debut, finExclue: v.fin_exclue, libelle: v.libelle }));
+}
+
+/** Constats de l'établissement avec leurs déclarations (`cases` décodées). */
+export async function constatsDeLEtablissement(db: Base, uai: string): Promise<Constat[]> {
+  const constats = await db
+    .prepare("select id, type, degre, classe from constats where uai = ? order by id")
+    .bind(uai)
+    .all<{ id: string; type: string; degre: Degre; classe: string | null }>();
+  const declarations = await db
+    .prepare(
+      "select d.constat_id, d.compte, d.personnel, d.cases, d.quantite from declarations d join constats c on c.id = d.constat_id where c.uai = ? order by d.constat_id, d.compte",
+    )
+    .bind(uai)
+    .all<{ constat_id: string; compte: string; personnel: number; cases: string; quantite: number | null }>();
+  const parConstat = new Map<string, Declaration[]>();
+  for (const d of declarations.results) {
+    const liste = parConstat.get(d.constat_id) ?? [];
+    liste.push({
+      compte: d.compte,
+      personnel: d.personnel === 1,
+      cases: JSON.parse(d.cases) as string[],
+      ...(d.quantite === null ? {} : { quantite: d.quantite }),
+    });
+    parConstat.set(d.constat_id, liste);
+  }
+  return constats.results.map((c) => ({
+    id: c.id,
+    type: c.type,
+    degre: c.degre,
+    ...(c.classe === null ? {} : { classe: c.classe }),
+    declarations: parConstat.get(c.id) ?? [],
+  }));
+}
