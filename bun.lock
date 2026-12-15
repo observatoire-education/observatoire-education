@@ -24,6 +24,7 @@
       "name": "@obs/quotidien",
       "dependencies": {
         "@astrojs/cloudflare": "^15",
+        "@obs/shared": "workspace:*",
         "astro": "^7.5",
         "cf": "^1.1",
       },
