@@ -78,3 +78,24 @@ test("autres personnels, transport, accueil, types inconnus ignorés", () => {
   expect(c.transportTrajets).toBe(3);
   expect(c.accueilJours).toBe(1);
 });
+
+test("premier degré : plus de classes distinctes que nbClasses, fermeture non surcomptée", () => {
+  const c = fiche([r("prof-absent", ["2026-12-14:matin"], null, "CP"), r("prof-absent", ["2026-12-14:matin"], null, "CE1"),
+                   r("prof-absent", ["2026-12-14:matin"], null, "CE2"), r("prof-absent", ["2026-12-14:matin"]),
+                   r("fermeture-totale", ["2026-12-15:matin"])], { uai: "x", degre: "premier", nbClasses: 3 });
+  expect(c.heuresPerdues).toEqual({ valeur: 6 });
+});
+test("premier degré : plafond nbClasses × demi-journées couvertes sans fermeture", () => {
+  const cs = ["A", "B", "C", "D", "E"].map((k) => r("prof-absent", ["2026-12-14:matin"], null, k));
+  expect(fiche(cs, { uai: "x", degre: "premier", nbClasses: 3 }).heuresPerdues).toEqual({ valeur: 3 });
+});
+test("premier degré sous 3 classes : la fermeture reste publiée à part", () => {
+  const f = r("fermeture-totale", ["2026-12-14:matin", "2026-12-14:apres-midi"]);
+  const seule = fiche([f], { uai: "x", degre: "premier", nbClasses: 2 });
+  expect(seule.heuresPerdues).toBeNull();
+  expect(seule.fermeturesTotales).toBe(2);
+  expect(seule.uniteFermetures).toBe("demi-journees");
+  const avec = fiche([f, r("prof-absent", ["2026-12-15:matin"], null, "CP")], { uai: "x", degre: "premier", nbClasses: 2 });
+  expect(avec.heuresPerdues).toEqual({ masque: "petite-ecole" });
+  expect(avec.fermeturesTotales).toBe(2);
+});

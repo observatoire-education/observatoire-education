@@ -34,21 +34,24 @@ function parClasse(constats: ConstatRetenu[]): Map<string, ConstatRetenu[]> {
   const classes = new Map<string, ConstatRetenu[]>();
   for (const c of constats) {
     const cle = c.classe ?? CLASSE_INCONNUE;
-    classes.set(cle, [...(classes.get(cle) ?? []), c]);
+    const liste = classes.get(cle) ?? [];
+    liste.push(c);
+    classes.set(cle, liste);
   }
   return classes;
 }
 
-/** Premier degré : union des demi-journées par classe ; la fermeture compte pour chaque classe si leur nombre est connu. */
+/**
+ * Premier degré : union des demi-journées par classe ; la fermeture compte pour chacune des nbClasses classes.
+ * Le total ne dépasse jamais nbClasses × les demi-journées couvertes (libellés de classe divergents).
+ */
 function heuresPremierDegre(absences: ConstatRetenu[], fermetures: ConstatRetenu[], nbClasses: number | null): number {
   const fermeture = union(fermetures);
-  const classes = parClasse(absences);
-  if (nbClasses === null) {
-    return [...classes.values()].reduce((somme, cs) => somme + union(cs).size, 0);
-  }
-  let total = 0;
-  for (const cs of classes.values()) total += new Set([...union(cs), ...fermeture]).size;
-  return total + Math.max(0, nbClasses - classes.size) * fermeture.size;
+  const classes = [...parClasse(absences).values()].map(union);
+  if (nbClasses === null) return classes.reduce((somme, jours) => somme + jours.size, 0);
+  const propres = classes.reduce((somme, jours) => somme + [...jours].filter((j) => !fermeture.has(j)).length, 0);
+  const couvertes = new Set([...fermeture, ...classes.flatMap((jours) => [...jours])]);
+  return Math.min(propres + nbClasses * fermeture.size, nbClasses * couvertes.size);
 }
 
 /** Second degré : à l'intérieur d'une classe, les constats reliés par une journée commune comptent pour le plus grand. */
@@ -81,7 +84,8 @@ export function chiffresFiche(constats: ConstatRetenu[], etab: Etablissement): C
   const premier = etab.degre === "premier";
   const absences = deType("prof-absent", "classe-renvoyee");
   const fermetures = deType("fermeture-totale");
-  const fermetureDansLesHeures = premier && etab.nbClasses !== null;
+  // Sous le seuil, les heures sont masquées : la fermeture est publiée à part pour ne pas disparaître.
+  const fermetureDansLesHeures = premier && etab.nbClasses !== null && etab.nbClasses >= SEUIL_PETITE_ECOLE;
 
   const heures = premier
     ? heuresPremierDegre(absences, fermetureDansLesHeures ? fermetures : [], etab.nbClasses)
