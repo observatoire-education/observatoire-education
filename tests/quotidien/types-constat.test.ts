@@ -53,3 +53,14 @@ test("parClasse et motif", () => {
   }
   expect(typeConstat("aesh")!.famille).toBe("autres-personnels");
 });
+
+test("tout type à quantité de température a un sens de retenue", () => {
+  for (const t of TYPES_CONSTAT) {
+    const temperature = DEGRES.some((d) => t.quantite(d) === "temperature");
+    expect(t.sens !== undefined).toBe(temperature);
+  }
+  expect(typeConstat("froid")!.sens).toBe("plus-haute");
+  expect(typeConstat("internat-froid")!.sens).toBe("plus-haute");
+  expect(typeConstat("chaud")!.sens).toBe("plus-basse");
+  expect(typeConstat("internat-chaud")!.sens).toBe("plus-basse");
+});

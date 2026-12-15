@@ -48,8 +48,8 @@ export function fusionner(constat: Constat, ctx: ContexteCalendrier): ConstatRet
   if (!def) return sansQuantite(constat, []);
   const granularite = def.granularite(constat.degre);
   const genre = def.quantite(constat.degre);
-  // Même sens de minoration dans un compte et entre comptes : froid garde la plus haute valeur, le reste la plus basse.
-  const froid = constat.type === "froid" || constat.type === "internat-froid";
+  // Même sens de minoration dans un compte et entre comptes : « plus-haute » (froid) garde la plus haute valeur, le reste la plus basse.
+  const froid = def.sens === "plus-haute";
 
   // Un déclarant par compte : union des cases cochables, quantité minorée (voir `froid`).
   const parCompte = new Map<string, Declarant>();
@@ -83,8 +83,14 @@ export function fusionner(constat: Constat, ctx: ContexteCalendrier): ConstatRet
   if (genre === "temperature") {
     quantite = froid ? Math.max(...valeurs) : Math.min(...valeurs);
   } else {
+    // Chaque déclarant est proratisé aux cases confirmées qu'il a cochées : sa quantité couvrait toutes ses cases.
+    const parts = actifs
+      .filter((dc) => dc.quantite !== undefined)
+      .map((dc) => (dc.quantite! * [...dc.cases].filter((c) => confirmees.has(c)).length) / dc.cases.size);
     const plafond = (genre === "heures" ? HEURES_PAR_JOUR : TRAJETS_PAR_JOUR) * cases.length;
-    quantite = Math.min(Math.min(...valeurs), plafond);
+    const retenue = Math.min(Math.min(...parts), plafond);
+    // Arrondi vers le bas : 0,5 h pour les heures, l'unité pour les trajets.
+    quantite = genre === "heures" ? Math.floor(retenue * 2) / 2 : Math.floor(retenue);
   }
   return { ...sansQuantite(constat, cases), quantite };
 }

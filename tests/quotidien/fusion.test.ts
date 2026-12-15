@@ -58,3 +58,27 @@ test("température : un compte garde sa valeur la plus haute (froid) ou la plus 
   expect(f("froid")).toBe(15);
   expect(f("chaud")).toBe(12);
 });
+
+test("quantité proratisée aux cases confirmées : 15 h sur 5 jours, un seul jour confirmé = 3 h", () => {
+  const a = d("a", ["2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11"], 15);
+  const b = d("b", ["2026-12-11", "2026-12-14", "2026-12-15", "2026-12-02", "2026-12-03"], 15);
+  const r = fusionner(prof2nd([a, b]), ctx);
+  expect(r.cases).toEqual(["2026-12-11"]);
+  expect(r.quantite).toBe(3);
+});
+test("proratisation : heures arrondies vers le bas à 0,5 h, trajets à l'entier", () => {
+  const a = d("a", ["2026-12-10", "2026-12-11", "2026-12-14"], 5);
+  const b = d("b", ["2026-12-11", "2026-12-14"], 5);
+  // a : 5 × 2/3 = 3,33 → 3 h ; b : 5
+  expect(fusionner(prof2nd([a, b]), ctx).quantite).toBe(3);
+  const c = d("a", ["2026-12-10", "2026-12-11", "2026-12-14"], 1.9);
+  // 1,9 × 2/3 = 1,27 → 1 h ; b ci-dessous plus grand
+  expect(fusionner(prof2nd([c, d("b", ["2026-12-11", "2026-12-14"], 9)]), ctx).quantite).toBe(1);
+  const t = (decls: Declaration[]) => fusionner({ id: "t", type: "car-absent", degre: "second", declarations: decls }, ctx).quantite;
+  // 2 × 2/3 = 1,33 → 1 trajet
+  expect(t([d("a", ["2026-12-10", "2026-12-11", "2026-12-14"], 2), d("b", ["2026-12-11", "2026-12-14"], 2)])).toBe(1);
+});
+test("transport : plafond de 2 trajets par journée confirmée", () => {
+  const r = fusionner({ id: "t", type: "car-absent", degre: "second", declarations: [d("a", ["2026-12-14"], 5), d("b", ["2026-12-14"], 5)] }, ctx);
+  expect(r.quantite).toBe(2);
+});

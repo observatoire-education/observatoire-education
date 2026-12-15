@@ -99,3 +99,34 @@ test("premier degré sous 3 classes : la fermeture reste publiée à part", () =
   expect(avec.heuresPerdues).toEqual({ masque: "petite-ecole" });
   expect(avec.fermeturesTotales).toBe(2);
 });
+
+test("transport : constats reliés par un jour commun comptent pour le plus grand, pas leur somme", () => {
+  const c = fiche([r("car-absent", ["2026-12-14"], 2), r("car-absent", ["2026-12-14"], 2), r("non-pris-en-charge", ["2026-12-14"], 2)],
+    { uai: "x", degre: "second", nbClasses: 20 });
+  expect(c.transportTrajets).toBe(2);
+});
+test("transport : groupes disjoints sommés, total plafonné à 2 trajets par jour distinct", () => {
+  const c = fiche([r("car-absent", ["2026-12-14"], 2), r("car-retard", ["2026-12-15"], 1)], { uai: "x", degre: "second", nbClasses: 20 });
+  expect(c.transportTrajets).toBe(3);
+  const plafonne = fiche([r("car-absent", ["2026-12-14"], 2), r("car-retard", ["2026-12-14", "2026-12-15"], 1), r("car-absent", ["2026-12-15"], 2)],
+    { uai: "x", degre: "second", nbClasses: 20 });
+  // un seul groupe (chaîne de jours communs) : max 2
+  expect(plafonne.transportTrajets).toBe(2);
+});
+test("nombre de classes nul ou négatif traité comme inconnu : masqué", () => {
+  const cs = [r("prof-absent", ["2026-12-14:matin"], null, "CP")];
+  expect(fiche(cs, { uai: "x", degre: "premier", nbClasses: 0 }).heuresPerdues).toEqual({ masque: "petite-ecole" });
+  expect(fiche(cs, { uai: "x", degre: "premier", nbClasses: -4 }).heuresPerdues).toEqual({ masque: "petite-ecole" });
+  const f = fiche([r("fermeture-totale", ["2026-12-14:matin"])], { uai: "x", degre: "premier", nbClasses: 0 });
+  expect(f.heuresPerdues).toBeNull();
+  expect(f.fermeturesTotales).toBe(1);
+});
+test("cases au mauvais format de granularité ignorées (second degré sur une école, demi-journée sur un collège)", () => {
+  const ecole = fiche([r("prof-absent", ["2026-12-07"], 4, "CM1")], { uai: "x", degre: "premier", nbClasses: 5 });
+  expect(ecole.heuresPerdues).toBeNull();
+  const college = fiche([r("prof-absent", ["2026-12-07:matin"], 4, "4e B"), r("aesh", ["2026-12-07:matin"])], { uai: "x", degre: "second", nbClasses: 20 });
+  expect(college.heuresPerdues).toBeNull();
+  expect(college.autresPersonnelsJours).toBeNull();
+  const nuit = fiche([r("internat-ferme", ["2026-12-07:matin", "2026-12-08"])], { uai: "x", degre: "second", nbClasses: 20 });
+  expect(nuit.internatNuits).toBe(1);
+});
