@@ -24,3 +24,5 @@ jobs:
       - run: bun run typecheck
       - run: bun test --coverage
       - run: cd quotidien && npx astro build
+      # Types de quotidien (dont src/middleware.ts, exclu du tsc racine) : l'env est généré par le build dans .cloudflare/types.
+      - run: cd quotidien && npx --no-install tsc --noEmit -p .

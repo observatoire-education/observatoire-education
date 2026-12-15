@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { consommerLien, demanderLien, ouvrirSession, type Cles } from "@obs/quotidien/comptes/depot-comptes";
-import { COOKIE_SESSION, lireSession, optionsCookieSession } from "@obs/quotidien/comptes/session";
+import { COOKIE_SESSION, lireSession, optionsCookieSession, optionsSuppressionCookie, protegerReponse } from "@obs/quotidien/comptes/session";
 import type { Base } from "@obs/quotidien/serveur/base";
 import { baseDeTest } from "./aide-base";
 
@@ -60,4 +60,29 @@ describe("cookie de session", () => {
     const expire = apres(180 * JOUR);
     expect(optionsCookieSession(expire)).toEqual({ path: "/", secure: true, httpOnly: true, sameSite: "lax", expires: expire });
   });
+});
+
+describe("protegerReponse", () => {
+  test("cookie écrit : private, no-store, même si la page disait public", () => {
+    const r = new Response("x", { headers: { "Cache-Control": "public, max-age=300" } });
+    expect(protegerReponse(r, true).headers.get("Cache-Control")).toBe("private, no-store");
+    expect(protegerReponse(new Response("x"), true).headers.get("Cache-Control")).toBe("private, no-store");
+  });
+
+  test("cookie écrit sur une réponse aux en-têtes immuables : recopiée", () => {
+    const r = protegerReponse(Response.redirect("https://exemple.org/compte/", 303), true);
+    expect(r.status).toBe(303);
+    expect(r.headers.get("Location")).toBe("https://exemple.org/compte/");
+    expect(r.headers.get("Cache-Control")).toBe("private, no-store");
+  });
+
+  test("sans cookie écrit : en-têtes inchangés", () => {
+    const r = new Response("x", { headers: { "Cache-Control": "public, max-age=300" } });
+    expect(protegerReponse(r, false).headers.get("Cache-Control")).toBe("public, max-age=300");
+    expect(protegerReponse(new Response("x"), false).headers.has("Cache-Control")).toBe(false);
+  });
+});
+
+test("options de suppression : mêmes attributs, sans échéance", () => {
+  expect(optionsSuppressionCookie()).toEqual({ path: "/", secure: true, httpOnly: true, sameSite: "lax" });
 });
