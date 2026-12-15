@@ -7,7 +7,11 @@ import { typeConstat } from "../regles/types-constat.ts";
 import type { Base } from "./base.ts";
 import { constatsDeLEtablissement, etablissement, vacancesDeLAcademie } from "./depot.ts";
 
-const ETE = "Vacances d'Été";
+/**
+ * Vacances qui séparent deux années scolaires : l'été en métropole et aux Antilles, l'hiver austral à La Réunion
+ * (les « Vacances d'Été austral » de décembre-janvier n'en sont pas). Les lignes « Début des … » n'ont qu'un jour.
+ */
+const GRANDES_VACANCES = /^(Début des )?Vacances d'(Été|Hiver austral)$/;
 
 export interface AnneeScolaire {
   debut: string;
@@ -15,18 +19,40 @@ export interface AnneeScolaire {
   libelle: string;
 }
 
+const duree = (p: PeriodeVacances): number => (Date.parse(p.finExclue) - Date.parse(p.debut)) / 86_400_000;
+
+/** Une période de grandes vacances par année civile : la plus longue (une vraie période l'emporte sur une ligne d'un jour). */
+function grandesVacances(vacances: PeriodeVacances[]): PeriodeVacances[] {
+  const parAnnee = new Map<string, PeriodeVacances>();
+  for (const p of vacances) {
+    if (!GRANDES_VACANCES.test(p.libelle)) continue;
+    const annee = p.debut.slice(0, 4);
+    const actuelle = parAnnee.get(annee);
+    if (!actuelle || duree(p) > duree(actuelle)) parAnnee.set(annee, p);
+  }
+  return [...parAnnee.values()];
+}
+
+/** Même jour, un an plus tard (le 29 février devient le 1er mars). */
+function unAnApres(jour: string): string {
+  const d = new Date(`${jour}T00:00:00Z`);
+  d.setUTCFullYear(d.getUTCFullYear() + 1);
+  return d.toISOString().slice(0, 10);
+}
+
 /**
- * Année scolaire bornée par les « Vacances d'Été » : elle commence à la fin de l'été le plus récent
- * terminé à `aujourdhui` (la rentrée) et finit au début de l'été suivant. `null` si une borne manque.
+ * Année scolaire bornée par les grandes vacances : elle commence à la fin des grandes vacances les plus récentes
+ * terminées à `aujourdhui` (la rentrée) et finit au début des suivantes. Une ligne d'un seul jour ne donne jamais
+ * la rentrée. Sans grandes vacances suivantes au calendrier, l'année finit un an après la rentrée (les cases
+ * postérieures à `aujourdhui` ne comptent de toute façon pas). `null` si la rentrée manque.
  */
 export function anneeScolaire(vacances: PeriodeVacances[], aujourdhui: string): AnneeScolaire | null {
-  const etes = vacances.filter((p) => p.libelle === ETE);
-  const rentrees = etes.map((p) => p.finExclue).filter((f) => f <= aujourdhui);
+  const periodes = grandesVacances(vacances);
+  const rentrees = periodes.filter((p) => duree(p) > 1).map((p) => p.finExclue).filter((f) => f <= aujourdhui);
   if (rentrees.length === 0) return null;
   const debut = rentrees.reduce((a, b) => (a > b ? a : b));
-  const suivants = etes.map((p) => p.debut).filter((d) => d > debut);
-  if (suivants.length === 0) return null;
-  const finExclue = suivants.reduce((a, b) => (a < b ? a : b));
+  const suivants = periodes.map((p) => p.debut).filter((d) => d > debut);
+  const finExclue = suivants.length === 0 ? unAnApres(debut) : suivants.reduce((a, b) => (a < b ? a : b));
   const annee = Number(debut.slice(0, 4));
   return { debut, finExclue, libelle: `${annee}-${annee + 1}` };
 }

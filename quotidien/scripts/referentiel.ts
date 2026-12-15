@@ -1,9 +1,10 @@
 // Construit .cache/quotidien/referentiel.sql à partir des fiches de l'observatoire et du calendrier scolaire.
 // À lancer depuis la racine, après `bun run data`.
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { anneesScolaires, telechargerCalendrier, vacancesParAcademie } from "../src/referentiel/calendrier-api.ts";
+import { academiesSansAnnee, anneesScolaires, telechargerCalendrier, vacancesParAcademie } from "../src/referentiel/calendrier-api.ts";
 import { ligneEtablissement, type FicheSource, type LigneEtablissement } from "../src/referentiel/etablissement.ts";
 import { sqlReferentiel } from "../src/referentiel/sql.ts";
+import { aujourdhuiAParis } from "../src/serveur/presentation.ts";
 
 const DONNEES = "site/data";
 const SORTIE = ".cache/quotidien/referentiel.sql";
@@ -39,3 +40,10 @@ const manquantes = [...new Set(lignes.map((l) => l.academie))].filter((a) => !co
 console.log(`${SORTIE} : ${lignes.length} établissements (premier degré ${parDegre.premier}, second degré ${parDegre.second})`);
 console.log(`Années du calendrier : ${annees.join(", ")} ; ${vacances.length} académies`);
 console.log(`Académies d'établissements absentes du calendrier : ${manquantes.length ? manquantes.join(", ") : "aucune"}`);
+const aujourdhui = aujourdhuiAParis();
+const sansAnnee = academiesSansAnnee(lignes, vacances, aujourdhui);
+console.log(
+  `Académies sans année scolaire bornée au ${aujourdhui} (aucun chiffre publié) : ${
+    sansAnnee.length ? sansAnnee.map((a) => `${a.academie} (${a.etablissements} établissements)`).join(", ") : "aucune"
+  }`,
+);

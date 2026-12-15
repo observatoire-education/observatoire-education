@@ -8,6 +8,8 @@ import type { Base } from "./base.ts";
 
 const LONGUEUR_MINI = 3;
 const RESULTATS_MAX = 10;
+/** Mots pris en compte dans une recherche ; les suivants sont ignorés (borne le nombre de paramètres liés). */
+const MOTS_MAX = 8;
 
 export interface ResultatRecherche {
   uai: string;
@@ -21,7 +23,7 @@ const echapperLike = (mot: string): string => mot.replace(/[\\%_]/g, "\\$&");
 export async function chercherEtablissements(db: Base, q: string): Promise<ResultatRecherche[]> {
   const normalisee = normaliserRecherche(q);
   if (normalisee.length < LONGUEUR_MINI) return [];
-  const mots = normalisee.split(" ");
+  const mots = normalisee.split(" ").slice(0, MOTS_MAX);
   const conditions = mots.map(() => "nom_recherche like ? escape '\\'").join(" and ");
   const { results } = await db
     .prepare(`select uai, nom, commune from etablissements where actif = 1 and ${conditions} order by nom, uai limit ${RESULTATS_MAX}`)
@@ -83,7 +85,8 @@ function decoderCases(brut: string, constatId: string): string[] {
     v = null;
   }
   if (!Array.isArray(v) || !v.every((c) => typeof c === "string")) throw new Error(`Cases illisibles pour le constat ${constatId}`);
-  return v;
+  // Une case cochée deux fois ne compte qu'une fois (sinon le prorata de l'année serait faussé).
+  return [...new Set(v)];
 }
 
 /** Constats de l'établissement avec leurs déclarations (`cases` décodées). */

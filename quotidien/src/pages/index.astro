@@ -8,7 +8,18 @@ import { chercherEtablissements, type ResultatRecherche } from "../serveur/depot
 const q = (Astro.url.searchParams.get("q") ?? "").trim();
 // Même mesure que la recherche : une saisie faite de ponctuation est trop courte.
 const tropCourt = q !== "" && normaliserRecherche(q).length < 3;
-const resultats: ResultatRecherche[] = q !== "" && !tropCourt ? await chercherEtablissements(env.DB, q) : [];
+let resultats: ResultatRecherche[] = [];
+let erreur = false;
+if (q !== "" && !tropCourt) {
+  try {
+    resultats = await chercherEtablissements(env.DB, q);
+  } catch (e) {
+    // Base indisponible ou requête refusée : message court, jamais de page d'erreur brute.
+    console.error("Recherche :", e);
+    erreur = true;
+  }
+}
+if (erreur) Astro.response.status = 500;
 ---
 <Page description="Constats du quotidien dans les écoles, collèges et lycées : heures de cours perdues, bâtiment, transport, internat, accueil." indexable={q === ""}>
   <h1>Constats du quotidien</h1>
@@ -19,7 +30,8 @@ const resultats: ResultatRecherche[] = q !== "" && !tropCourt ? await chercherEt
     <button class="btn primary" type="submit">Rechercher</button>
   </form>
   {tropCourt && <p class="info">Saisissez au moins 3 caractères.</p>}
-  {q !== "" && !tropCourt && resultats.length === 0 && <p class="info">Aucune école ni aucun établissement ne correspond à « {q} ».</p>}
+  {erreur && <p class="info">La recherche est indisponible pour le moment. Réessayez plus tard.</p>}
+  {q !== "" && !tropCourt && !erreur && resultats.length === 0 && <p class="info">Aucune école ni aucun établissement ne correspond à « {q} ».</p>}
   {resultats.length > 0 && (
     <ul class="resultats">
       {resultats.map((r) => (

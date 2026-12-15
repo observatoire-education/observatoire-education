@@ -1,5 +1,6 @@
 // Calendrier scolaire : téléchargement du jeu `fr-en-calendrier-scolaire` et regroupement par académie.
 import { periodesVacances, type LigneCalendrier } from "../regles/calendrier.ts";
+import { anneeScolaire } from "../serveur/fiche-etablissement.ts";
 import type { VacancesAcademie } from "./sql.ts";
 
 const URL_CALENDRIER =
@@ -37,4 +38,19 @@ export async function telechargerCalendrier(annees: string[], f: typeof fetch = 
   const reponse = await f(url);
   if (!reponse.ok) throw new Error(`Calendrier scolaire : réponse ${reponse.status}`);
   return (await reponse.json()) as LigneCalendrier[];
+}
+
+/** Académies dont `anneeScolaire` renvoie `null` à `aujourdhui` (aucun chiffre publié), avec leur nombre d'établissements. */
+export function academiesSansAnnee(
+  etablissements: { academie: string }[],
+  vacances: VacancesAcademie[],
+  aujourdhui: string,
+): { academie: string; etablissements: number }[] {
+  const periodes = new Map(vacances.map((v) => [v.academie, v.periodes]));
+  const compte = new Map<string, number>();
+  for (const e of etablissements) compte.set(e.academie, (compte.get(e.academie) ?? 0) + 1);
+  return [...compte]
+    .filter(([academie]) => anneeScolaire(periodes.get(academie) ?? [], aujourdhui) === null)
+    .map(([academie, n]) => ({ academie, etablissements: n }))
+    .sort((a, b) => a.academie.localeCompare(b.academie, "fr"));
 }

@@ -1,7 +1,8 @@
 import { expect, test } from "bun:test";
-import { anneesScolaires, telechargerCalendrier, vacancesParAcademie } from "@obs/quotidien/referentiel/calendrier-api";
+import { academiesSansAnnee, anneesScolaires, telechargerCalendrier, vacancesParAcademie } from "@obs/quotidien/referentiel/calendrier-api";
 import type { LigneCalendrier } from "@obs/quotidien/regles/calendrier";
 import fixture from "../fixtures/quotidien/calendrier-nantes-2026-2027.json";
+import fixtureEte from "../fixtures/quotidien/calendrier-nantes-ete-2025-2026.json";
 
 const lignes = fixture as LigneCalendrier[];
 
@@ -40,4 +41,15 @@ test("anneesScolaires : précédente, courante, suivante, rentrée au 1er septem
 test("vacancesParAcademie rattache la location « Réunion » au libellé « La Réunion » des fiches", () => {
   const reunion = lignes.map((l) => ({ ...l, location: "Réunion" }));
   expect(vacancesParAcademie(reunion).map((v) => v.academie)).toEqual(["La Réunion"]);
+});
+
+test("academiesSansAnnee : académies sans année scolaire bornée à la date donnée, avec leur nombre d'établissements", () => {
+  const vacances = vacancesParAcademie(lignes); // Nantes, sans l'été 2026 : pas de rentrée connue au 15 décembre 2026
+  const etabs = [{ academie: "Nantes" }, { academie: "Nantes" }, { academie: "Corse" }];
+  expect(academiesSansAnnee(etabs, vacances, "2026-12-15")).toEqual([
+    { academie: "Corse", etablissements: 1 },
+    { academie: "Nantes", etablissements: 2 },
+  ]);
+  const avecEte = vacancesParAcademie([...lignes, ...(fixtureEte as LigneCalendrier[])]);
+  expect(academiesSansAnnee(etabs, avecEte, "2026-12-15")).toEqual([{ academie: "Corse", etablissements: 1 }]);
 });
