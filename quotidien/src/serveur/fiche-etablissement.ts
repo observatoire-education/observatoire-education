@@ -33,18 +33,17 @@ function grandesVacances(vacances: PeriodeVacances[]): PeriodeVacances[] {
   return [...parAnnee.values()];
 }
 
-/** Même jour, un an plus tard (le 29 février devient le 1er mars). */
-function unAnApres(jour: string): string {
-  const d = new Date(`${jour}T00:00:00Z`);
-  d.setUTCFullYear(d.getUTCFullYear() + 1);
-  return d.toISOString().slice(0, 10);
-}
+/**
+ * Fin par défaut quand les grandes vacances suivantes manquent au calendrier : le 1er juillet de l'année qui suit la
+ * rentrée. Aucune rentrée connue n'a de grandes vacances plus tôt : jamais un jour d'été ne devient comptable.
+ */
+const premierJuilletSuivant = (rentree: string): string => `${Number(rentree.slice(0, 4)) + 1}-07-01`;
 
 /**
  * Année scolaire bornée par les grandes vacances : elle commence à la fin des grandes vacances les plus récentes
  * terminées à `aujourdhui` (la rentrée) et finit au début des suivantes. Une ligne d'un seul jour ne donne jamais
- * la rentrée. Sans grandes vacances suivantes au calendrier, l'année finit un an après la rentrée (les cases
- * postérieures à `aujourdhui` ne comptent de toute façon pas). `null` si la rentrée manque.
+ * la rentrée. Sans grandes vacances suivantes au calendrier, l'année finit au 1er juillet suivant (minorant : aucun
+ * jour d'été n'est compté ; les cases postérieures à `aujourdhui` ne comptent de toute façon pas). `null` si la rentrée manque.
  */
 export function anneeScolaire(vacances: PeriodeVacances[], aujourdhui: string): AnneeScolaire | null {
   const periodes = grandesVacances(vacances);
@@ -52,7 +51,7 @@ export function anneeScolaire(vacances: PeriodeVacances[], aujourdhui: string): 
   if (rentrees.length === 0) return null;
   const debut = rentrees.reduce((a, b) => (a > b ? a : b));
   const suivants = periodes.map((p) => p.debut).filter((d) => d > debut);
-  const finExclue = suivants.length === 0 ? unAnApres(debut) : suivants.reduce((a, b) => (a < b ? a : b));
+  const finExclue = suivants.length === 0 ? premierJuilletSuivant(debut) : suivants.reduce((a, b) => (a < b ? a : b));
   const annee = Number(debut.slice(0, 4));
   return { debut, finExclue, libelle: `${annee}-${annee + 1}` };
 }

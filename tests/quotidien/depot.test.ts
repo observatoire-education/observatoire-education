@@ -111,9 +111,9 @@ test("anneeScolaire : bornée par les étés du calendrier", () => {
   expect(anneeScolaire(periodes, "2026-08-31")).toBeNull(); // pas d'été précédent en base
 });
 
-test("anneeScolaire : sans l'été suivant, fin un an après la rentrée ; sans rentrée, null", () => {
+test("anneeScolaire : sans l'été suivant, fin au 1er juillet suivant ; sans rentrée, null", () => {
   const sansSuivant = vacancesNantes[0]!.periodes.filter((p) => p.debut < "2027-01-01");
-  expect(anneeScolaire(sansSuivant, "2026-12-15")).toEqual({ debut: "2026-09-01", finExclue: "2027-09-01", libelle: "2026-2027" });
+  expect(anneeScolaire(sansSuivant, "2026-12-15")).toEqual({ debut: "2026-09-01", finExclue: "2027-07-01", libelle: "2026-2027" });
   expect(anneeScolaire([], "2026-12-15")).toBeNull();
 });
 
@@ -132,11 +132,12 @@ test("anneeScolaire : une ligne d'un seul jour (« Début des Vacances d'Hiver a
   expect(anneeScolaire(periodes, "2027-07-10")).toEqual({ debut: "2026-08-18", finExclue: "2027-07-03", libelle: "2026-2027" });
   // Une vraie période du même libellé, la même année, l'emporte sur la ligne d'un jour.
   const avecPeriode = [...periodes, { debut: "2027-07-03", finExclue: "2027-08-17", libelle: "Vacances d'Hiver austral" }];
-  expect(anneeScolaire(avecPeriode, "2027-08-20")).toEqual({ debut: "2027-08-17", finExclue: "2028-08-17", libelle: "2027-2028" });
+  expect(anneeScolaire(avecPeriode, "2027-08-20")).toEqual({ debut: "2027-08-17", finExclue: "2028-07-01", libelle: "2027-2028" });
 });
 
-test("anneeScolaire : Corse sans été 2027, fin un an après la rentrée", () => {
-  expect(anneeScolaire(vacancesCorse[0]!.periodes, "2026-12-15")).toEqual({ debut: "2026-09-03", finExclue: "2027-09-03", libelle: "2026-2027" });
+test("anneeScolaire : Corse sans été 2027, fin au 1er juillet 2027", () => {
+  expect(anneeScolaire(vacancesCorse[0]!.periodes, "2026-12-15")).toEqual({ debut: "2026-09-03", finExclue: "2027-07-01", libelle: "2026-2027" });
+  expect(anneeScolaire(vacancesCorse[0]!.periodes, "2027-07-20")).toEqual({ debut: "2026-09-03", finExclue: "2027-07-01", libelle: "2026-2027" });
 });
 
 test("fiche : absence confirmée par deux comptes, quantité minorée", async () => {
@@ -203,7 +204,7 @@ test("fiche : les trajets sont réduits au prorata des cases de l'année", async
   expect((await ficheEtablissement(b, COLLEGE, "2026-12-15"))?.chiffres.transportTrajets).toBe(2);
 });
 
-test("fiche : académie avec vacances mais sans été suivant, année bornée à un an, rien après aujourd'hui", async () => {
+test("fiche : académie avec vacances mais sans été suivant, année bornée au 1er juillet, rien après aujourd'hui", async () => {
   const b = base([ligne(COLLEGE, "Collège de Corse", { academie: "Corse", dep: "2A" })], vacancesCorse);
   await declarer(b, "c1", COLLEGE, "prof-absent", [
     { compte: "a", personnel: true, cases: ["2026-12-14"], quantite: 4 },
@@ -216,6 +217,17 @@ test("fiche : académie avec vacances mais sans été suivant, année bornée à
   const fiche = await ficheEtablissement(b, COLLEGE, "2026-12-15");
   expect(fiche?.annee).toBe("2026-2027");
   expect(fiche?.chiffres).toEqual({ ...TOUT_NULL, heuresPerdues: { valeur: 4 } });
+});
+
+test("fiche : sans été suivant, un jour de juillet passé n'est jamais compté", async () => {
+  const b = base([ligne(COLLEGE, "Collège de Corse", { academie: "Corse", dep: "2A" })], vacancesCorse);
+  await declarer(b, "c1", COLLEGE, "prof-absent", [
+    { compte: "a", personnel: true, cases: ["2027-07-05"], quantite: 4 },
+    { compte: "b", cases: ["2027-07-05"], quantite: 4 },
+  ]);
+  const fiche = await ficheEtablissement(b, COLLEGE, "2027-07-20");
+  expect(fiche?.annee).toBe("2026-2027");
+  expect(fiche?.chiffres).toEqual(TOUT_NULL);
 });
 
 test("fiche : La Réunion, une absence confirmée est comptée", async () => {
