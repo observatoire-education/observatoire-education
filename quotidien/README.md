@@ -121,7 +121,11 @@ Réussite : `gh variable list` montre `QUOTIDIEN_ACTIF true`. Lancer ensuite le 
 
 ## Ouvrir la connexion
 
-Tant que `TURNSTILE_SITEKEY` est vide dans `cloudflare.config.ts`, ou qu'un des trois secrets manque, toutes les pages de compte affichent « La connexion ouvrira bientôt » et rien n'est envoyé. Pour ouvrir, dans l'ordre :
+**Précondition : ne pas ouvrir au public avant le lot 6.** Il faut d'abord le registre de traitement, les mentions d'information, la suppression du compte à la demande et la purge des comptes sans connexion depuis 12 mois (promise par la page `/connexion/`). D'ici là, seule une ouverture limitée au porteur, pour tester avec sa propre adresse, est possible : ne pas diffuser l'adresse de connexion.
+
+**Pousser sur `main` déploie la configuration du moment** dès que la variable de dépôt `QUOTIDIEN_ACTIF` vaut `true` (voir « Activer le déploiement automatique ») : une sitekey écrite dans `cloudflare.config.ts` part en ligne au premier push. Poser les secrets (étape 4) avant d'activer cette variable, et avant tout push qui contient la sitekey.
+
+Tant que `TURNSTILE_SITEKEY` est vide dans `cloudflare.config.ts`, ou qu'un des trois secrets manque, toutes les pages de compte affichent « La connexion ouvrira bientôt » et rien n'est envoyé ; les fiches n'ont pas le bouton « C'est mon école › » ni l'en-tête le lien « Mon compte ». Les pages construites d'avance (`/methode/`, 404) ne voient que la sitekey, lue à la construction. Pour ouvrir, dans l'ordre :
 
 **Condition impérative : les trois secrets (`TURNSTILE_SECRET`, `CLE_CHIFFREMENT`, `CLE_EMPREINTE`) doivent être en place au plus tard avec le premier déploiement qui contient la configuration actuelle.** Ils y sont déclarés comme secrets obligatoires : `astro build` signale « Missing required secrets » quand ils manquent, et un déploiement peut être refusé sans eux. Tant que les secrets et les migrations ne sont pas en place, **commiter sans pousser** sur `main` : le déploiement automatique partirait sans eux.
 
