@@ -53,3 +53,8 @@ test("température hors bornes ignorée", () => {
 test("type inconnu : aucune case, pas de classe", () => {
   expect(fusionner({ id: "x", type: "inconnu", degre: "premier", declarations: [d("p", ["2026-12-14"], 1, true)] }, ctx)).toEqual({ id: "x", type: "inconnu", cases: [], quantite: null });
 });
+test("température : un compte garde sa valeur la plus haute (froid) ou la plus basse (chaud)", () => {
+  const f = (type: string) => fusionner({ id: "t", type, degre: "premier", declarations: [d("a", ["2026-12-14"], 12), d("a", ["2026-12-14"], 15), d("b", ["2026-12-14"], 14)] }, ctx).quantite;
+  expect(f("froid")).toBe(15);
+  expect(f("chaud")).toBe(12);
+});

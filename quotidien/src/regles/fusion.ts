@@ -48,15 +48,17 @@ export function fusionner(constat: Constat, ctx: ContexteCalendrier): ConstatRet
   if (!def) return sansQuantite(constat, []);
   const granularite = def.granularite(constat.degre);
   const genre = def.quantite(constat.degre);
+  // Même sens de minoration dans un compte et entre comptes : froid garde la plus haute valeur, le reste la plus basse.
+  const froid = constat.type === "froid" || constat.type === "internat-froid";
 
-  // Un déclarant par compte : union des cases cochables, plus petite quantité valide.
+  // Un déclarant par compte : union des cases cochables, quantité minorée (voir `froid`).
   const parCompte = new Map<string, Declarant>();
   for (const decl of constat.declarations) {
     const cur = parCompte.get(decl.compte) ?? { personnel: false, cases: new Set<string>(), quantite: undefined };
     cur.personnel ||= decl.personnel;
     for (const c of decl.cases) if (estCaseCochable(c, granularite, ctx)) cur.cases.add(c);
     const ok = genre === "temperature" ? temperatureValide(decl.quantite) : valide(decl.quantite);
-    if (ok && (cur.quantite === undefined || decl.quantite! < cur.quantite)) cur.quantite = decl.quantite;
+    if (ok && (cur.quantite === undefined || (froid ? decl.quantite! > cur.quantite : decl.quantite! < cur.quantite))) cur.quantite = decl.quantite;
     parCompte.set(decl.compte, cur);
   }
   const declarants = [...parCompte.values()];
@@ -79,8 +81,7 @@ export function fusionner(constat: Constat, ctx: ContexteCalendrier): ConstatRet
 
   let quantite: number;
   if (genre === "temperature") {
-    const chaud = constat.type === "chaud" || constat.type === "internat-chaud";
-    quantite = chaud ? Math.min(...valeurs) : Math.max(...valeurs);
+    quantite = froid ? Math.max(...valeurs) : Math.min(...valeurs);
   } else {
     const plafond = (genre === "heures" ? HEURES_PAR_JOUR : TRAJETS_PAR_JOUR) * cases.length;
     quantite = Math.min(Math.min(...valeurs), plafond);
