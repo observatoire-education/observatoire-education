@@ -1,10 +1,10 @@
 ---
-// POST uai, action (ajouter | retirer), personnel : modifie les rattachements, puis revient sur /compte/ avec le résultat.
+// POST uai, action (ajouter | retirer), personnel, depuis (« fiche » pour le bouton de la fiche) : modifie les rattachements, puis revient sur /compte/ avec le résultat.
 // Sans session, mène à la connexion ; sans profil (bienvenue pas terminée), à la bienvenue.
 // Dans les deux cas, le retour ramène sur la fiche de l'établissement.
 import { env } from "cloudflare:workers";
-import { adresseApresAction, connexionOuverte, redirection } from "../../comptes/presentation-compte.ts";
-import { ajouterRattachement, retirerRattachement } from "../../comptes/rattachements.ts";
+import { adresseApresAction, connexionOuverte, redirection, resultatAjout } from "../../comptes/presentation-compte.ts";
+import { ajouterRattachement, peutEtrePersonnel, retirerRattachement } from "../../comptes/rattachements.ts";
 
 if (Astro.request.method !== "POST") return redirection("/compte/");
 if (!connexionOuverte(env)) return redirection("/connexion/");
@@ -21,8 +21,12 @@ const maintenant = new Date();
 try {
   const action = form.get("action");
   if (action === "ajouter") {
-    const r = await ajouterRattachement(env.DB, compte, uai, form.has("personnel"), maintenant);
-    return redirection(adresseApresAction(r === "ok" ? "ajoute" : r));
+    const personnel = form.has("personnel");
+    // La fiche n'a pas la case « J'y travaille » : on regarde, avant l'ajout, si le compte aurait pu la cocher.
+    const personnelPossibleAvant =
+      !personnel && form.get("depuis") === "fiche" && compte.profil === "personnel" && (await peutEtrePersonnel(env.DB, compte, uai));
+    const r = await ajouterRattachement(env.DB, compte, uai, personnel, maintenant);
+    return redirection(adresseApresAction(resultatAjout(r, personnelPossibleAvant)));
   }
   if (action === "retirer") {
     const r = await retirerRattachement(env.DB, compte.id, uai, maintenant);

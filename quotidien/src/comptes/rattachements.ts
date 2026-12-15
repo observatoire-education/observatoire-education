@@ -54,6 +54,22 @@ export async function peutEtrePersonnel(db: Base, compte: Compte, uai: string): 
   return (await nombrePersonnel(db, compte.id)) < MAX_PERSONNEL;
 }
 
+/**
+ * Version en lot de `peutEtrePersonnel` (résultats d'une recherche) : établissements actifs de la liste que le compte
+ * peut marquer « personnel ». Deux requêtes au plus, quel que soit le nombre d'établissements : les marques du compte
+ * sont comptées une seule fois. `uais` vient d'une recherche (quelques dizaines au plus, sous la limite de D1).
+ */
+export async function personnelPossibles(db: Base, compte: Compte, uais: readonly string[]): Promise<Set<string>> {
+  const liste = [...new Set(uais)];
+  if (liste.length === 0 || compte.profil !== "personnel" || compte.academie === null) return new Set();
+  if ((await nombrePersonnel(db, compte.id)) >= MAX_PERSONNEL) return new Set();
+  const { results } = await db
+    .prepare(`select uai from etablissements where actif = 1 and academie = ? and uai in (${liste.map(() => "?").join(", ")})`)
+    .bind(compte.academie, ...liste)
+    .all<{ uai: string }>();
+  return new Set(results.map((r) => r.uai));
+}
+
 export async function ajouterRattachement(
   db: Base,
   compte: Compte,

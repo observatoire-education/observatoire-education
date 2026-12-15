@@ -7,6 +7,7 @@ import {
   demanderLien,
   fermerSession,
   ouvrirSession,
+  supprimerCompteSansProfil,
   type Cles,
 } from "@obs/quotidien/comptes/depot-comptes";
 import { baseDeTest, type BaseDeTest } from "./aide-base";
@@ -177,6 +178,19 @@ describe("sessions", () => {
     expect(await compteDeSession(db, troisieme.jeton, T0)).toBeNull();
     expect(await compteDeSession(db, "inconnu", T0)).toBeNull();
   });
+
+  test("vu_le suit la prolongation de la session, pas une simple lecture", async () => {
+    const db = baseDeTest();
+    const { compte } = await connecter(db, "marie@orange.fr");
+    const { jeton } = await ouvrirSession(db, compte.id, T0);
+    const vuLe = () => (db.brut.query("select vu_le from comptes where id = ?").get(compte.id) as { vu_le: string }).vu_le;
+    await compteDeSession(db, jeton, apres(60 * JOUR));
+    expect(vuLe()).toBe(T0.toISOString());
+    await compteDeSession(db, jeton, apres(91 * JOUR));
+    expect(vuLe()).toBe(apres(91 * JOUR).toISOString());
+    await compteDeSession(db, jeton, apres(100 * JOUR));
+    expect(vuLe()).toBe(apres(91 * JOUR).toISOString());
+  });
 });
 
 describe("definirProfil et adresseDuCompte", () => {
@@ -186,6 +200,39 @@ describe("definirProfil et adresseDuCompte", () => {
     expect(await definirProfil(db, compte.id, "eleve", false, false, true)).toBe("moins-de-15-ans");
     const { jeton } = await ouvrirSession(db, compte.id, T0);
     expect((await compteDeSession(db, jeton, T0))?.compte).toEqual(compte);
+  });
+
+  test("supprimerCompteSansProfil : refus des moins de 15 ans, compte et sessions effacés, un nouveau lien recrée un compte vierge", async () => {
+    const db = baseDeTest();
+    const { compte } = await connecter(db, "marie@orange.fr");
+    await ouvrirSession(db, compte.id, T0);
+    await ouvrirSession(db, compte.id, T0);
+    expect(await definirProfil(db, compte.id, "eleve", false, false, true)).toBe("moins-de-15-ans");
+    expect(await supprimerCompteSansProfil(db, compte.id)).toBe(true);
+    expect(db.brut.query("select count(*) as n from comptes where id = ?").get(compte.id)).toEqual({ n: 0 });
+    expect(db.brut.query("select count(*) as n from sessions where compte = ?").get(compte.id)).toEqual({ n: 0 });
+    const r = await consommerLien(db, CLES, await jetonPour(db, "marie@orange.fr", apres(MINUTE)), apres(MINUTE));
+    expect(r && "compte" in r && r.nouveau).toBe(true);
+    if (!r || !("compte" in r)) throw new Error("connexion refusée");
+    expect(r.compte.id).not.toBe(compte.id);
+    expect(r.compte.profil).toBeNull();
+  });
+
+  test("supprimerCompteSansProfil : jamais un compte qui a un profil ou un rattachement", async () => {
+    const db = baseDeTest();
+    const avecProfil = (await connecter(db, "marie@orange.fr")).compte;
+    await definirProfil(db, avecProfil.id, "parent", false, true, false);
+    await ouvrirSession(db, avecProfil.id, T0);
+    expect(await supprimerCompteSansProfil(db, avecProfil.id)).toBe(false);
+    const rattache = (await connecter(db, "paul@orange.fr")).compte;
+    db.brut.run(
+      `insert into etablissements (uai, nom, nom_recherche, commune, dep, academie, degre, famille, secteur, internat, territoire, actif)
+       values ('0440001A', 'École', 'ecole', 'Nantes', '44', 'Nantes', 'premier', 'ecole', 'public', 0, 'metropole', 1)`,
+    );
+    db.brut.run("insert into rattachements (compte, uai, personnel, ajoute_le) values (?, '0440001A', 0, ?)", [rattache.id, T0.toISOString()]);
+    expect(await supprimerCompteSansProfil(db, rattache.id)).toBe(false);
+    expect(nombreDeComptes(db)).toBe(2);
+    expect(db.brut.query("select count(*) as n from sessions").get()).toEqual({ n: 1 });
   });
 
   test("profil enregistré avec les choix d'envoi", async () => {

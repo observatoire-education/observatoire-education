@@ -4,6 +4,7 @@ import {
   ajouterRattachement,
   estPersonnelPour,
   peutEtrePersonnel,
+  personnelPossibles,
   rattachements,
   retirerRattachement,
 } from "@obs/quotidien/comptes/rattachements";
@@ -157,6 +158,30 @@ describe("personnel vérifié", () => {
     expect(await ajouterRattachement(db, parent, NANTES[0]!, true, T0)).toBe("personnel-refuse");
     expect(await ajouterRattachement(db, orange, NANTES[0]!, true, T0)).toBe("personnel-refuse");
     expect(nombreDeLignes(db)).toBe(0);
+  });
+
+  test("personnelPossibles : même réponse que peutEtrePersonnel, en deux requêtes quel que soit le nombre d'établissements", async () => {
+    const db = base();
+    const agent = await compte(db, "agent@ac-nantes.fr", "personnel");
+    const parent = await compte(db, "parent@ac-nantes.fr", "parent");
+    const uais = [...NANTES, RENNES, INACTIF, "9999999X"];
+    let requetes = 0;
+    const compteur = { prepare: (sql: string) => (requetes++, db.prepare(sql)) };
+    const attendu = async (c: Compte) => {
+      const oui = new Set<string>();
+      for (const u of uais) if (await peutEtrePersonnel(db, c, u)) oui.add(u);
+      return oui;
+    };
+    expect(await personnelPossibles(compteur, agent, uais)).toEqual(await attendu(agent));
+    expect(requetes).toBeLessThanOrEqual(2);
+    expect((await personnelPossibles(db, agent, uais)).has(NANTES[0]!)).toBe(true);
+    expect(await personnelPossibles(db, parent, uais)).toEqual(new Set());
+    expect(await personnelPossibles(db, agent, [])).toEqual(new Set());
+    await ajouterRattachement(db, agent, NANTES[0]!, true, T0);
+    expect(await personnelPossibles(db, agent, uais)).toEqual(await attendu(agent));
+    await ajouterRattachement(db, agent, NANTES[1]!, true, T0);
+    expect(await personnelPossibles(db, agent, uais)).toEqual(new Set());
+    expect(await attendu(agent)).toEqual(new Set());
   });
 
   test("estPersonnelPour : vrai seulement dans le cas autorisé, faux après un retrait", async () => {

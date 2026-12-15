@@ -162,7 +162,9 @@ export async function ouvrirSession(db: Base, compteId: string, maintenant: Date
 
 /**
  * Compte d'une session valide ; une session expirée est supprimée (`null`).
- * S'il reste moins de 90 jours, l'échéance repart à 180 jours : `prolongee` est alors la nouvelle échéance du cookie.
+ * S'il reste moins de 90 jours, l'échéance repart à 180 jours : `prolongee` est alors la nouvelle échéance du cookie,
+ * et `comptes.vu_le` passe à `maintenant` (au plus une écriture par session tous les 90 jours environ). Ainsi un compte
+ * utilisé sans nouveau lien de connexion n'est pas compté comme inactif par la purge à 12 mois.
  */
 export async function compteDeSession(db: Base, jeton: string, maintenant: Date): Promise<{ compte: Compte; prolongee: Date | null } | null> {
   const hache = await hacherJeton(jeton);
@@ -183,6 +185,7 @@ export async function compteDeSession(db: Base, jeton: string, maintenant: Date)
   if (expire.getTime() - maintenant.getTime() < PROLONGER_SOUS) {
     prolongee = decaler(maintenant, DUREE_SESSION);
     await db.prepare("update sessions set expire_le = ? where jeton_hache = ?").bind(iso(prolongee), hache).run();
+    await db.prepare("update comptes set vu_le = ? where id = ?").bind(iso(maintenant), ligne.id).run();
   }
   return { compte: versCompte(ligne), prolongee };
 }
@@ -213,4 +216,18 @@ export async function adresseDuCompte(db: Base, cles: Cles, compteId: string): P
   const ligne = await db.prepare("select adresse from comptes where id = ?").bind(compteId).first<{ adresse: string }>();
   if (!ligne) throw new Error("Compte inconnu");
   return dechiffrer(ligne.adresse, cles.chiffrement);
+}
+
+/**
+ * Efface un compte resté sans profil et sans rattachement (élève de moins de 15 ans refusé à la bienvenue) :
+ * ses sessions d'abord (clé étrangère), puis la ligne `comptes`. Les liens de connexion de l'adresse restent
+ * (ils expirent) ; un nouveau lien recrée un compte vierge. `false` si le compte a un profil, un rattachement,
+ * ou n'existe plus : rien n'est effacé.
+ */
+export async function supprimerCompteSansProfil(db: Base, compteId: string): Promise<boolean> {
+  const supprimable = `select 1 from comptes c where c.id = ?1 and c.profil is null
+    and not exists (select 1 from rattachements r where r.compte = c.id)`;
+  await db.prepare(`delete from sessions where compte = ?1 and exists (${supprimable})`).bind(compteId).run();
+  const { meta } = await db.prepare(`delete from comptes where id = ?1 and exists (${supprimable})`).bind(compteId).run();
+  return meta.changes === 1;
 }

@@ -35,7 +35,24 @@ export function adresseApresConnexion(compte: Compte, retour: string | null): st
   return compte.profil === null ? `/bienvenue/?retour=${encodeURIComponent(sur)}` : sur;
 }
 
-export type ResultatAction = "ajoute" | "retire" | "deja" | "plein" | "inconnu" | "personnel-refuse" | "absent" | "preferences";
+export type ResultatAction =
+  | "ajoute"
+  | "ajoute-personnel-possible"
+  | "retire"
+  | "deja" | "plein" | "inconnu" | "personnel-refuse" | "absent" | "preferences";
+
+/**
+ * Résultat d'un ajout de rattachement. `personnelPossibleAvant` : l'ajout vient de la fiche (sans la case
+ * « J'y travaille ») alors que le compte aurait pu marquer cet établissement comme personnel ; le message
+ * explique alors comment corriger la marque, qui ne se change pas après coup.
+ */
+export function resultatAjout(
+  r: "ok" | "deja" | "plein" | "inconnu" | "personnel-refuse",
+  personnelPossibleAvant: boolean,
+): ResultatAction {
+  if (r !== "ok") return r;
+  return personnelPossibleAvant ? "ajoute-personnel-possible" : "ajoute";
+}
 
 /** `/compte/` avec le résultat d'une action en paramètre (`le` : date du prochain retrait possible). */
 export function adresseApresAction(r: ResultatAction | { resultat: ResultatAction } | { resultat: "trop-tot"; possibleLe: string }): string {
@@ -59,6 +76,8 @@ export function dateEnLettres(jour: string): string | null {
 
 const MESSAGES: Readonly<Record<string, string>> = {
   ajoute: "Établissement ajouté.",
+  "ajoute-personnel-possible":
+    "Établissement ajouté. Si vous travaillez dans cet établissement, retirez-le dans les 24 heures puis ajoutez-le depuis cette page en cochant « J'y travaille ».",
   retire: "Établissement retiré.",
   preferences: "Vos préférences sont enregistrées.",
   deja: "Cet établissement est déjà dans votre compte.",

@@ -1,7 +1,7 @@
 ---
 // Première connexion : profil, âge pour un élève, relances (cochées) et lettre mensuelle (décochée).
 import { env } from "cloudflare:workers";
-import { definirProfil, fermerSession } from "../comptes/depot-comptes.ts";
+import { definirProfil, supprimerCompteSansProfil } from "../comptes/depot-comptes.ts";
 import { CACHE_PRIVE, connexionOuverte, lireChoixProfil, MOINS_DE_15_ANS, redirection } from "../comptes/presentation-compte.ts";
 import { retourSur } from "../comptes/retour.ts";
 import { COOKIE_SESSION, optionsSuppressionCookie } from "../comptes/session.ts";
@@ -14,7 +14,7 @@ const post = Astro.request.method === "POST";
 const form = ouverte && compte && post ? await Astro.request.formData() : null;
 const retour = retourSur(form ? String(form.get("retour") ?? "") : Astro.url.searchParams.get("retour"));
 let alerte: string | null = null;
-// Élève de moins de 15 ans : session fermée, refus affiché sans formulaire.
+// Élève de moins de 15 ans : compte et sessions effacés, cookie supprimé, refus affiché sans formulaire.
 let refuse = false;
 let choix = { profil: null as string | null, quinzeAnsOuPlus: false, relances: compte?.relances ?? true, lettre: compte?.lettre ?? false };
 
@@ -32,8 +32,8 @@ if (ouverte && compte && form) {
     try {
       const resultat = await definirProfil(env.DB, compte.id, lu.profil, lu.quinzeAnsOuPlus, lu.relances, lu.lettre);
       if (resultat === "ok") return redirection(retour);
-      const jeton = Astro.cookies.get(COOKIE_SESSION)?.value;
-      if (jeton) await fermerSession(env.DB, jeton);
+      // Rien n'est gardé d'un élève de moins de 15 ans : ni compte, ni session (les liens envoyés expirent seuls).
+      await supprimerCompteSansProfil(env.DB, compte.id);
       Astro.cookies.delete(COOKIE_SESSION, optionsSuppressionCookie());
       refuse = true;
       Astro.response.status = 400;

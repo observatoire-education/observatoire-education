@@ -2,6 +2,7 @@
 // Fiche d'une école ou d'un établissement : totaux confirmés de l'année scolaire en cours.
 import { env } from "cloudflare:workers";
 import Chiffres from "../../components/Chiffres.astro";
+import { connexionOuverte } from "../../comptes/presentation-compte.ts";
 import Page from "../../layouts/Page.astro";
 import { ficheEtablissement } from "../../serveur/fiche-etablissement.ts";
 import { aujourdhuiAParis } from "../../serveur/presentation.ts";
@@ -22,6 +23,8 @@ if (/^\d{7}[A-Z]$/.test(uai)) {
     erreur = true;
   }
 }
+// Dépend de l'environnement, pas du visiteur : la fiche reste la même pour tous et garde son cache public.
+const ouverte = connexionOuverte(env);
 if (erreur) Astro.response.status = 500;
 else if (!fiche) Astro.response.status = 404;
 else Astro.response.headers.set("Cache-Control", "public, max-age=300");
@@ -42,11 +45,14 @@ else Astro.response.headers.set("Cache-Control", "public, max-age=300");
     <p class="sous-titre">Constats du quotidien · {fiche.annee ? `année ${fiche.annee}` : "année scolaire non disponible"} · au minimum</p>
     <Chiffres chiffres={fiche.chiffres} degre={fiche.etablissement.degre} />
     <p class="info">Déclarations confirmées par au moins deux personnes ou par un personnel de l'établissement.</p>
-    <form class="mon-ecole" method="post" action="/compte/rattachements/">
-      <input type="hidden" name="action" value="ajouter" />
-      <input type="hidden" name="uai" value={fiche.etablissement.uai} />
-      <button class="btn" type="submit">C'est mon école ›</button>
-    </form>
+    {ouverte && (
+      <form class="mon-ecole" method="post" action="/compte/rattachements/">
+        <input type="hidden" name="action" value="ajouter" />
+        <input type="hidden" name="uai" value={fiche.etablissement.uai} />
+        <input type="hidden" name="depuis" value="fiche" />
+        <button class="btn" type="submit">C'est mon école ›</button>
+      </form>
+    )}
     <p class="liens">
       <a href="/methode/">Méthode ›</a>
       <span class="bientot">Signaler un problème › (bientôt)</span>

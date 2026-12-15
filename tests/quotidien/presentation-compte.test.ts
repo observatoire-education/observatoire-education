@@ -10,6 +10,7 @@ import {
   lireChoixProfil,
   messageResultat,
   redirection,
+  resultatAjout,
 } from "@obs/quotidien/comptes/presentation-compte";
 
 describe("messageResultat", () => {
@@ -45,6 +46,21 @@ describe("messageResultat", () => {
     expect(messageResultat("n-importe-quoi", null)).toBeNull();
     expect(messageResultat(null, null)).toBeNull();
     expect(messageResultat("toString", null)).toBeNull();
+  });
+});
+
+describe("ajout depuis la fiche par un compte qui aurait pu se dire personnel", () => {
+  test("le message invite à retirer puis rajouter en cochant « J'y travaille »", () => {
+    expect(messageResultat("ajoute-personnel-possible", null)).toBe(
+      "Établissement ajouté. Si vous travaillez dans cet établissement, retirez-le dans les 24 heures puis ajoutez-le depuis cette page en cochant « J'y travaille ».",
+    );
+  });
+  test("resultatAjout : ce code seulement pour un ajout réussi qui aurait pu être marqué personnel", () => {
+    expect(resultatAjout("ok", true)).toBe("ajoute-personnel-possible");
+    expect(resultatAjout("ok", false)).toBe("ajoute");
+    expect(resultatAjout("deja", true)).toBe("deja");
+    expect(resultatAjout("plein", true)).toBe("plein");
+    expect(adresseApresAction(resultatAjout("ok", true))).toBe("/compte/?r=ajoute-personnel-possible");
   });
 });
 

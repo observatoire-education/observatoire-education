@@ -1,6 +1,8 @@
 ---
 // Gabarit de Quotidien : système visuel de l'observatoire (obs.css importé tel quel), sans JavaScript.
+import { env } from "cloudflare:workers";
 import "../../../site/src/styles/obs.css";
+import { connexionOuverte } from "../comptes/presentation-compte.ts";
 
 interface Props {
   /** Titre de la page, suivi du nom de l'appli ; absent sur l'accueil. */
@@ -11,6 +13,10 @@ interface Props {
 }
 const NOM = "Quotidien";
 const { titre, description, indexable = true } = Astro.props;
+// « Mon compte » seulement quand la connexion est ouverte : cela dépend de l'environnement, jamais du visiteur
+// (les pages en cache public restent identiques pour tous). Une page construite d'avance n'a pas les secrets :
+// elle suit la seule sitekey, publique, lue au moment de la construction.
+const lienCompte = Astro.isPrerendered ? Boolean(env.TURNSTILE_SITEKEY) : connexionOuverte(env);
 ---
 <!doctype html>
 <html lang="fr">
@@ -25,7 +31,7 @@ const { titre, description, indexable = true } = Astro.props;
     <header class="top quotidien-top">
       <div class="container">
         <a class="brand" href="/"><span>{NOM}</span></a>
-        <nav aria-label="Navigation principale"><a href="/">Rechercher</a><a href="/methode/">Méthode</a><a href="/compte/">Mon compte</a></nav>
+        <nav aria-label="Navigation principale"><a href="/">Rechercher</a><a href="/methode/">Méthode</a>{lienCompte && <a href="/compte/">Mon compte</a>}</nav>
       </div>
     </header>
     <main class="container quotidien">

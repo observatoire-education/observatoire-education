@@ -10,7 +10,7 @@ import {
   messageResultat,
   redirection,
 } from "../../comptes/presentation-compte.ts";
-import { peutEtrePersonnel, rattachements, type Rattachement } from "../../comptes/rattachements.ts";
+import { personnelPossibles, rattachements, type Rattachement } from "../../comptes/rattachements.ts";
 import { normaliserRecherche } from "../../referentiel/etablissement.ts";
 import { chercherEtablissements, type ResultatRecherche } from "../../serveur/depot.ts";
 import Page from "../../layouts/Page.astro";
@@ -46,12 +46,9 @@ if (cles && compte) {
     [adresse, liste] = await Promise.all([adresseDuCompte(env.DB, cles, compte.id), rattachements(env.DB, compte.id)]);
     if (q !== "" && !tropCourt) {
       const trouves = await chercherEtablissements(env.DB, q);
-      resultats = await Promise.all(
-        trouves.map(async (r) => ({
-          ...r,
-          personnelPossible: compte.profil === "personnel" && (await peutEtrePersonnel(env.DB, compte, r.uai)),
-        })),
-      );
+      // Les marques « personnel » du compte sont comptées une fois pour toute la liste.
+      const possibles = await personnelPossibles(env.DB, compte, trouves.map((r) => r.uai));
+      resultats = trouves.map((r) => ({ ...r, personnelPossible: possibles.has(r.uai) }));
     }
   } catch {
     console.error("Compte : base indisponible");
