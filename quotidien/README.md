@@ -58,10 +58,14 @@ bun run quotidien:referentiel     # écrit .cache/quotidien/referentiel.sql (env
 
 Réussite : le script affiche le nombre d'établissements retenus (au moins 40 000, sinon il s'arrête).
 
-`cf` n'a pas de commande d'import de fichier SQL (`cf d1 raw` n'a pas d'option `--file` et le script dépasse la limite d'arguments). On utilise donc Wrangler, avec les noms passés explicitement (Wrangler ne lit pas `cloudflare.config.ts`) :
+`cf` n'a pas de commande d'import de fichier SQL (`cf d1 raw` n'a pas d'option `--file` et le script dépasse la limite d'arguments). On utilise donc Wrangler 4.159.0 (la version fixée par la publication de l'observatoire). Il ne lit pas `cloudflare.config.ts` et retrouve une base par son nom dans un fichier de configuration Wrangler : on lui en donne un, temporaire et hors du dépôt, avec l'UUID de l'étape 2. À lancer depuis la racine du dépôt :
 
 ```sh
-npx wrangler d1 execute quotidien --remote --file=.cache/quotidien/referentiel.sql
+# configuration Wrangler temporaire, hors du dépôt (ne pas la ranger dans le dépôt)
+cat > "${TMPDIR:-/tmp}/quotidien-import.jsonc" <<EOF
+{ "name": "quotidien", "d1_databases": [{ "binding": "DB", "database_name": "quotidien", "database_id": "<UUID de l'étape 2>" }] }
+EOF
+npx wrangler@4.159.0 d1 execute quotidien --remote -y --file=.cache/quotidien/referentiel.sql --config "${TMPDIR:-/tmp}/quotidien-import.jsonc"
 ```
 
 Wrangler demande confirmation, puis exécute le script. Réussite : un compte de requêtes exécutées, sans erreur. Vérification :
@@ -72,7 +76,7 @@ npx cf d1 raw <UUID de la base> --sql "select count(*) from etablissements where
 
 Le script doit être appliqué **en entier** : il se termine en désactivant (`actif = 0`) les établissements non vus lors de cette génération. Un script coupé en deux ou tronqué laisserait des établissements fermés actifs, ou désactiverait à tort les autres.
 
-État de vérification : `cf login`, `cf d1 create`, `cf d1 migrations apply` (avec `--dir`), `cf d1 raw --sql` et `cf deploy` ont été vérifiés par `--help`, `--dry-run` ou `cf cli search`, sans appel distant. `wrangler d1 execute <nom> --remote --file` est vérifié par `--help` seulement ; aucune exécution réelle n'a eu lieu.
+État de vérification : `cf login`, `cf d1 create`, `cf d1 migrations apply` (avec `--dir`), `cf d1 raw --sql` et `cf deploy` ont été vérifiés par `--help`, `--dry-run` ou `cf cli search`, sans appel distant. `wrangler@4.159.0 d1 execute <nom> --remote -y --file --config` est vérifié par `--help` seulement ; aucune exécution réelle n'a eu lieu.
 
 ### 5. Premier déploiement
 
@@ -111,10 +115,14 @@ Manuel, à refaire après chaque publication de l'observatoire (le référentiel
 ```sh
 bun run data
 bun run quotidien:referentiel
-npx wrangler d1 execute quotidien --remote --file=.cache/quotidien/referentiel.sql
+# configuration Wrangler temporaire, hors du dépôt (ne pas la ranger dans le dépôt)
+cat > "${TMPDIR:-/tmp}/quotidien-import.jsonc" <<EOF
+{ "name": "quotidien", "d1_databases": [{ "binding": "DB", "database_name": "quotidien", "database_id": "<UUID de l'étape 2>" }] }
+EOF
+npx wrangler@4.159.0 d1 execute quotidien --remote -y --file=.cache/quotidien/referentiel.sql --config "${TMPDIR:-/tmp}/quotidien-import.jsonc"
 ```
 
-Le script remet à jour les établissements et les vacances scolaires, puis désactive ceux qui n'apparaissent plus. Il faut l'appliquer en entier (voir l'étape 4). Après coup, refaire le comptage de l'étape 4.
+Le fichier `quotidien-import.jsonc` est celui de l'étape 4 : le recréer s'il a disparu. Le script remet à jour les établissements et les vacances scolaires, puis désactive ceux qui n'apparaissent plus. Il faut l'appliquer en entier (voir l'étape 4). Après coup, refaire le comptage de l'étape 4.
 
 ## Développement local
 
