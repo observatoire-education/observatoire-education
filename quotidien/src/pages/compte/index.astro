@@ -1,0 +1,138 @@
+---
+// Mon compte : adresse, rattachements (retrait), ajout par recherche, préférences d'envoi, déconnexion.
+import { env } from "cloudflare:workers";
+import { clesDepuisEnv } from "../../comptes/cles.ts";
+import { adresseDuCompte, definirProfil } from "../../comptes/depot-comptes.ts";
+import {
+  adresseApresAction,
+  CACHE_PRIVE,
+  connexionOuverte,
+  messageResultat,
+  redirection,
+} from "../../comptes/presentation-compte.ts";
+import { peutEtrePersonnel, rattachements, type Rattachement } from "../../comptes/rattachements.ts";
+import { normaliserRecherche } from "../../referentiel/etablissement.ts";
+import { chercherEtablissements, type ResultatRecherche } from "../../serveur/depot.ts";
+import Page from "../../layouts/Page.astro";
+
+Astro.response.headers.set("Cache-Control", CACHE_PRIVE);
+const cles = clesDepuisEnv(env);
+const ouverte = connexionOuverte(env) && cles !== null;
+const compte = Astro.locals.compte;
+
+if (ouverte && !compte) return redirection(`/connexion/?retour=${encodeURIComponent("/compte/")}`);
+if (ouverte && compte && compte.profil === null) return redirection(`/bienvenue/?retour=${encodeURIComponent("/compte/")}`);
+if (ouverte && compte && compte.profil && Astro.request.method === "POST") {
+  const form = await Astro.request.formData();
+  try {
+    // Le profil ne change pas ici : l'âge d'un élève a été confirmé à la bienvenue.
+    await definirProfil(env.DB, compte.id, compte.profil, true, form.has("relances"), form.has("lettre"));
+    return redirection(adresseApresAction("preferences"));
+  } catch {
+    console.error("Compte : préférences non enregistrées");
+    return redirection("/compte/?r=erreur");
+  }
+}
+
+const message = messageResultat(Astro.url.searchParams.get("r"), Astro.url.searchParams.get("le"));
+const q = (Astro.url.searchParams.get("q") ?? "").trim();
+const tropCourt = q !== "" && normaliserRecherche(q).length < 3;
+let adresse = "";
+let liste: Rattachement[] = [];
+let resultats: (ResultatRecherche & { personnelPossible: boolean })[] = [];
+let erreur = Astro.url.searchParams.get("r") === "erreur";
+if (ouverte && cles && compte) {
+  try {
+    [adresse, liste] = await Promise.all([adresseDuCompte(env.DB, cles, compte.id), rattachements(env.DB, compte.id)]);
+    if (q !== "" && !tropCourt) {
+      const trouves = await chercherEtablissements(env.DB, q);
+      resultats = await Promise.all(
+        trouves.map(async (r) => ({
+          ...r,
+          personnelPossible: compte.profil === "personnel" && (await peutEtrePersonnel(env.DB, compte, r.uai)),
+        })),
+      );
+    }
+  } catch {
+    console.error("Compte : base indisponible");
+    erreur = true;
+    Astro.response.status = 500;
+  }
+}
+const dejaRattache = new Set(liste.map((r) => r.uai));
+---
+<Page titre="Mon compte" indexable={false}>
+  <h1>Mon compte</h1>
+  {!ouverte ? (
+    <p class="info">La connexion ouvrira bientôt.</p>
+  ) : (
+    <>
+      {message && <p class="alerte" role="status">{message}</p>}
+      {erreur && <p class="alerte" role="alert">Votre compte est indisponible pour le moment. Réessayez plus tard.</p>}
+      {adresse && <p class="sous-titre">Connecté avec {adresse}</p>}
+
+      <h2>Mes écoles et établissements</h2>
+      {liste.length === 0 ? (
+        <p class="info">Aucun pour l'instant. Cherchez votre école ci-dessous, ou utilisez « C'est mon école › » sur sa fiche.</p>
+      ) : (
+        <ul class="resultats rattachements">
+          {liste.map((r) => (
+            <li>
+              <a href={`/e/${r.uai}/`}>{r.nom}<span class="commune">{r.commune}{r.personnel && " · personnel"}</span></a>
+              <form method="post" action="/compte/rattachements/">
+                <input type="hidden" name="action" value="retirer" />
+                <input type="hidden" name="uai" value={r.uai} />
+                <button class="btn" type="submit">Retirer</button>
+              </form>
+            </li>
+          ))}
+        </ul>
+      )}
+      <p class="info">5 au plus. Un retrait par an, sauf pour corriger un ajout de moins de 24 heures.</p>
+
+      <h2>Ajouter une école ou un établissement</h2>
+      <form class="recherche" action="/compte/" method="get" role="search">
+        <label class="visuel-masque" for="q">Nom de l'école ou de l'établissement, commune</label>
+        <input id="q" name="q" type="search" value={q} placeholder="Nom de l'école, commune…" minlength="3" required autocomplete="off" />
+        <button class="btn" type="submit">Rechercher</button>
+      </form>
+      {tropCourt && <p class="info">Saisissez au moins 3 caractères.</p>}
+      {q !== "" && !tropCourt && !erreur && resultats.length === 0 && <p class="info">Aucune école ni aucun établissement ne correspond à « {q} ».</p>}
+      {resultats.length > 0 && (
+        <ul class="resultats rattachements">
+          {resultats.map((r) => (
+            <li>
+              <span class="nom">{r.nom}<span class="commune">{r.commune}</span></span>
+              {dejaRattache.has(r.uai) ? (
+                <span class="info">Déjà dans votre compte</span>
+              ) : (
+                <form method="post" action="/compte/rattachements/">
+                  <input type="hidden" name="action" value="ajouter" />
+                  <input type="hidden" name="uai" value={r.uai} />
+                  {r.personnelPossible && <label><input type="checkbox" name="personnel" value="oui" /> J'y travaille (personnel)</label>}
+                  <button class="btn" type="submit">Ajouter</button>
+                </form>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {compte && (
+        <>
+          <h2>Messages</h2>
+          <form class="compte-form" method="post" action="/compte/">
+            <label><input type="checkbox" name="relances" value="oui" checked={compte.relances} /> Relances : « Le problème dure-t-il toujours ? » sur vos propres constats, arrêt possible à tout moment</label>
+            <label><input type="checkbox" name="lettre" value="oui" checked={compte.lettre} /> Lettre mensuelle</label>
+            <button class="btn" type="submit">Enregistrer</button>
+          </form>
+        </>
+      )}
+
+      <h2>Session</h2>
+      <form method="post" action="/deconnexion/">
+        <button class="btn" type="submit">Se déconnecter</button>
+      </form>
+    </>
+  )}
+</Page>

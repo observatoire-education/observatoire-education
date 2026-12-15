@@ -25,7 +25,7 @@ const { titre, description, indexable = true } = Astro.props;
     <header class="top quotidien-top">
       <div class="container">
         <a class="brand" href="/"><span>{NOM}</span></a>
-        <nav aria-label="Navigation principale"><a href="/">Rechercher</a><a href="/methode/">Méthode</a></nav>
+        <nav aria-label="Navigation principale"><a href="/">Rechercher</a><a href="/methode/">Méthode</a><a href="/compte/">Mon compte</a></nav>
       </div>
     </header>
     <main class="container quotidien">
@@ -55,4 +55,15 @@ const { titre, description, indexable = true } = Astro.props;
   .quotidien .liens { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 12px; }
   .quotidien .bientot { color: var(--muted); }
   .quotidien .methode h2 { margin-top: 28px; }
+  .quotidien .alerte { padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); }
+  .quotidien form.compte-form { display: grid; gap: 12px; margin: 16px 0; }
+  .quotidien form.compte-form input[type="email"] { height: 40px; padding: 0 12px; font: inherit; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--surface); color: var(--ink); }
+  .quotidien form.compte-form fieldset { display: grid; gap: 8px; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .quotidien form.compte-form .sous-choix { margin-left: 24px; }
+  .quotidien form.compte-form button { justify-self: start; }
+  .quotidien ul.rattachements li { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 10px 14px; }
+  .quotidien ul.rattachements li > a { padding: 0; flex: 1 1 auto; }
+  .quotidien ul.rattachements form { display: flex; gap: 12px; align-items: center; }
+  .quotidien form.mon-ecole { margin: 16px 0; }
 </style>

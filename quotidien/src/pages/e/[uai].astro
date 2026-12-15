@@ -42,6 +42,11 @@ else Astro.response.headers.set("Cache-Control", "public, max-age=300");
     <p class="sous-titre">Constats du quotidien · {fiche.annee ? `année ${fiche.annee}` : "année scolaire non disponible"} · au minimum</p>
     <Chiffres chiffres={fiche.chiffres} degre={fiche.etablissement.degre} />
     <p class="info">Déclarations confirmées par au moins deux personnes ou par un personnel de l'établissement.</p>
+    <form class="mon-ecole" method="post" action="/compte/rattachements/">
+      <input type="hidden" name="action" value="ajouter" />
+      <input type="hidden" name="uai" value={fiche.etablissement.uai} />
+      <button class="btn" type="submit">C'est mon école ›</button>
+    </form>
     <p class="liens">
       <a href="/methode/">Méthode ›</a>
       <span class="bientot">Signaler un problème › (bientôt)</span>

@@ -1,0 +1,29 @@
+---
+// POST uai, action (ajouter | retirer), personnel : modifie les rattachements, puis revient sur /compte/ avec le résultat.
+// Sans session, mène à la connexion, qui ramène sur la fiche de l'établissement.
+import { env } from "cloudflare:workers";
+import { adresseApresAction, connexionOuverte, redirection } from "../../comptes/presentation-compte.ts";
+import { ajouterRattachement, retirerRattachement } from "../../comptes/rattachements.ts";
+
+if (Astro.request.method !== "POST") return redirection("/compte/");
+if (!connexionOuverte(env)) return redirection("/connexion/");
+const form = await Astro.request.formData();
+const uai = String(form.get("uai") ?? "").trim().toUpperCase();
+const valide = /^\d{7}[A-Z]$/.test(uai);
+const compte = Astro.locals.compte;
+if (!compte) return redirection(valide ? `/connexion/?retour=${encodeURIComponent(`/e/${uai}/`)}` : "/connexion/");
+if (!valide) return redirection(adresseApresAction("inconnu"));
+
+const maintenant = new Date();
+try {
+  const action = form.get("action");
+  if (action === "ajouter") {
+    return redirection(adresseApresAction(await ajouterRattachement(env.DB, compte, uai, form.has("personnel"), maintenant)));
+  }
+  if (action === "retirer") return redirection(adresseApresAction(await retirerRattachement(env.DB, compte.id, uai, maintenant)));
+  return redirection("/compte/");
+} catch {
+  console.error("Rattachements : base indisponible");
+  return redirection("/compte/?r=erreur");
+}
+---

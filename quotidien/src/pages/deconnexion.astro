@@ -1,0 +1,33 @@
+---
+// POST : ferme la session, efface le cookie, revient à l'accueil. GET : le bouton seul.
+import { env } from "cloudflare:workers";
+import { fermerSession } from "../comptes/depot-comptes.ts";
+import { CACHE_PRIVE, connexionOuverte, redirection } from "../comptes/presentation-compte.ts";
+import { COOKIE_SESSION, optionsSuppressionCookie } from "../comptes/session.ts";
+import Page from "../layouts/Page.astro";
+
+Astro.response.headers.set("Cache-Control", CACHE_PRIVE);
+const ouverte = connexionOuverte(env);
+if (ouverte && Astro.request.method === "POST") {
+  const jeton = Astro.cookies.get(COOKIE_SESSION)?.value;
+  if (jeton) {
+    try {
+      await fermerSession(env.DB, jeton);
+    } catch {
+      console.error("Déconnexion : base indisponible"); // le cookie est effacé quand même
+    }
+  }
+  Astro.cookies.delete(COOKIE_SESSION, optionsSuppressionCookie());
+  return redirection("/");
+}
+---
+<Page titre="Déconnexion" indexable={false}>
+  <h1>Déconnexion</h1>
+  {!ouverte ? (
+    <p class="info">La connexion ouvrira bientôt.</p>
+  ) : (
+    <form method="post" action="/deconnexion/">
+      <button class="btn primary" type="submit">Se déconnecter</button>
+    </form>
+  )}
+</Page>

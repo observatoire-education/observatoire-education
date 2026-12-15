@@ -1,0 +1,58 @@
+---
+// Lien reçu par e-mail. GET : un bouton, sans toucher la base (un antivirus qui ouvre le lien ne connecte personne).
+// POST : consomme le jeton, ouvre la session, pose le cookie, puis redirige.
+import { env } from "cloudflare:workers";
+import { clesDepuisEnv } from "../../comptes/cles.ts";
+import { consommerLien, ouvrirSession } from "../../comptes/depot-comptes.ts";
+import { adresseApresConnexion, CACHE_PRIVE, connexionOuverte, redirection } from "../../comptes/presentation-compte.ts";
+import { COOKIE_SESSION, optionsCookieSession } from "../../comptes/session.ts";
+import Page from "../../layouts/Page.astro";
+
+Astro.response.headers.set("Cache-Control", CACHE_PRIVE);
+const cles = clesDepuisEnv(env);
+const ouverte = connexionOuverte(env) && cles !== null;
+type Etat = "bouton" | "invalide" | "voisine" | "erreur";
+let etat: Etat = "bouton";
+let jeton = Astro.url.searchParams.get("j") ?? "";
+let r = Astro.url.searchParams.get("r") ?? "";
+
+if (ouverte && cles && Astro.request.method === "POST") {
+  const form = await Astro.request.formData();
+  jeton = String(form.get("j") ?? "");
+  r = String(form.get("r") ?? "");
+  try {
+    const maintenant = new Date();
+    const lien = jeton === "" ? null : await consommerLien(env.DB, cles, jeton, maintenant);
+    if (lien === null) etat = "invalide";
+    else if ("refus" in lien) etat = "voisine";
+    else {
+      const session = await ouvrirSession(env.DB, lien.compte.id, maintenant);
+      Astro.cookies.set(COOKIE_SESSION, session.jeton, optionsCookieSession(session.expire));
+      return redirection(adresseApresConnexion(lien.compte, lien.retour ?? (r || null)));
+    }
+  } catch {
+    console.error("Connexion : vérification du lien impossible"); // jamais le jeton
+    etat = "erreur";
+  }
+}
+if (etat === "invalide") Astro.response.status = 400;
+if (etat === "erreur") Astro.response.status = 500;
+---
+<Page titre="Connexion" indexable={false}>
+  <h1>Connexion</h1>
+  {!ouverte ? (
+    <p class="info">La connexion ouvrira bientôt.</p>
+  ) : etat === "invalide" ? (
+    <p>Ce lien a déjà servi ou a expiré. <a href="/connexion/">Demander un nouveau lien</a>.</p>
+  ) : etat === "voisine" ? (
+    <p>Une adresse proche de la vôtre a déjà un compte : connectez-vous avec celle-ci. <a href="/connexion/">Se connecter</a>.</p>
+  ) : etat === "erreur" ? (
+    <p class="info">La connexion est indisponible pour le moment. Réessayez plus tard.</p>
+  ) : (
+    <form class="compte-form" method="post" action="/connexion/verifier/">
+      <input type="hidden" name="j" value={jeton} />
+      <input type="hidden" name="r" value={r} />
+      <button class="btn primary" type="submit">Me connecter</button>
+    </form>
+  )}
+</Page>

@@ -1,0 +1,99 @@
+---
+// Demande d'un lien de connexion : adresse + Turnstile. Même confirmation pour toute demande recevable (aucune énumération).
+import { verifierTurnstile } from "@obs/shared/turnstile";
+import { env } from "cloudflare:workers";
+import { normaliserAdresse } from "../../comptes/adresse.ts";
+import { clesDepuisEnv } from "../../comptes/cles.ts";
+import { demanderLien } from "../../comptes/depot-comptes.ts";
+import { messageConnexion } from "../../comptes/message.ts";
+import { CACHE_PRIVE, connexionOuverte, lienConnexion, redirection } from "../../comptes/presentation-compte.ts";
+import { retourSur } from "../../comptes/retour.ts";
+import Page from "../../layouts/Page.astro";
+
+Astro.response.headers.set("Cache-Control", CACHE_PRIVE);
+const ouverte = connexionOuverte(env);
+const cles = clesDepuisEnv(env);
+const post = Astro.request.method === "POST";
+type Etat = "formulaire" | "envoye" | "invalide" | "jetable" | "robot" | "erreur";
+let etat: Etat = "formulaire";
+let adresse = "";
+let retourBrut = Astro.url.searchParams.get("retour");
+
+if (ouverte && cles && !post && Astro.locals.compte) return redirection(retourSur(retourBrut));
+if (ouverte && cles && post) {
+  const form = await Astro.request.formData();
+  adresse = String(form.get("adresse") ?? "").trim();
+  const champRetour = form.get("retour");
+  retourBrut = typeof champRetour === "string" && champRetour !== "" ? champRetour : null;
+  const retour = retourBrut === null ? null : retourSur(retourBrut);
+  const jetonTurnstile = form.get("cf-turnstile-response");
+  const humain = await verifierTurnstile(
+    typeof jetonTurnstile === "string" ? jetonTurnstile : undefined,
+    env.TURNSTILE_SECRET,
+    Astro.request.headers.get("CF-Connecting-IP"),
+  );
+  if (!humain) {
+    etat = "robot";
+  } else {
+    try {
+      const demande = await demanderLien(env.DB, cles, adresse, retour, new Date());
+      if ("refus" in demande) {
+        etat = demande.refus;
+      } else {
+        etat = "envoye";
+        const destinataire = normaliserAdresse(adresse);
+        if ("jeton" in demande && destinataire) {
+          const message = messageConnexion(lienConnexion(env.SITE_URL, demande.jeton, retour));
+          try {
+            await env.EMAIL.send({
+              from: { email: "connexion@envoi.observatoireeducation.fr", name: "Quotidien" },
+              to: destinataire,
+              subject: message.sujet,
+              text: message.texte,
+              html: message.html,
+            });
+          } catch {
+            // Ni l'adresse ni le jeton dans le journal ; la page reste la même (aucune énumération).
+            console.error("Connexion : envoi du lien impossible");
+          }
+        }
+      }
+    } catch {
+      console.error("Connexion : base indisponible");
+      etat = "erreur";
+    }
+  }
+}
+if (etat === "invalide" || etat === "jetable" || etat === "robot") Astro.response.status = 400;
+if (etat === "erreur") Astro.response.status = 500;
+const retourChamp = retourBrut === null ? "" : retourSur(retourBrut);
+---
+<Page titre="Connexion" indexable={false}>
+  <h1>Connexion</h1>
+  {!ouverte || !cles ? (
+    <p class="info">La connexion ouvrira bientôt.</p>
+  ) : etat === "envoye" ? (
+    <>
+      <p>Si cette adresse peut recevoir un lien, il arrive dans quelques minutes.</p>
+      <p class="info">Le lien est valable 15 minutes et ne sert qu'une fois. Pensez à regarder dans les indésirables.</p>
+    </>
+  ) : etat === "erreur" ? (
+    <p class="info">La connexion est indisponible pour le moment. Réessayez plus tard.</p>
+  ) : (
+    <>
+      <p class="sous-titre">Indiquez votre adresse e-mail : vous recevrez un lien pour vous connecter, sans mot de passe.</p>
+      {etat === "invalide" && <p class="alerte" role="alert">Cette adresse e-mail n'est pas valide.</p>}
+      {etat === "jetable" && <p class="alerte" role="alert">Les adresses de messagerie jetable ne sont pas acceptées.</p>}
+      {etat === "robot" && <p class="alerte" role="alert">La vérification anti-robot n'a pas abouti. Réessayez.</p>}
+      <form class="compte-form" method="post" action="/connexion/">
+        <label for="adresse">Adresse e-mail</label>
+        <input id="adresse" name="adresse" type="email" value={adresse} required autocomplete="email" />
+        <input type="hidden" name="retour" value={retourChamp} />
+        <div class="cf-turnstile" data-sitekey={env.TURNSTILE_SITEKEY} data-language="fr"></div>
+        <button class="btn primary" type="submit">Recevoir un lien</button>
+      </form>
+      <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+      <p class="info">Ce que nous gardons : votre adresse, chiffrée. Elle sert seulement à vous écrire (lien de connexion, relances que vous choisissez) et elle est effacée après 12 mois sans connexion.</p>
+    </>
+  )}
+</Page>

@@ -1,0 +1,65 @@
+---
+// Première connexion : profil, âge pour un élève, relances (cochées) et lettre mensuelle (décochée).
+import { env } from "cloudflare:workers";
+import { definirProfil } from "../comptes/depot-comptes.ts";
+import { CACHE_PRIVE, connexionOuverte, lireChoixProfil, MOINS_DE_15_ANS, redirection } from "../comptes/presentation-compte.ts";
+import { retourSur } from "../comptes/retour.ts";
+import Page from "../layouts/Page.astro";
+
+Astro.response.headers.set("Cache-Control", CACHE_PRIVE);
+const ouverte = connexionOuverte(env);
+const compte = Astro.locals.compte;
+let retour = retourSur(Astro.url.searchParams.get("retour"));
+let alerte: string | null = null;
+let choix = { profil: compte?.profil ?? null, quinzeAnsOuPlus: false, relances: compte?.relances ?? true, lettre: compte?.lettre ?? false };
+
+if (ouverte && !compte) return redirection(`/connexion/?retour=${encodeURIComponent("/bienvenue/")}`);
+if (ouverte && compte && Astro.request.method === "POST") {
+  const form = await Astro.request.formData();
+  retour = retourSur(String(form.get("retour") ?? ""));
+  const lu = lireChoixProfil(form);
+  if (lu === null) {
+    alerte = "Choisissez parent, élève ou personnel.";
+    choix = { ...choix, relances: form.has("relances"), lettre: form.has("lettre") };
+  } else {
+    choix = lu;
+    try {
+      const resultat = await definirProfil(env.DB, compte.id, lu.profil, lu.quinzeAnsOuPlus, lu.relances, lu.lettre);
+      if (resultat === "ok") return redirection(retour);
+      alerte = MOINS_DE_15_ANS;
+    } catch {
+      console.error("Bienvenue : base indisponible");
+      alerte = "L'enregistrement est indisponible pour le moment. Réessayez plus tard.";
+      Astro.response.status = 500;
+    }
+  }
+  if (Astro.response.status !== 500) Astro.response.status = 400;
+}
+---
+<Page titre="Bienvenue" indexable={false}>
+  <h1>Bienvenue</h1>
+  {!ouverte ? (
+    <p class="info">La connexion ouvrira bientôt.</p>
+  ) : (
+    <>
+      <p class="sous-titre">Deux questions avant de commencer.</p>
+      {alerte && <p class="alerte" role="alert">{alerte}</p>}
+      <form class="compte-form" method="post" action="/bienvenue/">
+        <fieldset>
+          <legend>Vous êtes</legend>
+          <label><input type="radio" name="profil" value="parent" checked={choix.profil === "parent"} required /> Parent d'élève</label>
+          <label><input type="radio" name="profil" value="eleve" checked={choix.profil === "eleve"} /> Élève</label>
+          <label><input type="radio" name="profil" value="personnel" checked={choix.profil === "personnel"} /> Personnel de l'Éducation nationale</label>
+          <label class="sous-choix"><input type="checkbox" name="quinze" value="oui" checked={choix.quinzeAnsOuPlus} /> J'ai 15 ans ou plus (pour un élève)</label>
+        </fieldset>
+        <fieldset>
+          <legend>Messages</legend>
+          <label><input type="checkbox" name="relances" value="oui" checked={choix.relances} /> Relances : « Le problème dure-t-il toujours ? » sur vos propres constats, arrêt possible à tout moment</label>
+          <label><input type="checkbox" name="lettre" value="oui" checked={choix.lettre} /> Lettre mensuelle</label>
+        </fieldset>
+        <input type="hidden" name="retour" value={retour} />
+        <button class="btn primary" type="submit">Continuer</button>
+      </form>
+    </>
+  )}
+</Page>

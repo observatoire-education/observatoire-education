@@ -1,6 +1,6 @@
 # Quotidien
 
-Application Astro (rendu serveur) sur Cloudflare Workers, avec une base D1. Elle sert la recherche d'établissement, la fiche `/e/<UAI>/` et la page `/methode/`.
+Application Astro (rendu serveur) sur Cloudflare Workers, avec une base D1. Elle sert la recherche d'établissement, la fiche `/e/<UAI>/`, la page `/methode/` et les pages de compte (`/connexion/`, `/bienvenue/`, `/compte/`, `/deconnexion/`), fermées tant que la connexion n'est pas ouverte (section « Ouvrir la connexion »).
 
 - Worker `quotidien`, base D1 `quotidien` (binding `DB`), domaine `quotidien.observatoireeducation.fr` : tout est déclaré dans `cloudflare.config.ts`.
 - Migrations : `migrations/`. Référentiel des établissements : généré à la racine du dépôt, jamais commité.
@@ -84,6 +84,8 @@ Le script doit être appliqué **en entier** : il se termine en désactivant (`a
 
 ### 5. Premier déploiement
 
+Avant tout déploiement de la configuration actuelle, poser les trois secrets (section « Ouvrir la connexion », étapes 2 et 3) : sans eux, le déploiement peut être refusé.
+
 ```sh
 cd quotidien
 npx cf deploy
@@ -116,6 +118,86 @@ gh variable set QUOTIDIEN_ACTIF --body true
 ```
 
 Réussite : `gh variable list` montre `QUOTIDIEN_ACTIF true`. Lancer ensuite le workflow une fois à la main (`gh workflow run quotidien`) et vérifier qu'il passe. Pour suspendre : `gh variable set QUOTIDIEN_ACTIF --body false`.
+
+## Ouvrir la connexion
+
+Tant que `TURNSTILE_SITEKEY` est vide dans `cloudflare.config.ts`, ou qu'une des deux clés manque, toutes les pages de compte affichent « La connexion ouvrira bientôt » et rien n'est envoyé. Pour ouvrir, dans l'ordre :
+
+**Condition impérative : les trois secrets (`TURNSTILE_SECRET`, `CLE_CHIFFREMENT`, `CLE_EMPREINTE`) doivent être posés (étape 3) avant le premier déploiement qui contient la configuration actuelle.** Ils y sont déclarés comme secrets obligatoires : `astro build` signale déjà « Missing required secrets » quand ils manquent, et un déploiement peut être refusé sans eux. Cela vaut aussi pour le workflow automatique : poser les secrets avant de pousser sur `main`.
+
+### 1. Créer le widget Turnstile
+
+Tableau de bord Cloudflare › Turnstile › Ajouter un widget : nom « Quotidien », nom d'hôte `quotidien.observatoireeducation.fr`, mode « Managé ». Noter la **clé de site** (sitekey, publique) et la **clé secrète**.
+
+### 2. Générer les deux clés
+
+```sh
+openssl rand -base64 32    # CLE_CHIFFREMENT
+openssl rand -base64 32    # CLE_EMPREINTE
+```
+
+Les ranger dans un gestionnaire de mots de passe : il n'existe aucune autre copie.
+
+- **Ne jamais changer `CLE_EMPREINTE`** : les comptes sont retrouvés par une empreinte calculée avec elle. Une autre clé, et plus aucune adresse ne retrouve son compte : tous les comptes sont perdus.
+- **Ne jamais changer `CLE_CHIFFREMENT`** : les adresses enregistrées deviendraient illisibles (plus d'envoi possible vers les comptes existants).
+
+### 3. Poser les trois secrets
+
+Commande trouvée par `npx cf cli search "add a secret to a worker"` (`cf workers secrets update`) et vérifiée par `--help` et `--dry-run`. Depuis `quotidien/`, une fois par secret ; `read -rs` évite de laisser la valeur dans l'historique du terminal (coller la valeur, puis Entrée) :
+
+```sh
+read -rs V && npx cf workers secrets update TURNSTILE_SECRET --worker quotidien --type secret_text --text "$V"; unset V
+read -rs V && npx cf workers secrets update CLE_CHIFFREMENT --worker quotidien --type secret_text --text "$V"; unset V
+read -rs V && npx cf workers secrets update CLE_EMPREINTE --worker quotidien --type secret_text --text "$V"; unset V
+```
+
+Réussite : chaque commande répond sans erreur (elle crée une nouvelle version du Worker avec le secret).
+
+### 4. Écrire la sitekey
+
+Dans `cloudflare.config.ts`, remplacer `TURNSTILE_SITEKEY: bindings.text("")` par la clé de site de l'étape 1 (elle est publique : elle s'affiche dans la page). Commiter.
+
+### 5. Appliquer les migrations
+
+```sh
+npx cf d1 migrations apply <UUID de la base> --dir migrations
+```
+
+Réussite : `0002_recherche.sql` (s'il ne l'était pas déjà), `0003_comptes.sql` et `0004_rattachements.sql` sont listés comme appliqués ; les migrations déjà passées ne sont pas rejouées.
+
+### 6. Déployer
+
+`npx cf deploy` depuis `quotidien/`, ou un push sur `main` si le déploiement automatique est actif. Le faire seulement après les étapes 3 et 5.
+
+### 7. Tester avec sa propre adresse
+
+Ouvrir `https://quotidien.observatoireeducation.fr/connexion/`, saisir son adresse, recevoir le lien (expéditeur « Quotidien », `connexion@envoi.observatoireeducation.fr`), cliquer sur « Me connecter », choisir un profil, puis ajouter une école depuis sa fiche (« C'est mon école › ») et la retrouver dans « Mon compte ». Vérifier aussi les en-têtes :
+
+```sh
+curl -sI https://quotidien.observatoireeducation.fr/connexion/ | rg -i "HTTP|cache-control"    # private, no-store
+curl -sI https://quotidien.observatoireeducation.fr/e/0020043L/ | rg -i "cache-control"        # public, max-age=300
+```
+
+Pour refermer : remettre `TURNSTILE_SITEKEY` à `""` et redéployer (les comptes restent en base).
+
+### En local
+
+1. Créer `quotidien/.dev.vars` (ignoré par git, jamais commité) avec la clé secrète de test de Turnstile (elle accepte toujours) et deux clés locales :
+
+   ```sh
+   cd quotidien
+   cat > .dev.vars <<EOF
+   TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+   CLE_CHIFFREMENT=$(openssl rand -base64 32)
+   CLE_EMPREINTE=$(openssl rand -base64 32)
+   EOF
+   ```
+
+   `cf dev` lit les secrets dans ce fichier (vérifié). En revanche, il ne lit **pas** `TURNSTILE_SITEKEY` depuis `.dev.vars` ni depuis une variable d'environnement (vérifié : la valeur reste celle de `cloudflare.config.ts`). Pour tester, remplacer donc temporairement `""` par la clé de site de test `1x00000000000000000000AA` dans `cloudflare.config.ts`, et **ne pas commiter ce changement** (`git checkout cloudflare.config.ts` après le test).
+2. Appliquer les migrations `0001` à `0004` à la base locale comme dans « Développement local » (la boucle `for m in migrations/*.sql` les prend toutes). Sans référentiel chargé, insérer à la main un ou deux établissements dans `etablissements` et `mots_recherche` suffit pour tester.
+3. Lancer `npx cf dev`, ouvrir `http://localhost:4321/connexion/` et demander un lien (le widget de test passe tout seul). Avec `curl`, envoyer `cf-turnstile-response=XXXX.DUMMY.TOKEN.XXXX` et l'en-tête `Origin: http://localhost:4321` (sinon le contrôle d'origine d'Astro répond 403).
+4. **L'e-mail n'est pas envoyé** : il est simulé. `npx astro dev logs` montre une ligne « send_email binding called with MessageBuilder » (expéditeur, destinataire, sujet) et le chemin du texte, dans `quotidien/.cloudflare/tmp/email/<…>/email-text/<…>.txt`. Le lien s'y trouve, avec l'adresse de production (`SITE_URL`) : remplacer `https://quotidien.observatoireeducation.fr` par `http://localhost:4321` avant de l'ouvrir. La base ne garde que le haché du jeton : le lien ne peut pas être retrouvé autrement.
+5. Le cookie `__Host-session` est marqué `Secure` : `curl` le garde et le renvoie sur `http://localhost` (vérifié). Les navigateurs traitent en général `localhost` comme sûr ; si l'un d'eux refuse le cookie, la session ne tient pas d'une page à l'autre (non vérifié dans un navigateur).
 
 ## Rafraîchir le référentiel
 
