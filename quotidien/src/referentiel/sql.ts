@@ -1,4 +1,4 @@
-// Script SQL idempotent du référentiel : vide puis remplit etablissements et vacances.
+// Script SQL idempotent du référentiel : désactive puis upsert etablissements, vide puis remplit vacances.
 import type { PeriodeVacances } from "../regles/calendrier.ts";
 import type { LigneEtablissement } from "./etablissement.ts";
 
@@ -23,6 +23,8 @@ function lots<T>(items: T[]): T[][] {
 const COLONNES_ETAB =
   "uai, nom, nom_recherche, commune, code_commune, dep, academie, degre, famille, secteur, internat, nb_classes, territoire";
 
+const MISE_A_JOUR = [...COLONNES_ETAB.split(", ").filter((c) => c !== "uai").map((c) => `${c} = excluded.${c}`), "actif = 1"].join(", ");
+
 function valeursEtab(l: LigneEtablissement): string {
   return `(${[
     texte(l.uai),
@@ -42,9 +44,11 @@ function valeursEtab(l: LigneEtablissement): string {
 }
 
 export function sqlReferentiel(lignes: LigneEtablissement[], vacances: VacancesAcademie[]): string {
-  const instructions: string[] = ["delete from etablissements;", "delete from vacances;"];
+  const instructions: string[] = ["update etablissements set actif = 0;", "delete from vacances;"];
   for (const lot of lots(lignes)) {
-    instructions.push(`insert into etablissements (${COLONNES_ETAB}) values\n${lot.map(valeursEtab).join(",\n")};`);
+    instructions.push(
+      `insert into etablissements (${COLONNES_ETAB}) values\n${lot.map(valeursEtab).join(",\n")}\non conflict (uai) do update set ${MISE_A_JOUR};`,
+    );
   }
   const periodes = vacances.flatMap((v) => v.periodes.map((p) => ({ academie: v.academie, ...p })));
   for (const lot of lots(periodes)) {

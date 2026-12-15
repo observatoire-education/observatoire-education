@@ -33,6 +33,23 @@ test("idempotent", async () => {
   executerScript(base, sql);
   expect((await base.prepare("select count(*) as n from etablissements").first<{ n: number }>())?.n).toBe(2);
   expect((await base.prepare("select count(*) as n from vacances").first<{ n: number }>())?.n).toBe(2);
+  expect((await base.prepare("select count(*) as n from etablissements where actif = 1").first<{ n: number }>())?.n).toBe(2);
+});
+
+test("établissement référencé par un constat : conservé et désactivé", async () => {
+  const base = baseDeTest();
+  executerScript(base, sqlReferentiel([ligne("0440001A", "A"), ligne("0440002B", "B")], vacances));
+  await base.prepare("insert into constats (id, uai, type, degre, cree_le) values (?, ?, ?, ?, ?)").bind("c1", "0440001A", "absence", "premier", "2026-12-15").run();
+  executerScript(base, sqlReferentiel([ligne("0440002B", "B")], vacances));
+  const r = await base.prepare("select uai, actif from etablissements order by uai").all<{ uai: string; actif: number }>();
+  expect(r.results).toEqual([{ uai: "0440001A", actif: 0 }, { uai: "0440002B", actif: 1 }]);
+});
+
+test("clés étrangères appliquées dans la base de test", async () => {
+  const base = baseDeTest();
+  await expect(
+    base.prepare("insert into constats (id, uai, type, degre, cree_le) values (?, ?, ?, ?, ?)").bind("c1", "inconnu", "absence", "premier", "2026-12-15").run(),
+  ).rejects.toThrow();
 });
 
 test("valeurs nulles et non finies", async () => {

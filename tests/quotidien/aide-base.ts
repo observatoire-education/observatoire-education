@@ -21,6 +21,7 @@ function requete(db: Database, sql: string, valeurs: unknown[] = []): Requete {
 
 export function baseDeTest(): BaseDeTest {
   const db = new Database(":memory:");
+  db.exec("pragma foreign_keys = on");
   db.exec(readFileSync(SCHEMA, "utf8"));
   return { brut: db, prepare: (sql) => requete(db, sql) };
 }
