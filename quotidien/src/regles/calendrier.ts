@@ -39,29 +39,8 @@ export function periodesVacances(lignes: LigneCalendrier[]): PeriodeVacances[] {
     });
 }
 
-/** Jour de classe ou non, sans tenir compte d'`aujourdhui`. Le samedi n'en est un qu'avec `samediMatin`. */
-export function estJourDeClasse(date: string, ctx: ContexteCalendrier): boolean {
-  const js = jourSemaine(date);
-  if (js === 6 || (js === 5 && !ctx.samediMatin)) return false;
-  if (joursFeries(Number(date.slice(0, 4)), ctx.territoire).has(date)) return false;
-  return !ctx.vacances.some((p) => date >= p.debut && date < p.finExclue);
-}
-
-export type Granularite = "demi" | "jour" | "nuit";
-export type Hachure = "a-venir" | "vacances" | "ferie" | "hors-semaine" | "mercredi-apres-midi";
-
-export interface CaseGrille {
-  cle: string;
-  cochable: boolean;
-  hachure?: Hachure;
-}
-
-export interface JourGrille {
-  date: string;
-  cases: CaseGrille[];
-}
-
-type CacheFeries = Map<number, Set<string>>;
+/** Fériés déjà calculés, par année : évite de les recalculer pour chaque jour d'une grille. */
+export type CacheFeries = Map<number, Set<string>>;
 
 function estFerie(date: string, ctx: ContexteCalendrier, cache: CacheFeries): boolean {
   const annee = Number(date.slice(0, 4));
@@ -86,6 +65,27 @@ function estHorsSemaine(date: string, ctx: ContexteCalendrier): boolean {
   return js === 6 || (js === 5 && !ctx.samediMatin);
 }
 
+/**
+ * Jour de classe ou non, sans tenir compte d'`aujourdhui`. Le samedi n'en est un qu'avec `samediMatin`.
+ * `cache` (optionnel) évite de recalculer les fériés quand on teste de nombreux jours.
+ */
+export function estJourDeClasse(date: string, ctx: ContexteCalendrier, cache: CacheFeries = new Map()): boolean {
+  return !estHorsSemaine(date, ctx) && motifFermeture(date, ctx, cache) === undefined;
+}
+export type Granularite = "demi" | "jour" | "nuit";
+export type Hachure = "a-venir" | "vacances" | "ferie" | "hors-semaine" | "mercredi-apres-midi";
+
+export interface CaseGrille {
+  cle: string;
+  cochable: boolean;
+  hachure?: Hachure;
+}
+
+export interface JourGrille {
+  date: string;
+  cases: CaseGrille[];
+}
+
 function hachureJour(date: string, ctx: ContexteCalendrier, cache: CacheFeries): Hachure | undefined {
   if (date > ctx.aujourdhui) return "a-venir";
   return motifFermeture(date, ctx, cache) ?? (estHorsSemaine(date, ctx) ? "hors-semaine" : undefined);
@@ -96,8 +96,8 @@ function hachureNuit(date: string, ctx: ContexteCalendrier, cache: CacheFeries):
   if (lendemain > ctx.aujourdhui) return "a-venir";
   const motif = motifFermeture(date, ctx, cache) ?? motifFermeture(lendemain, ctx, cache);
   if (motif) return motif;
-  // Nuit cochable : du lundi au jeudi, J et J + 1 étant des jours de classe.
-  return jourSemaine(date) <= 3 && estJourDeClasse(date, ctx) && estJourDeClasse(lendemain, ctx) ? undefined : "hors-semaine";
+  // Ni férié ni vacances pour J et J + 1 : du lundi au jeudi, les deux sont des jours de classe.
+  return jourSemaine(date) <= 3 ? undefined : "hors-semaine";
 }
 
 const RE_DATE = /^\d{4}-\d{2}-\d{2}$/;

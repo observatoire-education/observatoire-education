@@ -53,3 +53,19 @@ test("cle mal formée ou hors grille", () => {
   expect(estCaseCochable("2026-02-30", "jour", ctx)).toBe(false);
   expect(estCaseCochable("2026-12-09:matin", "demi", ctx)).toBe(true);
 });
+test("nuit avant un férié ou des vacances : non cochable, motif donné", () => {
+  const c = { ...ctx, aujourdhui: "2026-12-15" };
+  expect(estCaseCochable("2026-11-10", "nuit", c)).toBe(false); // mardi soir, veille du 11 novembre
+  const nov = grilleMois("2026-11", "nuit", c);
+  expect(nov.find((j) => j.date === "2026-11-10")!.cases[0]!.hachure).toBe("ferie");
+  const vac = { ...ctx, vacances: [{ debut: "2026-12-04", finExclue: "2026-12-07", libelle: "x" }] };
+  expect(estCaseCochable("2026-12-03", "nuit", vac)).toBe(false); // jeudi avant vacances
+  expect(grilleMois("2026-12", "nuit", vac).find((j) => j.date === "2026-12-03")!.cases[0]!.hachure).toBe("vacances");
+});
+test("a-venir l'emporte sur ferie", () => {
+  const avant = { ...ctx, aujourdhui: "2026-12-01" };
+  expect(grilleMois("2026-12", "jour", avant).find((j) => j.date === "2026-12-25")!.cases[0]!.hachure).toBe("a-venir");
+  const noel = grilleMois("2026-12", "jour", ctx).find((j) => j.date === "2026-12-25")!;
+  expect(noel.cases[0]!.hachure).toBe("a-venir");
+  expect(grilleMois("2027-01", "jour", { ...ctx, aujourdhui: "2027-02-01" }).find((j) => j.date === "2027-01-01")!.cases[0]!.hachure).toBe("ferie");
+});
