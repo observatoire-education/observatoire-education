@@ -1,0 +1,29 @@
+---
+// Recherche d'une école ou d'un établissement : formulaire GET, résultats rendus par le serveur.
+import { env } from "cloudflare:workers";
+import Page from "../layouts/Page.astro";
+import { chercherEtablissements, type ResultatRecherche } from "../serveur/depot.ts";
+
+const q = (Astro.url.searchParams.get("q") ?? "").trim();
+const tropCourt = q !== "" && q.length < 3;
+const resultats: ResultatRecherche[] = q !== "" && !tropCourt ? await chercherEtablissements(env.DB, q) : [];
+---
+<Page description="Constats du quotidien dans les écoles, collèges et lycées : heures de cours perdues, bâtiment, transport, internat, accueil." indexable={q === ""}>
+  <h1>Constats du quotidien</h1>
+  <p class="sous-titre">Heures de cours perdues, bâtiment, transport, internat, accueil : ce que constatent parents, élèves et personnels, école par école.</p>
+  <form class="recherche" action="/" method="get" role="search">
+    <label class="visuel-masque" for="q">Nom de l'école ou de l'établissement, commune</label>
+    <input id="q" name="q" type="search" value={q} placeholder="Nom de l'école, commune…" minlength="3" required autocomplete="off" />
+    <button class="btn primary" type="submit">Rechercher</button>
+  </form>
+  {tropCourt && <p class="info">Saisissez au moins 3 caractères.</p>}
+  {q !== "" && !tropCourt && resultats.length === 0 && <p class="info">Aucune école ni aucun établissement ne correspond à « {q} ».</p>}
+  {resultats.length > 0 && (
+    <ul class="resultats">
+      {resultats.map((r) => (
+        <li><a href={`/e/${r.uai}/`}>{r.nom}<span class="commune">{r.commune}</span></a></li>
+      ))}
+    </ul>
+  )}
+  {resultats.length === 10 && <p class="info">Seuls les 10 premiers résultats sont affichés : précisez la recherche (ajoutez la commune).</p>}
+</Page>

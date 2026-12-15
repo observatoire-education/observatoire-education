@@ -1,0 +1,50 @@
+---
+// Méthode en langage simple : confirmation, minoration, comptage (conception § 4.3 et 4.4, précisions du plan du lot 2).
+import Page from "../layouts/Page.astro";
+export const prerender = true;
+---
+<Page titre="Méthode" description="Comment Quotidien compte les heures de cours perdues et les autres constats : confirmation, minoration, petites écoles.">
+  <article class="methode">
+    <h1>Méthode</h1>
+    <p class="sous-titre">Comment les chiffres d'une fiche sont comptés. Chaque chiffre est un minimum : la réalité est au moins celle-là.</p>
+
+    <h2>Ce qui entre dans un chiffre</h2>
+    <p>Un jour (ou une demi-journée) ne compte que s'il est <strong>confirmé</strong> :</p>
+    <ul>
+      <li>signalé par <strong>au moins deux personnes différentes</strong>,</li>
+      <li>ou signalé par <strong>un personnel de l'établissement</strong> dont l'adresse académique a été vérifiée.</li>
+    </ul>
+    <p>Un signalement non confirmé est gardé, mais il n'apparaît dans aucun chiffre public. Quand un problème dure, chaque nouveau jour doit être confirmé à son tour.</p>
+    <p>Une famille sans aucun jour confirmé s'affiche « — pas assez de constats confirmés ». Ce n'est pas un zéro : on ne sait pas.</p>
+
+    <h2>Toujours le plus petit chiffre</h2>
+    <ul>
+      <li>Quand plusieurs personnes signalent le même problème, on garde <strong>les jours que tous ont cochés</strong> et <strong>la plus petite quantité</strong> annoncée.</li>
+      <li>Pour le froid, on retient la température <strong>la plus haute</strong> relevée ; pour la chaleur, <strong>la plus basse</strong>.</li>
+      <li>Au collège et au lycée, une journée cochée compte <strong>au plus 6 heures</strong> de cours perdues ; au-delà, le chiffre est ramené à ce plafond.</li>
+      <li>Un car compte <strong>au plus 2 trajets</strong> non assurés par jour.</li>
+      <li>Les heures déclarées sur une période plus longue que l'année en cours sont réduites au prorata des jours de l'année.</li>
+      <li>Les volumes non entiers sont arrondis vers le bas.</li>
+    </ul>
+
+    <h2>L'unité de compte : la classe</h2>
+    <ul>
+      <li>À l'école, on compte des <strong>demi-journées de classe</strong> perdues ; au collège et au lycée, des <strong>heures de cours</strong>.</li>
+      <li>Plusieurs parents d'une même classe qui signalent la même absence : une seule absence.</li>
+      <li>Un même professeur absent dans deux classes : deux absences, une par classe.</li>
+      <li>Une demi-journée ou une heure couverte à la fois par une fermeture de l'école et par une absence n'est comptée qu'une fois.</li>
+      <li>À l'école, une fermeture totale compte pour chacune des classes de l'école. Au collège et au lycée, elle est indiquée à part, en journées, sans être multipliée.</li>
+    </ul>
+
+    <h2>Les petites écoles</h2>
+    <p>Dans une école de <strong>moins de 3 classes</strong>, le volume d'heures perdues n'est pas publié : il désignerait l'enseignant. La fiche indique « non publié (moins de 3 classes) ». Une fermeture totale y reste indiquée à part.</p>
+    <p>Au collège et au lycée, les données publiques ne donnent pas le nombre de classes. On retient à la place le nombre de niveaux qui ont au moins un élève (4 pour un collège complet) : ce nombre ne sert qu'à cette règle.</p>
+    <p>On ne détaille jamais quel personnel est absent (AESH, CPE, infirmière…) : la fiche ne donne que le total des jours avec un constat.</p>
+
+    <h2>L'année scolaire</h2>
+    <p>Une fiche montre l'année scolaire en cours, de la rentrée au début des vacances d'été, d'après le calendrier officiel de l'académie. Les jours de vacances et les jours fériés ne comptent pas. Si le calendrier de l'académie n'est pas encore publié, aucun chiffre n'est affiché.</p>
+
+    <h2>Ce que la fiche ne montre pas</h2>
+    <p>Une fiche ne donne que des totaux : jamais une classe, une matière ni un motif. Il n'y a pas de liste ni de carte des établissements : on accède à une fiche par la recherche ou par son lien.</p>
+  </article>
+</Page>

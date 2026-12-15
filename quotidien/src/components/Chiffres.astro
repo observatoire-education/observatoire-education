@@ -1,0 +1,35 @@
+---
+// Chiffres d'une fiche, une ligne par famille ; les décisions de texte sont dans `lignesChiffres`.
+import type { ChiffresFiche } from "../regles/fiche.ts";
+import type { Degre } from "../regles/types-constat.ts";
+import { lignesChiffres } from "../serveur/presentation.ts";
+
+interface Props {
+  chiffres: ChiffresFiche;
+  degre: Degre;
+}
+const { chiffres, degre } = Astro.props;
+const lignes = lignesChiffres(chiffres, degre);
+---
+<dl class="chiffres">
+  {lignes.map((l) => (
+    <div class:list={["ligne", l.nature]}>
+      <dt>{l.libelle}</dt>
+      <dd>
+        {l.texte}
+        {l.nature === "valeur" && <span class="visuel-masque"> (au minimum)</span>}
+      </dd>
+    </div>
+  ))}
+</dl>
+<style is:global>
+  dl.chiffres { margin: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+  dl.chiffres .ligne { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding: 10px 14px; }
+  dl.chiffres .ligne + .ligne { border-top: 1px solid var(--line); }
+  dl.chiffres .ligne.detail { border-top: none; padding-top: 0; padding-left: 28px; font-size: 14px; color: var(--muted); }
+  dl.chiffres dt { font-weight: 500; }
+  dl.chiffres .detail dt { font-weight: 400; }
+  dl.chiffres dd { margin: 0; text-align: right; }
+  dl.chiffres .valeur dd { font-variant-numeric: tabular-nums; font-weight: 600; }
+  dl.chiffres .vide dd, dl.chiffres .masque dd { color: var(--muted); }
+</style>
