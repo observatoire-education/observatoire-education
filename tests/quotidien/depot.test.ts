@@ -56,6 +56,13 @@ test("recherche : moins de 3 caractères, aucune requête", async () => {
   expect(appels).toBe(0);
 });
 
+test("recherche : aucun mot de 2 caractères, aucune requête", async () => {
+  let appels = 0;
+  const espion = { prepare: () => { appels++; throw new Error("ne doit pas être appelée"); } };
+  expect(await chercherEtablissements(espion, "a b c")).toEqual([]);
+  expect(appels).toBe(0);
+});
+
 test("recherche : 10 résultats au plus, triés par nom", async () => {
   const lignes = Array.from({ length: 15 }, (_, i) => ligne(`044${String(i).padStart(4, "0")}A`, `Collège Victor ${String.fromCharCode(79 - i)}`));
   const res = await chercherEtablissements(base(lignes), "victor");

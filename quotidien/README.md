@@ -41,7 +41,7 @@ Le commiter : l'identifiant n'est pas un secret.
 npx cf d1 migrations apply <UUID de la base> --dir migrations
 ```
 
-(`--dry-run` affiche la commande sans l'exécuter.) Réussite : `0001_socle.sql` est listée comme appliquée. Vérification :
+(`--dry-run` affiche la commande sans l'exécuter.) Réussite : chaque fichier de `migrations/` (`0001_socle.sql`, `0002_recherche.sql`, …) est listé comme appliqué. Vérification :
 
 ```sh
 npx cf d1 raw <UUID de la base> --sql "select name from sqlite_master where type='table'"
@@ -76,7 +76,9 @@ L'option `-y` évite toute question : le script s'exécute directement. Réussit
 npx cf d1 raw <UUID de la base> --sql "select count(*) from etablissements where actif = 1"
 ```
 
-Le script doit être appliqué **en entier** : il se termine en désactivant (`actif = 0`) les établissements non vus lors de cette génération. Un script coupé en deux ou tronqué laisserait des établissements fermés actifs, ou désactiverait à tort les autres.
+Le script doit être appliqué **en entier** : il se termine en désactivant (`actif = 0`) les établissements non vus lors de cette génération. Un script coupé en deux ou tronqué laisserait des établissements fermés actifs, ou désactiverait à tort les autres. Il commence aussi par vider l'index de recherche (`mots_recherche`) avant de le reconstruire : une exécution interrompue laisse l'index vide ou partiel, et la recherche ne renvoie rien ou presque, sans erreur visible. Dans ce cas, relancer le script en entier ; la recherche reste incomplète jusque-là. La documentation de D1 (pages « Import and export data » et « Wrangler commands ») ne dit pas si `wrangler d1 execute --file` est transactionnel : ne pas compter sur un retour arrière.
+
+**Le rafraîchissement exige l'offre payante (Workers Paid).** Une exécution écrit environ 650 000 lignes (300 000 mots supprimés puis réécrits, 58 000 établissements, vacances). L'offre gratuite plafonne à 100 000 lignes écrites par jour et à 5 millions de lignes lues par jour (source : https://developers.cloudflare.com/d1/platform/pricing/) : un dépassement en cours de script laisserait l'index vide. L'offre payante inclut 50 millions de lignes écrites et 25 milliards de lignes lues par mois. Le compte du porteur est sur Workers Paid.
 
 État de vérification : `cf login`, `cf d1 create`, `cf d1 migrations apply` (avec `--dir`), `cf d1 raw --sql` et `cf deploy` ont été vérifiés par `--help`, `--dry-run` ou `cf cli search`, sans appel distant. `wrangler@4.159.0 d1 execute <nom> --remote -y --file --config` est vérifié par `--help` seulement ; aucune exécution réelle n'a eu lieu.
 
@@ -146,7 +148,7 @@ cd quotidien
 npx cf dev                         # lancer, faire une requête (curl localhost:<port>/), ce qui crée la base locale
 npx astro dev stop                 # arrêter le serveur avant d'écrire dans le fichier
 F=$(fd -e sqlite . .cloudflare/state/v3/d1)    # le fichier SQLite créé par cf dev
-sqlite3 "$F" < migrations/0001_socle.sql
+for m in migrations/*.sql; do sqlite3 "$F" < "$m"; done    # toutes les migrations, dans l'ordre des noms
 sqlite3 "$F" < ../.cache/quotidien/referentiel.sql
 npx cf dev
 ```

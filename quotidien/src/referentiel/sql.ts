@@ -85,7 +85,8 @@ export function sqlReferentiel(lignes: LigneEtablissement[], vacances: VacancesA
   for (const lot of lots(valeursVacances)) {
     instructions.push(`insert into vacances (academie, debut, fin_exclue, libelle) values\n${lot.join(",\n")};`);
   }
-  // Fin de script : une exécution interrompue avant ici ne désactive rien.
+  // Fin de script : une exécution interrompue avant ici ne désactive rien, mais elle laisse l'index de mots vide ou partiel
+  // (la recherche est alors vide ou incomplète) : il faut relancer le script en entier.
   instructions.push(`update etablissements set actif = 0 where vu_le is not ${stamp};`);
   return instructions.join("\n") + "\n";
 }
