@@ -144,6 +144,15 @@
         "modified": "2026-12-14T06:01:32.549000+00:00",
         "collecteLe": "2026-12-14T17:29:23.116Z",
         "lignes": 63233
+      },
+      {
+        "sha256": "cde7c6cab71b1db72aa32bbe6c26c79c7f306b4bd240096b7ed5f8f6bbf2c21c",
+        "tag": "archives-annuaire-2026",
+        "fichier": "cde7c6cab71b1db7.parquet",
+        "url": "https://github.com/observatoire-education/observatoire-education/releases/download/archives-annuaire-2026/cde7c6cab71b1db7.parquet",
+        "modified": "2026-12-16T06:01:43.061000+00:00",
+        "collecteLe": "2026-12-16T13:29:47.233Z",
+        "lignes": 63233
       }
     ],
     "ips_colleges": [
@@ -929,7 +938,7 @@
     ]
   },
   "vus": {
-    "annuaire": "2026-12-15T06:01:46.680000+00:00",
+    "annuaire": "2026-12-16T06:01:43.061000+00:00",
     "ips_colleges": "2026-11-27T09:52:44.314000+00:00",
     "ips_lycees": "2026-11-27T09:36:19.220000+00:00",
     "effectifs_colleges": "2026-07-27T10:24:40.709000+00:00",
@@ -981,7 +990,7 @@
     "inserjeunes_cfa": "2026-07-20T07:36:20.370000+00:00"
   },
   "actuelles": {
-    "annuaire": "f7c583ff2ca70726d3dba51bd28dd3c2c907f20f37e2afd31068d037383a9159",
+    "annuaire": "cde7c6cab71b1db72aa32bbe6c26c79c7f306b4bd240096b7ed5f8f6bbf2c21c",
     "ips_colleges": "7a4a1316bd2277c8a73ab77500a6e9f98dc2a1821ea27939badab7dfd8ef6e7c",
     "ips_lycees": "06dc158e506fefbb94f0655a5bb14ecf99a52f099b17f4e87cddbd2800490db8",
     "effectifs_colleges": "9071e44969f0046df5274895e4d13d8f2121fe6208fe3cfeaebb411e7c55f412",
