@@ -153,6 +153,15 @@
         "modified": "2026-12-16T06:01:43.061000+00:00",
         "collecteLe": "2026-12-16T13:29:47.233Z",
         "lignes": 63233
+      },
+      {
+        "sha256": "4a0e67bfd9683d739ef3900845e2a7fc9e354e010970bca5ee8ac76b3a49af87",
+        "tag": "archives-annuaire-2026",
+        "fichier": "4a0e67bfd9683d73.parquet",
+        "url": "https://github.com/observatoire-education/observatoire-education/releases/download/archives-annuaire-2026/4a0e67bfd9683d73.parquet",
+        "modified": "2026-12-17T06:01:29.876000+00:00",
+        "collecteLe": "2026-12-17T08:29:21.036Z",
+        "lignes": 63233
       }
     ],
     "ips_colleges": [
@@ -938,7 +947,7 @@
     ]
   },
   "vus": {
-    "annuaire": "2026-12-16T06:01:43.061000+00:00",
+    "annuaire": "2026-12-17T06:01:29.876000+00:00",
     "ips_colleges": "2026-11-27T09:52:44.314000+00:00",
     "ips_lycees": "2026-11-27T09:36:19.220000+00:00",
     "effectifs_colleges": "2026-07-27T10:24:40.709000+00:00",
@@ -951,7 +960,7 @@
     "budget_2023": "2024-12-06T13:57:17+00:00",
     "budget_2024": "2025-12-09T16:38:00+00:00",
     "budget_2025": "2026-12-11T12:47:39+00:00",
-    "fermes": "2026-12-15T05:00:41.750000+00:00",
+    "fermes": "2026-12-17T05:00:41.935000+00:00",
     "ips_colleges_2016": "2026-07-24T15:01:11.134000+00:00",
     "ips_colleges_2022": "2024-05-24T12:13:00+00:00",
     "ips_lycees_2016": "2024-05-24T11:30:32+00:00",
@@ -990,7 +999,7 @@
     "inserjeunes_cfa": "2026-07-20T07:36:20.370000+00:00"
   },
   "actuelles": {
-    "annuaire": "cde7c6cab71b1db72aa32bbe6c26c79c7f306b4bd240096b7ed5f8f6bbf2c21c",
+    "annuaire": "4a0e67bfd9683d739ef3900845e2a7fc9e354e010970bca5ee8ac76b3a49af87",
     "ips_colleges": "7a4a1316bd2277c8a73ab77500a6e9f98dc2a1821ea27939badab7dfd8ef6e7c",
     "ips_lycees": "06dc158e506fefbb94f0655a5bb14ecf99a52f099b17f4e87cddbd2800490db8",
     "effectifs_colleges": "9071e44969f0046df5274895e4d13d8f2121fe6208fe3cfeaebb411e7c55f412",
