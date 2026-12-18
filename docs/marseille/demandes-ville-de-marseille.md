@@ -92,20 +92,59 @@ fiches datent pour beaucoup de 2021 et sont « en cours d'actualisation en 2024 
 
 ---
 
-## Brouillon du courrier
+## Courrier
 
-> Objet : Écoles de Marseille : liens de l'audit 2019 indisponibles et publication des données de travaux
->
-> Bonjour,
->
-> [Présentation : l'Observatoire citoyen de l'éducation, observatoireeducation.fr, réutilise les données ouvertes de
-> la Ville sur les écoles pour les présenter école par école.]
->
-> 1. [Liens de l'audit indisponibles, chiffres, pièce jointe.]
-> 2. [Publication des fichiers de la carte « Votre école ».]
-> 3. [UAI.]
-> 4. [Questions sur les montants.]
-> 5. [Suivi des criticités.]
-> 6. [Amiante.]
->
-> [Remerciements, signature.]
+**À** : opendata@marseille.fr
+**Objet** : Données ouvertes des écoles : documents de l'audit 2019 inaccessibles et publication des données de travaux
+**Pièce jointe** : `audit-2019-liens-indisponibles.csv`
+
+---
+
+Bonjour,
+
+Je suis à l'origine de l'Observatoire citoyen de l'éducation (https://observatoireeducation.fr), un site indépendant et non commercial qui présente, école par école et collège par collège, les données publiques sur l'éducation : effectifs, indice de position sociale, moyens des collectivités, bâtiments et travaux.
+
+La Ville de Marseille publie sur ses écoles des informations qu'aucune autre grande ville ne publie sous cette forme, et nous les reprenons désormais sur les fiches des écoles marseillaises, en citant systématiquement la Ville et la date de nos relevés. En les exploitant, nous avons relevé plusieurs points sur lesquels je me permets de vous solliciter.
+
+**1. Les documents de l'audit des écoles de 2019 sont en grande partie inaccessibles**
+
+Le jeu « Marseille - Audit des écoles et suivi du traitement des criticités » indexe 1 497 documents (synthèses, rapports et archives) hébergés sur documents.e-mrs.fr. Au 1er décembre 2026, 1 330 d'entre eux (89 %) redirigent vers une page de maintenance (https://documents.e-mrs.fr/erreur/maintenance.php). La coupure suit exactement les arrondissements : tous les documents du 1er au 5e répondent, aucun du 6e au 16e. Vous trouverez la liste complète en pièce jointe (arrondissement, site, fichier, adresse).
+
+Pourriez-vous rétablir l'accès à ces documents, ou les republier, par exemple en pièces jointes du jeu sur datasud.fr ? Pour les documents encore accessibles, nous avons conservé une copie, citée avec sa source, conformément à la Licence ouverte.
+
+**2. Publier en données ouvertes les fichiers de la carte « Votre école »**
+
+Les fiches école de marseille.fr et la carte des travaux s'appuient sur des fichiers CSV très riches, servis depuis https://www.marseille.fr/sites/default/files/contenu/ecoles/fichier/ : travaux du quotidien de 2023 à 2026 avec leur montant, Plan Écoles (vague, nature des travaux, maîtrise d'ouvrage, livraison, montant), équipements et sécurité des écoles.
+
+Ces fichiers ne figurent sur aucun portail de données ouvertes et n'indiquent pas de licence ; leur serveur n'en permet pas non plus la récupération automatique. Nous les relevons donc à la main, ce qui limite leur mise à jour. Serait-il possible de les publier sur datasud.fr ou data.gouv.fr, sous Licence ouverte, à une adresse stable et avec leur date de mise à jour ?
+
+**3. Ajouter le code UAI des écoles**
+
+Ni l'index de l'audit ni les fichiers de la carte ne donnent le code UAI (ex-RNE) des écoles, alors que vos jeux « Écoles élémentaires 2024 » et « Écoles maternelles 2024 » le donnent. Nous rapprochons donc les écoles par leur nom et leur position, ce qui reste source d'erreurs. Une colonne UAI dans ces fichiers réglerait la question.
+
+**4. Quelques questions sur les fichiers de travaux** (`base_10_09_26.csv`)
+
+- Plusieurs identifiants `ID ECOLE` désignent deux écoles différentes : `MAT_CHATEAU_SEC` (Château Sec, 13009, et Château Saint-Cyr, 13010), `MAT_LUMINY` (élémentaire et maternelle), `MAT_PARC_KALLISTE` et `ELEM_PARC_KALLISTE` (Parc Kallisté et Parc Kallisté Nouvelle). Un identifiant unique par école serait précieux.
+- Les montants sont-ils hors taxes ou toutes taxes comprises ? Pour l'école Aygalades-Oasis, la colonne « Montant trx SPEM » indique 16 000 000 €, alors que le texte de présentation parle de 25 millions d'euros TTC ; pour Bouge, 12 000 000 € contre 19,6 millions d'euros TTC. Que recouvre cette colonne ?
+- Les montants des travaux du quotidien sont-ils des budgets votés, des engagements ou des dépenses réalisées ?
+- Pour 2025, la fiche école n'affiche que la colonne `Montant2025`. Pouvez-vous confirmer qu'il s'agit du total de l'année, et que les colonnes par période (été, Toussaint, hiver) et les colonnes `Old_` et `SPLIT_` sont des colonnes de travail ? Leur somme (environ 16,7 M€) ne correspond pas à `Montant2025` (environ 20,4 M€).
+- Pour 2026, la fiche indique « Travaux réalisés » : s'agit-il de travaux réalisés ou programmés ?
+- Sur les 85 écoles des vagues du Plan Écoles, 42 ont un montant : les autres sont-ils à venir ?
+
+Un dictionnaire des colonnes répondrait à la plupart de ces questions.
+
+**5. Le suivi du traitement des criticités de l'audit**
+
+Le titre du jeu annonce un suivi du traitement des criticités, mais le fichier n'a pas changé depuis mars 2021 et ce suivi ne figure que dans sa description (843 criticités de niveau 1, dont 67 % traitées au 16 février 2021). La description mentionne un classeur des préconisations et signalements : serait-il possible de le publier, avec la situation actuelle du traitement ?
+
+**6. Les diagnostics amiante actualisés**
+
+Le jeu « Diagnostic technique amiante des écoles » indique que les fiches, datant pour beaucoup de 2021, étaient en cours d'actualisation en 2024. Les fiches actualisées pourront-elles être publiées ?
+
+Je reste à votre disposition pour échanger sur ces points, et je vous remercie pour le travail d'ouverture déjà réalisé, qui rend possible ce suivi école par école.
+
+Bien cordialement,
+
+[Prénom Nom]
+Observatoire citoyen de l'éducation — https://observatoireeducation.fr
+[Adresse électronique de contact]
