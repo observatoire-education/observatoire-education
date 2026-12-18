@@ -3,6 +3,7 @@ import type { EntreeIndex } from "@obs/shared/donnees";
 import { estEcole, LIBELLES_ABSENCES, LIBELLES_BUDGET, LIBELLES_ONGLETS, LIBELLES_RESULTATS } from "@obs/shared/libelles";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { COMMUNES_INDEXABLES, communeIndexable } from "../site/src/lib/indexation.ts";
 import { compterFabrique } from "../site/src/lib/fabrique.ts";
 import { noteCumuls } from "../site/src/lib/resultats.ts";
 import { valeurTri } from "../site/src/lib/territoire.ts";
@@ -322,21 +323,31 @@ describe("sources, méthode, 404, sitemap", () => {
     expect(intro).not.toContain("métropole et dans les départements d'outre-mer, tels");
   });
 
+  test("pages de communes en noindex sauf les villes-centres des métropoles", () => {
+    // Le build de test est en INDEXABLE: false (tout en noindex) : la règle se lit dans le gabarit et la liste.
+    const territoire = readFileSync(join(import.meta.dir, "..", "site", "src", "components", "Territoire.astro"), "utf8");
+    expect(territoire).toContain('indexable={niveau !== "commune" || communeIndexable(d.ref.code)}');
+    for (const c of ["75056", "13055", "69123", "44109"]) expect(communeIndexable(c)).toBe(true);
+    expect(communeIndexable("44150")).toBe(false);
+    expect(COMMUNES_INDEXABLES.size).toBe(22);
+  });
+
   test("404 : redirection des UAI en minuscules", () => {
     const h = page("404.html");
     expect(h).toContain("toUpperCase");
     expect(h).toContain('href="/"');
   });
 
-  test("sitemap : toutes les pages, date de collecte", () => {
+  test("sitemap : pages indexables, communes des métropoles seulement, date de collecte", () => {
     const s = planDuSite();
     expect(s).toContain("/etablissement/0440001A/");
     expect(s).toContain("/departement/2A/");
     expect(s).toContain("/methode/");
     expect(s).toContain("/france/");
     expect(s).toContain("/academie/17/");
-    expect(s).toContain("/commune/44109/");
+    expect(s).toContain("/commune/44109/"); // Nantes, ville-centre de métropole
     expect(s).not.toContain("/commune/2A004/");
+    expect(s).not.toContain("/commune/44150/"); // commune hors métropole : noindex
     expect(s).toContain("<lastmod>2026-11-22</lastmod>");
   });
 

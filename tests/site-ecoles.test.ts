@@ -480,7 +480,8 @@ describe("pages commune étendues", () => {
     expect(existe("commune/44903/index.html")).toBe(true); // seulement une école fermée (ancienne commune 44901)
     expect(existe("commune/44999/index.html")).toBe(false);
     expect(existe("commune/44901/index.html")).toBe(false);
-    for (const c of ["44150", "44903"]) expect(planDuSite()).toContain(`/commune/${c}/</loc>`);
+    // Pages publiées mais hors du plan du site : ces communes ne sont pas des villes-centres de métropole (noindex).
+    for (const c of ["44150", "44903"]) expect(planDuSite()).not.toContain(`/commune/${c}/</loc>`);
   });
 
   test("Saint-Aubin (44150) : ses écoles, jamais « Plus d'école dans la commune », les écoles fermées de Le Moulin", () => {

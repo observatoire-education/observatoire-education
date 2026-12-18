@@ -19,6 +19,7 @@ import { avecOnglets as plusieursOnglets, onglets } from "../lib/onglets";
 import { domaine, svgDistribution, svgPoints } from "../lib/plot";
 import { famillesDe, nomFamille, partPrive, pluriel } from "../lib/territoire";
 import Absence from "./Absence.astro";
+import { communeIndexable } from "../lib/indexation";
 import { absenceBudget, motifAbsenceTerritoire, niveauDe } from "../lib/budget";
 import Ariane from "./Ariane.astro";
 import BlocBudget from "./BlocBudget.astro";
@@ -178,7 +179,7 @@ const badges = [
   ...(niveau === "france" ? [pluriel(d.enfants.length, "académie")] : []),
 ];
 ---
-<Base titre={titre} chemin={chemin}
+<Base titre={titre} chemin={chemin} indexable={niveau !== "commune" || communeIndexable(d.ref.code)}
   description={`${seulementEcoles ? "Écoles publiques et privées sous contrat" : "Collèges et lycées publics et privés sous contrat"} ${lieu} : chiffres publics sourcés et datés.`}>
   <Ariane parents={d.parents} />
   <h1>{nom}{niveau === "departement" && <> <span class="mute num" style="font-weight:400">{d.ref.code}</span></>}</h1>

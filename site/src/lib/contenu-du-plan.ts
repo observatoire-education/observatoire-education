@@ -1,6 +1,7 @@
 // Contenu du plan du site : les pages publiées, réparties en fichiers (voir plan-du-site.ts).
 import { CONFIG } from "./config";
 import { academiesDisponibles, communesDisponibles, departementsDisponibles, lireIndex, lireSources, regionsDisponibles } from "./donnees";
+import { communeIndexable } from "./indexation";
 import { decouperPlan, type PartieDuPlan } from "./plan-du-site";
 
 export const SITE = CONFIG.SITE_URL;
@@ -11,7 +12,8 @@ export function dateDuPlan(): string {
   return (dates.at(-1) ?? new Date().toISOString()).slice(0, 10);
 }
 
-/** Toutes les pages du site, réparties en fichiers : pages fixes et territoires, communes, établissements. */
+/** Pages indexables du site, réparties en fichiers : pages fixes et territoires, communes des métropoles,
+ * établissements. Les autres communes sont en noindex (voir indexation.ts). */
 export function partiesDuPlan(): PartieDuPlan[] {
   return decouperPlan({
     pages: [
@@ -20,7 +22,7 @@ export function partiesDuPlan(): PartieDuPlan[] {
       ...academiesDisponibles().map((a) => `/academie/${a}/`),
       ...departementsDisponibles().map((d) => `/departement/${d}/`),
     ],
-    communes: [...communesDisponibles()].sort().map((c) => `/commune/${c}/`),
+    communes: [...communesDisponibles()].filter(communeIndexable).sort().map((c) => `/commune/${c}/`),
     etablissements: lireIndex().map((e) => e.u).sort().map((u) => `/etablissement/${u}/`),
   });
 }
