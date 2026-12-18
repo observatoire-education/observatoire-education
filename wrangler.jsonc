@@ -11,8 +11,10 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   },
-  // Domaine du site, servi par le Worker (la zone est gérée par Cloudflare). Le www sert les mêmes pages ;
-  // la balise canonical de chaque page pointe vers l'apex.
+  // Domaine du site, servi par le Worker (la zone est gérée par Cloudflare). Le www reste rattaché
+  // au Worker, mais une règle de redirection de la zone (« Redirections », phase http_request_dynamic_redirect)
+  // l'envoie en 301 vers l'apex avant le Worker, et « Always Use HTTPS » redirige le http (réglages du
+  // 2026-12-18, via le cf CLI). La balise canonical de chaque page pointe aussi vers l'apex.
   "routes": [
     { "pattern": "observatoireeducation.fr", "custom_domain": true },
     { "pattern": "www.observatoireeducation.fr", "custom_domain": true }
