@@ -144,6 +144,33 @@
         "modified": "2026-12-14T06:01:32.549000+00:00",
         "collecteLe": "2026-12-14T17:29:23.116Z",
         "lignes": 63233
+      },
+      {
+        "sha256": "cde7c6cab71b1db72aa32bbe6c26c79c7f306b4bd240096b7ed5f8f6bbf2c21c",
+        "tag": "archives-annuaire-2026",
+        "fichier": "cde7c6cab71b1db7.parquet",
+        "url": "https://github.com/observatoire-education/observatoire-education/releases/download/archives-annuaire-2026/cde7c6cab71b1db7.parquet",
+        "modified": "2026-12-16T06:01:43.061000+00:00",
+        "collecteLe": "2026-12-16T13:29:47.233Z",
+        "lignes": 63233
+      },
+      {
+        "sha256": "4a0e67bfd9683d739ef3900845e2a7fc9e354e010970bca5ee8ac76b3a49af87",
+        "tag": "archives-annuaire-2026",
+        "fichier": "4a0e67bfd9683d73.parquet",
+        "url": "https://github.com/observatoire-education/observatoire-education/releases/download/archives-annuaire-2026/4a0e67bfd9683d73.parquet",
+        "modified": "2026-12-17T06:01:29.876000+00:00",
+        "collecteLe": "2026-12-17T08:29:21.036Z",
+        "lignes": 63233
+      },
+      {
+        "sha256": "fd39877815304676b231c7194d4c8c4ac1307847eafe4cb9dd148e815e2636dc",
+        "tag": "archives-annuaire-2026",
+        "fichier": "fd39877815304676.parquet",
+        "url": "https://github.com/observatoire-education/observatoire-education/releases/download/archives-annuaire-2026/fd39877815304676.parquet",
+        "modified": "2026-12-18T06:01:46.404000+00:00",
+        "collecteLe": "2026-12-18T08:20:07.625Z",
+        "lignes": 63234
       }
     ],
     "ips_colleges": [
@@ -871,6 +898,15 @@
         "modified": "2026-07-20T08:29:09.764000+00:00",
         "collecteLe": "2026-12-02T11:14:38.277Z",
         "lignes": 30944
+      },
+      {
+        "sha256": "b52140ffc246ad91e77c979bc2fc22eb81a381ccf2d7ef58e4c1141f355b5bca",
+        "tag": "archives-inserjeunes_pro-2026",
+        "fichier": "b52140ffc246ad91.parquet",
+        "url": "https://github.com/observatoire-education/observatoire-education/releases/download/archives-inserjeunes_pro-2026/b52140ffc246ad91.parquet",
+        "modified": "2026-12-17T12:32:36.649000+00:00",
+        "collecteLe": "2026-12-18T08:20:07.625Z",
+        "lignes": 30944
       }
     ],
     "inserjeunes_agri": [
@@ -929,7 +965,7 @@
     ]
   },
   "vus": {
-    "annuaire": "2026-12-15T06:01:46.680000+00:00",
+    "annuaire": "2026-12-18T06:01:46.404000+00:00",
     "ips_colleges": "2026-11-27T09:52:44.314000+00:00",
     "ips_lycees": "2026-11-27T09:36:19.220000+00:00",
     "effectifs_colleges": "2026-07-27T10:24:40.709000+00:00",
@@ -942,7 +978,7 @@
     "budget_2023": "2024-12-06T13:57:17+00:00",
     "budget_2024": "2025-12-09T16:38:00+00:00",
     "budget_2025": "2026-12-11T12:47:39+00:00",
-    "fermes": "2026-12-15T05:00:41.750000+00:00",
+    "fermes": "2026-12-17T05:00:41.935000+00:00",
     "ips_colleges_2016": "2026-07-24T15:01:11.134000+00:00",
     "ips_colleges_2022": "2024-05-24T12:13:00+00:00",
     "ips_lycees_2016": "2024-05-24T11:30:32+00:00",
@@ -975,13 +1011,13 @@
     "marseille_dta": "2024-10-22",
     "moyens_public": "2026-11-03T14:40:07.267000+00:00",
     "moyens_prive": "2026-11-03T14:39:48.163000+00:00",
-    "inserjeunes_pro": "2026-07-20T08:29:09.764000+00:00",
+    "inserjeunes_pro": "2026-12-17T12:32:36.649000+00:00",
     "inserjeunes_agri": "2026-07-20T08:39:04.960000+00:00",
     "refea": "2026-12-14T12:10:36+00:00",
-    "inserjeunes_cfa": "2026-07-20T07:36:20.370000+00:00"
+    "inserjeunes_cfa": "2026-12-17T10:33:30.077000+00:00"
   },
   "actuelles": {
-    "annuaire": "f7c583ff2ca70726d3dba51bd28dd3c2c907f20f37e2afd31068d037383a9159",
+    "annuaire": "fd39877815304676b231c7194d4c8c4ac1307847eafe4cb9dd148e815e2636dc",
     "ips_colleges": "7a4a1316bd2277c8a73ab77500a6e9f98dc2a1821ea27939badab7dfd8ef6e7c",
     "ips_lycees": "06dc158e506fefbb94f0655a5bb14ecf99a52f099b17f4e87cddbd2800490db8",
     "effectifs_colleges": "9071e44969f0046df5274895e4d13d8f2121fe6208fe3cfeaebb411e7c55f412",
@@ -1027,7 +1063,7 @@
     "marseille_dta": "a25fb730064f1724ecb03e4c80a63e06fd652608c79400d6d1f1635928e768ee",
     "moyens_public": "13d00f99a2054a626e2d8d446f04acc2483331730c7155ac7d0dbed3b9f72a4b",
     "moyens_prive": "d70802d4351a9fd95e83ec44aaa502475f1c16dea547c39242514bde991eb928",
-    "inserjeunes_pro": "cd9aad04637045eb895ed6a8d328ad18129ee799b8d02c45b2cb263fe8782cae",
+    "inserjeunes_pro": "b52140ffc246ad91e77c979bc2fc22eb81a381ccf2d7ef58e4c1141f355b5bca",
     "inserjeunes_agri": "5f34cf93b8cf91fa0f015a01f7680c4ccd5b6f1f5f5ac8d26afdc944f67b1d41",
     "refea": "3ce99e52185a3be9950eb86817b5f720459719e7c16d8309ff5b1161a1fe52f3",
     "inserjeunes_cfa": "ff0bb6283bb0f98326206a7bd8c34e120941f3efe948592cecdb4fea69c23c98"
