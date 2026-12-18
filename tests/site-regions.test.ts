@@ -96,13 +96,20 @@ describe("maillage des régions", () => {
 
 describe("contourRegion", () => {
   test("fusionne les contours des départements de la région ; null si aucun n'est connu", async () => {
+    const avant = process.env.OBS_CONTOURS;
     process.env.OBS_CONTOURS = join(import.meta.dir, "fixtures", "contours");
-    const { contourRegion } = await import("../site/src/lib/contours.ts");
-    const pdl = contourRegion("52")!;
-    expect(pdl.properties.code).toBe("52");
-    expect(pdl.geometry.type).toBe("MultiPolygon"); // merge ; seul le 44 figure dans les contours d'essai
-    expect(contourRegion("94")!.properties.code).toBe("94");
-    expect(contourRegion("11")).toBeNull();
-    expect(contourRegion("00")).toBeNull();
+    try {
+      const { contourRegion } = await import("../site/src/lib/contours.ts");
+      const pdl = contourRegion("52")!;
+      expect(pdl.properties.code).toBe("52");
+      expect(pdl.geometry.type).toBe("MultiPolygon"); // merge ; seul le 44 figure dans les contours d'essai
+      expect(contourRegion("94")!.properties.code).toBe("94");
+      expect(contourRegion("11")).toBeNull();
+      expect(contourRegion("00")).toBeNull();
+    } finally {
+      // Restaurer : la variable est partagée par tous les fichiers de tests du même processus.
+      if (avant === undefined) delete process.env.OBS_CONTOURS;
+      else process.env.OBS_CONTOURS = avant;
+    }
   });
 });

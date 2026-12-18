@@ -1,4 +1,4 @@
-import { beforeAll, describe, expect, test } from "bun:test";
+import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -141,6 +141,18 @@ describe("communes déléguées d'une commune nouvelle", () => {
 });
 
 describe("centre d'une commune", () => {
+  // Contours réels fixés ici : d'autres fichiers de tests (cartes.test.ts) pointent OBS_CONTOURS vers des
+  // contours fictifs au chargement, et l'ordre des fichiers varie d'une machine à l'autre (échec en CI le 2026-12-18).
+  let avant: string | undefined;
+  beforeAll(() => {
+    avant = process.env.OBS_CONTOURS;
+    process.env.OBS_CONTOURS = join(import.meta.dir, "..", "site", "contours");
+  });
+  afterAll(() => {
+    if (avant === undefined) delete process.env.OBS_CONTOURS;
+    else process.env.OBS_CONTOURS = avant;
+  });
+
   test("centroïde du contour de Nantes", () => {
     const c = centreCommune("44109");
     expect(c).not.toBeNull();
