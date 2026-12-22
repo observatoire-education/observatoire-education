@@ -703,6 +703,15 @@
         "modified": "2026-10-05T12:03:50+00:00",
         "collecteLe": "2026-11-25T08:24:04.207Z",
         "lignes": 172010
+      },
+      {
+        "sha256": "1d32cff74f69cabca759af82274221d47af0fbc6d0b2b7fd674cb2ca9b249257",
+        "tag": "archives-classes_ecoles-2026",
+        "fichier": "1d32cff74f69cabc.parquet",
+        "url": "https://github.com/observatoire-education/observatoire-education/releases/download/archives-classes_ecoles-2026/1d32cff74f69cabc.parquet",
+        "modified": "2026-12-21T12:54:16.372000+00:00",
+        "collecteLe": "2026-12-22T08:57:27.623Z",
+        "lignes": 172010
       }
     ],
     "ecoles_ep": [
@@ -987,6 +996,16 @@
         "collecteLe": "2026-12-14T17:29:23.116Z",
         "lignes": 1403,
         "requete": "https://enseignement-agricole.opendatasoft.com/api/explore/v2.1/catalog/datasets/refea-liste-des-etablissements-proposant-des-formations-agricoles-2026-2027/exports/parquet?where=uai_code_educnationale%20is%20not%20null"
+      },
+      {
+        "sha256": "0563cd51cb3f7206d2a739f633bd3f4a3197c53b6e135643a5301bedf17cf5fc",
+        "tag": "archives-refea-2026",
+        "fichier": "0563cd51cb3f7206.parquet",
+        "url": "https://github.com/observatoire-education/observatoire-education/releases/download/archives-refea-2026/0563cd51cb3f7206.parquet",
+        "modified": "2026-12-21T12:10:49+00:00",
+        "collecteLe": "2026-12-22T08:57:27.623Z",
+        "lignes": 1409,
+        "requete": "https://enseignement-agricole.opendatasoft.com/api/explore/v2.1/catalog/datasets/refea-liste-des-etablissements-proposant-des-formations-agricoles-2026-2027/exports/parquet?where=uai_code_educnationale%20is%20not%20null"
       }
     ],
     "inserjeunes_cfa": [
@@ -1002,7 +1021,7 @@
     ]
   },
   "vus": {
-    "annuaire": "2026-12-21T06:01:46.671000+00:00",
+    "annuaire": "2026-12-22T06:01:47.584000+00:00",
     "ips_colleges": "2026-11-27T09:52:44.314000+00:00",
     "ips_lycees": "2026-11-27T09:36:19.220000+00:00",
     "effectifs_colleges": "2026-07-27T10:24:40.709000+00:00",
@@ -1015,7 +1034,7 @@
     "budget_2023": "2024-12-06T13:57:17+00:00",
     "budget_2024": "2025-12-09T16:38:00+00:00",
     "budget_2025": "2026-12-11T12:47:39+00:00",
-    "fermes": "2026-12-20T05:00:42.216000+00:00",
+    "fermes": "2026-12-21T05:00:41.604000+00:00",
     "ips_colleges_2016": "2026-07-24T15:01:11.134000+00:00",
     "ips_colleges_2022": "2024-05-24T12:13:00+00:00",
     "ips_lycees_2016": "2024-05-24T11:30:32+00:00",
@@ -1030,7 +1049,7 @@
     "ips_ecoles_2016": "2024-05-24T11:31:04+00:00",
     "ips_ecoles": "2026-08-07T07:34:04.835000+00:00",
     "personnels_ecoles": "2026-10-26T13:06:14.477000+00:00",
-    "classes_ecoles": "2026-10-05T12:03:50+00:00",
+    "classes_ecoles": "2026-12-21T12:54:16.372000+00:00",
     "ecoles_ep": "2026-01-29T18:36:59.885000+00:00",
     "carte_scolaire": "2026-10-09T15:00:57.180000+00:00",
     "cog_mouvements": "2026-01-01",
@@ -1050,7 +1069,7 @@
     "moyens_prive": "2026-11-03T14:39:48.163000+00:00",
     "inserjeunes_pro": "2026-12-17T12:32:36.649000+00:00",
     "inserjeunes_agri": "2026-12-17T12:51:24.795000+00:00",
-    "refea": "2026-12-14T12:10:36+00:00",
+    "refea": "2026-12-21T12:10:49+00:00",
     "inserjeunes_cfa": "2026-12-17T10:33:30.077000+00:00"
   },
   "actuelles": {
@@ -1082,7 +1101,7 @@
     "ips_ecoles_2016": "83ccdb68185fa06cda960e7d167d46f12eff26cef60ca35f6bb430276fa3a64c",
     "ips_ecoles": "6f0f411bbb9b96a729e3de5285c0a41f372b7fae1703d6bbab90fe202ad62d5b",
     "personnels_ecoles": "7aeaa5ca1685ef7cd2bf06862563f678670b3633bd2ab0fa23dd3140fe992bd4",
-    "classes_ecoles": "9f885ba381df5523432ff7030aa07fc08b0d0315a80dcb15af584ae05e40a79c",
+    "classes_ecoles": "1d32cff74f69cabca759af82274221d47af0fbc6d0b2b7fd674cb2ca9b249257",
     "ecoles_ep": "24afc8066e8dbd81de7ebfd8e44fe5a114067b01cda1955a151bf2760fc5fb17",
     "carte_scolaire": "2db3ab13e73aecb8e1dbaf35d415b5195981613edc2462aecbd3edd8d4e4203c",
     "cog_mouvements": "dfa0cdb9e258197b08469f6e5fd872a56245d4295bf2fb92c79367f28f413de3",
@@ -1102,7 +1121,7 @@
     "moyens_prive": "d70802d4351a9fd95e83ec44aaa502475f1c16dea547c39242514bde991eb928",
     "inserjeunes_pro": "b52140ffc246ad91e77c979bc2fc22eb81a381ccf2d7ef58e4c1141f355b5bca",
     "inserjeunes_agri": "5f34cf93b8cf91fa0f015a01f7680c4ccd5b6f1f5f5ac8d26afdc944f67b1d41",
-    "refea": "3ce99e52185a3be9950eb86817b5f720459719e7c16d8309ff5b1161a1fe52f3",
+    "refea": "0563cd51cb3f7206d2a739f633bd3f4a3197c53b6e135643a5301bedf17cf5fc",
     "inserjeunes_cfa": "ff0bb6283bb0f98326206a7bd8c34e120941f3efe948592cecdb4fea69c23c98"
   },
   "jeux": {}
